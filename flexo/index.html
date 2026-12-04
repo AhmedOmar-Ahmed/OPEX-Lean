@@ -4,347 +4,352 @@
 <link rel="icon" href="../bk-logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: B+K Werks-Dashboard, sachlich, für Werkleitung und Shopfloor
-   IDEA: Hallenplan als Steuerungstafel, jede Fläche eine Farbe, jede Aufgabe mit Verantwortung und Fortschritt
-   PICTURE: Layout MB2 mit farbigen Flächen, Kranen gestrichelt
-   COLOUR and TYPE: B+K-Blau, weiße Karten, Poppins wie im OPEX-Design (Ebene 0)
-   LAYOUT: Kopf mit Logo, Kennzahlen, Plan + Detail, Aufgabenliste */
-:root{--bk:#0b5cab;--bk2:#0a4a8a;--bg:#f2f5f9;--card:#fff;--ink:#14202e;--mute:#5d6b7c;--line:#e1e7ef;--soft:#f6f8fb;
---offen:#94a3b8;--arbeit:#f59e0b;--klaeren:#8b5cf6;--erledigt:#16a34a;--fremd:#64748b;--bleibt:#0ea5e9}
+/* VOICE: B+K Werks-Dashboard, ruhig und lesbar, für Werkleitung (Tim) und Shopfloor
+   IDEA: Hallenplan als Steuerungstafel: Fläche → Status → geplante Nachnutzung
+   PICTURE: Layout MB2 mit farbigen Flächen, Krananlagen nur als gestrichelte Linie
+   COLOUR and TYPE: B+K-Blau #0b5cab, weiße Karten, Poppins (OPEX Ebene-0-Stil)
+   LAYOUT: Kopf mit Logo, Kennzahlen, Plan + Legende, lesbare Aufgabenliste; Details in Schublade */
+:root{--bk:#0b5cab;--bk2:#0a3f78;--bg:#f2f5f9;--ink:#14202e;--mute:#5d6b7c;--line:#e1e7ef;--soft:#f6f8fb}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
-header{background:#fff;border-bottom:4px solid var(--bk);padding:14px max(3vw,16px);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-header img{height:46px;width:auto}
-.ttl{flex:1 1 320px}.ttl h1{margin:0;font-size:clamp(19px,2.2vw,26px);line-height:1.15;font-weight:600;color:var(--bk2)}
+header{background:#fff;border-bottom:4px solid var(--bk);padding:12px max(3vw,16px);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header img{height:44px}
+.ttl{flex:1 1 320px}.ttl h1{margin:0;font-size:clamp(19px,2.1vw,25px);line-height:1.15;font-weight:600;color:var(--bk2)}
 .ttl p{margin:2px 0 0;color:var(--mute);font-size:13px}
-.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:40px;padding:6px 14px;cursor:pointer;font-weight:500;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:40px;padding:6px 14px;cursor:pointer;font-weight:500;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn:hover{border-color:var(--bk)}.btn.pri{background:var(--bk);color:#fff;border-color:var(--bk)}.btn.on{background:#e8f0fa;border-color:var(--bk);color:var(--bk2)}
-.btn:focus-visible,.z:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffbf00;outline-offset:1px}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:13px}
+:focus-visible{outline:3px solid #ffbf00;outline-offset:1px}
 .sync{font-size:12px;padding:4px 10px;border-radius:99px;background:#eef2f7;color:var(--mute);white-space:nowrap}.sync.ok{background:#e6f6ec;color:#166534}.sync.warn{background:#fdecec;color:#b91c1c}
-.wrapc{padding:16px max(3vw,16px)}
-.kpis{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr));gap:12px}
-.k{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.k b{display:block;font-size:28px;line-height:1.1;font-weight:700}.k span{font-size:12.5px;color:var(--mute)}
-.k.big b{font-size:34px;color:var(--bk2)}.bar{height:10px;border-radius:99px;background:#e7edf5;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--bk);border-radius:99px}
-.k .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
-main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;margin-top:16px}
+.wrap{padding:14px max(3vw,16px) 28px;display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.k{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.k b{display:block;font-size:26px;line-height:1.1;font-weight:700}.k span{font-size:12.5px;color:var(--mute)}
+.k .bar{height:8px;border-radius:99px;background:#e7edf5;overflow:hidden;margin:6px 0 2px}.k .bar i{display:block;height:100%;background:var(--bk)}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.cardh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
-.cardh h2{margin:0;font-size:15px;font-weight:600}
-.hint{display:none;font-size:12.5px;color:var(--mute);padding:8px 14px;background:#fffbea;border-bottom:1px solid var(--line)}.edit .hint{display:block}
-.mapw{overflow:auto;max-height:78vh;background:#fff}
-.plan{position:relative;width:100%;min-width:980px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.ch h2{margin:0;font-size:15.5px;font-weight:600}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:#fff;padding:6px 12px;min-height:36px;cursor:pointer;font-size:13px}.seg button.on{background:var(--bk);color:#fff}
+.chk{font-size:13px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.hint{display:none;font-size:12.5px;padding:8px 14px;background:#fffbea;border-bottom:1px solid var(--line)}.edit .hint{display:block}
+.mapw{overflow:auto;max-height:76vh;background:#fff}
+.plan{position:relative;width:100%;min-width:1000px}
 .plan img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-.z{position:absolute;border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 30%,transparent);border-radius:4px;cursor:pointer;z-index:2}
-.z.kran{border-style:dashed;border-width:2.5px;background:color-mix(in srgb,var(--c) 7%,transparent);z-index:1}
-.z.fremd{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 28%,transparent) 0 6px,color-mix(in srgb,var(--c) 10%,transparent) 6px 12px)}
-.z:hover,.z.sel{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--c);z-index:5}
-.z.dim{opacity:.12}
+.z{position:absolute;border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 30%,transparent);border-radius:4px;cursor:pointer;z-index:3}
+.z.fremd{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,transparent) 0 6px,color-mix(in srgb,var(--c) 8%,transparent) 6px 12px)}
+.z.kran{border:2px dashed var(--c);background:none;z-index:1;pointer-events:none}
+.z.kran .n{pointer-events:auto;cursor:pointer;left:-12px;top:-12px;transform:none;background:#fff;color:var(--c);border:2px dashed var(--c);box-shadow:none}
+.edit .z.kran{pointer-events:auto}
+.z:hover,.z.sel{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--c);z-index:6}
+.z.kran.sel{box-shadow:none;border-width:3px}
+.z.dim{opacity:.15}
 .z .n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
-.z.kran .n{left:4px;top:4px;transform:none}
-.z .tag{display:none;position:absolute;left:-2px;bottom:calc(100% + 5px);background:#14202e;color:#fff;font-size:12px;padding:3px 9px;border-radius:6px;white-space:nowrap;pointer-events:none}
-.z:hover .tag,.z.sel .tag{display:block}
-.z .rs{display:none;position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:#fff;border:2px solid var(--c);border-radius:3px;cursor:nwse-resize}
+.tip{position:absolute;z-index:20;background:#14202e;color:#fff;font-size:12.5px;padding:6px 10px;border-radius:8px;pointer-events:none;max-width:280px;display:none;line-height:1.35}
+.z .rs{display:none;position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:#fff;border:2px solid var(--c);border-radius:3px;cursor:nwse-resize;pointer-events:auto}
 .edit .plan{cursor:crosshair;touch-action:none}.edit .z{cursor:move}.edit .z .rs{display:block}
 .draw{position:absolute;border:2.5px dashed var(--bk);background:rgba(11,92,171,.15);pointer-events:none;z-index:9}
-aside .ph{aspect-ratio:4/3;background:#e8edf3;position:relative}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph .nav{position:absolute;bottom:8px;right:8px;display:flex;gap:6px}
-.ph .nav button{background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:8px;min-width:44px;height:40px;font-size:18px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);padding:8px 14px;border-top:1px solid var(--line)}.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px}
+.ov{max-height:calc(76vh + 50px);overflow:auto}
+.oi{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.oi:hover,.oi.sel{background:var(--soft)}
+.b{width:28px;height:28px;border-radius:8px;background:var(--c);color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center}
+.b.kr{background:#fff;color:var(--c);border:2px dashed var(--c)}
+.oi .nm{font-weight:600;font-size:13.5px;line-height:1.3}
+.oi .l2{display:flex;gap:8px;align-items:center;margin-top:4px}.oi .l2 .mini{flex:1;max-width:120px}
+.oi .nn{font-size:12.5px;color:var(--mute);margin-top:3px}.oi .nn b{color:var(--ink);font-weight:500}
+.pill{display:inline-flex;align-items:center;color:#fff;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--s);white-space:nowrap}
+.mini{height:7px;border-radius:99px;background:#e7edf5;overflow:hidden}.mini i{display:block;height:100%;background:var(--s,var(--bk))}
+.pct{font-weight:600;font-variant-numeric:tabular-nums;font-size:12.5px;white-space:nowrap}
+/* table */
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools select{font-size:13.5px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:38px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:1100px}
+th{font-size:12px;color:#fff;background:var(--bk2);font-weight:500;text-align:left;padding:9px 10px;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr.first td{border-top:2px solid #cfd9e6}
+td.area{background:var(--soft);width:210px}
+td.area .nm{font-weight:600;line-height:1.3;margin:4px 0 6px;cursor:pointer}
+td.area .nm:hover{color:var(--bk)}
+.ed{width:100%;border:1px solid transparent;border-radius:6px;background:transparent;padding:4px 6px;resize:none;overflow:hidden;line-height:1.4;font-size:13.5px;field-sizing:content;min-height:30px;display:block}
+.ed:hover{border-color:#cfd9e6;background:#fff}.ed:focus{border-color:var(--bk);background:#fff;outline:none}
+input.ed{min-height:32px}
+.ssel{border:0;border-radius:99px;color:#fff;font-weight:600;font-size:12.5px;padding:5px 10px;cursor:pointer;background:var(--s);min-height:32px;width:100%}
+.ssel option{color:#14202e;background:#fff}
+.psel{width:100%;border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:13px;font-weight:600;background:#fff;cursor:pointer;min-height:32px}
+td.pc .mini{margin-top:6px}
+.c-t{min-width:240px}.c-w{width:150px}.c-d{width:140px}.c-s{width:130px}.c-p{width:100px}.c-n{min-width:220px}.c-o{width:44px;text-align:center}
+.ico{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
+.note{font-size:12.5px;color:var(--mute);margin:0}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(15,25,40,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);background:#fff;z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+body.open .scrim{opacity:1;pointer-events:auto}body.open .dr{transform:none}
+.dh{padding:14px 16px;border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 7%,#fff);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+.dh .nr{font-size:12.5px;font-weight:700;color:var(--c)}.dh h3{margin:2px 0 6px;font-size:19px;line-height:1.25;font-weight:600}
+.x{border:0;background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.db{overflow:auto;flex:1}
+.ph{aspect-ratio:16/10;background:#e8edf3;position:relative}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .nav{position:absolute;bottom:8px;right:8px;display:flex;gap:6px}.ph .nav button{background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:8px;min-width:44px;height:40px;font-size:18px;cursor:pointer}
 .ph .cnt{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}
-.ahead{padding:14px 16px;border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 6%,#fff)}
-.ahead .nr{font-weight:700;color:var(--c);font-size:13px}.ahead h3{margin:2px 0 6px;font-size:18px;line-height:1.25;font-weight:600}
-.pill{display:inline-flex;align-items:center;gap:5px;color:#fff;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--s);white-space:nowrap}
-.mini{height:8px;border-radius:99px;background:#e7edf5;overflow:hidden;width:100%}.mini i{display:block;height:100%;background:var(--s,var(--bk))}
-.pct{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.f{display:grid;gap:9px;padding:14px 16px}
-.f label{display:grid;gap:3px;font-size:12px;color:var(--mute)}
-.f input,.f textarea,.f select,.tk input,.tk select,.tk textarea,td input,td select,td textarea{font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--soft);width:100%}
-.f input:hover,.f textarea:hover,td input:hover,td textarea:hover,td select:hover{border-color:#b9c7d8}
-.f input:focus,.f textarea:focus,td input:focus,td textarea:focus,.tk input:focus,.tk textarea:focus{background:#fff;border-color:var(--bk)}
-.f textarea,.tk textarea,td textarea{resize:vertical;min-height:38px;line-height:1.35}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.sec{font-size:13px;font-weight:600;padding:12px 16px 0;display:flex;justify-content:space-between;align-items:center}
-.tk{margin:8px 16px;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:7px;background:#fff}
-.tk .top{display:flex;gap:8px;align-items:center}.tk .top textarea{font-weight:600}
-.tk .g3{display:grid;grid-template-columns:minmax(0,1.2fr) 128px;gap:7px}
-.tk .g2{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:7px;align-items:center}
-.x{border:0;background:none;color:#b91c1c;cursor:pointer;font-size:12.5px;min-height:32px}
-.thumbs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px}.thumbs div{position:relative;width:70px;height:52px;border-radius:6px;overflow:hidden;background:#e8edf3}
+.info{padding:12px 16px;display:grid;gap:10px}
+.info .it span{display:block;font-size:11.5px;color:var(--mute);font-weight:500}.info .it div{font-size:14px;white-space:pre-wrap}
+.info .it.nn{background:#eef5fd;border-radius:10px;padding:8px 10px}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 4px;font-weight:600;font-size:14px;border-top:1px solid var(--line)}
+.tc{margin:6px 16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tc .t{font-weight:600;font-size:13.5px}.tc .m{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:12.5px;color:var(--mute)}.tc .m .mini{width:90px}
+.tc .nx{font-size:12.5px;margin-top:4px}
+.fm{display:grid;gap:9px;padding:10px 16px}.fm label{display:grid;gap:3px;font-size:12px;color:var(--mute)}
+.fm input,.fm select,.fm textarea,.tc input,.tc select,.tc textarea{font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--soft);width:100%}
+.fm textarea,.tc textarea{resize:vertical;min-height:40px;field-sizing:content}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.lnk{border:0;background:none;color:#b91c1c;cursor:pointer;font-size:12.5px;padding:6px 0}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px}.thumbs div{position:relative;width:72px;height:54px;border-radius:6px;overflow:hidden;background:#e8edf3}
 .thumbs img{width:100%;height:100%;object-fit:cover}.thumbs button{position:absolute;top:2px;right:2px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:13px}
 .up{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px dashed var(--bk);color:var(--bk);cursor:pointer;font-size:13px;margin:6px 16px}.up input{display:none}
-details.lib{padding:0 16px 8px}details.lib summary{cursor:pointer;font-size:12.5px;color:var(--bk)}
-.alist{max-height:calc(78vh + 44px);overflow:auto}
-.ai{display:grid;grid-template-columns:30px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);cursor:pointer}
-.ai:hover{background:var(--soft)}.ai .b{width:28px;height:28px;border-radius:8px;background:var(--c);color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center}
-.ai.kr .b{background:#fff;color:var(--c);border:2px dashed var(--c)}
-.ai .nm{font-weight:500;font-size:13.5px;line-height:1.3}.ai .sub{display:flex;gap:8px;align-items:center;margin-top:3px;font-size:12px;color:var(--mute)}
-.ai .pct{text-align:right;font-size:13px}
-section.band{padding:0 max(3vw,16px) 26px}
-.filt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.filt select{font-size:13.5px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:38px}
-.tbl{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{font-size:12px;color:#fff;background:var(--bk2);font-weight:500;text-align:left;padding:9px 8px;white-space:nowrap;position:sticky;top:0}
-td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-tr.grp td{background:var(--soft)}
-td .ab{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:7px;background:var(--c);color:#fff;font-weight:700;font-size:12px;padding:0 5px}
-td.nmc{font-weight:500;min-width:170px;cursor:pointer}
-.c-t{min-width:220px}.c-w{min-width:150px}.c-d{width:142px}.c-s{width:128px}.c-p{width:86px}.c-n{min-width:220px}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute)}.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
-.note{font-size:12.5px;color:var(--mute);margin:8px 2px 0}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}.toast.show{opacity:1}
-.busy{position:fixed;inset:0;background:rgba(255,255,255,.7);display:none;place-items:center;z-index:40;font-weight:600;color:var(--bk2)}.busy.on{display:grid}
-@media(max-width:1180px){main{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.k.big{grid-column:1/-1}}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}header img{height:36px}}
+details.lib{padding:0 16px 10px}details.lib summary{cursor:pointer;font-size:12.5px;color:var(--bk)}
+.df{padding:10px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}.toast.show{opacity:1}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.7);display:none;place-items:center;z-index:70;font-weight:600;color:var(--bk2)}.busy.on{display:grid}
+@media(max-width:1200px){.lay{grid-template-columns:minmax(0,1fr)}.ov{max-height:none}}
+@media(max-width:600px){header img{height:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header>
 <img src="../bk-logo.jpg" alt="Bischof+Klein">
 <div class="ttl"><h1>Flexo-Exit · Rückbau Flexoflächen</h1><p>Werk Lengerich · Halle P7–P10 und Lager P28 · Ziel: alle Flächen frei bis 31.12.2026 · OPEX / Lean</p></div>
-<div class="acts"><span class="sync" id="sync">Lade …</span><button class="btn" id="bXls">⬇ Excel</button><button class="btn pri" id="bPpt">⬇ PowerPoint</button></div>
+<div class="row"><span class="sync" id="sync">Lade …</span><button class="btn" id="bXls">⬇ Excel</button><button class="btn pri" id="bPpt">⬇ PowerPoint</button></div>
 </header>
-<div class="wrapc">
+<div class="wrap">
 <div class="kpis" id="kpis"></div>
-<main>
+<div class="lay">
 <div class="card" id="mapcard">
-<div class="cardh"><h2>Hallenplan · Layout MB2</h2><div class="acts"><label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="cFremd" checked> Nicht-Flexo zeigen</label><button class="btn" id="bEdit">Plan bearbeiten</button></div></div>
-<div class="hint">Neue Fläche: auf dem Plan ein Rechteck aufziehen. Fläche verschieben: ziehen. Größe: Ecke unten rechts ziehen. Fertig: „Plan fertig“.</div>
-<div class="mapw"><div class="plan" id="plan"><img id="mapimg" src="layout.jpg" alt="Hallenlayout MB2 mit Halle P7 bis P10 und Lager P28"></div></div>
-<div class="cardh" style="border-top:1px solid var(--line);border-bottom:0"><div class="legend"><span><i style="background:#1d4ed8"></i>Fläche (eigene Farbe)</span><span><i style="background:repeating-linear-gradient(135deg,#64748b 0 3px,#cbd5e1 3px 6px)"></i>Nicht Flexo</span><span><i style="border:2px dashed #1e3a8a;background:none"></i>Krananlage</span></div><span class="note" style="margin:0">Fortschritt = Ø der Aufgaben mit %-Angabe</span></div>
+<div class="ch"><h2>Hallenplan · betroffene Flächen</h2>
+<div class="row"><div class="seg" role="group" aria-label="Einfärbung"><button data-mode="area" class="on">Farbe je Fläche</button><button data-mode="status">nach Status</button></div>
+<label class="chk"><input type="checkbox" id="cKran" checked> Krananlagen</label><label class="chk"><input type="checkbox" id="cFremd" checked> Nicht Flexo</label>
+<button class="btn sm" id="bEdit">Plan bearbeiten</button></div></div>
+<div class="hint">Plan bearbeiten: neue Fläche durch Aufziehen eines Rechtecks, Flächen verschieben, Größe an der Ecke unten rechts ändern. Danach „Plan fertig“.</div>
+<div class="mapw"><div class="plan" id="plan"><img src="layout.jpg" alt="Hallenlayout MB2 mit Halle P7 bis P10 und Lager P28"><div class="tip" id="tip"></div></div></div>
+<div class="legend" id="legend"></div>
 </div>
-<aside class="card" id="side"></aside>
-</main>
+<div class="card"><div class="ch"><h2>Flächen · Status · Nachnutzung</h2><button class="btn sm" id="bNew">+ Fläche</button></div><div class="ov" id="ov"></div></div>
 </div>
-<section class="band">
 <div class="card">
-<div class="cardh"><h2>Aufgabenliste · Verantwortung und Termine</h2>
-<div class="filt"><select id="fWer" aria-label="Verantwortlich filtern"></select><select id="fSt" aria-label="Status filtern"></select><button class="btn" id="bAddArea">+ Fläche ohne Plan</button></div></div>
-<div class="tbl"><table><thead><tr><th>Nr.</th><th>Fläche</th><th>Aufgabe / Maßnahme</th><th>Verantwortlich</th><th>Zieltermin</th><th>Status</th><th>Fortschritt</th><th>Nächster Schritt</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="ch"><h2>Aufgabenliste · Verantwortung und Termine</h2>
+<div class="tools"><select id="fWer" aria-label="Verantwortlich filtern"></select><select id="fSt" aria-label="Status filtern"></select></div></div>
+<div class="tw"><table><thead><tr><th>Fläche</th><th>Aufgabe / Maßnahme</th><th>Verantwortlich</th><th>Zieltermin</th><th>Status</th><th>Fortschritt</th><th>Nächster Schritt</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="ch" style="border:0;border-top:1px solid var(--line)"><p class="note">Direkt in die Felder klicken und schreiben, Status und Fortschritt auswählen. Alles wird sofort gespeichert und ist für alle sichtbar.</p></div>
 </div>
-<p class="note">Alle Felder sind direkt bearbeitbar und werden sofort gespeichert (Supabase). Fortschritt in % eintragen; bei 100 % wird der Status auf „Erledigt“ gesetzt.</p>
-</section>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="dr" id="dr" aria-label="Details zur Fläche"></aside>
 <div class="toast" id="toast"></div><div class="busy" id="busy">Export wird erstellt …</div>
 <script>
 {
 const SB='https://ewcpsostumhcmhxbjffr.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3Y3Bzb3N0dW1oY21oeGJqZmZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM3OTMwNjksImV4cCI6MjEwOTM2OTA2OX0.ycr3OQrolT63E0w0IryZRBEHxQdg8Hag550cZFPGy5c';
 const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
-async function api(path,opt={}){const r=await fetch(SB+path,{headers:{...H,...(opt.h||{})},method:opt.m||'GET',body:opt.b?JSON.stringify(opt.b):undefined,keepalive:!!opt.k});if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||'HTTP '+r.status)}const t=await r.text();return t?JSON.parse(t):null}
-const TS={offen:['Offen','#94a3b8'],arbeit:['In Arbeit','#f59e0b'],klaeren:['Zu klären','#8b5cf6'],erledigt:['Erledigt','#16a34a']};
-const AS={...TS,fremd:['Nicht Flexo','#64748b'],bleibt:['Bleibt','#0ea5e9']};
+async function api(path,o={}){const r=await fetch(SB+path,{headers:{...H,...(o.h||{})},method:o.m||'GET',body:o.b?JSON.stringify(o.b):undefined,keepalive:!!o.k});if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||'HTTP '+r.status)}const t=await r.text();return t?JSON.parse(t):null}
+const TS={offen:['Offen','#94a3b8'],arbeit:['In Arbeit','#e08a00'],klaeren:['Zu klären','#7c3aed'],erledigt:['Erledigt','#16a34a']};
+const AS={...TS,fremd:['Nicht Flexo','#64748b'],bleibt:['Bleibt','#0284c7']};
 const TYP={flexo:'Flexo-Fläche',fremd:'Nicht Flexo (Fremdbelegung)',bleibt:'Bleibt (keine Räumung)'};
 const PAL=['#1d4ed8','#3b82f6','#60a5fa','#1e3a8a','#d97706','#f59e0b','#b45309','#0d9488','#14b8a6','#dc2626','#7c3aed','#5b21b6','#92400e','#a16207','#16a34a','#22c55e','#db2777','#475569','#0891b2','#be123c'];
+const PCTS=[0,10,20,25,30,40,50,60,70,75,80,90,100];
 const PH=['maschine2','demontage2','demontage','prezero','umfeld','schrott','kranbereich','kran3','kran2','kran','arbeitsplatz','walzen23','klischeewasch','vorbeh','neuteile','neuteile2','orange','bleche2','bleche','alu','folie','rollen1','rollen2','infopunkt','infopunkt2','regal11','pruefmittel','regal5270','p28a','p28b','rack','gestell1','gestell2','walzenpal','zahnraeder','werkbank'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(2,'0');
-const now=new Date(),TODAY=pad(now.getDate())+'.'+pad(now.getMonth()+1)+'.'+now.getFullYear();
+const pad=n=>String(n).padStart(2,'0');const now=new Date(),TODAY=pad(now.getDate())+'.'+pad(now.getMonth()+1)+'.'+now.getFullYear();
 const deDate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'.'+m[2]+'.'+m[1]:(v||'')};
-const IMG={};
-function loadImg(id){if(IMG[id])return;IMG[id]='l';api('/rest/v1/flexo_photos?select=img&id=eq.'+encodeURIComponent(id)).then(r=>{IMG[id]=r&&r[0]?r[0].img:'';side()}).catch(()=>{IMG[id]=''})}
-const BL='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+const IMG={},BL='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+function loadImg(id){if(IMG[id])return;IMG[id]='l';api('/rest/v1/flexo_photos?select=img&id=eq.'+encodeURIComponent(id)).then(r=>{IMG[id]=r&&r[0]?r[0].img:'';drawer()}).catch(()=>{IMG[id]=''})}
 const src=p=>{if(/^p:/.test(p)){const id=p.slice(2);if(!IMG[id]){loadImg(id);return BL}return IMG[id]==='l'?BL:(IMG[id]||BL)}return PH.includes(p)?p+'.jpg':''};
-let D=[],sel=null,fi=0,edit=false,drag=null,draw=null,showFremd=true,fWer='',fSt='';
-const onMap=a=>a.x!=null&&a.w!=null;
-const sorted=()=>[...D].sort((a,b)=>(+a.o||99)-(+b.o||99));
+let D=[],sel=null,fi=0,editPlan=false,editArea=false,drag=null,draw=null,showKran=true,showFremd=true,mode='area',fWer='',fSt='';
+const onMap=a=>a.x!=null&&a.w!=null;const sorted=()=>[...D].sort((a,b)=>(+a.o||99)-(+b.o||99));
 const tasks=a=>Array.isArray(a.tasks)?a.tasks:(a.tasks=[]);
 const tpct=t=>t.pct!=null&&t.pct!==''?+t.pct:(t.st==='erledigt'?100:null);
 function apct(a){const v=tasks(a).map(tpct).filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null}
 function ast(a){if(a.typ==='fremd')return 'fremd';if(a.typ==='bleibt')return 'bleibt';const s=tasks(a).map(t=>t.st);if(!s.length)return 'offen';
-if(s.every(x=>x==='erledigt'))return 'erledigt';if(s.some(x=>x==='arbeit')||s.some(x=>x==='erledigt'))return 'arbeit';if(s.some(x=>x==='klaeren'))return 'klaeren';return 'offen'}
-const pill=(k,M)=>`<span class="pill" style="--s:${(M[k]||M.offen)[1]}">${(M[k]||M.offen)[0]}</span>`;
-const bar=(p,c)=>p==null?'<span class="pct" style="color:var(--mute)">–</span>':`<div class="mini" style="--s:${c||'var(--bk)'}"><i style="width:${p}%"></i></div>`;
+if(s.every(x=>x==='erledigt'))return 'erledigt';if(s.some(x=>x==='arbeit'||x==='erledigt'))return 'arbeit';if(s.some(x=>x==='klaeren'))return 'klaeren';return 'offen'}
+const col=a=>mode==='status'?AS[ast(a)][1]:(a.c||'#1d4ed8');
+const pill=(k,M=AS)=>`<span class="pill" style="--s:${(M[k]||M.offen)[1]}">${(M[k]||M.offen)[0]}</span>`;
+const mini=(p,c)=>p==null?'':`<div class="mini" style="--s:${c||'var(--bk)'}"><i style="width:${p}%"></i></div>`;
 function sync(t,c){const e=$('#sync');e.textContent=t;e.className='sync '+(c||'')}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
-function stats(){const fl=D.filter(a=>a.typ==='flexo');const c={offen:0,arbeit:0,klaeren:0,erledigt:0};fl.forEach(a=>c[ast(a)]++);
-const tp=fl.flatMap(a=>tasks(a)).map(tpct).filter(x=>x!=null);const all=fl.flatMap(a=>tasks(a)).length;
-return {fl,c,avg:tp.length?Math.round(tp.reduce((s,x)=>s+x,0)/tp.length):0,n:tp.length,all,days:Math.max(0,Math.ceil((new Date(2026,11,31)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5))}}
-function kpis(){const s=stats();
-$('#kpis').innerHTML=`<div class="k big"><span>Gesamtfortschritt Flexo-Exit</span><b>${s.avg} %</b><div class="bar"><i style="width:${s.avg}%"></i></div><span>Basis: ${s.n} von ${s.all} Aufgaben mit %-Angabe</span></div>
-<div class="k"><b>${s.fl.length}</b><span>Flexo-Flächen</span></div>
-<div class="k"><b style="color:${TS.erledigt[1]}">${s.c.erledigt}</b><span><i class="dot" style="background:${TS.erledigt[1]}"></i>Erledigt</span></div>
-<div class="k"><b style="color:#b45309">${s.c.arbeit}</b><span><i class="dot" style="background:${TS.arbeit[1]}"></i>In Arbeit</span></div>
-<div class="k"><b style="color:${TS.klaeren[1]}">${s.c.klaeren+s.c.offen}</b><span><i class="dot" style="background:${TS.klaeren[1]}"></i>Zu klären / offen</span></div>
-<div class="k"><b>${s.days}</b><span>Tage bis 31.12.2026</span></div>`}
+function stats(){const fl=D.filter(a=>a.typ==='flexo'),c={offen:0,arbeit:0,klaeren:0,erledigt:0};fl.forEach(a=>c[ast(a)]++);const ts=fl.flatMap(a=>tasks(a)),tp=ts.map(tpct).filter(x=>x!=null);
+return {fl,c,avg:tp.length?Math.round(tp.reduce((s,x)=>s+x,0)/tp.length):0,n:tp.length,all:ts.length,days:Math.max(0,Math.ceil((new Date(2026,11,31)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)),
+nn:D.filter(a=>a.nachnutzung&&!/^noch offen/i.test(a.nachnutzung)).length}}
+function kpis(){const s=stats();$('#kpis').innerHTML=`<div class="k"><span>Fortschritt gesamt</span><b style="color:var(--bk2)">${s.avg} %</b><div class="bar"><i style="width:${s.avg}%"></i></div><span>${s.n} von ${s.all} Aufgaben mit %</span></div>
+<div class="k"><b>${s.fl.length}</b><span>Flexo-Flächen</span></div><div class="k"><b style="color:${TS.erledigt[1]}">${s.c.erledigt}</b><span>Erledigt</span></div>
+<div class="k"><b style="color:${TS.arbeit[1]}">${s.c.arbeit}</b><span>In Arbeit</span></div><div class="k"><b style="color:${TS.klaeren[1]}">${s.c.klaeren+s.c.offen}</b><span>Zu klären / offen</span></div>
+<div class="k"><b>${s.nn} / ${D.length}</b><span>Nachnutzung festgelegt</span></div><div class="k"><b>${s.days}</b><span>Tage bis 31.12.2026</span></div>`}
+function legend(){$('#legend').innerHTML=mode==='status'?Object.keys(AS).map(k=>`<span><i style="background:${AS[k][1]}"></i>${AS[k][0]}</span>`).join(''):
+`<span><i style="background:#1d4ed8"></i>Flexo-Fläche (eigene Farbe)</span><span><i style="background:repeating-linear-gradient(135deg,#64748b 0 3px,#cbd5e1 3px 6px)"></i>Nicht Flexo</span><span><i style="border:2px dashed #1e3a8a"></i>Krananlage (Linie)</span>`}
 function zones(){const p=$('#plan');p.querySelectorAll('.z').forEach(z=>z.remove());
-sorted().filter(onMap).forEach(a=>{if(!showFremd&&a.typ==='fremd')return;const z=document.createElement('div');
-z.className='z'+(a.kind==='kran'?' kran':'')+(a.typ==='fremd'?' fremd':'')+(sel===a.id?' sel':'');z.tabIndex=0;z.dataset.id=a.id;
-z.style.cssText=`left:${+a.x}%;top:${+a.y}%;width:${+a.w}%;height:${+a.h}%;--c:${a.c||'#1d4ed8'}`;
-const p2=apct(a);z.innerHTML=`<span class="n">${esc(a.o)}</span><span class="tag">${esc(a.o)} · ${esc(a.name)} · ${AS[ast(a)][0]}${p2!=null?' · '+p2+' %':''}</span><span class="rs"></span>`;
-z.setAttribute('aria-label',a.o+' '+a.name);p.appendChild(z)})}
-function areaList(){return `<div class="cardh"><h2>Flächen (${D.length})</h2><span class="note" style="margin:0">Klick öffnet Details</span></div><div class="alist">`+
-sorted().map(a=>{const p2=apct(a),s=ast(a);return `<div class="ai${a.kind==='kran'?' kr':''}" data-id="${esc(a.id)}" style="--c:${a.c}"><span class="b">${esc(a.o)}</span><div><div class="nm">${esc(a.name)}</div><div class="sub">${pill(s,AS)}${onMap(a)?'':'<span>nicht im Plan</span>'}<span>${esc(tasks(a).length)} Aufg.</span></div></div><div><div class="pct">${p2==null?'–':p2+' %'}</div>${p2==null?'':bar(p2,a.c)}</div></div>`}).join('')+'</div>'}
-function side(){const a=D.find(x=>x.id===sel);if(!a){$('#side').innerHTML=areaList();return}
-const f=(a.fotos||[]).filter(p=>src(p));fi=Math.min(fi,Math.max(f.length-1,0));const s=ast(a),p2=apct(a);
-$('#side').innerHTML=`<div class="cardh"><button class="btn" id="bBack">← Alle Flächen</button><span class="sync">${a.upd?'geändert '+esc(a.upd):''}</span></div>`+
-(f.length?`<div class="ph"><img src="${esc(src(f[fi]))}" alt="Foto ${esc(a.name)}"><span class="cnt">Foto ${fi+1} / ${f.length}</span>${f.length>1?'<div class="nav"><button id="pv" aria-label="Vorheriges Foto">‹</button><button id="nx" aria-label="Nächstes Foto">›</button></div>':''}</div>`:'')+
-`<div class="ahead" style="--c:${a.c}"><div class="nr">Fläche ${esc(a.o)}${a.kind==='kran'?' · Krananlage':''}</div><h3>${esc(a.name)}</h3><div style="display:flex;gap:10px;align-items:center">${pill(s,AS)}<div style="flex:1">${bar(p2,a.c)}</div><span class="pct">${p2==null?'–':p2+' %'}</span></div></div>
-<div class="f"><div class="row2"><label>Nr.<input type="number" min="1" data-k="o" value="${esc(a.o)}"></label><label>Farbe<select data-k="c">${PAL.map(c=>`<option value="${c}" style="background:${c};color:#fff"${c===a.c?' selected':''}>${c}</option>`).join('')}${PAL.includes(a.c)?'':`<option selected value="${esc(a.c)}">${esc(a.c)}</option>`}</select></label></div>
-<label>Fläche / Objekt<input data-k="name" value="${esc(a.name)}"></label>
-<div class="row2"><label>Bereich<input data-k="bereich" value="${esc(a.bereich)}"></label><label>Ort<input data-k="ort" value="${esc(a.ort)}"></label></div>
-<div class="row2"><label>Art<select data-k="typ">${Object.keys(TYP).map(k=>`<option value="${k}"${k===a.typ?' selected':''}>${TYP[k]}</option>`).join('')}</select></label><label>Darstellung<select data-k="kind"><option value="flaeche"${a.kind!=='kran'?' selected':''}>Fläche</option><option value="kran"${a.kind==='kran'?' selected':''}>Krananlage</option></select></label></div>
-<label>Was steht dort<textarea data-k="heute">${esc(a.heute)}</textarea></label>
-<label>Was passiert damit<textarea data-k="nach">${esc(a.nach)}</textarea></label>
-<label>Bemerkung<textarea data-k="bem">${esc(a.bem)}</textarea></label></div>
-<div class="sec"><span>Aufgaben (${tasks(a).length})</span><button class="btn" id="bAddT">+ Aufgabe</button></div>`+
-tasks(a).map((t,i)=>`<div class="tk" data-i="${i}"><div class="top"><textarea data-t="t" rows="1" aria-label="Aufgabe">${esc(t.t)}</textarea></div>
-<div class="g3"><input data-t="wer" placeholder="Verantwortlich" value="${esc(t.wer)}" aria-label="Verantwortlich"><input type="date" data-t="termin" value="${esc(t.termin)}" aria-label="Zieltermin"></div>
-<div class="g2"><select data-t="st" aria-label="Status">${Object.keys(TS).map(k=>`<option value="${k}"${k===t.st?' selected':''}>${TS[k][0]}</option>`).join('')}</select><input type="number" min="0" max="100" step="5" data-t="pct" placeholder="%" value="${t.pct==null?'':esc(t.pct)}" aria-label="Fortschritt in Prozent"></div>
-<textarea data-t="next" rows="1" placeholder="Nächster Schritt" aria-label="Nächster Schritt">${esc(t.next)}</textarea>
-${t.note?`<div class="note" style="margin:0">${esc(t.note)}</div>`:''}<div><button class="x" data-delt="${i}">Aufgabe löschen</button></div></div>`).join('')+
-`<div class="sec"><span>Fotos</span></div><div class="thumbs">${(a.fotos||[]).filter(p=>src(p)).map(p=>`<div><img src="${esc(src(p))}" alt=""><button data-rm="${esc(p)}" aria-label="Foto entfernen">×</button></div>`).join('')}</div>
-<label class="up">+ Fotos hochladen<input type="file" id="upl" accept="image/*" multiple></label>
-<details class="lib"><summary>Foto aus der Begehung zuordnen</summary><div class="thumbs" style="padding:4px 0">${PH.filter(p=>!(a.fotos||[]).includes(p)).map(p=>`<div><img src="${p}.jpg" alt=""><button data-addph="${p}" style="background:var(--bk)" aria-label="Foto hinzufügen">+</button></div>`).join('')}</div></details>
-<div style="padding:8px 16px 16px"><button class="x" id="bDel">Fläche löschen</button></div>`}
+sorted().filter(onMap).forEach(a=>{if(!showKran&&a.kind==='kran')return;if(!showFremd&&a.typ==='fremd')return;const z=document.createElement('div');
+z.className='z'+(a.kind==='kran'?' kran':'')+(a.typ==='fremd'?' fremd':'')+(sel===a.id?' sel':'')+(sel&&sel!==a.id&&a.kind!=='kran'?'':'');z.dataset.id=a.id;
+z.style.cssText=`left:${+a.x}%;top:${+a.y}%;width:${+a.w}%;height:${+a.h}%;--c:${col(a)}`;z.innerHTML=`<span class="n" tabindex="0" role="button" aria-label="${esc(a.o+' '+a.name)}">${esc(a.o)}</span><span class="rs"></span>`;p.appendChild(z)})}
+function ov(){$('#ov').innerHTML=sorted().map(a=>{const p2=apct(a),s=ast(a);return `<div class="oi${sel===a.id?' sel':''}" data-id="${esc(a.id)}" style="--c:${col(a)}"><span class="b${a.kind==='kran'?' kr':''}">${esc(a.o)}</span><div>
+<div class="nm">${esc(a.name)}</div><div class="l2">${pill(s)}${p2==null?'':mini(p2,col(a))+`<span class="pct">${p2} %</span>`}${onMap(a)?'':'<span class="note">nicht im Plan</span>'}</div>
+<div class="nn">Nachnutzung: <b>${esc(a.nachnutzung||'noch offen')}</b></div></div></div>`}).join('')}
 function opts(){const w=[...new Set(D.flatMap(a=>tasks(a).map(t=>(t.wer||'').trim())).filter(Boolean))].sort();
 $('#fWer').innerHTML='<option value="">Alle Verantwortlichen</option>'+w.map(x=>`<option${x===fWer?' selected':''}>${esc(x)}</option>`).join('')+`<option value="__none"${fWer==='__none'?' selected':''}>ohne Verantwortlichen</option>`;
 $('#fSt').innerHTML='<option value="">Alle Status</option>'+Object.keys(TS).map(k=>`<option value="${k}"${k===fSt?' selected':''}>${TS[k][0]}</option>`).join('')}
+const stSel=(v,attr)=>`<select class="ssel" ${attr} style="--s:${(TS[v]||TS.offen)[1]}" aria-label="Status">${Object.keys(TS).map(k=>`<option value="${k}"${k===v?' selected':''}>${TS[k][0]}</option>`).join('')}</select>`;
+const pSel=(v,attr)=>`<select class="psel" ${attr} aria-label="Fortschritt"><option value=""${v==null||v===''?' selected':''}>– %</option>${PCTS.map(p=>`<option value="${p}"${+v===p&&v!==''&&v!=null?' selected':''}>${p} %</option>`).join('')}${v!=null&&v!==''&&!PCTS.includes(+v)?`<option selected value="${+v}">${+v} %</option>`:''}</select>`;
 function rows(){let h='';sorted().forEach(a=>{const ts=tasks(a).map((t,i)=>({t,i})).filter(({t})=>(!fWer||(fWer==='__none'?!(t.wer||'').trim():(t.wer||'').trim()===fWer))&&(!fSt||t.st===fSt));if(!ts.length)return;
-ts.forEach(({t,i},k)=>{h+=`<tr data-id="${esc(a.id)}" data-i="${i}"${k===0?' class="grp"':''}>`+
-(k===0?`<td rowspan="${ts.length}" style="--c:${a.c}"><span class="ab">${esc(a.o)}</span></td><td rowspan="${ts.length}" class="nmc" data-open="${esc(a.id)}">${esc(a.name)}<div style="margin-top:4px">${pill(ast(a),AS)}</div></td>`:'')+
-`<td class="c-t"><textarea data-t="t" rows="1">${esc(t.t)}</textarea></td><td class="c-w"><input data-t="wer" value="${esc(t.wer)}"></td><td class="c-d"><input type="date" data-t="termin" value="${esc(t.termin)}"></td>
-<td class="c-s"><select data-t="st">${Object.keys(TS).map(s=>`<option value="${s}"${s===t.st?' selected':''}>${TS[s][0]}</option>`).join('')}</select></td>
-<td class="c-p"><input type="number" min="0" max="100" step="5" data-t="pct" value="${t.pct==null?'':esc(t.pct)}" placeholder="–"></td><td class="c-n"><textarea data-t="next" rows="1">${esc(t.next)}</textarea></td></tr>`})});
-$('#rows').innerHTML=h||'<tr><td colspan="8">Keine Aufgaben für diesen Filter.</td></tr>'}
-function all(){kpis();zones();side();opts();rows()}
-function pick(id){sel=id;fi=0;zones();side();if(innerWidth<1180)$('#side').scrollIntoView({behavior:'smooth',block:'start'})}
-// saving
+ts.forEach(({t,i},k)=>{const p2=tpct(t);h+=`<tr data-id="${esc(a.id)}" data-i="${i}"${k===0?' class="first"':''}>`+(k===0?`<td class="area" rowspan="${ts.length}" style="--c:${col(a)}"><span class="b${a.kind==='kran'?' kr':''}">${esc(a.o)}</span><div class="nm" data-open="${esc(a.id)}">${esc(a.name)}</div>${pill(ast(a))}</td>`:'')+
+`<td class="c-t"><textarea class="ed" rows="1" data-t="t" aria-label="Aufgabe">${esc(t.t)}</textarea></td><td class="c-w"><input class="ed" data-t="wer" value="${esc(t.wer)}" placeholder="–" aria-label="Verantwortlich"></td>
+<td class="c-d"><input class="ed" type="date" data-t="termin" value="${esc(t.termin)}" aria-label="Zieltermin"></td><td class="c-s">${stSel(t.st,'data-t="st"')}</td>
+<td class="c-p pc">${pSel(t.pct,'data-t="pct"')}${mini(p2,(TS[t.st]||TS.offen)[1])}</td><td class="c-n"><textarea class="ed" rows="1" data-t="next" placeholder="–" aria-label="Nächster Schritt">${esc(t.next)}</textarea></td>
+<td class="c-o"><button class="ico" data-open="${esc(a.id)}" title="Details öffnen" aria-label="Details öffnen">›</button></td></tr>`})});
+$('#rows').innerHTML=h||'<tr><td colspan="8">Keine Aufgaben für diesen Filter.</td></tr>';fitAll($('#rows'))}
+function fit(t){if(t.tagName!=='TEXTAREA')return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+function fitAll(r){requestAnimationFrame(()=>r.querySelectorAll('textarea').forEach(fit))}
+function drawer(){const a=D.find(x=>x.id===sel);if(!a){document.body.classList.remove('open');return}document.body.classList.add('open');
+const f=(a.fotos||[]).filter(p=>src(p));fi=Math.min(fi,Math.max(f.length-1,0));const s=ast(a),p2=apct(a),c=col(a);
+let h=`<div class="dh" style="--c:${c}"><div><div class="nr">Fläche ${esc(a.o)}${a.kind==='kran'?' · Krananlage':''} · ${esc(TYP[a.typ]||'')}</div><h3>${esc(a.name)}</h3><div class="row">${pill(s)}${p2==null?'':`<div style="width:120px">${mini(p2,c)}</div><span class="pct">${p2} %</span>`}</div></div><button class="x" id="dClose" aria-label="Schließen">×</button></div><div class="db">`;
+if(f.length)h+=`<div class="ph"><img src="${esc(src(f[fi]))}" alt="Foto ${esc(a.name)}"><span class="cnt">Foto ${fi+1} / ${f.length}</span>${f.length>1?'<div class="nav"><button id="pv" aria-label="Vorheriges Foto">‹</button><button id="nx" aria-label="Nächstes Foto">›</button></div>':''}</div>`;
+if(!editArea){h+=`<div class="info"><div class="it nn"><span>Geplante Nachnutzung</span><div>${esc(a.nachnutzung||'noch offen')}</div></div><div class="it"><span>Was steht dort</span><div>${esc(a.heute||'–')}</div></div>
+<div class="it"><span>Was passiert damit</span><div>${esc(a.nach||'–')}</div></div><div class="it"><span>Ort</span><div>${esc(a.ort||'–')}</div></div>${a.bem?`<div class="it"><span>Bemerkung</span><div>${esc(a.bem)}</div></div>`:''}</div>
+<div class="sh"><span>Aufgaben (${tasks(a).length})</span></div>`+tasks(a).map(t=>{const tp=tpct(t);return `<div class="tc"><div class="t">${esc(t.t)}</div><div class="m">${pill(t.st,TS)}<span>${esc(t.wer||'ohne Verantwortlichen')}</span><span>${t.termin?'bis '+esc(deDate(t.termin)):''}</span>${tp==null?'':mini(tp,TS[t.st][1])+`<span class="pct">${tp} %</span>`}</div>${t.next?`<div class="nx">→ ${esc(t.next)}</div>`:''}</div>`}).join('')+'<div style="height:12px"></div>'}
+else{h+=`<div class="fm"><div class="g2"><label>Nr.<input type="number" min="1" data-k="o" value="${esc(a.o)}"></label><label>Farbe<select data-k="c">${PAL.map(x=>`<option value="${x}" style="background:${x};color:#fff"${x===a.c?' selected':''}>${x}</option>`).join('')}${PAL.includes(a.c)?'':`<option selected value="${esc(a.c)}">${esc(a.c)}</option>`}</select></label></div>
+<label>Fläche / Objekt<input data-k="name" value="${esc(a.name)}"></label><label>Geplante Nachnutzung<textarea data-k="nachnutzung">${esc(a.nachnutzung)}</textarea></label>
+<div class="g2"><label>Art<select data-k="typ">${Object.keys(TYP).map(k=>`<option value="${k}"${k===a.typ?' selected':''}>${TYP[k]}</option>`).join('')}</select></label><label>Darstellung<select data-k="kind"><option value="flaeche"${a.kind!=='kran'?' selected':''}>Fläche</option><option value="kran"${a.kind==='kran'?' selected':''}>Krananlage</option></select></label></div>
+<div class="g2"><label>Bereich<input data-k="bereich" value="${esc(a.bereich)}"></label><label>Ort<input data-k="ort" value="${esc(a.ort)}"></label></div>
+<label>Was steht dort<textarea data-k="heute">${esc(a.heute)}</textarea></label><label>Was passiert damit<textarea data-k="nach">${esc(a.nach)}</textarea></label><label>Bemerkung<textarea data-k="bem">${esc(a.bem)}</textarea></label></div>
+<div class="sh"><span>Aufgaben (${tasks(a).length})</span><button class="btn sm" id="bAddT">+ Aufgabe</button></div>`+
+tasks(a).map((t,i)=>`<div class="tc" data-i="${i}"><textarea data-t="t" aria-label="Aufgabe" style="font-weight:600">${esc(t.t)}</textarea><div class="g2" style="margin-top:6px"><input data-t="wer" placeholder="Verantwortlich" value="${esc(t.wer)}" aria-label="Verantwortlich"><input type="date" data-t="termin" value="${esc(t.termin)}" aria-label="Zieltermin"></div>
+<div class="g2" style="margin-top:6px">${stSel(t.st,'data-t="st"')}${pSel(t.pct,'data-t="pct"')}</div><textarea data-t="next" placeholder="Nächster Schritt" style="margin-top:6px" aria-label="Nächster Schritt">${esc(t.next)}</textarea><button class="lnk" data-delt="${i}">Aufgabe löschen</button></div>`).join('')+
+`<div class="sh"><span>Fotos</span></div><div class="thumbs">${(a.fotos||[]).filter(p=>src(p)).map(p=>`<div><img src="${esc(src(p))}" alt=""><button data-rm="${esc(p)}" aria-label="Foto entfernen">×</button></div>`).join('')}</div>
+<label class="up">+ Fotos hochladen<input type="file" id="upl" accept="image/*" multiple></label><details class="lib"><summary>Foto aus der Begehung zuordnen</summary><div class="thumbs" style="padding:4px 0">${PH.filter(p=>!(a.fotos||[]).includes(p)).map(p=>`<div><img src="${p}.jpg" alt=""><button data-addph="${p}" style="background:var(--bk)" aria-label="Foto hinzufügen">+</button></div>`).join('')}</div></details>
+<div style="padding:4px 16px 14px"><button class="lnk" id="bDel">Fläche löschen</button></div>`}
+h+=`</div><div class="df"><span class="note">${a.upd?'Zuletzt geändert: '+esc(a.upd):''}</span><div class="row"><button class="btn ${editArea?'pri':''}" id="bEA">${editArea?'✓ Fertig':'✎ Bearbeiten'}</button><button class="btn" id="dClose2">Schließen</button></div></div>`;
+$('#dr').innerHTML=h;$('#dr').style.setProperty('--c',c)}
+function all(){kpis();legend();zones();ov();opts();rows();drawer()}
+function open(id){if(sel!==id){fi=0;editArea=false}sel=id;zones();ov();drawer()}
+function close(){flush();sel=null;editArea=false;document.body.classList.remove('open');zones();ov()}
+// save
 const busy={},timers={};
 async function save(a){a.upd=TODAY;const id=a.id;if(busy[id]){busy[id].again=true;return}busy[id]={};sync('Speichert …');
 try{const {id:_,...data}=a;await api('/rest/v1/flexo_areas?on_conflict=id',{m:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{id,data:JSON.parse(JSON.stringify(data))},k:true});sync('Gespeichert ✓ '+pad(new Date().getHours())+':'+pad(new Date().getMinutes()),'ok')}
-catch(e){sync('NICHT gespeichert – '+e.message,'warn');toast('Speichern fehlgeschlagen: '+e.message)}
-const ag=busy[id].again;delete busy[id];if(ag)save(a)}
+catch(e){sync('NICHT gespeichert – '+e.message,'warn');toast('Speichern fehlgeschlagen: '+e.message)}const ag=busy[id].again;delete busy[id];if(ag)save(a)}
 function later(a){clearTimeout(timers[a.id]);sync('Speichert …');timers[a.id]=setTimeout(()=>{delete timers[a.id];save(a)},600)}
 function flush(){for(const id in timers){clearTimeout(timers[id]);delete timers[id];const a=D.find(x=>x.id===id);if(a)save(a)}}
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
-function setT(t,k,v){if(k==='pct'){v=v===''?null:Math.max(0,Math.min(100,Math.round(+v)));if(v===100)t.st='erledigt';else if(v!=null&&v>0&&t.st==='offen')t.st='arbeit'}
-if(k==='st'&&v==='erledigt'&&(t.pct==null||t.pct<100))t.pct=100;t[k]=v}
-function refreshLight(){kpis();zones();if(!sel)side()}
-// side events
-$('#side').addEventListener('click',e=>{const t=e.target;const ai=t.closest('.ai');if(ai){pick(ai.dataset.id);return}
-if(t.id==='bBack'){sel=null;zones();side();return}const a=D.find(x=>x.id===sel);if(!a)return;const n=(a.fotos||[]).filter(p=>src(p)).length;
-if(t.id==='nx'){fi=(fi+1)%n;side()}if(t.id==='pv'){fi=(fi-1+n)%n;side()}
-if(t.id==='bAddT'){tasks(a).push({id:a.id+'-'+Date.now().toString(36),t:'Neue Aufgabe',was:'',wer:'',termin:'',st:'offen',pct:null,next:'',note:''});save(a);side();rows();opts()}
-if(t.dataset.delt!=null){if(t.dataset.sure){tasks(a).splice(+t.dataset.delt,1);save(a);all()}else{t.dataset.sure=1;t.textContent='Wirklich löschen?'}}
-if(t.dataset.rm){a.fotos=(a.fotos||[]).filter(p=>p!==t.dataset.rm);fi=0;save(a);side()}
-if(t.dataset.addph){a.fotos=[...(a.fotos||[]),t.dataset.addph];save(a);side()}
-if(t.id==='bDel'){if(t.dataset.sure){remove(a.id)}else{t.dataset.sure=1;t.textContent='Fläche wirklich löschen? Nochmal klicken'}}});
-$('#side').addEventListener('input',e=>{const a=D.find(x=>x.id===sel);if(!a)return;const el=e.target;
-if(el.dataset.k&&el.tagName!=='SELECT'){let v=el.value;if(el.dataset.k==='o')v=parseInt(v,10)||a.o;a[el.dataset.k]=v;later(a);zones();rows();return}
-if(el.dataset.t&&el.tagName!=='SELECT'&&el.type!=='date'&&el.dataset.t!=='pct'){const t=tasks(a)[+el.closest('.tk').dataset.i];t[el.dataset.t]=el.value;later(a);rows()}});
-$('#side').addEventListener('change',async e=>{const a=D.find(x=>x.id===sel);if(!a)return;const el=e.target;
-if(el.dataset.k&&el.tagName==='SELECT'){a[el.dataset.k]=el.value;save(a);all();return}
-if(el.dataset.t&&(el.tagName==='SELECT'||el.type==='date'||el.dataset.t==='pct')){const t=tasks(a)[+el.closest('.tk').dataset.i];setT(t,el.dataset.t,el.value);save(a);side();rows();refreshLight();opts();return}
-if(el.id==='upl'){const fs=[...el.files];if(!fs.length)return;toast('Lade '+fs.length+' Foto(s) hoch …');
-for(const f of fs){try{const du=await shrink(f);const r=await api('/rest/v1/flexo_photos',{m:'POST',h:{Prefer:'return=representation'},b:{area_id:a.id,img:du}});const pid=r[0].id;IMG[pid]=du;a.fotos=[...(a.fotos||[]),'p:'+pid]}catch(err){toast('Foto nicht hochgeladen: '+err.message)}}
-fi=(a.fotos||[]).length-1;await save(a);side();toast('Fotos gespeichert')}});
-// table events
-$('#rows').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){pick(o.dataset.open);$('#mapcard').scrollIntoView({behavior:'smooth'})}});
-$('#rows').addEventListener('input',e=>{const el=e.target,tr=el.closest('tr');if(!tr||!el.dataset.t||el.tagName==='SELECT'||el.type==='date'||el.dataset.t==='pct')return;
-const a=D.find(x=>x.id===tr.dataset.id),t=tasks(a)[+tr.dataset.i];t[el.dataset.t]=el.value;later(a);if(sel===a.id)side()});
-$('#rows').addEventListener('change',e=>{const el=e.target,tr=el.closest('tr');if(!tr||!el.dataset.t)return;const a=D.find(x=>x.id===tr.dataset.id),t=tasks(a)[+tr.dataset.i];
-if(el.tagName==='SELECT'||el.type==='date'||el.dataset.t==='pct'){setT(t,el.dataset.t,el.value);save(a);rows();refreshLight();if(sel===a.id)side()}else if(el.dataset.t==='wer'){opts()}});
+function setT(t,k,v){if(k==='pct'){v=v===''?null:+v;if(v===100)t.st='erledigt';else if(v!=null&&v>0&&(t.st==='offen'||t.st==='erledigt'))t.st='arbeit'}if(k==='st'){if(v==='erledigt')t.pct=100;else if(t.pct===100)t.pct=null}t[k]=v}
+const light=()=>{kpis();zones();ov()};
+// overview + map
+$('#ov').addEventListener('click',e=>{const o=e.target.closest('.oi');if(o)open(o.dataset.id)});
+$('#scrim').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)close()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));all()}));
+$('#cKran').addEventListener('change',e=>{showKran=e.target.checked;zones()});$('#cFremd').addEventListener('change',e=>{showFremd=e.target.checked;zones()});
 $('#fWer').addEventListener('change',e=>{fWer=e.target.value;rows()});$('#fSt').addEventListener('change',e=>{fSt=e.target.value;rows()});
-$('#cFremd').addEventListener('change',e=>{showFremd=e.target.checked;zones()});
-$('#bAddArea').addEventListener('click',()=>newArea(null));
-async function remove(id){D=D.filter(a=>a.id!==id);sel=null;all();try{await api('/rest/v1/flexo_areas?id=eq.'+encodeURIComponent(id),{m:'DELETE'});toast('Fläche gelöscht')}catch(e){toast('Löschen fehlgeschlagen: '+e.message)}}
-function newArea(r){const id='f'+Date.now().toString(36),o=Math.max(0,...D.map(a=>+a.o||0))+1;const used=new Set(D.map(a=>a.c));
-const a={id,o,name:'Neue Fläche '+o,bereich:'Produktion',ort:r?'':'nicht im Plan',c:PAL.find(c=>!used.has(c))||PAL[o%PAL.length],kind:'flaeche',typ:'flexo',x:r?r.x:null,y:r?r.y:null,w:r?r.w:null,h:r?r.h:null,heute:'',nach:'',bem:'',fotos:[],
-tasks:[{id:id+'-1',t:'Maßnahme festlegen',was:'',wer:'',termin:'',st:'offen',pct:null,next:'',note:''}]};D.push(a);save(a);all();pick(id);
-setTimeout(()=>{const i=document.querySelector('#side [data-k=name]');if(i){i.focus();i.select()}},60);toast('Fläche '+o+' angelegt – rechts Name, Aufgaben und Fotos eintragen')}
+$('#bNew').addEventListener('click',()=>newArea(null));
+// table
+$('#rows').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)open(o.dataset.open)});
+$('#rows').addEventListener('input',e=>{const el=e.target,tr=el.closest('tr');if(!tr||!el.dataset.t||el.tagName==='SELECT'||el.type==='date')return;fit(el);const a=D.find(x=>x.id===tr.dataset.id);tasks(a)[+tr.dataset.i][el.dataset.t]=el.value;later(a)});
+$('#rows').addEventListener('change',e=>{const el=e.target,tr=el.closest('tr');if(!tr||!el.dataset.t)return;const a=D.find(x=>x.id===tr.dataset.id),t=tasks(a)[+tr.dataset.i];
+if(el.tagName==='SELECT'||el.type==='date'){setT(t,el.dataset.t,el.value);save(a);rows();light();if(sel===a.id)drawer()}else{if(el.dataset.t==='wer')opts();if(sel===a.id)drawer()}});
+// drawer
+$('#dr').addEventListener('click',e=>{const t=e.target;if(t.id==='dClose'||t.id==='dClose2'){close();return}const a=D.find(x=>x.id===sel);if(!a)return;const n=(a.fotos||[]).filter(p=>src(p)).length;
+if(t.id==='bEA'){if(editArea)flush();editArea=!editArea;drawer();if(!editArea)all();return}
+if(t.id==='nx'){fi=(fi+1)%n;drawer()}if(t.id==='pv'){fi=(fi-1+n)%n;drawer()}
+if(t.id==='bAddT'){tasks(a).push({id:a.id+'-'+Date.now().toString(36),t:'Neue Aufgabe',was:'',wer:'H. Schnelle',termin:'',st:'offen',pct:null,next:'',note:''});save(a);drawer();rows();opts()}
+if(t.dataset.delt!=null){if(t.dataset.sure){tasks(a).splice(+t.dataset.delt,1);save(a);all()}else{t.dataset.sure=1;t.textContent='Wirklich löschen? Nochmal klicken'}}
+if(t.dataset.rm){a.fotos=(a.fotos||[]).filter(p=>p!==t.dataset.rm);fi=0;save(a);drawer()}
+if(t.dataset.addph){a.fotos=[...(a.fotos||[]),t.dataset.addph];save(a);drawer()}
+if(t.id==='bDel'){if(t.dataset.sure)remove(a.id);else{t.dataset.sure=1;t.textContent='Fläche wirklich löschen? Nochmal klicken'}}});
+$('#dr').addEventListener('input',e=>{const a=D.find(x=>x.id===sel);if(!a)return;const el=e.target;
+if(el.dataset.k&&el.tagName!=='SELECT'){a[el.dataset.k]=el.dataset.k==='o'?(parseInt(el.value,10)||a.o):el.value;later(a);light();rows();return}
+if(el.dataset.t&&el.tagName!=='SELECT'&&el.type!=='date'){tasks(a)[+el.closest('.tc').dataset.i][el.dataset.t]=el.value;later(a);rows()}});
+$('#dr').addEventListener('change',async e=>{const a=D.find(x=>x.id===sel);if(!a)return;const el=e.target;
+if(el.dataset.k&&el.tagName==='SELECT'){a[el.dataset.k]=el.value;save(a);all();return}
+if(el.dataset.t&&(el.tagName==='SELECT'||el.type==='date')){setT(tasks(a)[+el.closest('.tc').dataset.i],el.dataset.t,el.value);save(a);rows();light();drawer();return}
+if(el.id==='upl'){const fs=[...el.files];if(!fs.length)return;toast('Lade '+fs.length+' Foto(s) hoch …');
+for(const f of fs){try{const du=await shrink(f);const r=await api('/rest/v1/flexo_photos',{m:'POST',h:{Prefer:'return=representation'},b:{area_id:a.id,img:du}});IMG[r[0].id]=du;a.fotos=[...(a.fotos||[]),'p:'+r[0].id]}catch(err){toast('Foto nicht hochgeladen: '+err.message)}}
+fi=(a.fotos||[]).length-1;await save(a);drawer();toast('Fotos gespeichert')}});
+async function remove(id){D=D.filter(a=>a.id!==id);close();all();try{await api('/rest/v1/flexo_areas?id=eq.'+encodeURIComponent(id),{m:'DELETE'});toast('Fläche gelöscht')}catch(e){toast('Löschen fehlgeschlagen: '+e.message)}}
+function newArea(r){const id='f'+Date.now().toString(36),o=Math.max(0,...D.map(a=>+a.o||0))+1,used=new Set(D.map(a=>a.c));
+const a={id,o,name:'Neue Fläche '+o,bereich:'Produktion',ort:r?'':'nicht im Plan',c:PAL.find(c=>!used.has(c))||PAL[o%PAL.length],kind:'flaeche',typ:'flexo',x:r?r.x:null,y:r?r.y:null,w:r?r.w:null,h:r?r.h:null,heute:'',nach:'',nachnutzung:'noch offen',bem:'',fotos:[],
+tasks:[{id:id+'-1',t:'Maßnahme festlegen',was:'',wer:'H. Schnelle',termin:'',st:'offen',pct:null,next:'',note:''}]};D.push(a);save(a);all();editArea=true;sel=null;open(id);editArea=true;drawer();
+setTimeout(()=>{const i=document.querySelector('#dr [data-k=name]');if(i){i.focus();i.select()}},80);toast('Fläche '+o+' angelegt')}
 function shrink(file){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=1400,r=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8))};img.src=u})}
-// map editing
-const plan=$('#plan');const pctp=(e,r)=>({x:Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y:Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))});
-plan.addEventListener('keydown',e=>{const z=e.target.closest('.z');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(z.dataset.id)}});
-plan.addEventListener('pointerdown',e=>{const z=e.target.closest('.z'),r=plan.getBoundingClientRect();
-if(!edit){if(z)pick(z.dataset.id);return}
-if(!z){const el=document.createElement('div');el.className='draw';plan.appendChild(el);draw={p:pctp(e,r),el,r};plan.setPointerCapture(e.pointerId);e.preventDefault();return}
+// map interactions
+const plan=$('#plan'),tip=$('#tip');const pp=(e,r)=>({x:Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y:Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))});
+plan.addEventListener('mousemove',e=>{if(drag||draw)return;const z=e.target.closest('.z');if(!z||editPlan){tip.style.display='none';return}const a=D.find(x=>x.id===z.dataset.id),r=plan.getBoundingClientRect(),p2=apct(a);
+tip.innerHTML=`<b>${esc(a.o)} · ${esc(a.name)}</b><br>${AS[ast(a)][0]}${p2!=null?' · '+p2+' %':''}<br>Nachnutzung: ${esc(a.nachnutzung||'noch offen')}`;tip.style.display='block';
+tip.style.left=Math.min(e.clientX-r.left+14,r.width-290)+'px';tip.style.top=(e.clientY-r.top+14)+'px'});
+plan.addEventListener('mouseleave',()=>tip.style.display='none');
+plan.addEventListener('keydown',e=>{const z=e.target.closest('.z');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(z.dataset.id)}});
+plan.addEventListener('pointerdown',e=>{const z=e.target.closest('.z'),r=plan.getBoundingClientRect();tip.style.display='none';
+if(!editPlan){if(z)open(z.dataset.id);return}
+if(!z){const el=document.createElement('div');el.className='draw';plan.appendChild(el);draw={p:pp(e,r),el,r};plan.setPointerCapture(e.pointerId);e.preventDefault();return}
 const a=D.find(x=>x.id===z.dataset.id);drag={a,z,rs:e.target.classList.contains('rs'),sx:e.clientX,sy:e.clientY,o:{x:+a.x,y:+a.y,w:+a.w,h:+a.h},W:r.width,H:r.height,mv:false};z.setPointerCapture(e.pointerId);e.preventDefault()});
-plan.addEventListener('pointermove',e=>{if(draw){const q=pctp(e,draw.r),p=draw.p;Object.assign(draw.el.style,{left:Math.min(p.x,q.x)+'%',top:Math.min(p.y,q.y)+'%',width:Math.abs(q.x-p.x)+'%',height:Math.abs(q.y-p.y)+'%'});draw.q=q;return}
+plan.addEventListener('pointermove',e=>{if(draw){const q=pp(e,draw.r),p=draw.p;Object.assign(draw.el.style,{left:Math.min(p.x,q.x)+'%',top:Math.min(p.y,q.y)+'%',width:Math.abs(q.x-p.x)+'%',height:Math.abs(q.y-p.y)+'%'});draw.q=q;return}
 if(!drag)return;const dx=(e.clientX-drag.sx)/drag.W*100,dy=(e.clientY-drag.sy)/drag.H*100,a=drag.a,o=drag.o;if(Math.abs(dx)+Math.abs(dy)>.15)drag.mv=true;
 if(drag.rs){a.w=Math.max(.8,o.w+dx);a.h=Math.max(.8,o.h+dy)}else{a.x=Math.min(100-a.w,Math.max(0,o.x+dx));a.y=Math.min(100-a.h,Math.max(0,o.y+dy))}
 Object.assign(drag.z.style,{left:a.x+'%',top:a.y+'%',width:a.w+'%',height:a.h+'%'})});
 plan.addEventListener('pointerup',()=>{if(draw){const {p,q,el}=draw;draw=null;el.remove();if(!q||Math.abs(q.x-p.x)<.6||Math.abs(q.y-p.y)<.6)return;const r1=v=>Math.round(v*10)/10;
 newArea({x:r1(Math.min(p.x,q.x)),y:r1(Math.min(p.y,q.y)),w:r1(Math.abs(q.x-p.x)),h:r1(Math.abs(q.y-p.y))});return}
-if(!drag)return;const {a,mv}=drag;drag=null;['x','y','w','h'].forEach(k=>a[k]=Math.round(a[k]*10)/10);if(mv)save(a);pick(a.id)});
-$('#bEdit').addEventListener('click',()=>{edit=!edit;document.body.classList.toggle('edit',edit);$('#bEdit').classList.toggle('on',edit);$('#bEdit').textContent=edit?'Plan fertig':'Plan bearbeiten'});
+if(!drag)return;const {a,mv}=drag;drag=null;['x','y','w','h'].forEach(k=>a[k]=Math.round(a[k]*10)/10);if(mv)save(a);else open(a.id)});
+$('#bEdit').addEventListener('click',()=>{editPlan=!editPlan;document.body.classList.toggle('edit',editPlan);$('#bEdit').classList.toggle('on',editPlan);$('#bEdit').textContent=editPlan?'✓ Plan fertig':'Plan bearbeiten'});
 // load
 async function load(first){try{const r=await api('/rest/v1/flexo_areas?select=id,data');const act=document.activeElement;
-const busyNow=drag||draw||Object.keys(timers).length||Object.keys(busy).length||(act&&act.closest&&act.closest('#side,#rows')&&/INPUT|TEXTAREA|SELECT/.test(act.tagName));
-if(busyNow&&!first)return;D=r.map(x=>({id:x.id,...x.data}));all();if(first)sync('Verbunden · '+D.length+' Flächen','ok')}
-catch(e){sync('Keine Verbindung – '+e.message,'warn')}}
-load(true);setInterval(()=>{if(!document.hidden)load(false)},30000);
+const b=drag||draw||Object.keys(timers).length||Object.keys(busy).length||(act&&/INPUT|TEXTAREA|SELECT/.test(act.tagName));if(b&&!first)return;
+D=r.map(x=>({id:x.id,...x.data}));all();if(first)sync('Verbunden · '+D.length+' Flächen','ok')}catch(e){sync('Keine Verbindung – '+e.message,'warn')}}
+load(true);setInterval(()=>{if(!document.hidden&&!sel)load(false)},30000);
 // ---------- exports ----------
 const libs={};function lib(u){return libs[u]||(libs[u]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>rej(new Error('Bibliothek nicht geladen'));document.head.appendChild(s)}))}
 const stamp=()=>now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
 const asDate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null};
-$('#bXls').addEventListener('click',async()=>{flush();$('#busy').classList.add('on');try{await lib('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
-const X=window.XLSX,wb=X.utils.book_new(),s=stats();
-const h1=['Nr.','Bereich','Fläche / Objekt','Ort','Art','Was steht dort','Aufgabe / Geplante Maßnahme','Verantwortlich','Zieltermin','Status','Fortschritt','Nächster Schritt','Notiz','Status Fläche','Fortschritt Fläche'];
-const r1=[h1];sorted().forEach(a=>{const ap=apct(a);(tasks(a).length?tasks(a):[{}]).forEach(t=>{const p2=tpct(t);r1.push([+a.o,a.bereich||'',a.name||'',a.ort||'',TYP[a.typ]||'',a.heute||'',t.t||'',t.wer||'',asDate(t.termin)||'',t.st?TS[t.st][0]:'',p2==null?'':p2/100,t.next||'',[t.note,a.bem].filter(Boolean).join(' · '),AS[ast(a)][0],ap==null?'':ap/100])})});
-const ws1=X.utils.aoa_to_sheet(r1,{cellDates:true});
-for(let R=1;R<r1.length;R++){['K','O'].forEach(C=>{const c=ws1[C+(R+1)];if(c&&c.t==='n')c.z='0%'});const d=ws1['I'+(R+1)];if(d&&d.t==='d')d.z='dd.mm.yyyy'}
-ws1['!cols']=[6,13,34,24,18,44,44,20,12,12,11,40,28,14,14].map(w=>({wch:w}));ws1['!autofilter']={ref:'A1:O'+r1.length};X.utils.book_append_sheet(wb,ws1,'Aufgabenliste');
-const h2=['Nr.','Fläche / Objekt','Bereich','Ort','Art','Darstellung','Status','Fortschritt','Aufgaben','davon erledigt','Verantwortliche','Nächster Zieltermin','Was steht dort','Was passiert damit','Bemerkung','Im Plan','Fotos'];
-const r2=[h2];sorted().forEach(a=>{const ts=tasks(a),ap=apct(a),ds=ts.map(t=>t.termin).filter(Boolean).sort();r2.push([+a.o,a.name||'',a.bereich||'',a.ort||'',TYP[a.typ]||'',a.kind==='kran'?'Krananlage':'Fläche',AS[ast(a)][0],ap==null?'':ap/100,ts.length,ts.filter(t=>t.st==='erledigt').length,[...new Set(ts.map(t=>t.wer).filter(Boolean))].join(', '),asDate(ds[0])||'',a.heute||'',a.nach||'',a.bem||'',onMap(a)?'ja':'nein',(a.fotos||[]).length])});
-const ws2=X.utils.aoa_to_sheet(r2,{cellDates:true});for(let R=1;R<r2.length;R++){const c=ws2['H'+(R+1)];if(c&&c.t==='n')c.z='0%';const d=ws2['L'+(R+1)];if(d&&d.t==='d')d.z='dd.mm.yyyy'}
-ws2['!cols']=[6,36,13,24,22,12,13,11,9,12,26,14,44,40,30,8,7].map(w=>({wch:w}));ws2['!autofilter']={ref:'A1:Q'+r2.length};X.utils.book_append_sheet(wb,ws2,'Flächen');
-const r3=[['Flexo-Exit · Rückbau Flexoflächen · Werk Lengerich'],['Stand',TODAY],[],['Kennzahl','Wert'],['Gesamtfortschritt (Ø Aufgaben mit %-Angabe)',s.avg/100],['Aufgaben mit %-Angabe',s.n+' von '+s.all],['Flexo-Flächen',s.fl.length],['Erledigt',s.c.erledigt],['In Arbeit',s.c.arbeit],['Zu klären',s.c.klaeren],['Offen',s.c.offen],['Nicht Flexo',D.filter(a=>a.typ==='fremd').length],['Bleibt',D.filter(a=>a.typ==='bleibt').length],['Tage bis 31.12.2026',s.days],[],['Quelle','Flexo-Exit-Dashboard (Supabase), exportiert am '+TODAY]];
-const ws3=X.utils.aoa_to_sheet(r3);ws3['B5'].z='0%';ws3['!cols']=[{wch:46},{wch:40}];X.utils.book_append_sheet(wb,ws3,'Übersicht');
-wb.SheetNames=['Übersicht','Flächen','Aufgabenliste'];X.writeFile(wb,'Flexo_Exit_Status_'+stamp()+'.xlsx');toast('Excel erstellt')}catch(e){toast('Excel-Export fehlgeschlagen: '+e.message)}$('#busy').classList.remove('on')});
+$('#bXls').addEventListener('click',async()=>{flush();$('#busy').classList.add('on');try{await lib('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');const X=window.XLSX,wb=X.utils.book_new(),s=stats();
+const r3=[['Flexo-Exit · Rückbau Flexoflächen · Werk Lengerich'],['Stand',TODAY],[],['Kennzahl','Wert'],['Fortschritt gesamt (Ø Aufgaben mit %)',s.avg/100],['Aufgaben mit %',s.n+' von '+s.all],['Flexo-Flächen',s.fl.length],['Erledigt',s.c.erledigt],['In Arbeit',s.c.arbeit],['Zu klären',s.c.klaeren],['Offen',s.c.offen],['Nachnutzung festgelegt',s.nn+' von '+D.length],['Tage bis 31.12.2026',s.days],[],['Quelle','Flexo-Exit-Dashboard (Supabase), exportiert am '+TODAY]];
+const ws3=X.utils.aoa_to_sheet(r3);ws3['B5'].z='0%';ws3['!cols']=[{wch:42},{wch:44}];X.utils.book_append_sheet(wb,ws3,'Übersicht');
+const h2=['Nr.','Fläche / Objekt','Art','Status','Fortschritt','Geplante Nachnutzung','Was steht dort','Was passiert damit','Bereich','Ort','Verantwortliche','Nächster Zieltermin','Aufgaben','davon erledigt','Bemerkung','Im Plan'];
+const r2=[h2];sorted().forEach(a=>{const ts=tasks(a),ap=apct(a),ds=ts.map(t=>t.termin).filter(Boolean).sort();r2.push([+a.o,a.name||'',(TYP[a.typ]||'')+(a.kind==='kran'?' · Krananlage':''),AS[ast(a)][0],ap==null?'':ap/100,a.nachnutzung||'noch offen',a.heute||'',a.nach||'',a.bereich||'',a.ort||'',[...new Set(ts.map(t=>t.wer).filter(Boolean))].join(', '),asDate(ds[0])||'',ts.length,ts.filter(t=>t.st==='erledigt').length,a.bem||'',onMap(a)?'ja':'nein'])});
+const ws2=X.utils.aoa_to_sheet(r2,{cellDates:true});for(let R=2;R<=r2.length;R++){const c=ws2['E'+R];if(c&&c.t==='n')c.z='0%';const d=ws2['L'+R];if(d&&d.t==='d')d.z='dd.mm.yyyy'}
+ws2['!cols']=[6,38,26,13,11,40,46,42,14,26,22,14,9,12,30,8].map(w=>({wch:w}));ws2['!autofilter']={ref:'A1:P'+r2.length};X.utils.book_append_sheet(wb,ws2,'Flächen');
+const h1=['Nr.','Fläche / Objekt','Aufgabe / Maßnahme','Verantwortlich','Zieltermin','Status','Fortschritt','Nächster Schritt','Notiz','Status Fläche','Geplante Nachnutzung'];
+const r1=[h1];sorted().forEach(a=>tasks(a).forEach(t=>{const p2=tpct(t);r1.push([+a.o,a.name||'',t.t||'',t.wer||'',asDate(t.termin)||'',TS[t.st]?TS[t.st][0]:'',p2==null?'':p2/100,t.next||'',t.note||'',AS[ast(a)][0],a.nachnutzung||'noch offen'])}));
+const ws1=X.utils.aoa_to_sheet(r1,{cellDates:true});for(let R=2;R<=r1.length;R++){const c=ws1['G'+R];if(c&&c.t==='n')c.z='0%';const d=ws1['E'+R];if(d&&d.t==='d')d.z='dd.mm.yyyy'}
+ws1['!cols']=[6,38,48,20,12,12,11,44,26,14,40].map(w=>({wch:w}));ws1['!autofilter']={ref:'A1:K'+r1.length};X.utils.book_append_sheet(wb,ws1,'Aufgabenliste');
+X.writeFile(wb,'Flexo_Exit_Status_'+stamp()+'.xlsx');toast('Excel erstellt')}catch(e){toast('Excel-Export fehlgeschlagen: '+e.message)}$('#busy').classList.remove('on')});
 function dataUrl(u){return fetch(u).then(r=>r.blob()).then(b=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)}))}
 function imgOf(u){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
-async function mapPng(){const im=await imgOf('layout.jpg');const W=im.naturalWidth,Hh=im.naturalHeight;const m=D.filter(onMap);
-let x0=Math.min(...m.map(a=>+a.x))-3,y0=Math.min(...m.map(a=>+a.y))-4,x1=Math.max(...m.map(a=>+a.x + +a.w))+3,y1=Math.max(...m.map(a=>+a.y + +a.h))+3;
-x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(100,x1);y1=Math.min(100,y1);const sx=x0/100*W,sy=y0/100*Hh,sw=(x1-x0)/100*W,sh=(y1-y0)/100*Hh;
-const c=document.createElement('canvas');c.width=Math.round(sw);c.height=Math.round(sh);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);
-const P=a=>({x:(+a.x/100*W)-sx,y:(+a.y/100*Hh)-sy,w:+a.w/100*W,h:+a.h/100*Hh});const ord=[...m].sort((a,b)=>(a.kind==='kran'?0:1)-(b.kind==='kran'?0:1));
-ord.forEach(a=>{const r=P(a);g.save();g.lineWidth=4;g.strokeStyle=a.c;if(a.kind==='kran'){g.setLineDash([14,9]);g.globalAlpha=.08;g.fillStyle=a.c;g.fillRect(r.x,r.y,r.w,r.h);g.globalAlpha=1}else{g.globalAlpha=a.typ==='fremd'?.18:.32;g.fillStyle=a.c;g.fillRect(r.x,r.y,r.w,r.h);g.globalAlpha=1}g.strokeRect(r.x,r.y,r.w,r.h);g.restore()});
-ord.forEach(a=>{const r=P(a),R=20;const cx=a.kind==='kran'?r.x+R+6:r.x+r.w/2,cy=a.kind==='kran'?r.y+R+6:r.y+r.h/2;g.beginPath();g.arc(cx,cy,R,0,7);g.fillStyle=a.c;g.fill();g.lineWidth=4;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.font='bold 22px Poppins, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(String(a.o),cx,cy+1)});
+async function mapPng(byStatus){const im=await imgOf('layout.jpg'),W=im.naturalWidth,Hh=im.naturalHeight,m=D.filter(onMap);
+let x0=Math.max(0,Math.min(...m.map(a=>+a.x))-3),y0=Math.max(0,Math.min(...m.map(a=>+a.y))-4),x1=Math.min(100,Math.max(...m.map(a=>+a.x + +a.w))+3),y1=Math.min(100,Math.max(...m.map(a=>+a.y + +a.h))+3);
+const sx=x0/100*W,sy=y0/100*Hh,sw=(x1-x0)/100*W,sh=(y1-y0)/100*Hh,c=document.createElement('canvas');c.width=Math.round(sw);c.height=Math.round(sh);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);
+const P=a=>({x:(+a.x/100*W)-sx,y:(+a.y/100*Hh)-sy,w:+a.w/100*W,h:+a.h/100*Hh}),C=a=>byStatus?AS[ast(a)][1]:a.c,ord=[...m].sort((a,b)=>(a.kind==='kran'?0:1)-(b.kind==='kran'?0:1));
+ord.forEach(a=>{const r=P(a);g.save();g.lineWidth=4;g.strokeStyle=C(a);if(a.kind==='kran')g.setLineDash([14,9]);else{g.globalAlpha=a.typ==='fremd'?.18:.32;g.fillStyle=C(a);g.fillRect(r.x,r.y,r.w,r.h);g.globalAlpha=1}g.strokeRect(r.x,r.y,r.w,r.h);g.restore()});
+ord.forEach(a=>{const r=P(a),R=20,k=a.kind==='kran',cx=k?r.x:r.x+r.w/2,cy=k?r.y:r.y+r.h/2;g.beginPath();g.arc(cx,cy,R,0,7);g.fillStyle=k?'#fff':C(a);g.fill();g.lineWidth=4;g.strokeStyle=k?C(a):'#fff';g.stroke();g.fillStyle=k?C(a):'#fff';g.font='bold 22px Poppins, Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(String(a.o),cx,cy+1)});
 return {url:c.toDataURL('image/png'),ar:c.width/c.height}}
 $('#bPpt').addEventListener('click',async()=>{flush();$('#busy').classList.add('on');try{await lib('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');
-const P=new window.PptxGenJS();P.layout='LAYOUT_WIDE';P.title='Flexo-Exit Status '+TODAY;const BK='0B5CAB',INK='14202E',MU='5D6B7C',FONT='Poppins';
+const P=new window.PptxGenJS();P.layout='LAYOUT_WIDE';P.title='Flexo-Exit Status '+TODAY;const BK='0B5CAB',INK='14202E',MU='5D6B7C',F='Poppins',HD={bold:true,color:'FFFFFF',fill:{color:'0A3F78'}};
 let logo=null;try{logo=await dataUrl('../bk-logo.jpg')}catch(e){}
-P.defineSlideMaster({title:'BK',background:{color:'FFFFFF'},objects:[{rect:{x:0,y:0,w:13.33,h:0.08,fill:{color:BK}}},...(logo?[{image:{data:logo,x:11.55,y:0.22,w:1.45,h:0.48,sizing:{type:'contain',w:1.45,h:0.48}}}]:[]),
-{text:{text:'Bischof+Klein · OPEX / Lean · Flexo-Exit · Stand '+TODAY,options:{x:0.5,y:7.05,w:9,h:0.3,fontSize:9,color:MU,fontFace:FONT}}}],slideNumber:{x:12.4,y:7.05,fontSize:9,color:MU,fontFace:FONT}});
-const s=stats(),hx=c=>c.replace('#','').toUpperCase();
-const title=(sl,t,sub)=>{sl.addText(t,{x:0.5,y:0.25,w:10.8,h:0.55,fontSize:24,bold:true,color:INK,fontFace:FONT});if(sub)sl.addText(sub,{x:0.5,y:0.78,w:10.8,h:0.35,fontSize:12,color:MU,fontFace:FONT})};
-// 1 title
+P.defineSlideMaster({title:'BK',background:{color:'FFFFFF'},objects:[{rect:{x:0,y:0,w:13.33,h:0.08,fill:{color:BK}}},...(logo?[{image:{data:logo,x:11.55,y:0.22,w:1.45,h:0.48,sizing:{type:'contain',w:1.45,h:0.48}}}]:[]),{text:{text:'Bischof+Klein · OPEX / Lean · Flexo-Exit · Stand '+TODAY,options:{x:0.5,y:7.05,w:9,h:0.3,fontSize:9,color:MU,fontFace:F}}}],slideNumber:{x:12.4,y:7.05,fontSize:9,color:MU,fontFace:F}});
+const s=stats(),hx=c=>String(c).replace('#','').toUpperCase(),T=(sl,t,sub)=>{sl.addText(t,{x:0.5,y:0.25,w:10.8,h:0.55,fontSize:22,bold:true,color:INK,fontFace:F});if(sub)sl.addText(sub,{x:0.5,y:0.78,w:10.8,h:0.35,fontSize:12,color:MU,fontFace:F})};
+const tb={fontFace:F,color:INK,border:{type:'solid',color:'E1E7EF',pt:0.5},valign:'middle'};
 let sl=P.addSlide({masterName:'BK'});sl.addShape(P.ShapeType.rect,{x:0,y:2.2,w:13.33,h:2.6,fill:{color:BK}});
-sl.addText('Rückbau Flexoflächen (Flexo-Exit)',{x:0.7,y:2.45,w:12,h:0.9,fontSize:36,bold:true,color:'FFFFFF',fontFace:FONT});
-sl.addText('Status Werk Lengerich · Halle P7–P10 und Lager P28 · Ziel 31.12.2026',{x:0.7,y:3.35,w:12,h:0.5,fontSize:16,color:'FFFFFF',fontFace:FONT});
-sl.addText('Stand '+TODAY+' · Ahmed Omar Ahmed, OPEX / Lean',{x:0.7,y:3.95,w:12,h:0.4,fontSize:12,color:'DCE8F7',fontFace:FONT});
-// 2 overview
-sl=P.addSlide({masterName:'BK'});title(sl,'Gesamtstatus: '+s.avg+' % Fortschritt, '+s.days+' Tage bis zum Ziel','Fortschritt = Durchschnitt der '+s.n+' von '+s.all+' Aufgaben mit %-Angabe');
-const K=[['Gesamtfortschritt',s.avg+' %',BK],['Flexo-Flächen',String(s.fl.length),INK],['Erledigt',String(s.c.erledigt),'16A34A'],['In Arbeit',String(s.c.arbeit),'D97706'],['Zu klären / offen',String(s.c.klaeren+s.c.offen),'8B5CF6'],['Tage bis 31.12.',String(s.days),INK]];
-K.forEach((k,i)=>{const x=0.5+i*2.08;sl.addShape(P.ShapeType.roundRect,{x,y:1.35,w:1.92,h:1.15,fill:{color:'F6F8FB'},line:{color:'E1E7EF'},rectRadius:0.12});sl.addText(k[1],{x,y:1.42,w:1.92,h:0.6,fontSize:26,bold:true,color:k[2],align:'center',fontFace:FONT});sl.addText(k[0],{x,y:1.98,w:1.92,h:0.4,fontSize:11,color:MU,align:'center',fontFace:FONT})});
-sl.addShape(P.ShapeType.rect,{x:0.5,y:2.7,w:12.33,h:0.16,fill:{color:'E7EDF5'}});sl.addShape(P.ShapeType.rect,{x:0.5,y:2.7,w:Math.max(0.01,12.33*s.avg/100),h:0.16,fill:{color:BK}});
-const ov=[[{text:'Nr.',options:{bold:true,color:'FFFFFF',fill:{color:'0A4A8A'}}},{text:'Fläche',options:{bold:true,color:'FFFFFF',fill:{color:'0A4A8A'}}},{text:'Status',options:{bold:true,color:'FFFFFF',fill:{color:'0A4A8A'}}},{text:'Fortschritt',options:{bold:true,color:'FFFFFF',fill:{color:'0A4A8A'}}},{text:'Verantwortlich',options:{bold:true,color:'FFFFFF',fill:{color:'0A4A8A'}}}]];
-const oa=sorted();const half=Math.ceil(oa.length/2);
-[oa.slice(0,half),oa.slice(half)].forEach((part,pi)=>{const tb=[ov[0]].concat(part.map(a=>{const ap=apct(a),st=ast(a);return [{text:String(a.o),options:{bold:true,color:'FFFFFF',fill:{color:hx(a.c)},align:'center'}},{text:a.name},{text:AS[st][0],options:{color:hx(AS[st][1]),bold:true}},{text:ap==null?'–':ap+' %',options:{align:'right'}},{text:[...new Set(tasks(a).map(t=>t.wer).filter(Boolean))].join(', ')||'–'}]}));
-sl.addTable(tb,{x:0.5+pi*6.25,y:3.05,w:6.05,colW:[0.45,2.6,1.0,0.8,1.2],fontSize:8.5,fontFace:FONT,color:INK,border:{type:'solid',color:'E1E7EF',pt:0.5},rowH:0.3,valign:'middle'})});
-// 3 map
-const mp=await mapPng();sl=P.addSlide({masterName:'BK'});title(sl,'Hallenplan: betroffene Flächen und Krananlagen','Layout MB2 · jede Fläche eigene Farbe · gestrichelt = Krananlage · schraffiert = nicht Flexo');
-let mw=8.6,mh=mw/mp.ar;if(mh>5.6){mh=5.6;mw=mh*mp.ar}sl.addImage({data:mp.url,x:0.5,y:1.25,w:mw,h:mh});
-const lg=sorted().map(a=>{const ap=apct(a);return [{text:String(a.o),options:{bold:true,color:'FFFFFF',fill:{color:hx(a.c)},align:'center'}},{text:a.name+(onMap(a)?'':' (nicht im Plan)'),options:{fontSize:7.5}},{text:(ap==null?'–':ap+' %'),options:{align:'right',fontSize:7.5}}]});
-sl.addTable(lg,{x:0.6+mw+0.15,y:1.25,w:12.83-(0.6+mw+0.15),colW:[0.35,12.83-(0.6+mw+0.15)-0.35-0.6,0.6],fontSize:7.5,fontFace:FONT,color:INK,border:{type:'solid',color:'E1E7EF',pt:0.5},rowH:0.27,valign:'middle'});
-// 4 task list
-const hdr=['Nr.','Fläche','Aufgabe / Maßnahme','Verantwortlich','Zieltermin','Status','%','Nächster Schritt'].map(t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:'0A4A8A'}}}));
+sl.addText('Rückbau Flexoflächen (Flexo-Exit)',{x:0.7,y:2.45,w:12,h:0.9,fontSize:36,bold:true,color:'FFFFFF',fontFace:F});sl.addText('Betroffene Flächen · Status der Umsetzung · geplante Nachnutzung',{x:0.7,y:3.35,w:12,h:0.5,fontSize:16,color:'FFFFFF',fontFace:F});
+sl.addText('Werk Lengerich · Stand '+TODAY+' · Ahmed Omar Ahmed, OPEX / Lean',{x:0.7,y:3.95,w:12,h:0.4,fontSize:12,color:'DCE8F7',fontFace:F});
+for(const st of [false,true]){const mp=await mapPng(st);sl=P.addSlide({masterName:'BK'});T(sl,st?'Hallenplan nach Status der Umsetzung':'Hallenplan: betroffene Flächen und Krananlagen',st?'Grün erledigt · Orange in Arbeit · Violett zu klären · Grau offen / nicht Flexo':'Jede Fläche eigene Farbe · gestrichelt = Krananlage · schraffiert/blass = nicht Flexo');
+let mw=8.4,mh=mw/mp.ar;if(mh>5.6){mh=5.6;mw=mh*mp.ar}sl.addImage({data:mp.url,x:0.5,y:1.25,w:mw,h:mh});const lx=0.5+mw+0.2,lw=12.83-lx;
+sl.addTable(sorted().map(a=>{const ap=apct(a),k=ast(a);return [{text:String(a.o),options:{bold:true,color:'FFFFFF',fill:{color:hx(st?AS[k][1]:a.c)},align:'center'}},{text:a.name+(onMap(a)?'':' *'),options:{fontSize:7.5}},{text:AS[k][0]+(ap==null?'':' '+ap+'%'),options:{fontSize:7,color:hx(AS[k][1]),bold:true}}]}),{...tb,x:lx,y:1.25,w:lw,colW:[0.35,lw-1.35,1.0],fontSize:7.5,rowH:0.26});
+sl.addText('* nicht im Plan',{x:lx,y:6.7,w:lw,h:0.25,fontSize:8,color:MU,fontFace:F})}
+sl=P.addSlide({masterName:'BK'});T(sl,'Status und geplante Nachnutzung je Fläche','Fortschritt gesamt '+s.avg+' % ('+s.n+' von '+s.all+' Aufgaben mit %) · '+s.days+' Tage bis 31.12.2026');
+const nr=sorted().map(a=>{const ap=apct(a),k=ast(a);return [{text:String(a.o),options:{bold:true,color:'FFFFFF',fill:{color:hx(a.c)},align:'center'}},{text:a.name},{text:AS[k][0],options:{bold:true,color:hx(AS[k][1])}},{text:ap==null?'–':ap+' %',options:{align:'right'}},{text:a.nachnutzung||'noch offen'}]});
+const hd=[['Nr.','Fläche','Status','%','Geplante Nachnutzung'].map(t=>({text:t,options:HD}))];const half=Math.ceil(nr.length/2);
+sl.addTable(hd.concat(nr.slice(0,half)),{...tb,x:0.5,y:1.25,w:6.05,colW:[0.4,2.1,0.85,0.5,2.2],fontSize:8,rowH:0.5});sl.addTable(hd.concat(nr.slice(half)),{...tb,x:6.78,y:1.25,w:6.05,colW:[0.4,2.1,0.85,0.5,2.2],fontSize:8,rowH:0.5});
 const tr=[];sorted().forEach(a=>tasks(a).forEach(t=>{const p2=tpct(t);tr.push([{text:String(a.o),options:{bold:true,color:'FFFFFF',fill:{color:hx(a.c)},align:'center'}},{text:a.name},{text:t.t||''},{text:t.wer||'–'},{text:deDate(t.termin)||'–'},{text:TS[t.st]?TS[t.st][0]:'',options:{bold:true,color:hx((TS[t.st]||TS.offen)[1])}},{text:p2==null?'–':p2+' %',options:{align:'right'}},{text:t.next||''}])}));
-const per=11,pages=Math.ceil(tr.length/per);for(let i=0;i<pages;i++){sl=P.addSlide({masterName:'BK'});title(sl,'Aufgabenliste: Verantwortung und Termine'+(pages>1?' ('+(i+1)+'/'+pages+')':''),tr.length+' Aufgaben · Stand '+TODAY);
-sl.addTable([hdr].concat(tr.slice(i*per,(i+1)*per)),{x:0.5,y:1.25,w:12.33,colW:[0.45,2.35,2.9,1.45,1.0,0.95,0.55,2.68],fontSize:8.5,fontFace:FONT,color:INK,border:{type:'solid',color:'E1E7EF',pt:0.5},rowH:0.42,valign:'middle'})}
-// 5 per area
-for(const a of sorted()){sl=P.addSlide({masterName:'BK'});const ap=apct(a),st=ast(a);
-sl.addShape(P.ShapeType.rect,{x:0.5,y:0.3,w:0.12,h:0.75,fill:{color:hx(a.c)}});
-sl.addText('Fläche '+a.o+(a.kind==='kran'?' · Krananlage':'')+' · '+AS[st][0]+(ap==null?'':' · '+ap+' %'),{x:0.75,y:0.25,w:10.5,h:0.35,fontSize:12,bold:true,color:hx(a.c),fontFace:FONT});
-sl.addText(a.name,{x:0.75,y:0.58,w:10.5,h:0.5,fontSize:22,bold:true,color:INK,fontFace:FONT});
-const f=(a.fotos||[]).filter(p=>src(p)&&src(p)!==BL);let px=0.5;if(f.length){try{const u=/^data:/.test(src(f[0]))?src(f[0]):await dataUrl(src(f[0]));const im=await imgOf(u);const ar=im.naturalWidth/im.naturalHeight;let w=5.4,h=w/ar;if(h>4.6){h=4.6;w=h*ar}sl.addImage({data:u,x:0.5,y:1.3,w,h});px=0.5+w+0.3}catch(e){}}
-const tw=12.83-px;sl.addText([{text:'Was steht dort: ',options:{bold:true}},{text:(a.heute||'–')+'\n'},{text:'Was passiert damit: ',options:{bold:true}},{text:(a.nach||'–')+'\n'},{text:'Ort: ',options:{bold:true}},{text:(a.ort||'–')+(a.bem?'\n':'')},...(a.bem?[{text:'Bemerkung: ',options:{bold:true}},{text:a.bem}]:[])],{x:px,y:1.25,w:tw,h:1.7,fontSize:10.5,color:INK,fontFace:FONT,valign:'top',paraSpaceAfter:4});
-const th=['Aufgabe','Verantwortlich','Termin','Status','%'].map(t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:hx(a.c)}}}));
-const trs=tasks(a).map(t=>{const p2=tpct(t);return [{text:t.t+(t.next?'\n→ '+t.next:'')},{text:t.wer||'–'},{text:deDate(t.termin)||'–'},{text:TS[t.st]?TS[t.st][0]:'',options:{bold:true,color:hx((TS[t.st]||TS.offen)[1])}},{text:p2==null?'–':p2+' %',options:{align:'right'}}]});
-sl.addTable([th].concat(trs),{x:px,y:3.05,w:tw,colW:[tw-3.55,1.35,0.95,0.8,0.45],fontSize:9,fontFace:FONT,color:INK,border:{type:'solid',color:'E1E7EF',pt:0.5},valign:'middle'})}
+const th=['Nr.','Fläche','Aufgabe / Maßnahme','Verantwortlich','Zieltermin','Status','%','Nächster Schritt'].map(t=>({text:t,options:HD})),per=10,pages=Math.ceil(tr.length/per);
+for(let i=0;i<pages;i++){sl=P.addSlide({masterName:'BK'});T(sl,'Aufgabenliste'+(pages>1?' ('+(i+1)+'/'+pages+')':''),tr.length+' Aufgaben · Verantwortung und Termine');sl.addTable([th].concat(tr.slice(i*per,(i+1)*per)),{...tb,x:0.5,y:1.25,w:12.33,colW:[0.45,2.3,2.95,1.4,1.0,0.95,0.55,2.73],fontSize:8.5,rowH:0.46})}
+for(const a of sorted()){sl=P.addSlide({masterName:'BK'});const ap=apct(a),k=ast(a);sl.addShape(P.ShapeType.rect,{x:0.5,y:0.3,w:0.12,h:0.75,fill:{color:hx(a.c)}});
+sl.addText('Fläche '+a.o+(a.kind==='kran'?' · Krananlage':'')+' · '+AS[k][0]+(ap==null?'':' · '+ap+' %'),{x:0.75,y:0.25,w:10.5,h:0.35,fontSize:12,bold:true,color:hx(a.c),fontFace:F});sl.addText(a.name,{x:0.75,y:0.58,w:10.5,h:0.5,fontSize:22,bold:true,color:INK,fontFace:F});
+const f=(a.fotos||[]).filter(p=>src(p)&&src(p)!==BL);let px=0.5;if(f.length){try{const u=/^data:/.test(src(f[0]))?src(f[0]):await dataUrl(src(f[0]));const im=await imgOf(u),ar=im.naturalWidth/im.naturalHeight;let w=5.4,h=w/ar;if(h>4.6){h=4.6;w=h*ar}sl.addImage({data:u,x:0.5,y:1.3,w,h});px=0.5+w+0.3}catch(e){}}
+const tw=12.83-px;sl.addText([{text:'Geplante Nachnutzung: ',options:{bold:true,color:BK}},{text:(a.nachnutzung||'noch offen')+'\n'},{text:'Was steht dort: ',options:{bold:true}},{text:(a.heute||'–')+'\n'},{text:'Was passiert damit: ',options:{bold:true}},{text:(a.nach||'–')+(a.bem?'\n':'')},...(a.bem?[{text:'Bemerkung: ',options:{bold:true}},{text:a.bem}]:[])],{x:px,y:1.25,w:tw,h:1.9,fontSize:10.5,color:INK,fontFace:F,valign:'top',paraSpaceAfter:4});
+sl.addTable([['Aufgabe','Verantwortlich','Termin','Status','%'].map(t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:hx(a.c)}}}))].concat(tasks(a).map(t=>{const p2=tpct(t);return [{text:t.t+(t.next?'\n→ '+t.next:'')},{text:t.wer||'–'},{text:deDate(t.termin)||'–'},{text:TS[t.st]?TS[t.st][0]:'',options:{bold:true,color:hx((TS[t.st]||TS.offen)[1])}},{text:p2==null?'–':p2+' %',options:{align:'right'}}]})),{...tb,x:px,y:3.25,w:tw,colW:[tw-3.55,1.35,0.95,0.8,0.45],fontSize:9})}
 await P.writeFile({fileName:'Flexo_Exit_Status_'+stamp()+'.pptx'});toast('PowerPoint erstellt')}catch(e){toast('PowerPoint-Export fehlgeschlagen: '+e.message)}$('#busy').classList.remove('on')});
 }
 </script>
