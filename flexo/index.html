@@ -67,27 +67,37 @@ header img{height:44px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools select{font-size:13.5px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:38px}
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:2050px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:1250px;table-layout:fixed}
 th{font-size:12px;color:var(--ink);background:#eef2f7;border-bottom:2px solid #cfd9e6;font-weight:500;text-align:left;padding:9px 10px;white-space:nowrap}
-td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td{padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr.first td{border-top:2px solid #cfd9e6}
-td.area{background:#fafbfc;width:220px}.anr{font-weight:700;color:var(--bk2);font-size:13px}td.area .sub{font-size:12.5px;color:var(--mute);margin-top:2px}td.area .sub b{color:var(--ink);font-weight:500}
+td.area{background:#fafbfc}.anr{font-weight:700;color:var(--bk2);font-size:13px}td.area .sub{font-size:12.5px;color:var(--mute);margin-top:2px}td.area .sub b{color:var(--ink);font-weight:500}
 .nsel{width:100%;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:13.5px;background:#fff;cursor:pointer;min-height:34px}
-.c-a{min-width:230px;background:#fcfdfe}.c-n2{min-width:200px}
+.c-a{background:#fcfdfe}
 .cap{width:100%;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:0 0 10px 10px;border-top:0;background:#f6f8fb;resize:vertical;field-sizing:content;min-height:40px}.cap:focus{background:#fff;outline:none;border-color:var(--bk)}
 td.area .nm{font-weight:600;line-height:1.3;margin:4px 0 6px;cursor:pointer}
 td.area .nm:hover{color:var(--bk)}
-.ed{width:100%;border:1px solid transparent;border-radius:6px;background:transparent;padding:4px 6px;resize:none;overflow:hidden;line-height:1.4;font-size:13.5px;field-sizing:content;min-height:30px;display:block}
+.ed{width:100%;font-size:13px;border:1px solid transparent;border-radius:6px;background:transparent;padding:4px 6px;resize:none;overflow:hidden;line-height:1.4;font-size:13.5px;field-sizing:content;min-height:30px;display:block}
 .ed:hover{border-color:#cfd9e6;background:#fff}.ed:focus{border-color:var(--bk);background:#fff;outline:none}
 input.ed{min-height:32px}
 .ssel{border:1px solid var(--line);border-left:5px solid var(--s);border-radius:8px;color:var(--ink);font-weight:500;font-size:13px;padding:4px 8px;cursor:pointer;background:#fff;min-height:34px;width:100%}
 .ssel option{color:#14202e;background:#fff}
 .psel{width:100%;border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:13px;font-weight:600;background:#fff;cursor:pointer;min-height:32px}
 td.pc .mini{margin-top:6px}
-.c-t{min-width:260px}.c-w{width:170px}.c-d{width:150px}.c-s{width:130px}.c-p{width:100px}.c-n{min-width:240px}.c-o{width:44px;text-align:center}
+.c-o{width:44px;text-align:center}
 .ico{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
 .note{font-size:12.5px;color:var(--mute);margin:0}
 /* panel */
+.lb{position:fixed;inset:0;background:rgba(10,18,30,.92);z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px}
+.lb .cp{color:#fff;font-size:15px;max-width:900px;text-align:center;margin-top:12px;line-height:1.45}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:12px;width:54px;height:64px;font-size:28px;cursor:pointer}
+.lb .pr{left:16px}.lb .nx2{right:16px}.lb .cl{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;width:46px;height:46px;font-size:24px;cursor:pointer}
+.lb .ct{color:#cbd5e1;font-size:13px;margin-top:6px}
+.big img{cursor:zoom-in}.big .zoom{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.5);color:#fff;border:0;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
+#link{position:fixed;inset:0;pointer-events:none;z-index:30;width:100vw;height:100vh;overflow:visible}
+.pctbox{display:flex;align-items:center;gap:8px;margin-top:8px}.pctbox select{width:auto;min-width:96px}
+
 .ah{padding:12px 14px;border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 6%,#fff);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
 .ah .nr{font-weight:700;color:var(--c);font-size:13px}.ah h3{margin:2px 0 6px;font-size:18px;line-height:1.25;font-weight:600}
 .fg{display:grid;gap:9px}.fg label{display:grid;gap:3px;font-size:12px;color:var(--mute)}
@@ -143,11 +153,11 @@ details.more .g{display:grid;gap:10px;margin-top:10px}
 <div class="card">
 <div class="ch"><h2>Aufgabenliste · Verantwortung und Termine</h2>
 <div class="tools"><select id="fWer" aria-label="Verantwortlich filtern"></select><select id="fSt" aria-label="Status filtern"></select></div></div>
-<div class="tw"><table><thead><tr><th>Fläche</th><th>Was steht dort</th><th>Was passiert damit</th><th>Geplante Nachnutzung</th><th>Aufgabe / Maßnahme</th><th>Verantwortlich</th><th>Zieltermin</th><th>Status</th><th>Fortschritt</th><th>Nächster Schritt</th><th>Notiz / Quelle</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tw"><table><colgroup><col style="width:11%"><col style="width:13%"><col style="width:11%"><col style="width:10%"><col style="width:14%"><col style="width:9%"><col style="width:8.5%"><col style="width:8%"><col style="width:10%"><col style="width:7%"><col style="width:36px"></colgroup><thead><tr><th>Fläche</th><th>Was steht dort</th><th>Was passiert damit</th><th>Geplante Nachnutzung</th><th>Aufgabe / Maßnahme</th><th>Verantwortlich</th><th>Zieltermin</th><th>Status</th><th>Nächster Schritt</th><th>Notiz / Quelle</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="ch" style="border:0;border-top:1px solid var(--line)"><p class="note">Direkt in die Felder klicken und schreiben, Status und Fortschritt auswählen. Alles wird sofort gespeichert und ist für alle sichtbar.</p></div>
 </div>
 </div>
-<div class="toast" id="toast"></div><div class="busy" id="busy">Export wird erstellt …</div>
+<svg id="link" aria-hidden="true"></svg><div class="lb" id="lb" role="dialog" aria-label="Foto groß"><button class="cl" id="lbC" aria-label="Schließen">×</button><button class="nv pr" id="lbP" aria-label="Vorheriges Foto">‹</button><img id="lbI" alt=""><div class="cp" id="lbT"></div><div class="ct" id="lbN"></div><button class="nv nx2" id="lbN2" aria-label="Nächstes Foto">›</button></div><div class="toast" id="toast"></div><div class="busy" id="busy">Export wird erstellt …</div>
 <script>
 {
 const SB='https://ewcpsostumhcmhxbjffr.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3Y3Bzb3N0dW1oY21oeGJqZmZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM3OTMwNjksImV4cCI6MjEwOTM2OTA2OX0.ycr3OQrolT63E0w0IryZRBEHxQdg8Hag550cZFPGy5c';
@@ -190,8 +200,8 @@ function legend(){$('#legend').innerHTML=mode==='status'?Object.keys(AS).map(k=>
 function zones(){const p=$('#plan');p.querySelectorAll('.z').forEach(z=>z.remove());
 sorted().filter(onMap).forEach(a=>{if(!showKran&&a.kind==='kran')return;if(!showFremd&&a.typ==='fremd')return;const z=document.createElement('div');
 z.className='z'+(a.kind==='kran'?' kran':'')+(a.typ==='fremd'?' fremd':'')+(sel===a.id?' sel':'')+(sel&&sel!==a.id&&a.kind!=='kran'?'':'');z.dataset.id=a.id;
-z.style.cssText=`left:${+a.x}%;top:${+a.y}%;width:${+a.w}%;height:${+a.h}%;--c:${col(a)}`;z.innerHTML=`<span class="n" tabindex="0" role="button" aria-label="${esc(a.o+' '+a.name)}">${esc(a.o)}</span><span class="rs"></span>`;p.appendChild(z)})}
-function ov(){if(sel)return;$('#side').innerHTML=`<div class="ch"><h2>Flächen · Status · Nachnutzung</h2><button class="btn sm" id="bNew">+ Fläche</button></div><div class="ov">`+sorted().map(a=>{const p2=apct(a),s=ast(a);return `<div class="oi" data-id="${esc(a.id)}" style="--c:${col(a)}"><span class="b${a.kind==='kran'?' kr':''}">${esc(a.o)}</span><div>
+z.style.cssText=`left:${+a.x}%;top:${+a.y}%;width:${+a.w}%;height:${+a.h}%;--c:${col(a)}`;z.innerHTML=`<span class="n" tabindex="0" role="button" aria-label="${esc(a.o+' '+a.name)}">${esc(a.o)}</span><span class="rs"></span>`;p.appendChild(z)});requestAnimationFrame(link)}
+function ov(){if(sel)return;requestAnimationFrame(link);$('#side').innerHTML=`<div class="ch"><h2>Flächen · Status · Nachnutzung</h2><button class="btn sm" id="bNew">+ Fläche</button></div><div class="ov">`+sorted().map(a=>{const p2=apct(a),s=ast(a);return `<div class="oi" data-id="${esc(a.id)}" style="--c:${col(a)}"><span class="b${a.kind==='kran'?' kr':''}">${esc(a.o)}</span><div>
 <div class="nm">${esc(a.name)}</div><div class="l2">${pill(s)}${p2==null?'':mini(p2,'#5b7fa8')+`<span class="pct">${p2} %</span>`}${onMap(a)?'':'<span class="note">nicht im Plan</span>'}</div>
 <div class="nn">Nachnutzung: <b>${esc(a.nachnutzung||'noch offen')}</b></div></div></div>`}).join('')+'</div>'}
 const NAMES=()=>[...new Set(['H. Schnelle','Gerrit Kipp','Ahmed Omar Ahmed',...D.flatMap(a=>tasks(a).map(t=>(t.wer||'').trim()))].filter(Boolean))].sort();
@@ -200,9 +210,15 @@ const f=(a.fotos||[]).filter(p=>src(p));fi=Math.min(fi,Math.max(f.length-1,0));c
 const stS=(v)=>`<select class="ssel" data-t="st" style="--s:${(TS[v]||TS.offen)[1]}" aria-label="Status">${Object.keys(TS).map(k=>`<option value="${k}"${k===v?' selected':''}>${TS[k][0]}</option>`).join('')}</select>`;
 const p2=apct(a),st=ast(a);
 let h=`<div class="pn"><div class="pb" style="padding:0;display:block">`;
-h+=f.length?`<div class="big top"><img src="${esc(src(f[fi]))}" alt="Foto ${esc(a.name)}"><span class="cnt" style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">Foto ${fi+1} / ${f.length}</span><button class="rmv" data-rm="${esc(f[fi])}">Foto entfernen</button>${f.length>1?'<div class="nav"><button id="pv" aria-label="Vorheriges Foto">‹</button><button id="nx" aria-label="Nächstes Foto">›</button></div>':''}</div><textarea class="cap" data-cap="${esc(f[fi])}" rows="1" placeholder="Beschreibung zu diesem Foto …" aria-label="Beschreibung zum Foto">${esc((a.fcap||{})[f[fi]]||'')}</textarea>`:'';
+h+=f.length?`<div class="big top"><img src="${esc(src(f[fi]))}" alt="Foto ${esc(a.name)}"><span class="cnt" style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">Foto ${fi+1} / ${f.length}</span><button class="zoom" id="zoom">⤢ Groß anzeigen</button><button class="rmv" data-rm="${esc(f[fi])}">Foto entfernen</button>${f.length>1?'<div class="nav"><button id="pv" aria-label="Vorheriges Foto">‹</button><button id="nx" aria-label="Nächstes Foto">›</button></div>':''}</div><textarea class="cap" data-cap="${esc(f[fi])}" rows="1" placeholder="Beschreibung zu diesem Foto …" aria-label="Beschreibung zum Foto">${esc((a.fcap||{})[f[fi]]||'')}</textarea>`:'';
 h+=`<div class="ah" style="--c:${a.c}"><div><div class="nr">Fläche ${esc(a.o)}${a.kind==='kran'?' · Krananlage':''}</div><h3>${esc(a.name)}</h3><div class="row">${pill(st)}${p2==null?'':`<div style="width:110px">${mini(p2,'#5b7fa8')}</div><span class="pct">${p2} %</span>`}</div></div><button class="x" id="pClose" aria-label="Schließen" title="Schließen">×</button></div>`;
 h+=`<div style="padding:12px 14px;display:grid;gap:14px">`;
+h+=`<div><span class="lbl">Offene Aufgaben (${open_.length})</span><div style="display:grid;gap:8px">`+open_.map(({t,i})=>`<div class="tk2" data-i="${i}"><textarea class="inp" data-t="t" rows="1" placeholder="Aufgabe" aria-label="Aufgabe">${esc(t.t)}</textarea>
+<div class="r3"><input class="inp" data-t="wer" list="names" value="${esc(t.wer)}" placeholder="Verantwortlich" aria-label="Verantwortlich">${stS(t.st)}${pSel(t.pct,'data-t="pct"')}</div>${mini(tpct(t),'#5b7fa8')}
+<div class="r"><input class="inp" data-t="next" value="${esc(t.next)}" placeholder="Nächster Schritt" aria-label="Nächster Schritt"><input class="inp" type="date" data-t="termin" value="${esc(t.termin)}" aria-label="Zieltermin"></div>
+<button class="del" data-delt="${i}">Aufgabe löschen</button></div>`).join('')+`<button class="btn sm" id="bAddT" style="justify-self:start">＋ Aufgabe</button></div></div>`;
+if(done.length)h+=`<details class="done"><summary>${done.length} erledigte Aufgabe${done.length>1?'n':''}</summary><ul>${done.map(({t,i})=>`<li>${esc(t.t)} <button class="del" data-reopen="${i}" style="display:inline;color:var(--bk)">wieder öffnen</button></li>`).join('')}</ul></details>`;
+
 h+=`<div class="strip">${f.map((p,i)=>`<img src="${esc(src(p))}" data-fi="${i}" class="${i===fi?'on':''}" alt="">`).join('')}<label class="addph">＋ Foto hinzufügen<input type="file" id="upl" accept="image/*" multiple></label></div>`;
 h+=`<div class="fg"><div class="g2"><label>Nr.<input class="inp" type="number" min="1" data-k="o" value="${esc(a.o)}"></label><label>Farbe im Plan<select class="inp" data-k="c">${PAL.map(x=>`<option value="${x}" style="background:${x};color:#fff"${x===a.c?' selected':''}>${x}</option>`).join('')}${PAL.includes(a.c)?'':`<option selected value="${esc(a.c)}">${esc(a.c)}</option>`}</select></label></div>
 <label>Fläche / Objekt<input class="inp" data-k="name" value="${esc(a.name)}"></label>
@@ -212,13 +228,8 @@ h+=`<div class="fg"><div class="g2"><label>Nr.<input class="inp" type="number" m
 <label>Was steht dort<textarea class="inp" data-k="heute" rows="2">${esc(a.heute)}</textarea></label>
 <label>Was passiert damit<textarea class="inp" data-k="nach" rows="2">${esc(a.nach)}</textarea></label>
 <label>Bemerkung<textarea class="inp" data-k="bem" rows="1">${esc(a.bem)}</textarea></label></div>`;
-h+=`<div><span class="lbl">Offene Aufgaben (${open_.length})</span><div style="display:grid;gap:8px">`+open_.map(({t,i})=>`<div class="tk2" data-i="${i}"><textarea class="inp" data-t="t" rows="1" placeholder="Aufgabe" aria-label="Aufgabe">${esc(t.t)}</textarea>
-<div class="r3"><input class="inp" data-t="wer" list="names" value="${esc(t.wer)}" placeholder="Verantwortlich" aria-label="Verantwortlich">${stS(t.st)}${pSel(t.pct,'data-t="pct"')}</div>
-<div class="r"><input class="inp" data-t="next" value="${esc(t.next)}" placeholder="Nächster Schritt" aria-label="Nächster Schritt"><input class="inp" type="date" data-t="termin" value="${esc(t.termin)}" aria-label="Zieltermin"></div>
-<button class="del" data-delt="${i}">Aufgabe löschen</button></div>`).join('')+`<button class="btn sm" id="bAddT" style="justify-self:start">＋ Aufgabe</button></div></div>`;
-if(done.length)h+=`<details class="done"><summary>${done.length} erledigte Aufgabe${done.length>1?'n':''}</summary><ul>${done.map(({t,i})=>`<li>${esc(t.t)} <button class="del" data-reopen="${i}" style="display:inline;color:var(--bk)">wieder öffnen</button></li>`).join('')}</ul></details>`;
 h+=`<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px"><button class="lnk" id="bDel">Fläche löschen</button><button class="btn" id="pClose2">Schließen</button></div></div></div></div><datalist id="names">${NAMES().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
-$('#side').innerHTML=h}
+$('#side').innerHTML=h;requestAnimationFrame(link)}
 function opts(){const w=[...new Set(D.flatMap(a=>tasks(a).map(t=>(t.wer||'').trim())).filter(Boolean))].sort();
 $('#fWer').innerHTML='<option value="">Alle Verantwortlichen</option>'+w.map(x=>`<option${x===fWer?' selected':''}>${esc(x)}</option>`).join('')+`<option value="__none"${fWer==='__none'?' selected':''}>ohne Verantwortlichen</option>`;
 $('#fSt').innerHTML='<option value="">Alle Status</option>'+Object.keys(TS).map(k=>`<option value="${k}"${k===fSt?' selected':''}>${TS[k][0]}</option>`).join('')}
@@ -232,15 +243,30 @@ ts.forEach(({t,i},k)=>{h+=`<tr data-id="${esc(a.id)}" data-i="${i}"${k===0?' cla
 `<td class="c-t"><textarea class="ed" rows="1" data-t="t" aria-label="Aufgabe">${esc(t.t)}</textarea></td><td class="c-w"><input class="ed" list="names2" data-t="wer" value="${esc(t.wer)}" placeholder="–" aria-label="Verantwortlich"></td>
 <td class="c-d"><input class="ed" type="date" data-t="termin" value="${esc(t.termin)}" aria-label="Zieltermin"></td>
 <td class="c-s"><select class="nsel" data-t="st" aria-label="Status">${Object.keys(TS).map(x=>`<option value="${x}"${x===t.st?' selected':''}>${TS[x][0]}</option>`).join('')}</select></td>
-<td class="c-p">${pSel(t.pct,'data-t="pct"')}</td><td class="c-n"><textarea class="ed" rows="1" data-t="next" placeholder="–" aria-label="Nächster Schritt">${esc(t.next)}</textarea></td>
+<td class="c-n"><textarea class="ed" rows="1" data-t="next" placeholder="–" aria-label="Nächster Schritt">${esc(t.next)}</textarea></td>
 <td class="c-n2"><textarea class="ed" rows="1" data-t="note" placeholder="–" aria-label="Notiz">${esc(t.note)}</textarea></td>
 <td class="c-o"><button class="ico" data-open="${esc(a.id)}" title="Details öffnen" aria-label="Details öffnen">›</button></td></tr>`})});
-$('#rows').innerHTML=(h||'<tr><td colspan="12">Keine Aufgaben für diesen Filter.</td></tr>')+`<datalist id="names2">${NAMES().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;fitAll($('#rows'))}
+$('#rows').innerHTML=(h||'<tr><td colspan="11">Keine Aufgaben für diesen Filter.</td></tr>')+`<datalist id="names2">${NAMES().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;fitAll($('#rows'))}
 function fit(t){if(t.tagName!=='TEXTAREA')return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 function fitAll(r){requestAnimationFrame(()=>r.querySelectorAll('textarea').forEach(fit))}
 function all(){kpis();legend();zones();opts();rows();drawer()}
 function open(id){if(sel!==id)fi=0;sel=id;zones();drawer();if(innerWidth<1200)$('#side').scrollIntoView({behavior:'smooth',block:'start'})}
-function close(){flush();sel=null;zones();ov()}
+function close(){flush();sel=null;zones();ov();link()}
+// lightbox
+function lbShow(){const a=D.find(x=>x.id===sel);if(!a)return;const f=(a.fotos||[]).filter(p=>src(p));if(!f.length)return;fi=(fi+f.length)%f.length;
+$('#lbI').src=src(f[fi]);$('#lbT').textContent=(a.fcap||{})[f[fi]]||'';$('#lbN').textContent='Fläche '+a.o+' · '+a.name+' · Foto '+(fi+1)+' / '+f.length;$('#lb').classList.add('on')}
+function lbClose(){$('#lb').classList.remove('on');drawer()}
+$('#lbC').addEventListener('click',lbClose);$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+$('#lbP').addEventListener('click',()=>{fi--;lbShow()});$('#lbN2').addEventListener('click',()=>{fi++;lbShow()});
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='ArrowLeft'){fi--;lbShow()}if(e.key==='ArrowRight'){fi++;lbShow()}if(e.key==='Escape'){e.stopPropagation();lbClose()}},true);
+// connector line from selected area to panel
+function link(){const svg=$('#link');if(!sel){svg.innerHTML='';return}const z=document.querySelector('.z[data-id="'+CSS.escape(sel)+'"]'),p=document.querySelector('#side .pn');
+if(!z||!p){svg.innerHTML='';return}const a=D.find(x=>x.id===sel),c=(a&&a.c)||'#0b5cab';const r=z.getBoundingClientRect(),q=p.getBoundingClientRect(),m=document.querySelector('.mapw').getBoundingClientRect();
+const x1=Math.min(Math.max(r.left+r.width/2,m.left),m.right),y1=Math.min(Math.max(r.top+r.height/2,m.top),m.bottom),x2=q.left,y2=Math.min(Math.max(q.top+130,q.top),q.bottom-20);
+if(y2<0||y1>innerHeight&&y2>innerHeight){svg.innerHTML='';return}const mx=(x1+x2)/2;
+svg.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);
+svg.innerHTML=`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="7 5"/><circle cx="${x1}" cy="${y1}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/><circle cx="${x2}" cy="${y2}" r="5" fill="${c}"/>`}
+addEventListener('scroll',link,{passive:true});addEventListener('resize',link);document.addEventListener('scroll',link,{capture:true,passive:true});
 // save
 const busy={},timers={};
 async function save(a){a.upd=TODAY;const id=a.id;if(busy[id]){busy[id].again=true;return}busy[id]={};sync('Speichert …');
@@ -264,7 +290,7 @@ if(el.tagName==='SELECT'||el.type==='date'){setT(t,el.dataset.t,el.value);save(a
 // drawer
 $('#side').addEventListener('click',e=>{const t=e.target;const oi=t.closest('.oi');if(oi){open(oi.dataset.id);return}if(t.id==='bNew'){newArea(null);return}
 if(t.id==='pClose'||t.id==='pClose2'){close();return}const a=D.find(x=>x.id===sel);if(!a)return;const n=(a.fotos||[]).filter(p=>src(p)).length;
-if(t.id==='nx'){fi=(fi+1)%n;drawer()}if(t.id==='pv'){fi=(fi-1+n)%n;drawer()}if(t.dataset.fi!=null){fi=+t.dataset.fi;drawer()}
+if(t.id==='zoom'||(t.tagName==='IMG'&&t.closest('.big'))){lbShow();return}if(t.id==='nx'){fi=(fi+1)%n;drawer()}if(t.id==='pv'){fi=(fi-1+n)%n;drawer()}if(t.dataset.fi!=null){fi=+t.dataset.fi;drawer()}
 if(t.id==='bAddT'){tasks(a).push({id:a.id+'-'+Date.now().toString(36),t:'',was:'',wer:'H. Schnelle',termin:'',st:'offen',pct:null,next:'',note:''});save(a);drawer();rows();opts();setTimeout(()=>{const l=[...document.querySelectorAll('#side .tk2 [data-t=t]')].pop();if(l)l.focus()},50)}
 if(t.dataset.delt!=null){if(t.dataset.sure){tasks(a).splice(+t.dataset.delt,1);save(a);all()}else{t.dataset.sure=1;t.textContent='Wirklich löschen? Nochmal klicken'}}
 if(t.dataset.reopen!=null){const k=tasks(a)[+t.dataset.reopen];k.st='arbeit';if(k.pct===100)k.pct=null;save(a);all()}
