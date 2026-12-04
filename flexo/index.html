@@ -89,6 +89,9 @@ td.pc .mini{margin-top:6px}
 .ico{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
 .note{font-size:12.5px;color:var(--mute);margin:0}
 /* panel */
+.addrow{margin-top:8px;border:1px dashed #9fb3cc;background:#fff;color:var(--bk2);border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer}.addrow:hover{border-color:var(--bk)}
+.c-o .ico{display:block;margin-bottom:4px}.del2:hover{border-color:#b91c1c}
+
 .z.dim{opacity:.22}
 .z.sel{z-index:7;animation:pulse 1.6s ease-out 2}
 .z.sel .n{transform:translate(-50%,-50%) scale(1.25)}
@@ -160,8 +163,8 @@ details.more .g{display:grid;gap:10px;margin-top:10px}
 </div>
 <div class="card">
 <div class="ch"><h2>Aufgabenliste · Verantwortung und Termine</h2>
-<div class="tools"><div class="scb"><button id="scL" aria-label="Nach links scrollen" title="Nach links">◀</button><button id="scR" aria-label="Nach rechts scrollen" title="Nach rechts">▶</button></div><select id="fWer" aria-label="Verantwortlich filtern"></select><select id="fSt" aria-label="Status filtern"></select></div></div>
-<div class="tw"><table><colgroup><col style="width:11%"><col style="width:13%"><col style="width:11%"><col style="width:10%"><col style="width:14%"><col style="width:9%"><col style="width:8.5%"><col style="width:8%"><col style="width:10%"><col style="width:7%"><col style="width:36px"></colgroup><thead><tr><th>Fläche</th><th>Was steht dort</th><th>Was passiert damit</th><th>Geplante Nachnutzung</th><th>Aufgabe / Maßnahme</th><th>Verantwortlich</th><th>Zieltermin</th><th>Status</th><th>Nächster Schritt</th><th>Notiz / Quelle</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tools"><div class="scb"><button id="scL" aria-label="Nach links scrollen" title="Nach links">◀</button><button id="scR" aria-label="Nach rechts scrollen" title="Nach rechts">▶</button></div><button class="btn sm" id="bNewRow">＋ Neue Fläche (Zeile)</button><select id="fWer" aria-label="Verantwortlich filtern"></select><select id="fSt" aria-label="Status filtern"></select></div></div>
+<div class="tw"><table><colgroup><col style="width:11%"><col style="width:13%"><col style="width:11%"><col style="width:10%"><col style="width:14%"><col style="width:9%"><col style="width:8.5%"><col style="width:8%"><col style="width:10%"><col style="width:7%"><col style="width:46px"></colgroup><thead><tr><th>Fläche</th><th>Was steht dort</th><th>Was passiert damit</th><th>Geplante Nachnutzung</th><th>Aufgabe / Maßnahme</th><th>Verantwortlich</th><th>Zieltermin</th><th>Status</th><th>Nächster Schritt</th><th>Notiz / Quelle</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="ch" style="border:0;border-top:1px solid var(--line)"><p class="note">Direkt in die Felder klicken und schreiben, Status und Fortschritt auswählen. Alles wird sofort gespeichert und ist für alle sichtbar.</p></div>
 </div>
 </div>
@@ -244,7 +247,7 @@ $('#fSt').innerHTML='<option value="">Alle Status</option>'+Object.keys(TS).map(
 const stSel=(v,attr)=>`<select class="ssel" ${attr} style="--s:${(TS[v]||TS.offen)[1]}" aria-label="Status">${Object.keys(TS).map(k=>`<option value="${k}"${k===v?' selected':''}>${TS[k][0]}</option>`).join('')}</select>`;
 const pSel=(v,attr)=>`<select class="psel" ${attr} aria-label="Fortschritt"><option value=""${v==null||v===''?' selected':''}>– %</option>${PCTS.map(p=>`<option value="${p}"${+v===p&&v!==''&&v!=null?' selected':''}>${p} %</option>`).join('')}${v!=null&&v!==''&&!PCTS.includes(+v)?`<option selected value="${+v}">${+v} %</option>`:''}</select>`;
 function rows(){let h='';sorted().forEach(a=>{const ts=tasks(a).map((t,i)=>({t,i})).filter(({t})=>(!fWer||(fWer==='__none'?!(t.wer||'').trim():(t.wer||'').trim()===fWer))&&(!fSt||t.st===fSt));if(!ts.length)return;const n=ts.length,ap=apct(a);
-ts.forEach(({t,i},k)=>{h+=`<tr data-id="${esc(a.id)}" data-i="${i}"${k===0?' class="first"':''}>`+(k===0?`<td class="area" rowspan="${n}"><div class="anr">${esc(a.o)}</div><div class="nm" data-open="${esc(a.id)}">${esc(a.name)}</div><div class="sub">${esc(a.ort||'')}</div><div class="sub"><b>${AS[ast(a)][0]}</b>${ap==null?'':' · '+ap+' %'}</div></td>
+ts.forEach(({t,i},k)=>{h+=`<tr data-id="${esc(a.id)}" data-i="${i}"${k===0?' class="first"':''}>`+(k===0?`<td class="area" rowspan="${n}"><div class="anr">${esc(a.o)}</div><div class="nm" data-open="${esc(a.id)}">${esc(a.name)}</div><div class="sub">${esc(a.ort||'')}</div><div class="sub"><b>${AS[ast(a)][0]}</b>${ap==null?'':' · '+ap+' %'}</div><button class="addrow" data-addt="${esc(a.id)}">＋ Zeile</button></td>
 <td class="c-a" rowspan="${n}"><textarea class="ed" rows="1" data-k="heute" aria-label="Was steht dort">${esc(a.heute)}</textarea></td>
 <td class="c-a" rowspan="${n}"><textarea class="ed" rows="1" data-k="nach" aria-label="Was passiert damit">${esc(a.nach)}</textarea></td>
 <td class="c-a" rowspan="${n}"><textarea class="ed" rows="1" data-k="nachnutzung" aria-label="Geplante Nachnutzung">${esc(a.nachnutzung||'')}</textarea></td>`:'')+
@@ -253,13 +256,14 @@ ts.forEach(({t,i},k)=>{h+=`<tr data-id="${esc(a.id)}" data-i="${i}"${k===0?' cla
 <td class="c-s"><select class="nsel" data-t="st" aria-label="Status">${Object.keys(TS).map(x=>`<option value="${x}"${x===t.st?' selected':''}>${TS[x][0]}</option>`).join('')}</select></td>
 <td class="c-n"><textarea class="ed" rows="1" data-t="next" placeholder="–" aria-label="Nächster Schritt">${esc(t.next)}</textarea></td>
 <td class="c-n2"><textarea class="ed" rows="1" data-t="note" placeholder="–" aria-label="Notiz">${esc(t.note)}</textarea></td>
-<td class="c-o"><button class="ico" data-open="${esc(a.id)}" title="Details öffnen" aria-label="Details öffnen">›</button></td></tr>`})});
+<td class="c-o"><button class="ico" data-open="${esc(a.id)}" title="Details öffnen" aria-label="Details öffnen">›</button><button class="ico del2" data-delrow="${i}" title="Zeile löschen" aria-label="Zeile löschen">🗑</button></td></tr>`})});
 $('#rows').innerHTML=(h||'<tr><td colspan="11">Keine Aufgaben für diesen Filter.</td></tr>')+`<datalist id="names2">${NAMES().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;fitAll($('#rows'))}
 function fit(t){if(t.tagName!=='TEXTAREA')return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 function fitAll(r){requestAnimationFrame(()=>r.querySelectorAll('textarea').forEach(fit))}
 function all(){kpis();legend();zones();opts();rows();drawer()}
 function open(id){if(sel!==id)fi=0;sel=id;zones();drawer();if(innerWidth<1200)$('#side').scrollIntoView({behavior:'smooth',block:'start'})}
 function close(){flush();sel=null;zones();ov();link()}
+$('#bNewRow').addEventListener('click',()=>newArea(null));
 $('#scL').addEventListener('click',()=>$('.tw').scrollBy({left:-500,behavior:'smooth'}));$('#scR').addEventListener('click',()=>$('.tw').scrollBy({left:500,behavior:'smooth'}));
 // lightbox
 function lbShow(){const a=D.find(x=>x.id===sel);if(!a)return;const f=(a.fotos||[]).filter(p=>src(p));if(!f.length)return;fi=(fi+f.length)%f.length;
@@ -292,7 +296,9 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
 $('#cKran').addEventListener('change',e=>{showKran=e.target.checked;zones()});$('#cFremd').addEventListener('change',e=>{showFremd=e.target.checked;zones()});
 $('#fWer').addEventListener('change',e=>{fWer=e.target.value;rows()});$('#fSt').addEventListener('change',e=>{fSt=e.target.value;rows()});
 // table
-$('#rows').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)open(o.dataset.open)});
+$('#rows').addEventListener('click',e=>{const ad=e.target.closest('[data-addt]');if(ad){const a=D.find(x=>x.id===ad.dataset.addt);tasks(a).push({id:a.id+'-'+Date.now().toString(36),t:'',was:'',wer:'H. Schnelle',termin:'',st:'offen',pct:null,next:'',note:''});save(a);rows();light();setTimeout(()=>{const r=[...document.querySelectorAll('#rows tr[data-id="'+CSS.escape(a.id)+'"]')].pop();const f=r&&r.querySelector('[data-t=t]');if(f)f.focus()},50);return}
+const dl=e.target.closest('[data-delrow]');if(dl){const tr=dl.closest('tr'),a=D.find(x=>x.id===tr.dataset.id);if(!dl.dataset.sure){dl.dataset.sure=1;dl.textContent='✓?';dl.title='Nochmal klicken zum Löschen';setTimeout(()=>{if(dl.isConnected){delete dl.dataset.sure;dl.textContent='🗑'}},3000);return}tasks(a).splice(+dl.dataset.delrow,1);save(a);rows();light();if(sel===a.id)drawer();toast('Zeile gelöscht');return}
+const o=e.target.closest('[data-open]');if(o)open(o.dataset.open)});
 $('#rows').addEventListener('input',e=>{const el=e.target,tr=el.closest('tr');if(tr&&el.dataset.k){fit(el);const a=D.find(x=>x.id===tr.dataset.id);a[el.dataset.k]=el.value;later(a);if(sel===a.id)drawer();return}if(!tr||!el.dataset.t||el.tagName==='SELECT'||el.type==='date')return;fit(el);const a=D.find(x=>x.id===tr.dataset.id);tasks(a)[+tr.dataset.i][el.dataset.t]=el.value;later(a)});
 $('#rows').addEventListener('change',e=>{const el=e.target,tr=el.closest('tr');if(!tr||!el.dataset.t)return;const a=D.find(x=>x.id===tr.dataset.id),t=tasks(a)[+tr.dataset.i];
 if(el.tagName==='SELECT'||el.type==='date'){setT(t,el.dataset.t,el.value);save(a);rows();light();if(sel===a.id)drawer()}else{if(el.dataset.t==='wer')opts();if(sel===a.id)drawer()}});
