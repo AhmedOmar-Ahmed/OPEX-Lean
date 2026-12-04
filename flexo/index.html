@@ -92,7 +92,7 @@ td.pc .mini{margin-top:6px}
 .ah .nr{font-weight:700;color:var(--c);font-size:13px}.ah h3{margin:2px 0 6px;font-size:18px;line-height:1.25;font-weight:600}
 .fg{display:grid;gap:9px}.fg label{display:grid;gap:3px;font-size:12px;color:var(--mute)}
 .fg .inp{background:#f6f8fb}.fg .inp:focus{background:#fff}
-.big.top{border-radius:0;aspect-ratio:16/10}.pn .cap{border-radius:0;border-left:0;border-right:0}
+.big.top{border-radius:0;aspect-ratio:auto;height:260px}.pn .cap{border-radius:0;border-left:0;border-right:0}
 
 .pn{display:flex;flex-direction:column;max-height:calc(76vh + 50px)}
 .ph2{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -199,7 +199,7 @@ function drawer(){if(!sel){ov();return}const a=D.find(x=>x.id===sel);if(!a){sel=
 const f=(a.fotos||[]).filter(p=>src(p));fi=Math.min(fi,Math.max(f.length-1,0));const open_=tasks(a).map((t,i)=>({t,i})).filter(({t})=>t.st!=='erledigt'),done=tasks(a).map((t,i)=>({t,i})).filter(({t})=>t.st==='erledigt');
 const stS=(v)=>`<select class="ssel" data-t="st" style="--s:${(TS[v]||TS.offen)[1]}" aria-label="Status">${Object.keys(TS).map(k=>`<option value="${k}"${k===v?' selected':''}>${TS[k][0]}</option>`).join('')}</select>`;
 const p2=apct(a),st=ast(a);
-let h=`<div class="pn"><div class="pb" style="padding:0;gap:0">`;
+let h=`<div class="pn"><div class="pb" style="padding:0;display:block">`;
 h+=f.length?`<div class="big top"><img src="${esc(src(f[fi]))}" alt="Foto ${esc(a.name)}"><span class="cnt" style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">Foto ${fi+1} / ${f.length}</span><button class="rmv" data-rm="${esc(f[fi])}">Foto entfernen</button>${f.length>1?'<div class="nav"><button id="pv" aria-label="Vorheriges Foto">‹</button><button id="nx" aria-label="Nächstes Foto">›</button></div>':''}</div><textarea class="cap" data-cap="${esc(f[fi])}" rows="1" placeholder="Beschreibung zu diesem Foto …" aria-label="Beschreibung zum Foto">${esc((a.fcap||{})[f[fi]]||'')}</textarea>`:'';
 h+=`<div class="ah" style="--c:${a.c}"><div><div class="nr">Fläche ${esc(a.o)}${a.kind==='kran'?' · Krananlage':''}</div><h3>${esc(a.name)}</h3><div class="row">${pill(st)}${p2==null?'':`<div style="width:110px">${mini(p2,'#5b7fa8')}</div><span class="pct">${p2} %</span>`}</div></div><button class="x" id="pClose" aria-label="Schließen" title="Schließen">×</button></div>`;
 h+=`<div style="padding:12px 14px;display:grid;gap:14px">`;
