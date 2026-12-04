@@ -89,6 +89,13 @@ td.pc .mini{margin-top:6px}
 .ico{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
 .note{font-size:12.5px;color:var(--mute);margin:0}
 /* panel */
+.z.dim{opacity:.22}
+.z.sel{z-index:7;animation:pulse 1.6s ease-out 2}
+.z.sel .n{transform:translate(-50%,-50%) scale(1.25)}
+@keyframes pulse{0%{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--c)}70%{box-shadow:0 0 0 2px #fff,0 0 0 18px transparent}100%{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--c)}}
+@media(prefers-reduced-motion:reduce){.z.sel{animation:none}}
+.ah .loc{border:0;background:none;color:var(--bk2);font-size:12.5px;cursor:pointer;padding:0;text-decoration:underline}
+
 .lb{position:fixed;inset:0;background:rgba(10,18,30,.92);z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 .lb.on{display:flex}.lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px}
 .lb .cp{color:#fff;font-size:15px;max-width:900px;text-align:center;margin-top:12px;line-height:1.45}
@@ -200,7 +207,7 @@ function legend(){$('#legend').innerHTML=mode==='status'?Object.keys(AS).map(k=>
 `<span><i style="background:#1d4ed8"></i>Flexo-Fläche (eigene Farbe)</span><span><i style="background:repeating-linear-gradient(135deg,#64748b 0 3px,#cbd5e1 3px 6px)"></i>Nicht Flexo</span><span><i style="border:2px dashed #1e3a8a"></i>Krananlage (Linie)</span>`}
 function zones(){const p=$('#plan');p.querySelectorAll('.z').forEach(z=>z.remove());
 sorted().filter(onMap).forEach(a=>{if(!showKran&&a.kind==='kran')return;if(!showFremd&&a.typ==='fremd')return;const z=document.createElement('div');
-z.className='z'+(a.kind==='kran'?' kran':'')+(a.typ==='fremd'?' fremd':'')+(sel===a.id?' sel':'')+(sel&&sel!==a.id&&a.kind!=='kran'?'':'');z.dataset.id=a.id;
+z.className='z'+(a.kind==='kran'?' kran':'')+(a.typ==='fremd'?' fremd':'')+(sel===a.id?' sel':'')+(sel&&sel!==a.id?' dim':'');z.dataset.id=a.id;
 z.style.cssText=`left:${+a.x}%;top:${+a.y}%;width:${+a.w}%;height:${+a.h}%;--c:${col(a)}`;z.innerHTML=`<span class="n" tabindex="0" role="button" aria-label="${esc(a.o+' '+a.name)}">${esc(a.o)}</span><span class="rs"></span>`;p.appendChild(z)});requestAnimationFrame(link)}
 function ov(){if(sel)return;requestAnimationFrame(link);$('#side').innerHTML=`<div class="ch"><h2>Flächen · Status · Nachnutzung</h2><button class="btn sm" id="bNew">+ Fläche</button></div><div class="ov">`+sorted().map(a=>{const p2=apct(a),s=ast(a);return `<div class="oi" data-id="${esc(a.id)}" style="--c:${col(a)}"><span class="b${a.kind==='kran'?' kr':''}">${esc(a.o)}</span><div>
 <div class="nm">${esc(a.name)}</div><div class="l2">${pill(s)}${p2==null?'':mini(p2,'#5b7fa8')+`<span class="pct">${p2} %</span>`}${onMap(a)?'':'<span class="note">nicht im Plan</span>'}</div>
@@ -212,7 +219,7 @@ const stS=(v)=>`<select class="ssel" data-t="st" style="--s:${(TS[v]||TS.offen)[
 const p2=apct(a),st=ast(a);
 let h=`<div class="pn"><div class="pb" style="padding:0;display:block">`;
 h+=f.length?`<div class="big top"><img src="${esc(src(f[fi]))}" alt="Foto ${esc(a.name)}"><span class="cnt" style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">Foto ${fi+1} / ${f.length}</span><button class="zoom" id="zoom" style="font-size:14px;padding:8px 14px;background:#0b5cab">🔍 Foto vergrößern</button><button class="rmv" data-rm="${esc(f[fi])}">Foto entfernen</button>${f.length>1?'<div class="nav"><button id="pv" aria-label="Vorheriges Foto">‹</button><button id="nx" aria-label="Nächstes Foto">›</button></div>':''}</div><textarea class="cap" data-cap="${esc(f[fi])}" rows="1" placeholder="Beschreibung zu diesem Foto …" aria-label="Beschreibung zum Foto">${esc((a.fcap||{})[f[fi]]||'')}</textarea>`:'';
-h+=`<div class="ah" style="--c:${a.c}"><div><div class="nr">Fläche ${esc(a.o)}${a.kind==='kran'?' · Krananlage':''}</div><h3>${esc(a.name)}</h3><div class="row">${pill(st)}${p2==null?'':`<div style="width:110px">${mini(p2,'#5b7fa8')}</div><span class="pct">${p2} %</span>`}</div></div><button class="x" id="pClose" aria-label="Schließen" title="Schließen">×</button></div>`;
+h+=`<div class="ah" style="--c:${a.c}"><div><div class="nr">Fläche ${esc(a.o)}${a.kind==='kran'?' · Krananlage':''} ${onMap(a)?'· <button class="loc" id="loc">im Plan zeigen</button>':''}</div><h3>${esc(a.name)}</h3><div class="row">${pill(st)}${p2==null?'':`<div style="width:110px">${mini(p2,'#5b7fa8')}</div><span class="pct">${p2} %</span>`}</div></div><button class="x" id="pClose" aria-label="Schließen" title="Schließen">×</button></div>`;
 h+=`<div style="padding:12px 14px;display:grid;gap:14px">`;
 h+=`<div><span class="lbl">Offene Aufgaben (${open_.length})</span><div style="display:grid;gap:8px">`+open_.map(({t,i})=>`<div class="tk2" data-i="${i}"><textarea class="inp" data-t="t" rows="1" placeholder="Aufgabe" aria-label="Aufgabe">${esc(t.t)}</textarea>
 <div class="r3"><input class="inp" data-t="wer" list="names" value="${esc(t.wer)}" placeholder="Verantwortlich" aria-label="Verantwortlich">${stS(t.st)}${pSel(t.pct,'data-t="pct"')}</div>${mini(tpct(t),'#5b7fa8')}
@@ -262,7 +269,7 @@ $('#lbC').addEventListener('click',lbClose);$('#lb').addEventListener('click',e=
 $('#lbP').addEventListener('click',()=>{fi--;lbShow()});$('#lbN2').addEventListener('click',()=>{fi++;lbShow()});
 addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='ArrowLeft'){fi--;lbShow()}if(e.key==='ArrowRight'){fi++;lbShow()}if(e.key==='Escape'){e.stopPropagation();lbClose()}},true);
 // connector line from selected area to panel
-function link(){const svg=$('#link');if(!sel){svg.innerHTML='';return}const z=document.querySelector('.z[data-id="'+CSS.escape(sel)+'"]'),p=document.querySelector('#side .pn');
+function link(){const svg=$('#link');svg.innerHTML='';return;if(!sel){svg.innerHTML='';return}const z=document.querySelector('.z[data-id="'+CSS.escape(sel)+'"]'),p=document.querySelector('#side .pn');
 if(!z||!p){svg.innerHTML='';return}const a=D.find(x=>x.id===sel),c=(a&&a.c)||'#0b5cab';const r=z.getBoundingClientRect(),q=p.getBoundingClientRect(),m=document.querySelector('.mapw').getBoundingClientRect();
 const x1=Math.min(Math.max(r.left+r.width/2,m.left),m.right),y1=Math.min(Math.max(r.top+r.height/2,m.top),m.bottom),x2=q.left,y2=Math.min(Math.max(q.top+130,q.top),q.bottom-20);
 if(y2<0||y1>innerHeight&&y2>innerHeight){svg.innerHTML='';return}const mx=(x1+x2)/2;
@@ -291,7 +298,7 @@ $('#rows').addEventListener('change',e=>{const el=e.target,tr=el.closest('tr');i
 if(el.tagName==='SELECT'||el.type==='date'){setT(t,el.dataset.t,el.value);save(a);rows();light();if(sel===a.id)drawer()}else{if(el.dataset.t==='wer')opts();if(sel===a.id)drawer()}});
 // drawer
 $('#side').addEventListener('click',e=>{const t=e.target;const oi=t.closest('.oi');if(oi){open(oi.dataset.id);return}if(t.id==='bNew'){newArea(null);return}
-if(t.id==='pClose'||t.id==='pClose2'){close();return}const a=D.find(x=>x.id===sel);if(!a)return;const n=(a.fotos||[]).filter(p=>src(p)).length;
+if(t.id==='pClose'||t.id==='pClose2'){close();return}if(t.id==='loc'){const z=document.querySelector('.z[data-id="'+CSS.escape(sel)+'"]');if(z){z.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});z.style.animation='none';void z.offsetWidth;z.style.animation=''}return}const a=D.find(x=>x.id===sel);if(!a)return;const n=(a.fotos||[]).filter(p=>src(p)).length;
 if(t.id==='zoom'||(t.tagName==='IMG'&&t.closest('.big'))){lbShow();return}if(t.dataset.fi!=null&&+t.dataset.fi===fi){lbShow();return}if(t.id==='nx'){fi=(fi+1)%n;drawer()}if(t.id==='pv'){fi=(fi-1+n)%n;drawer()}if(t.dataset.fi!=null){fi=+t.dataset.fi;drawer()}
 if(t.id==='bAddT'){tasks(a).push({id:a.id+'-'+Date.now().toString(36),t:'',was:'',wer:'H. Schnelle',termin:'',st:'offen',pct:null,next:'',note:''});save(a);drawer();rows();opts();setTimeout(()=>{const l=[...document.querySelectorAll('#side .tk2 [data-t=t]')].pop();if(l)l.focus()},50)}
 if(t.dataset.delt!=null){if(t.dataset.sure){tasks(a).splice(+t.dataset.delt,1);save(a);all()}else{t.dataset.sure=1;t.textContent='Wirklich löschen? Nochmal klicken'}}
