@@ -66,8 +66,9 @@ header img{height:44px}
 /* table */
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools select{font-size:13.5px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:38px}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:1250px;table-layout:fixed}
+.tw{overflow:auto;max-height:72vh;scrollbar-width:auto}.tw thead th{position:sticky;top:0;z-index:2}.tw::-webkit-scrollbar{height:14px;width:12px}.tw::-webkit-scrollbar-thumb{background:#9fb3cc;border-radius:8px}.tw::-webkit-scrollbar-track{background:#eef2f7}
+.scb{display:flex;gap:6px}.scb button{border:1px solid var(--line);background:#fff;border-radius:8px;min-width:40px;height:36px;font-size:16px;cursor:pointer}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:1500px;table-layout:fixed}
 th{font-size:12px;color:var(--ink);background:#eef2f7;border-bottom:2px solid #cfd9e6;font-weight:500;text-align:left;padding:9px 10px;white-space:nowrap}
 td{padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr.first td{border-top:2px solid #cfd9e6}
@@ -152,7 +153,7 @@ details.more .g{display:grid;gap:10px;margin-top:10px}
 </div>
 <div class="card">
 <div class="ch"><h2>Aufgabenliste · Verantwortung und Termine</h2>
-<div class="tools"><select id="fWer" aria-label="Verantwortlich filtern"></select><select id="fSt" aria-label="Status filtern"></select></div></div>
+<div class="tools"><div class="scb"><button id="scL" aria-label="Nach links scrollen" title="Nach links">◀</button><button id="scR" aria-label="Nach rechts scrollen" title="Nach rechts">▶</button></div><select id="fWer" aria-label="Verantwortlich filtern"></select><select id="fSt" aria-label="Status filtern"></select></div></div>
 <div class="tw"><table><colgroup><col style="width:11%"><col style="width:13%"><col style="width:11%"><col style="width:10%"><col style="width:14%"><col style="width:9%"><col style="width:8.5%"><col style="width:8%"><col style="width:10%"><col style="width:7%"><col style="width:36px"></colgroup><thead><tr><th>Fläche</th><th>Was steht dort</th><th>Was passiert damit</th><th>Geplante Nachnutzung</th><th>Aufgabe / Maßnahme</th><th>Verantwortlich</th><th>Zieltermin</th><th>Status</th><th>Nächster Schritt</th><th>Notiz / Quelle</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="ch" style="border:0;border-top:1px solid var(--line)"><p class="note">Direkt in die Felder klicken und schreiben, Status und Fortschritt auswählen. Alles wird sofort gespeichert und ist für alle sichtbar.</p></div>
 </div>
@@ -252,6 +253,7 @@ function fitAll(r){requestAnimationFrame(()=>r.querySelectorAll('textarea').forE
 function all(){kpis();legend();zones();opts();rows();drawer()}
 function open(id){if(sel!==id)fi=0;sel=id;zones();drawer();if(innerWidth<1200)$('#side').scrollIntoView({behavior:'smooth',block:'start'})}
 function close(){flush();sel=null;zones();ov();link()}
+$('#scL').addEventListener('click',()=>$('.tw').scrollBy({left:-500,behavior:'smooth'}));$('#scR').addEventListener('click',()=>$('.tw').scrollBy({left:500,behavior:'smooth'}));
 // lightbox
 function lbShow(){const a=D.find(x=>x.id===sel);if(!a)return;const f=(a.fotos||[]).filter(p=>src(p));if(!f.length)return;fi=(fi+f.length)%f.length;
 $('#lbI').src=src(f[fi]);$('#lbT').textContent=(a.fcap||{})[f[fi]]||'';$('#lbN').textContent='Fläche '+a.o+' · '+a.name+' · Foto '+(fi+1)+' / '+f.length;$('#lb').classList.add('on')}
