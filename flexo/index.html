@@ -93,7 +93,7 @@ td.pc .mini{margin-top:6px}
 .c-o .ico{display:block;margin-bottom:4px}.del2:hover{border-color:#b91c1c}
 
 .z.dim{opacity:.22}
-.z.sel{z-index:7;animation:pulse 1.6s ease-out 2}
+.z.sel{z-index:7;animation:pulse 1.6s ease-out infinite}.z.sel .n{animation:glow 1.6s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 0 0 2px #fff,0 0 6px 2px var(--c)}50%{box-shadow:0 0 0 2px #fff,0 0 18px 8px var(--c)}}
 .z.sel .n{transform:translate(-50%,-50%) scale(1.25)}
 @keyframes pulse{0%{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--c)}70%{box-shadow:0 0 0 2px #fff,0 0 0 18px transparent}100%{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--c)}}
 @media(prefers-reduced-motion:reduce){.z.sel{animation:none}}
