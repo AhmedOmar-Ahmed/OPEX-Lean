@@ -67,11 +67,14 @@ header img{height:44px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools select{font-size:13.5px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:38px}
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:1100px}
-th{font-size:12px;color:#fff;background:var(--bk2);font-weight:500;text-align:left;padding:9px 10px;white-space:nowrap}
-td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:2050px}
+th{font-size:12px;color:var(--ink);background:#eef2f7;border-bottom:2px solid #cfd9e6;font-weight:500;text-align:left;padding:9px 10px;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr.first td{border-top:2px solid #cfd9e6}
-td.area{background:#fafbfc;width:210px}
+td.area{background:#fafbfc;width:220px}.anr{font-weight:700;color:var(--bk2);font-size:13px}td.area .sub{font-size:12.5px;color:var(--mute);margin-top:2px}td.area .sub b{color:var(--ink);font-weight:500}
+.nsel{width:100%;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:13.5px;background:#fff;cursor:pointer;min-height:34px}
+.c-a{min-width:230px;background:#fcfdfe}.c-n2{min-width:200px}
+.cap{width:100%;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:0 0 10px 10px;border-top:0;background:#f6f8fb;resize:vertical;field-sizing:content;min-height:40px}.cap:focus{background:#fff;outline:none;border-color:var(--bk)}
 td.area .nm{font-weight:600;line-height:1.3;margin:4px 0 6px;cursor:pointer}
 td.area .nm:hover{color:var(--bk)}
 .ed{width:100%;border:1px solid transparent;border-radius:6px;background:transparent;padding:4px 6px;resize:none;overflow:hidden;line-height:1.4;font-size:13.5px;field-sizing:content;min-height:30px;display:block}
@@ -81,7 +84,7 @@ input.ed{min-height:32px}
 .ssel option{color:#14202e;background:#fff}
 .psel{width:100%;border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:13px;font-weight:600;background:#fff;cursor:pointer;min-height:32px}
 td.pc .mini{margin-top:6px}
-.c-t{min-width:240px}.c-w{width:150px}.c-d{width:140px}.c-s{width:130px}.c-p{width:100px}.c-n{min-width:220px}.c-o{width:44px;text-align:center}
+.c-t{min-width:260px}.c-w{width:170px}.c-d{width:150px}.c-s{width:130px}.c-p{width:100px}.c-n{min-width:240px}.c-o{width:44px;text-align:center}
 .ico{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
 .note{font-size:12.5px;color:var(--mute);margin:0}
 /* panel */
@@ -89,7 +92,7 @@ td.pc .mini{margin-top:6px}
 .ah .nr{font-weight:700;color:var(--c);font-size:13px}.ah h3{margin:2px 0 6px;font-size:18px;line-height:1.25;font-weight:600}
 .fg{display:grid;gap:9px}.fg label{display:grid;gap:3px;font-size:12px;color:var(--mute)}
 .fg .inp{background:#f6f8fb}.fg .inp:focus{background:#fff}
-.big.top{border-radius:0;aspect-ratio:16/10}
+.big.top{border-radius:0;aspect-ratio:16/10}.pn .cap{border-radius:0;border-left:0;border-right:0}
 
 .pn{display:flex;flex-direction:column;max-height:calc(76vh + 50px)}
 .ph2{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -140,7 +143,7 @@ details.more .g{display:grid;gap:10px;margin-top:10px}
 <div class="card">
 <div class="ch"><h2>Aufgabenliste · Verantwortung und Termine</h2>
 <div class="tools"><select id="fWer" aria-label="Verantwortlich filtern"></select><select id="fSt" aria-label="Status filtern"></select></div></div>
-<div class="tw"><table><thead><tr><th>Fläche</th><th>Aufgabe / Maßnahme</th><th>Verantwortlich</th><th>Zieltermin</th><th>Status</th><th>Fortschritt</th><th>Nächster Schritt</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Fläche</th><th>Was steht dort</th><th>Was passiert damit</th><th>Geplante Nachnutzung</th><th>Aufgabe / Maßnahme</th><th>Verantwortlich</th><th>Zieltermin</th><th>Status</th><th>Fortschritt</th><th>Nächster Schritt</th><th>Notiz / Quelle</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="ch" style="border:0;border-top:1px solid var(--line)"><p class="note">Direkt in die Felder klicken und schreiben, Status und Fortschritt auswählen. Alles wird sofort gespeichert und ist für alle sichtbar.</p></div>
 </div>
 </div>
@@ -197,7 +200,7 @@ const f=(a.fotos||[]).filter(p=>src(p));fi=Math.min(fi,Math.max(f.length-1,0));c
 const stS=(v)=>`<select class="ssel" data-t="st" style="--s:${(TS[v]||TS.offen)[1]}" aria-label="Status">${Object.keys(TS).map(k=>`<option value="${k}"${k===v?' selected':''}>${TS[k][0]}</option>`).join('')}</select>`;
 const p2=apct(a),st=ast(a);
 let h=`<div class="pn"><div class="pb" style="padding:0;gap:0">`;
-h+=f.length?`<div class="big top"><img src="${esc(src(f[fi]))}" alt="Foto ${esc(a.name)}"><span class="cnt" style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">Foto ${fi+1} / ${f.length}</span><button class="rmv" data-rm="${esc(f[fi])}">Foto entfernen</button>${f.length>1?'<div class="nav"><button id="pv" aria-label="Vorheriges Foto">‹</button><button id="nx" aria-label="Nächstes Foto">›</button></div>':''}</div>`:'';
+h+=f.length?`<div class="big top"><img src="${esc(src(f[fi]))}" alt="Foto ${esc(a.name)}"><span class="cnt" style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">Foto ${fi+1} / ${f.length}</span><button class="rmv" data-rm="${esc(f[fi])}">Foto entfernen</button>${f.length>1?'<div class="nav"><button id="pv" aria-label="Vorheriges Foto">‹</button><button id="nx" aria-label="Nächstes Foto">›</button></div>':''}</div><textarea class="cap" data-cap="${esc(f[fi])}" rows="1" placeholder="Beschreibung zu diesem Foto …" aria-label="Beschreibung zum Foto">${esc((a.fcap||{})[f[fi]]||'')}</textarea>`:'';
 h+=`<div class="ah" style="--c:${a.c}"><div><div class="nr">Fläche ${esc(a.o)}${a.kind==='kran'?' · Krananlage':''}</div><h3>${esc(a.name)}</h3><div class="row">${pill(st)}${p2==null?'':`<div style="width:110px">${mini(p2,'#5b7fa8')}</div><span class="pct">${p2} %</span>`}</div></div><button class="x" id="pClose" aria-label="Schließen" title="Schließen">×</button></div>`;
 h+=`<div style="padding:12px 14px;display:grid;gap:14px">`;
 h+=`<div class="strip">${f.map((p,i)=>`<img src="${esc(src(p))}" data-fi="${i}" class="${i===fi?'on':''}" alt="">`).join('')}<label class="addph">＋ Foto hinzufügen<input type="file" id="upl" accept="image/*" multiple></label></div>`;
@@ -216,6 +219,25 @@ h+=`<div><span class="lbl">Offene Aufgaben (${open_.length})</span><div style="d
 if(done.length)h+=`<details class="done"><summary>${done.length} erledigte Aufgabe${done.length>1?'n':''}</summary><ul>${done.map(({t,i})=>`<li>${esc(t.t)} <button class="del" data-reopen="${i}" style="display:inline;color:var(--bk)">wieder öffnen</button></li>`).join('')}</ul></details>`;
 h+=`<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px"><button class="lnk" id="bDel">Fläche löschen</button><button class="btn" id="pClose2">Schließen</button></div></div></div></div><datalist id="names">${NAMES().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
 $('#side').innerHTML=h}
+function opts(){const w=[...new Set(D.flatMap(a=>tasks(a).map(t=>(t.wer||'').trim())).filter(Boolean))].sort();
+$('#fWer').innerHTML='<option value="">Alle Verantwortlichen</option>'+w.map(x=>`<option${x===fWer?' selected':''}>${esc(x)}</option>`).join('')+`<option value="__none"${fWer==='__none'?' selected':''}>ohne Verantwortlichen</option>`;
+$('#fSt').innerHTML='<option value="">Alle Status</option>'+Object.keys(TS).map(k=>`<option value="${k}"${k===fSt?' selected':''}>${TS[k][0]}</option>`).join('')}
+const stSel=(v,attr)=>`<select class="ssel" ${attr} style="--s:${(TS[v]||TS.offen)[1]}" aria-label="Status">${Object.keys(TS).map(k=>`<option value="${k}"${k===v?' selected':''}>${TS[k][0]}</option>`).join('')}</select>`;
+const pSel=(v,attr)=>`<select class="psel" ${attr} aria-label="Fortschritt"><option value=""${v==null||v===''?' selected':''}>– %</option>${PCTS.map(p=>`<option value="${p}"${+v===p&&v!==''&&v!=null?' selected':''}>${p} %</option>`).join('')}${v!=null&&v!==''&&!PCTS.includes(+v)?`<option selected value="${+v}">${+v} %</option>`:''}</select>`;
+function rows(){let h='';sorted().forEach(a=>{const ts=tasks(a).map((t,i)=>({t,i})).filter(({t})=>(!fWer||(fWer==='__none'?!(t.wer||'').trim():(t.wer||'').trim()===fWer))&&(!fSt||t.st===fSt));if(!ts.length)return;const n=ts.length,ap=apct(a);
+ts.forEach(({t,i},k)=>{h+=`<tr data-id="${esc(a.id)}" data-i="${i}"${k===0?' class="first"':''}>`+(k===0?`<td class="area" rowspan="${n}"><div class="anr">${esc(a.o)}</div><div class="nm" data-open="${esc(a.id)}">${esc(a.name)}</div><div class="sub">${esc(a.ort||'')}</div><div class="sub"><b>${AS[ast(a)][0]}</b>${ap==null?'':' · '+ap+' %'}</div></td>
+<td class="c-a" rowspan="${n}"><textarea class="ed" rows="1" data-k="heute" aria-label="Was steht dort">${esc(a.heute)}</textarea></td>
+<td class="c-a" rowspan="${n}"><textarea class="ed" rows="1" data-k="nach" aria-label="Was passiert damit">${esc(a.nach)}</textarea></td>
+<td class="c-a" rowspan="${n}"><textarea class="ed" rows="1" data-k="nachnutzung" aria-label="Geplante Nachnutzung">${esc(a.nachnutzung||'')}</textarea></td>`:'')+
+`<td class="c-t"><textarea class="ed" rows="1" data-t="t" aria-label="Aufgabe">${esc(t.t)}</textarea></td><td class="c-w"><input class="ed" list="names2" data-t="wer" value="${esc(t.wer)}" placeholder="–" aria-label="Verantwortlich"></td>
+<td class="c-d"><input class="ed" type="date" data-t="termin" value="${esc(t.termin)}" aria-label="Zieltermin"></td>
+<td class="c-s"><select class="nsel" data-t="st" aria-label="Status">${Object.keys(TS).map(x=>`<option value="${x}"${x===t.st?' selected':''}>${TS[x][0]}</option>`).join('')}</select></td>
+<td class="c-p">${pSel(t.pct,'data-t="pct"')}</td><td class="c-n"><textarea class="ed" rows="1" data-t="next" placeholder="–" aria-label="Nächster Schritt">${esc(t.next)}</textarea></td>
+<td class="c-n2"><textarea class="ed" rows="1" data-t="note" placeholder="–" aria-label="Notiz">${esc(t.note)}</textarea></td>
+<td class="c-o"><button class="ico" data-open="${esc(a.id)}" title="Details öffnen" aria-label="Details öffnen">›</button></td></tr>`})});
+$('#rows').innerHTML=(h||'<tr><td colspan="12">Keine Aufgaben für diesen Filter.</td></tr>')+`<datalist id="names2">${NAMES().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;fitAll($('#rows'))}
+function fit(t){if(t.tagName!=='TEXTAREA')return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+function fitAll(r){requestAnimationFrame(()=>r.querySelectorAll('textarea').forEach(fit))}
 function all(){kpis();legend();zones();opts();rows();drawer()}
 function open(id){if(sel!==id)fi=0;sel=id;zones();drawer();if(innerWidth<1200)$('#side').scrollIntoView({behavior:'smooth',block:'start'})}
 function close(){flush();sel=null;zones();ov()}
@@ -236,7 +258,7 @@ $('#cKran').addEventListener('change',e=>{showKran=e.target.checked;zones()});$(
 $('#fWer').addEventListener('change',e=>{fWer=e.target.value;rows()});$('#fSt').addEventListener('change',e=>{fSt=e.target.value;rows()});
 // table
 $('#rows').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)open(o.dataset.open)});
-$('#rows').addEventListener('input',e=>{const el=e.target,tr=el.closest('tr');if(!tr||!el.dataset.t||el.tagName==='SELECT'||el.type==='date')return;fit(el);const a=D.find(x=>x.id===tr.dataset.id);tasks(a)[+tr.dataset.i][el.dataset.t]=el.value;later(a)});
+$('#rows').addEventListener('input',e=>{const el=e.target,tr=el.closest('tr');if(tr&&el.dataset.k){fit(el);const a=D.find(x=>x.id===tr.dataset.id);a[el.dataset.k]=el.value;later(a);if(sel===a.id)drawer();return}if(!tr||!el.dataset.t||el.tagName==='SELECT'||el.type==='date')return;fit(el);const a=D.find(x=>x.id===tr.dataset.id);tasks(a)[+tr.dataset.i][el.dataset.t]=el.value;later(a)});
 $('#rows').addEventListener('change',e=>{const el=e.target,tr=el.closest('tr');if(!tr||!el.dataset.t)return;const a=D.find(x=>x.id===tr.dataset.id),t=tasks(a)[+tr.dataset.i];
 if(el.tagName==='SELECT'||el.type==='date'){setT(t,el.dataset.t,el.value);save(a);rows();light();if(sel===a.id)drawer()}else{if(el.dataset.t==='wer')opts();if(sel===a.id)drawer()}});
 // drawer
@@ -248,7 +270,7 @@ if(t.dataset.delt!=null){if(t.dataset.sure){tasks(a).splice(+t.dataset.delt,1);s
 if(t.dataset.reopen!=null){const k=tasks(a)[+t.dataset.reopen];k.st='arbeit';if(k.pct===100)k.pct=null;save(a);all()}
 if(t.dataset.rm){if(t.dataset.sure){a.fotos=(a.fotos||[]).filter(p=>p!==t.dataset.rm);fi=0;save(a);drawer()}else{t.dataset.sure=1;t.textContent='Sicher? Nochmal klicken'}}
 if(t.id==='bDel'){if(t.dataset.sure)remove(a.id);else{t.dataset.sure=1;t.textContent='Fläche wirklich löschen? Nochmal klicken'}}});
-$('#side').addEventListener('input',e=>{const a=D.find(x=>x.id===sel);if(!a)return;const el=e.target;
+$('#side').addEventListener('input',e=>{const a=D.find(x=>x.id===sel);if(!a)return;const el=e.target;if(el.dataset.cap){a.fcap={...(a.fcap||{}),[el.dataset.cap]:el.value};later(a);return}
 if(el.dataset.k&&el.tagName!=='SELECT'){a[el.dataset.k]=el.dataset.k==='o'?(parseInt(el.value,10)||a.o):el.value;later(a);kpis();zones();rows();return}
 if(el.dataset.t&&el.tagName!=='SELECT'&&el.type!=='date'){tasks(a)[+el.closest('.tk2').dataset.i][el.dataset.t]=el.value;later(a);rows()}});
 $('#side').addEventListener('change',async e=>{const a=D.find(x=>x.id===sel);if(!a)return;const el=e.target;
@@ -294,8 +316,8 @@ const asDate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new Da
 $('#bXls').addEventListener('click',async()=>{flush();$('#busy').classList.add('on');try{await lib('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');const X=window.XLSX,wb=X.utils.book_new(),s=stats();
 const r3=[['Flexo-Exit · Rückbau Flexoflächen · Werk Lengerich'],['Stand',TODAY],[],['Kennzahl','Wert'],['Fortschritt gesamt (Ø Aufgaben mit %)',s.avg/100],['Aufgaben mit %',s.n+' von '+s.all],['Flexo-Flächen',s.fl.length],['Erledigt',s.c.erledigt],['In Arbeit',s.c.arbeit],['Zu klären',s.c.klaeren],['Offen',s.c.offen],['Nachnutzung festgelegt',s.nn+' von '+D.length],['Tage bis 31.12.2026',s.days],[],['Quelle','Flexo-Exit-Dashboard (Supabase), exportiert am '+TODAY]];
 const ws3=X.utils.aoa_to_sheet(r3);ws3['B5'].z='0%';ws3['!cols']=[{wch:42},{wch:44}];X.utils.book_append_sheet(wb,ws3,'Übersicht');
-const h2=['Nr.','Fläche / Objekt','Art','Status','Fortschritt','Geplante Nachnutzung','Was steht dort','Was passiert damit','Bereich','Ort','Verantwortliche','Nächster Zieltermin','Aufgaben','davon erledigt','Bemerkung','Im Plan'];
-const r2=[h2];sorted().forEach(a=>{const ts=tasks(a),ap=apct(a),ds=ts.map(t=>t.termin).filter(Boolean).sort();r2.push([+a.o,a.name||'',(TYP[a.typ]||'')+(a.kind==='kran'?' · Krananlage':''),AS[ast(a)][0],ap==null?'':ap/100,a.nachnutzung||'noch offen',a.heute||'',a.nach||'',a.bereich||'',a.ort||'',[...new Set(ts.map(t=>t.wer).filter(Boolean))].join(', '),asDate(ds[0])||'',ts.length,ts.filter(t=>t.st==='erledigt').length,a.bem||'',onMap(a)?'ja':'nein'])});
+const h2=['Nr.','Fläche / Objekt','Art','Status','Fortschritt','Geplante Nachnutzung','Was steht dort','Was passiert damit','Bereich','Ort','Verantwortliche','Nächster Zieltermin','Aufgaben','davon erledigt','Bemerkung','Im Plan','Fotobeschreibungen'];
+const r2=[h2];sorted().forEach(a=>{const ts=tasks(a),ap=apct(a),ds=ts.map(t=>t.termin).filter(Boolean).sort();r2.push([+a.o,a.name||'',(TYP[a.typ]||'')+(a.kind==='kran'?' · Krananlage':''),AS[ast(a)][0],ap==null?'':ap/100,a.nachnutzung||'noch offen',a.heute||'',a.nach||'',a.bereich||'',a.ort||'',[...new Set(ts.map(t=>t.wer).filter(Boolean))].join(', '),asDate(ds[0])||'',ts.length,ts.filter(t=>t.st==='erledigt').length,a.bem||'',onMap(a)?'ja':'nein',Object.values(a.fcap||{}).filter(Boolean).join(' | ')])});
 const ws2=X.utils.aoa_to_sheet(r2,{cellDates:true});for(let R=2;R<=r2.length;R++){const c=ws2['E'+R];if(c&&c.t==='n')c.z='0%';const d=ws2['L'+R];if(d&&d.t==='d')d.z='dd.mm.yyyy'}
 ws2['!cols']=[6,38,26,13,11,40,46,42,14,26,22,14,9,12,30,8].map(w=>({wch:w}));ws2['!autofilter']={ref:'A1:P'+r2.length};X.utils.book_append_sheet(wb,ws2,'Flächen');
 const h1=['Nr.','Fläche / Objekt','Aufgabe / Maßnahme','Verantwortlich','Zieltermin','Status','Fortschritt','Nächster Schritt','Notiz','Status Fläche','Geplante Nachnutzung'];
@@ -334,7 +356,7 @@ const th=['Nr.','Fläche','Aufgabe / Maßnahme','Verantwortlich','Zieltermin','S
 for(let i=0;i<pages;i++){sl=P.addSlide({masterName:'BK'});T(sl,'Aufgabenliste'+(pages>1?' ('+(i+1)+'/'+pages+')':''),tr.length+' Aufgaben · Verantwortung und Termine');sl.addTable([th].concat(tr.slice(i*per,(i+1)*per)),{...tb,x:0.5,y:1.25,w:12.33,colW:[0.45,2.3,2.95,1.4,1.0,0.95,0.55,2.73],fontSize:8.5,rowH:0.46})}
 for(const a of sorted()){sl=P.addSlide({masterName:'BK'});const ap=apct(a),k=ast(a);sl.addShape(P.ShapeType.rect,{x:0.5,y:0.3,w:0.12,h:0.75,fill:{color:hx(a.c)}});
 sl.addText('Fläche '+a.o+(a.kind==='kran'?' · Krananlage':'')+' · '+AS[k][0]+(ap==null?'':' · '+ap+' %'),{x:0.75,y:0.25,w:10.5,h:0.35,fontSize:12,bold:true,color:hx(a.c),fontFace:F});sl.addText(a.name,{x:0.75,y:0.58,w:10.5,h:0.5,fontSize:22,bold:true,color:INK,fontFace:F});
-const f=(a.fotos||[]).filter(p=>src(p)&&src(p)!==BL);let px=0.5;if(f.length){try{const u=/^data:/.test(src(f[0]))?src(f[0]):await dataUrl(src(f[0]));const im=await imgOf(u),ar=im.naturalWidth/im.naturalHeight;let w=5.4,h=w/ar;if(h>4.6){h=4.6;w=h*ar}sl.addImage({data:u,x:0.5,y:1.3,w,h});px=0.5+w+0.3}catch(e){}}
+const f=(a.fotos||[]).filter(p=>src(p)&&src(p)!==BL).slice(0,3);let px=0.5;if(f.length){const pw=f.length===1?5.4:(f.length===2?2.75:1.8);let y=1.3;let x=0.5;for(const p of f){try{const u=/^data:/.test(src(p))?src(p):await dataUrl(src(p));sl.addImage({data:u,x,y,w:pw-0.08,h:(pw-0.08)*0.75,sizing:{type:'cover',w:pw-0.08,h:(pw-0.08)*0.75}});const cp=(a.fcap||{})[p];if(cp)sl.addText(cp,{x,y:y+(pw-0.08)*0.75+0.03,w:pw-0.08,h:0.9,fontSize:8.5,color:INK,fontFace:F,valign:'top'});}catch(e){}x+=pw}px=0.5+pw*f.length+0.25}
 const tw=12.83-px;sl.addText([{text:'Geplante Nachnutzung: ',options:{bold:true,color:BK}},{text:(a.nachnutzung||'noch offen')+'\n'},{text:'Was steht dort: ',options:{bold:true}},{text:(a.heute||'–')+'\n'},{text:'Was passiert damit: ',options:{bold:true}},{text:(a.nach||'–')+(a.bem?'\n':'')},...(a.bem?[{text:'Bemerkung: ',options:{bold:true}},{text:a.bem}]:[])],{x:px,y:1.25,w:tw,h:1.9,fontSize:10.5,color:INK,fontFace:F,valign:'top',paraSpaceAfter:4});
 sl.addTable([['Aufgabe','Verantwortlich','Termin','Status','%'].map(t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:hx(a.c)}}}))].concat(tasks(a).map(t=>{const p2=tpct(t);return [{text:t.t+(t.next?'\n→ '+t.next:'')},{text:t.wer||'–'},{text:deDate(t.termin)||'–'},{text:TS[t.st]?TS[t.st][0]:'',options:{bold:true,color:hx((TS[t.st]||TS.offen)[1])}},{text:p2==null?'–':p2+' %',options:{align:'right'}}]})),{...tb,x:px,y:3.25,w:tw,colW:[tw-3.55,1.35,0.95,0.8,0.45],fontSize:9})}
 await P.writeFile({fileName:'Flexo_Exit_Status_'+stamp()+'.pptx'});toast('PowerPoint erstellt')}catch(e){toast('PowerPoint-Export fehlgeschlagen: '+e.message)}$('#busy').classList.remove('on')});
