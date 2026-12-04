@@ -141,6 +141,9 @@ details.more .g{display:grid;gap:10px;margin-top:10px}
 @media(max-width:1200px){.lay{grid-template-columns:minmax(0,1fr)}.ov{max-height:none}}
 @media(max-width:600px){header img{height:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.caph{font-size:12px;font-weight:700;color:#0b5cab;padding:8px 10px 0;background:#f6f8fb;text-transform:none}.pn .cap{font-size:14px;min-height:56px}
+.th{position:relative;display:inline-block}.th b{position:absolute;left:3px;top:3px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:1px 5px;border-radius:4px;pointer-events:none}
+.pcl{margin-top:6px;display:grid;gap:4px;font-size:12px;line-height:1.35;color:#333}.pcl div{cursor:pointer;padding:3px 5px;border-left:3px solid #c9d6e6;background:#f7f9fc}.pcl div:hover{background:#eaf1fa}.pcl b{color:#0b5cab;margin-right:3px}
 </style></head><body>
 <header>
 <img src="../bk-logo.jpg" alt="Bischof+Klein">
@@ -216,12 +219,13 @@ function ov(){if(sel)return;requestAnimationFrame(link);$('#side').innerHTML=`<d
 <div class="nm">${esc(a.name)}</div><div class="l2">${pill(s)}${p2==null?'':mini(p2,'#5b7fa8')+`<span class="pct">${p2} %</span>`}${onMap(a)?'':'<span class="note">nicht im Plan</span>'}</div>
 <div class="nn">Nachnutzung: <b>${esc(a.nachnutzung||'noch offen')}</b></div></div></div>`}).join('')+'</div>'}
 const NAMES=()=>[...new Set(['H. Schnelle','Gerrit Kipp','Ahmed Omar Ahmed',...D.flatMap(a=>tasks(a).map(t=>(t.wer||'').trim()))].filter(Boolean))].sort();
+const SUB=i=>String.fromCharCode(97+i);const fLbl=(a,i)=>a.o+SUB(i);
 function drawer(){if(!sel){ov();return}const a=D.find(x=>x.id===sel);if(!a){sel=null;ov();return}
 const f=(a.fotos||[]).filter(p=>src(p));fi=Math.min(fi,Math.max(f.length-1,0));const open_=tasks(a).map((t,i)=>({t,i})).filter(({t})=>t.st!=='erledigt'),done=tasks(a).map((t,i)=>({t,i})).filter(({t})=>t.st==='erledigt');
 const stS=(v)=>`<select class="ssel" data-t="st" style="--s:${(TS[v]||TS.offen)[1]}" aria-label="Status">${Object.keys(TS).map(k=>`<option value="${k}"${k===v?' selected':''}>${TS[k][0]}</option>`).join('')}</select>`;
 const p2=apct(a),st=ast(a);
 let h=`<div class="pn"><div class="pb" style="padding:0;display:block">`;
-h+=f.length?`<div class="big top"><img src="${esc(src(f[fi]))}" alt="Foto ${esc(a.name)}"><span class="cnt" style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">Foto ${fi+1} / ${f.length}</span><button class="zoom" id="zoom" style="font-size:14px;padding:8px 14px;background:#0b5cab">🔍 Foto vergrößern</button><button class="rmv" data-rm="${esc(f[fi])}">Foto entfernen</button>${f.length>1?'<div class="nav"><button id="pv" aria-label="Vorheriges Foto">‹</button><button id="nx" aria-label="Nächstes Foto">›</button></div>':''}</div><textarea class="cap" data-cap="${esc(f[fi])}" rows="1" placeholder="Beschreibung zu diesem Foto …" aria-label="Beschreibung zum Foto">${esc((a.fcap||{})[f[fi]]||'')}</textarea>`:'';
+h+=f.length?`<div class="big top"><img src="${esc(src(f[fi]))}" alt="Foto ${esc(a.name)}"><span class="cnt" style="position:absolute;bottom:8px;left:8px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 8px 3px 3px;border-radius:7px"><b style="background:${a.c};font-size:15px;padding:2px 8px;border-radius:5px">${fLbl(a,fi)}</b>Foto ${fi+1} / ${f.length}</span><button class="zoom" id="zoom" style="font-size:14px;padding:8px 14px;background:#0b5cab">🔍 Foto vergrößern</button><button class="rmv" data-rm="${esc(f[fi])}">Foto entfernen</button>${f.length>1?'<div class="nav"><button id="pv" aria-label="Vorheriges Foto">‹</button><button id="nx" aria-label="Nächstes Foto">›</button></div>':''}</div><div class="caph">Foto ${fLbl(a,fi)} · was ist hier zu sehen</div><textarea class="cap" data-cap="${esc(f[fi])}" rows="2" placeholder="Beschreibung zu diesem Foto …" aria-label="Beschreibung zum Foto">${esc((a.fcap||{})[f[fi]]||'')}</textarea>`:'';
 h+=`<div class="ah" style="--c:${a.c}"><div><div class="nr">Fläche ${esc(a.o)}${a.kind==='kran'?' · Krananlage':''} ${onMap(a)?'· <button class="loc" id="loc">im Plan zeigen</button>':''}</div><h3>${esc(a.name)}</h3><div class="row">${pill(st)}${p2==null?'':`<div style="width:110px">${mini(p2,'#5b7fa8')}</div><span class="pct">${p2} %</span>`}</div></div><button class="x" id="pClose" aria-label="Schließen" title="Schließen">×</button></div>`;
 h+=`<div style="padding:12px 14px;display:grid;gap:14px">`;
 h+=`<div><span class="lbl">Offene Aufgaben (${open_.length})</span><div style="display:grid;gap:8px">`+open_.map(({t,i})=>`<div class="tk2" data-i="${i}"><textarea class="inp" data-t="t" rows="1" placeholder="Aufgabe" aria-label="Aufgabe">${esc(t.t)}</textarea>
@@ -230,7 +234,7 @@ h+=`<div><span class="lbl">Offene Aufgaben (${open_.length})</span><div style="d
 <button class="del" data-delt="${i}">Aufgabe löschen</button></div>`).join('')+`<button class="btn sm" id="bAddT" style="justify-self:start">＋ Aufgabe</button></div></div>`;
 if(done.length)h+=`<details class="done"><summary>${done.length} erledigte Aufgabe${done.length>1?'n':''}</summary><ul>${done.map(({t,i})=>`<li>${esc(t.t)} <button class="del" data-reopen="${i}" style="display:inline;color:var(--bk)">wieder öffnen</button></li>`).join('')}</ul></details>`;
 
-h+=`<div class="strip">${f.map((p,i)=>`<img src="${esc(src(p))}" data-fi="${i}" class="${i===fi?'on':''}" alt="">`).join('')}<label class="addph">＋ Foto hinzufügen<input type="file" id="upl" accept="image/*" multiple></label></div>`;
+h+=`<div class="strip">${f.map((p,i)=>`<span class="th"><img src="${esc(src(p))}" data-fi="${i}" class="${i===fi?'on':''}" alt="Foto ${fLbl(a,i)}"><b>${fLbl(a,i)}</b></span>`).join('')}<label class="addph">＋ Foto hinzufügen<input type="file" id="upl" accept="image/*" multiple></label></div>`;
 h+=`<div class="fg"><div class="g2"><label>Nr.<input class="inp" type="number" min="1" data-k="o" value="${esc(a.o)}"></label><label>Farbe im Plan<select class="inp" data-k="c">${PAL.map(x=>`<option value="${x}" style="background:${x};color:#fff"${x===a.c?' selected':''}>${x}</option>`).join('')}${PAL.includes(a.c)?'':`<option selected value="${esc(a.c)}">${esc(a.c)}</option>`}</select></label></div>
 <label>Fläche / Objekt<input class="inp" data-k="name" value="${esc(a.name)}"></label>
 <label>Geplante Nachnutzung<textarea class="inp" data-k="nachnutzung" rows="1">${esc(a.nachnutzung||'')}</textarea></label>
@@ -246,9 +250,10 @@ $('#fWer').innerHTML='<option value="">Alle Verantwortlichen</option>'+w.map(x=>
 $('#fSt').innerHTML='<option value="">Alle Status</option>'+Object.keys(TS).map(k=>`<option value="${k}"${k===fSt?' selected':''}>${TS[k][0]}</option>`).join('')}
 const stSel=(v,attr)=>`<select class="ssel" ${attr} style="--s:${(TS[v]||TS.offen)[1]}" aria-label="Status">${Object.keys(TS).map(k=>`<option value="${k}"${k===v?' selected':''}>${TS[k][0]}</option>`).join('')}</select>`;
 const pSel=(v,attr)=>`<select class="psel" ${attr} aria-label="Fortschritt"><option value=""${v==null||v===''?' selected':''}>– %</option>${PCTS.map(p=>`<option value="${p}"${+v===p&&v!==''&&v!=null?' selected':''}>${p} %</option>`).join('')}${v!=null&&v!==''&&!PCTS.includes(+v)?`<option selected value="${+v}">${+v} %</option>`:''}</select>`;
+const capList=a=>{const f=(a.fotos||[]).filter(p=>src(p)),c=a.fcap||{};const it=f.map((p,i)=>({p,i})).filter(({p})=>(c[p]||'').trim());return it.length?`<div class="pcl">${it.map(({p,i})=>`<div data-ofoto="${esc(a.id)}" data-fi="${i}"><b>${fLbl(a,i)}</b> ${esc(c[p])}</div>`).join('')}</div>`:''};
 function rows(){let h='';sorted().forEach(a=>{const ts=tasks(a).map((t,i)=>({t,i})).filter(({t})=>(!fWer||(fWer==='__none'?!(t.wer||'').trim():(t.wer||'').trim()===fWer))&&(!fSt||t.st===fSt));if(!ts.length)return;const n=ts.length,ap=apct(a);
 ts.forEach(({t,i},k)=>{h+=`<tr data-id="${esc(a.id)}" data-i="${i}"${k===0?' class="first"':''}>`+(k===0?`<td class="area" rowspan="${n}"><div class="anr">${esc(a.o)}</div><div class="nm" data-open="${esc(a.id)}">${esc(a.name)}</div><div class="sub">${esc(a.ort||'')}</div><div class="sub"><b>${AS[ast(a)][0]}</b>${ap==null?'':' · '+ap+' %'}</div><button class="addrow" data-addt="${esc(a.id)}">＋ Zeile</button></td>
-<td class="c-a" rowspan="${n}"><textarea class="ed" rows="1" data-k="heute" aria-label="Was steht dort">${esc(a.heute)}</textarea></td>
+<td class="c-a" rowspan="${n}"><textarea class="ed" rows="1" data-k="heute" aria-label="Was steht dort">${esc(a.heute)}</textarea>${capList(a)}</td>
 <td class="c-a" rowspan="${n}"><textarea class="ed" rows="1" data-k="nach" aria-label="Was passiert damit">${esc(a.nach)}</textarea></td>
 <td class="c-a" rowspan="${n}"><textarea class="ed" rows="1" data-k="nachnutzung" aria-label="Geplante Nachnutzung">${esc(a.nachnutzung||'')}</textarea></td>`:'')+
 `<td class="c-t"><textarea class="ed" rows="1" data-t="t" aria-label="Aufgabe">${esc(t.t)}</textarea></td><td class="c-w"><input class="ed" list="names2" data-t="wer" value="${esc(t.wer)}" placeholder="–" aria-label="Verantwortlich"></td>
@@ -267,7 +272,7 @@ $('#bNewRow').addEventListener('click',()=>newArea(null));
 $('#scL').addEventListener('click',()=>$('.tw').scrollBy({left:-500,behavior:'smooth'}));$('#scR').addEventListener('click',()=>$('.tw').scrollBy({left:500,behavior:'smooth'}));
 // lightbox
 function lbShow(){const a=D.find(x=>x.id===sel);if(!a)return;const f=(a.fotos||[]).filter(p=>src(p));if(!f.length)return;fi=(fi+f.length)%f.length;
-$('#lbI').src=src(f[fi]);$('#lbT').textContent=(a.fcap||{})[f[fi]]||'';$('#lbN').textContent='Fläche '+a.o+' · '+a.name+' · Foto '+(fi+1)+' / '+f.length;$('#lb').classList.add('on')}
+$('#lbI').src=src(f[fi]);$('#lbT').textContent=(a.fcap||{})[f[fi]]||'';$('#lbN').textContent='Foto '+fLbl(a,fi)+' · Fläche '+a.o+' · '+a.name+' · '+(fi+1)+' / '+f.length;$('#lb').classList.add('on')}
 function lbClose(){$('#lb').classList.remove('on');drawer()}
 $('#lbC').addEventListener('click',lbClose);$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
 $('#lbP').addEventListener('click',()=>{fi--;lbShow()});$('#lbN2').addEventListener('click',()=>{fi++;lbShow()});
@@ -298,6 +303,7 @@ $('#fWer').addEventListener('change',e=>{fWer=e.target.value;rows()});$('#fSt').
 // table
 $('#rows').addEventListener('click',e=>{const ad=e.target.closest('[data-addt]');if(ad){const a=D.find(x=>x.id===ad.dataset.addt);tasks(a).push({id:a.id+'-'+Date.now().toString(36),t:'',was:'',wer:'H. Schnelle',termin:'',st:'offen',pct:null,next:'',note:''});save(a);rows();light();setTimeout(()=>{const r=[...document.querySelectorAll('#rows tr[data-id="'+CSS.escape(a.id)+'"]')].pop();const f=r&&r.querySelector('[data-t=t]');if(f)f.focus()},50);return}
 const dl=e.target.closest('[data-delrow]');if(dl){const tr=dl.closest('tr'),a=D.find(x=>x.id===tr.dataset.id);if(!dl.dataset.sure){dl.dataset.sure=1;dl.textContent='✓?';dl.title='Nochmal klicken zum Löschen';setTimeout(()=>{if(dl.isConnected){delete dl.dataset.sure;dl.textContent='🗑'}},3000);return}tasks(a).splice(+dl.dataset.delrow,1);save(a);rows();light();if(sel===a.id)drawer();toast('Zeile gelöscht');return}
+const of=e.target.closest('[data-ofoto]');if(of){sel=of.dataset.ofoto;fi=+of.dataset.fi;zones();drawer();$('#side').scrollIntoView({behavior:'smooth',block:'start'});return}
 const o=e.target.closest('[data-open]');if(o)open(o.dataset.open)});
 $('#rows').addEventListener('input',e=>{const el=e.target,tr=el.closest('tr');if(tr&&el.dataset.k){fit(el);const a=D.find(x=>x.id===tr.dataset.id);a[el.dataset.k]=el.value;later(a);if(sel===a.id)drawer();return}if(!tr||!el.dataset.t||el.tagName==='SELECT'||el.type==='date')return;fit(el);const a=D.find(x=>x.id===tr.dataset.id);tasks(a)[+tr.dataset.i][el.dataset.t]=el.value;later(a)});
 $('#rows').addEventListener('change',e=>{const el=e.target,tr=el.closest('tr');if(!tr||!el.dataset.t)return;const a=D.find(x=>x.id===tr.dataset.id),t=tasks(a)[+tr.dataset.i];
@@ -358,7 +364,7 @@ $('#bXls').addEventListener('click',async()=>{flush();$('#busy').classList.add('
 const r3=[['Flexo-Exit · Rückbau Flexoflächen · Werk Lengerich'],['Stand',TODAY],[],['Kennzahl','Wert'],['Fortschritt gesamt (Ø Aufgaben mit %)',s.avg/100],['Aufgaben mit %',s.n+' von '+s.all],['Flexo-Flächen',s.fl.length],['Erledigt',s.c.erledigt],['In Arbeit',s.c.arbeit],['Zu klären',s.c.klaeren],['Offen',s.c.offen],['Nachnutzung festgelegt',s.nn+' von '+D.length],['Tage bis 31.12.2026',s.days],[],['Quelle','Flexo-Exit-Dashboard (Supabase), exportiert am '+TODAY]];
 const ws3=X.utils.aoa_to_sheet(r3);ws3['B5'].z='0%';ws3['!cols']=[{wch:42},{wch:44}];X.utils.book_append_sheet(wb,ws3,'Übersicht');
 const h2=['Nr.','Fläche / Objekt','Art','Status','Fortschritt','Geplante Nachnutzung','Was steht dort','Was passiert damit','Bereich','Ort','Verantwortliche','Nächster Zieltermin','Aufgaben','davon erledigt','Bemerkung','Im Plan','Fotobeschreibungen'];
-const r2=[h2];sorted().forEach(a=>{const ts=tasks(a),ap=apct(a),ds=ts.map(t=>t.termin).filter(Boolean).sort();r2.push([+a.o,a.name||'',(TYP[a.typ]||'')+(a.kind==='kran'?' · Krananlage':''),AS[ast(a)][0],ap==null?'':ap/100,a.nachnutzung||'noch offen',a.heute||'',a.nach||'',a.bereich||'',a.ort||'',[...new Set(ts.map(t=>t.wer).filter(Boolean))].join(', '),asDate(ds[0])||'',ts.length,ts.filter(t=>t.st==='erledigt').length,a.bem||'',onMap(a)?'ja':'nein',Object.values(a.fcap||{}).filter(Boolean).join(' | ')])});
+const r2=[h2];sorted().forEach(a=>{const ts=tasks(a),ap=apct(a),ds=ts.map(t=>t.termin).filter(Boolean).sort();r2.push([+a.o,a.name||'',(TYP[a.typ]||'')+(a.kind==='kran'?' · Krananlage':''),AS[ast(a)][0],ap==null?'':ap/100,a.nachnutzung||'noch offen',a.heute||'',a.nach||'',a.bereich||'',a.ort||'',[...new Set(ts.map(t=>t.wer).filter(Boolean))].join(', '),asDate(ds[0])||'',ts.length,ts.filter(t=>t.st==='erledigt').length,a.bem||'',onMap(a)?'ja':'nein',(a.fotos||[]).map((p,i)=>((a.fcap||{})[p]||'').trim()?fLbl(a,i)+': '+(a.fcap||{})[p].trim():'').filter(Boolean).join(' | ')])});
 const ws2=X.utils.aoa_to_sheet(r2,{cellDates:true});for(let R=2;R<=r2.length;R++){const c=ws2['E'+R];if(c&&c.t==='n')c.z='0%';const d=ws2['L'+R];if(d&&d.t==='d')d.z='dd.mm.yyyy'}
 ws2['!cols']=[6,38,26,13,11,40,46,42,14,26,22,14,9,12,30,8].map(w=>({wch:w}));ws2['!autofilter']={ref:'A1:P'+r2.length};X.utils.book_append_sheet(wb,ws2,'Flächen');
 const h1=['Nr.','Fläche / Objekt','Aufgabe / Maßnahme','Verantwortlich','Zieltermin','Status','Fortschritt','Nächster Schritt','Notiz','Status Fläche','Geplante Nachnutzung'];
@@ -412,7 +418,7 @@ if(open.length>12)sl.addText('+ '+(open.length-12)+' weitere im Dashboard',{x:0.
 const pics=[];for(const a of flexo){const f=(a.fotos||[]).filter(p=>src(p)&&src(p)!==BL);if(f.length)pics.push({a,p:f[0]});if(pics.length>=6)break}
 if(pics.length){sl=P.addSlide({masterName:'BK'});T(sl,'Eindrücke vor Ort','Begehung '+TODAY);const W=3.95,Hh=2.2;
 for(let i=0;i<pics.length;i++){const {a,p}=pics[i],x=0.55+(i%3)*(W+0.22),y=1.4+Math.floor(i/3)*(Hh+0.6);try{const u=/^data:/.test(src(p))?src(p):await dataUrl(src(p));sl.addImage({data:u,x,y,w:W,h:Hh,sizing:{type:'cover',w:W,h:Hh}})}catch(e){}
-sl.addShape(P.ShapeType.rect,{x,y:y+Hh,w:0.08,h:0.4,fill:{color:hx(a.c)}});sl.addText(a.o+' · '+a.name,{x:x+0.15,y:y+Hh,w:W-0.15,h:0.4,fontSize:10,bold:true,color:INK,fontFace:F,valign:'middle'})}}
+sl.addShape(P.ShapeType.rect,{x,y:y+Hh,w:0.08,h:0.4,fill:{color:hx(a.c)}});const cp=((a.fcap||{})[p]||'').trim(),lt=(cp?fLbl(a,(a.fotos||[]).indexOf(p))+' · '+cp:a.o+' · '+a.name);sl.addText(lt.length>80?lt.slice(0,78)+' …':lt,{x:x+0.15,y:y+Hh,w:W-0.15,h:0.4,fontSize:10,bold:true,color:INK,fontFace:F,valign:'middle'})}}
 await P.writeFile({fileName:'Flexo_Exit_Status_'+stamp()+'.pptx'});toast('PowerPoint erstellt')}catch(e){toast('PowerPoint-Export fehlgeschlagen: '+e.message)}$('#busy').classList.remove('on')});
 }
 </script>
