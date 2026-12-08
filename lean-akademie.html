@@ -1,0 +1,458 @@
+<!doctype html>
+<!-- KPI Cockpit · Lean-Akademie · © 2026 Ahmed Ahmed. Alle Rechte vorbehalten. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean-Akademie · KPI Cockpit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#001C49;--blue:#009EE3;--blue-d:#0077B6;--ink:#001C49;--ink2:#4D6A86;--ink3:#6B8299;--bg:#EEF3F8;--card:#fff;--line:#DCE4EE;--soft:#F3F7FB;--sky:#E6F4FC;--red:#D64545;--red-l:#FDECEC;--r:14px;--f:"Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f)}
+body{overflow-x:clip}
+@media(max-width:600px){.top{padding:10px 12px;gap:8px}.top .sep,.top b{display:none}.wrap{padding:16px 12px 60px}.hero{padding:22px 18px}}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blue-d)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 24px;min-height:62px}
+.top img{height:28px}.top .sep{width:1px;height:26px;background:var(--line)}
+.top b{font-size:16px}.top .sp{flex:1}
+.top a.back{font-weight:700;font-size:14px;text-decoration:none;padding:8px 12px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.top .home{background:none;border:0;font-weight:700;color:var(--blue-d);padding:8px 10px;border-radius:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.eyebrow{margin:0;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue-d)}
+.muted{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
+.btn.pri{background:var(--navy);color:#fff}.btn.sec{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--ink2);min-height:40px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--sky);color:var(--blue-d)}
+.pill.gray{background:#EEF2F6;color:var(--ink2)}.pill.red{background:var(--red-l);color:var(--red)}
+.note{font-size:12px;color:var(--ink3)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Start */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;background:var(--navy);color:#fff;border-radius:20px;padding:30px 32px;overflow:hidden}
+.hero h1{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.hero p{color:#B4C9DF;margin:10px 0 0;max-width:56ch}
+.hero .eyebrow{color:#7FCBF0}
+.hero .bar{margin-top:18px;display:flex;align-items:center;gap:12px;font-weight:700}
+.hero .bar i{flex:0 0 220px;height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
+.hero .bar i b{display:block;height:100%;background:var(--blue)}
+.path svg{width:100%;height:auto;display:block}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:20px}
+.mod{text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.mod:hover{border-color:var(--blue)}
+.mod .h{display:flex;gap:10px;align-items:center}
+.mod .n{flex:0 0 32px;height:32px;border-radius:9px;background:var(--sky);color:var(--blue-d);display:grid;place-items:center;font-weight:800}
+.mod.ok .n{background:var(--navy);color:#fff}
+.mod b{font-size:17px}.mod p{margin:0;color:var(--ink2);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mod .meta{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+
+/* Modul */
+.lay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.side{position:sticky;top:78px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px}
+.side button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;min-height:42px;font-weight:600;font-size:14px;color:var(--ink2)}
+.side button:hover{background:var(--soft)}
+.side button[aria-current=true]{background:var(--navy);color:#fff}
+.side .d{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid #C9D6E3;display:grid;place-items:center;font-size:11px}
+.side .d.ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.side button[aria-current=true] .d{border-color:#fff}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:4px}.side button{flex:none;width:auto}}
+.mh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin-bottom:16px}
+.mh h1{font-size:clamp(28px,3vw,38px);font-weight:800}
+.mh p{margin:8px 0 0;max-width:72ch;color:var(--ink2);font-size:16px}
+.sec{margin-top:18px}
+.sec>h2{font-size:21px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.sec>h2 .no{flex:0 0 30px;height:30px;border-radius:9px;background:var(--sky);color:var(--blue-d);display:grid;place-items:center;font-size:14px;font-weight:800}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+@media(max-width:1000px){.g3{grid-template-columns:1fr}}
+.card h3{font-size:15px;margin-bottom:10px}
+.card ul{margin:0;padding-left:18px}.card li{margin-bottom:6px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.steps li{display:flex;gap:12px;counter-increment:s}
+.steps li::before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.steps b{display:block}.steps span{color:var(--ink2);font-size:14px}
+.tipc{background:var(--red-l);border-color:#F5CACA}
+.tipc h3{color:var(--red)}
+.picbox{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.picbox .stage{padding:18px;border-right:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7FAFD)}
+.picbox .panel{padding:18px;display:flex;flex-direction:column;gap:10px}
+.picbox svg{width:100%;height:auto;display:block}
+@media(max-width:900px){.picbox{grid-template-columns:1fr}.picbox .stage{border-right:0;border-bottom:1px solid var(--line)}}
+.exhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.ll{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:800px){.ll{grid-template-columns:1fr}}
+.panel .lab{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3)}
+.panel .big{font-size:18px;font-weight:700}
+.hint{font-size:13px;color:var(--ink2);background:var(--soft);border-radius:10px;padding:10px 12px}
+.hot{cursor:pointer}
+.hot circle{transition:r .2s}
+.hot:hover circle.ring{r:22}
+.tile8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile8 button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.tile8 button b{font-size:26px;font-weight:800;color:var(--blue-d)}
+.tile8 button span{font-size:13px;font-weight:700}
+.tile8 button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tile8 button[aria-pressed=true] b{color:#7FCBF0}
+.tile8 button.seen:not([aria-pressed=true]){background:var(--sky)}
+@media(max-width:560px){.tile8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chain{display:flex;flex-direction:column;gap:8px}
+.chain .box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;display:flex;gap:12px;align-items:flex-start;animation:pop .35s ease both}
+.chain .box b{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--blue-d);background:var(--sky);border-radius:8px;padding:3px 8px;margin-top:1px}
+.chain .box.p{background:var(--red-l);border-color:#F5CACA}.chain .box.p b{background:var(--red);color:#fff}
+.chain .box.r{background:var(--navy);color:#fff;border-color:var(--navy)}.chain .box.r b{background:var(--blue);color:#fff}
+.chain .arr{align-self:center;color:var(--ink3);font-size:18px;line-height:1}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.a3{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#F7F4EC;border:1px solid #E4DCC8;border-radius:10px;padding:12px}
+.a3 .t{grid-column:1/-1;display:flex;justify-content:space-between;font-weight:800;border-bottom:2px solid var(--navy);padding-bottom:6px;margin-bottom:2px}
+.a3 .col{display:flex;flex-direction:column;gap:8px}
+.a3 button{text-align:left;background:#fff;border:1px solid #E4DCC8;border-radius:8px;padding:10px 12px;min-height:64px;display:flex;flex-direction:column;gap:4px}
+.a3 button small{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--blue-d)}
+.a3 button span{font-size:13px;color:var(--ink2)}
+.a3 button.open span{color:var(--ink)}
+.a3 button[aria-pressed=true]{outline:3px solid var(--blue);outline-offset:-1px}
+.d8s{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.d8s button{flex:1 1 60px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;font-weight:800;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px}
+.d8s button small{font-size:10.5px;font-weight:700;color:var(--ink3)}
+.d8s button.done{background:var(--sky);border-color:#9FD6F2}
+.d8s button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.d8s button[aria-pressed=true] small{color:#B4C9DF}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.board div{border-radius:10px;padding:10px;color:#fff;display:flex;flex-direction:column;gap:2px;min-height:86px}
+.board div b{font-size:22px}.board div span{font-size:12px;opacity:.9}
+.board .ok{background:var(--blue-d)}.board .no{background:var(--red)}
+.ladder{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.ladder button{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;min-height:52px}
+.ladder button i{font-style:normal;font-weight:800;font-size:12px;color:var(--blue-d);background:var(--sky);border-radius:8px;padding:3px 8px;flex:0 0 auto}
+.ladder button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}.ladder button[aria-pressed=true] i{background:var(--blue);color:#fff}
+.quiz{display:flex;flex-direction:column;gap:14px}
+.q{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.q h3{font-size:16px;margin-bottom:10px}
+.q .opts{display:grid;gap:8px}
+.q .opts button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;min-height:44px;font-weight:600}
+.q .opts button:hover:not(:disabled){border-color:var(--blue)}
+.q .opts button.right{background:var(--sky);border-color:var(--blue);color:var(--blue-d)}
+.q .opts button.wrong{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.q .opts button:disabled{cursor:default}
+.q .ex{margin-top:10px;font-size:14px;color:var(--ink2);border-left:3px solid var(--blue);padding-left:10px}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px 18px}
+.score b{font-size:28px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="bk-logo.jpg" alt="Bischof+Klein">
+  <span class="sep"></span>
+  <b>Lean-Akademie</b>
+  <button class="home" id="toHome">Übersicht</button>
+  <span class="sp"></span>
+  <a class="back" href="index.html">← KPI Cockpit</a>
+</header>
+<main class="wrap" id="app"></main>
+<script src="lean-akademie-data.js"></script>
+<script>
+{
+const M = LA.modules, byId = Object.fromEntries(M.map((m) => [m.id, m]));
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let P = get("la-progress", { seen: {}, quiz: {} });
+const save = () => put("la-progress", P);
+const done = (id) => (P.quiz[id] || 0) >= 75;
+const state = { mod: null, ex: 0, pic: {}, quiz: {} };
+
+/* ---------- Figur (wie im Gemba-Walk) ---------- */
+const walker = (s) => `<g transform="scale(${s})"><ellipse cx="0" cy="62" rx="14" ry="3" fill="rgba(0,0,0,.15)"/>
+ <line x1="-3" y1="36" x2="-6" y2="61" stroke="#0A2E66" stroke-width="6" stroke-linecap="round"/><line x1="3" y1="36" x2="7" y2="61" stroke="#163F7A" stroke-width="6" stroke-linecap="round"/>
+ <rect x="-9" y="12" width="18" height="27" rx="7" fill="#009EE3"/><rect x="-9" y="23" width="18" height="3" fill="#E8F6FD"/>
+ <line x1="5" y1="15" x2="9" y2="32" stroke="#163F7A" stroke-width="5" stroke-linecap="round"/><rect x="5" y="27" width="9" height="12" rx="1.5" fill="#fff" stroke="#0A2E66" stroke-width="1.5"/>
+ <circle cx="0" cy="5" r="7.5" fill="#F2C9A8"/><path d="M-9 3.5a9 8 0 0 1 18 0z" fill="#fff" stroke="#001C49" stroke-width="1.5"/><rect x="-10.5" y="2.5" width="21" height="2.6" rx="1.3" fill="#001C49"/></g>`;
+
+/* ---------- Start ---------- */
+function vHome() {
+  const n = M.filter((m) => done(m.id)).length;
+  const order = LA.path.map((id) => byId[id]);
+  const pts = order.map((m, i) => { const x = 62 + (i % 5) * 119, y = i < 5 ? 74 : 178; return { m, x: i < 5 ? x : 62 + (4 - (i % 5)) * 119, y }; });
+  const d = pts.map((p, i) => (i ? "L" : "M") + p.x + " " + p.y).join(" ");
+  return `<section class="hero">
+    <div><p class="eyebrow">Lernen mit Beispielen aus unseren Prozessen</p><h1>Lean-Werkzeuge verstehen – und anwenden</h1>
+      <p>Zehn Werkzeuge, jedes mit Erklärung, interaktivem Bild, drei Beispielen aus Blasfolie, Druck, Kaschierung, Konfektion und Logistik, Lessons Learned und einem Quiz.</p>
+      <div class="bar"><i><b style="width:${n / M.length * 100}%"></b></i><span>${n} von ${M.length} abgeschlossen</span></div>
+      <p class="note" style="color:#7F97B3;margin-top:10px">Alle Beispiele mit Testdaten. Abgeschlossen = Quiz mit mindestens 75 %. Fortschritt wird nur in diesem Browser gespeichert.</p></div>
+    <div class="path"><svg viewBox="0 0 600 240" role="img" aria-label="Lernpfad mit zehn Stationen">
+      <path d="${d}" fill="none" stroke="#2A5A94" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+      ${pts.map((p, i) => `<g transform="translate(${p.x},${p.y})" class="hot" data-go="${p.m.id}" role="button" tabindex="0" aria-label="${esc(p.m.name)}">
+        <circle r="22" fill="${done(p.m.id) ? "#009EE3" : "#0E3466"}" stroke="#7FCBF0" stroke-width="2"/>
+        <text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,system-ui">${i + 1}</text>
+        <text y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B4C9DF" font-family="Plus Jakarta Sans,system-ui">${esc(p.m.name.replace("8 Verschwendungsarten", "Verschwendung").replace("Shopfloor Management", "Shopfloor").replace("-Diagramm", "").replace("-Analyse", "").replace("-Report", "").replace("-Zyklus", ""))}</text></g>`).join("")}
+      <g transform="translate(${pts[Math.min(n, 9)].x + 30},${pts[Math.min(n, 9)].y - 50})">${walker(0.75)}</g>
+    </svg></div></section>
+  <h2 style="margin:26px 0 0;font-size:22px">Alle Werkzeuge</h2>
+  <div class="mods">${order.map((m, i) => `<button class="mod ${done(m.id) ? "ok" : ""}" data-go="${m.id}">
+      <div class="h"><span class="n">${done(m.id) ? "✓" : i + 1}</span><b>${esc(m.name)}</b></div>
+      <p>${esc(m.short)}</p>
+      <div class="meta"><span class="pill gray">${esc(m.cat)}</span><span class="pill gray">${m.mins} Min.</span><span class="pill gray">${m.examples.length} Beispiele</span>${P.quiz[m.id] != null ? `<span class="pill ${done(m.id) ? "" : "red"}">Quiz ${P.quiz[m.id]} %</span>` : ""}</div></button>`).join("")}</div>`;
+}
+
+/* ---------- Modul ---------- */
+function vMod(m) {
+  const ex = m.examples[state.ex];
+  const i = LA.path.indexOf(m.id), prev = LA.path[i - 1], next = LA.path[i + 1];
+  return `<div class="lay">
+  <nav class="side" aria-label="Werkzeuge">${LA.path.map((id) => `<button data-go="${id}" aria-current="${id === m.id}"><span class="d ${done(id) ? "ok" : ""}">${done(id) ? "✓" : ""}</span>${esc(byId[id].name)}</button>`).join("")}</nav>
+  <div>
+    <div class="mh"><div><p class="eyebrow">${esc(m.cat)} · ${m.mins} Minuten</p><h1>${esc(m.name)}</h1><p>${esc(m.short)}</p></div></div>
+    <section class="sec"><h2><span class="no">1</span>Verstehen</h2>
+      <div class="g3">
+        <div class="card"><h3>Wann einsetzen?</h3><ul>${m.when.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>
+        <div class="card"><h3>So geht's</h3><ol class="steps">${m.steps.map(([a, b]) => `<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join("")}</ol></div>
+        <div class="card tipc"><h3>Häufige Fehler</h3><ul>${m.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+      </div></section>
+    <section class="sec"><h2><span class="no">2</span>Interaktiv mit Beispielen aus unseren Prozessen</h2>
+      <div class="exhead"><div class="chips" role="group" aria-label="Beispiel wählen">${m.examples.map((e, k) => `<button class="chip" data-ex="${k}" aria-pressed="${k === state.ex}">${esc(e.t)}</button>`).join("")}</div>
+        <span class="pill gray">${esc(ex.area)}</span><span class="note">Beispiel mit Testdaten</span></div>
+      <div id="pic">${PIC[m.pic].html(m, ex)}</div>
+      <div class="ll">
+        <div class="card"><h3>Ergebnis</h3><p style="margin:0">${esc(ex.result)}</p></div>
+        <div class="card" style="border-color:#9FD6F2;background:#F5FBFE"><h3>Lessons Learned</h3><ul>${ex.lessons.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>
+      </div></section>
+    <section class="sec"><h2><span class="no">3</span>Quiz</h2><div id="quiz">${vQuiz(m)}</div></section>
+    <div class="nav2">${prev ? `<button class="btn sec" data-go="${prev}">← ${esc(byId[prev].name)}</button>` : "<span></span>"}${next ? `<button class="btn pri" data-go="${next}">Weiter: ${esc(byId[next].name)} →</button>` : `<button class="btn pri" data-home>Zur Übersicht</button>`}</div>
+  </div></div>`;
+}
+
+/* ---------- Quiz ---------- */
+function vQuiz(m) {
+  const st = state.quiz[m.id] || (state.quiz[m.id] = {});
+  const answered = Object.keys(st).length, right = m.quiz.filter((q, i) => st[i] === q.c).length;
+  const fin = answered === m.quiz.length, pct = Math.round(right / m.quiz.length * 100);
+  return `<div class="quiz">${m.quiz.map((q, i) => { const a = st[i];
+    return `<div class="q"><h3>${i + 1}. ${esc(q.q)}</h3><div class="opts">${q.a.map((o, j) => `<button data-qi="${i}" data-qj="${j}" ${a != null ? "disabled" : ""} class="${a == null ? "" : j === q.c ? "right" : j === a ? "wrong" : ""}">${esc(o)}</button>`).join("")}</div>
+      ${a != null ? `<p class="ex"><b>${a === q.c ? "Richtig." : "Nicht ganz."}</b> ${esc(q.e)}</p>` : ""}</div>`; }).join("")}
+    ${fin ? `<div class="score"><b>${pct} %</b><span>${right} von ${m.quiz.length} richtig · ${pct >= 75 ? "Werkzeug abgeschlossen." : "Ab 75 % gilt das Werkzeug als abgeschlossen."}</span><span style="flex:1"></span><button class="btn sec" data-qreset>Nochmal versuchen</button></div>` : `<p class="note">${answered} von ${m.quiz.length} beantwortet</p>`}</div>`;
+}
+
+/* ---------- Interaktive Bilder ---------- */
+const PIC = {};
+const panel = (html) => `<div class="panel">${html}</div>`;
+
+PIC.muda = {
+  html(m, ex) { const s = state.pic.muda || (state.pic.muda = { sel: 0, seen: {} }); s.seen[s.sel] = 1; const it = ex.data.items[s.sel];
+    return `<div class="picbox"><div class="stage"><p class="hint" style="margin:0 0 12px">TIM WOODS – tippe jede Verschwendungsart an und sieh, wie sie in diesem Bereich aussieht.</p>
+      <div class="tile8">${ex.data.items.map((x, k) => `<button data-mu="${k}" aria-pressed="${k === s.sel}" class="${s.seen[k] ? "seen" : ""}"><b>${esc(x[0].replace("2", ""))}</b><span>${esc(x[1])}</span></button>`).join("")}</div></div>
+      ${panel(`<span class="lab">Verschwendung ${s.sel + 1} von 8</span><span class="big">${esc(it[1])}</span><p style="margin:0">${esc(it[2])}</p><p class="hint">Frage für deinen nächsten Rundgang: Wo siehst du „${esc(it[1])}“ in deinem Bereich?</p><span class="note">${Object.keys(s.seen).length} von 8 angesehen</span>`)}</div>`; },
+  bind(el) { el.querySelectorAll("[data-mu]").forEach((b) => b.onclick = () => { state.pic.muda.sel = +b.dataset.mu; rePic(); }); }
+};
+
+PIC.s5 = {
+  POS: [[250, 168], [470, 300], [655, 388], [390, 432], [120, 112], [770, 120]],
+  html(m, ex) { const s = state.pic.s5 || (state.pic.s5 = { found: {}, sel: -1 }); const F = Object.keys(s.found).length;
+    const sp = ex.data.spots, sel = s.sel >= 0 ? sp[s.sel] : null;
+    const scene = `<svg viewBox="0 0 880 480" role="img" aria-label="Arbeitsplatz mit versteckten 5S-Abweichungen">
+      <rect width="880" height="300" fill="#EEF3F8"/><rect y="300" width="880" height="180" fill="#D9E1EA"/>
+      <path d="M0 300 H880" stroke="#B9C6D4" stroke-width="3"/>
+      <rect x="40" y="356" width="800" height="10" fill="#F2C230" opacity=".6"/>
+      <rect x="70" y="70" width="110" height="90" rx="6" fill="#fff" stroke="#B9C6D4" stroke-width="2"/><text x="125" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#6B8299">Standard</text><rect x="86" y="102" width="78" height="44" rx="4" fill="#F3F7FB" stroke="#DCE4EE" stroke-dasharray="4 4"/>
+      <rect x="560" y="60" width="300" height="240" rx="10" fill="#0E3466"/><rect x="580" y="80" width="260" height="30" rx="5" fill="#2A5A94"/><circle cx="640" cy="200" r="46" fill="#163F7A" stroke="#2A5A94" stroke-width="6"/><circle cx="760" cy="200" r="46" fill="#163F7A" stroke="#2A5A94" stroke-width="6"/>
+      <rect x="740" y="96" width="60" height="44" rx="4" fill="#fff" stroke="#B9C6D4"/><line x1="750" y1="108" x2="790" y2="108" stroke="#DCE4EE" stroke-width="3"/><line x1="750" y1="118" x2="780" y2="118" stroke="#DCE4EE" stroke-width="3"/><line x1="750" y1="128" x2="786" y2="128" stroke="#DCE4EE" stroke-width="3"/>
+      <rect x="170" y="190" width="300" height="18" rx="4" fill="#8A6B4A"/><rect x="185" y="208" width="14" height="140" fill="#6B523A"/><rect x="440" y="208" width="14" height="140" fill="#6B523A"/>
+      <rect x="196" y="160" width="70" height="30" rx="3" fill="#C9D6E3" transform="rotate(-6 230 175)"/><rect x="250" y="152" width="70" height="38" rx="3" fill="#B9C6D4" transform="rotate(4 285 170)"/><rect x="330" y="166" width="60" height="24" rx="3" fill="#DCE4EE"/>
+      <g transform="translate(455,292)"><rect x="-26" y="0" width="52" height="8" rx="3" fill="#6B8299" transform="rotate(18)"/><rect x="-14" y="10" width="40" height="7" rx="3" fill="#8094A8" transform="rotate(-24)"/></g>
+      <ellipse cx="655" cy="398" rx="70" ry="14" fill="#7AA6C9" opacity=".55"/>
+      <path d="M520 300 C 470 420, 330 440, 230 460" stroke="#222" stroke-width="5" fill="none"/>
+      <rect x="720" y="160" width="0" height="0"/>
+      ${this.POS.map(([x, y], k) => { const f = s.found[k]; return `<g class="hot" data-sp="${k}" transform="translate(${x},${y})" role="button" tabindex="0" aria-label="Stelle ${k + 1}">
+        <circle class="ring" r="18" fill="${f ? "#009EE3" : "rgba(214,69,69,.15)"}" stroke="${f ? "#fff" : "#D64545"}" stroke-width="3" ${f ? "" : 'stroke-dasharray="4 4"'}/>
+        <text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="${f ? "#fff" : "#D64545"}" font-family="Plus Jakarta Sans,system-ui">${f ? "✓" : "?"}</text></g>`; }).join("")}
+    </svg>`;
+    return `<div class="picbox"><div class="stage">${scene}</div>${panel(sel ? `<span class="lab">Gefunden · ${esc(sel[0])}</span><span class="big">${esc(sel[1])}</span><span class="lab" style="margin-top:6px">Verbesserung</span><p style="margin:0">${esc(sel[2])}</p><span class="note">${F} von 6 gefunden</span>${F === 6 ? '<p class="pill">Alle Abweichungen gefunden!</p>' : ""}`
+      : `<span class="lab">Suchbild</span><span class="big">${esc(ex.intro)}</span><p class="hint">Tippe auf die markierten Stellen. Überlege zuerst selbst: Welches S ist verletzt?</p><span class="note">${F} von 6 gefunden</span>`).replace(/<\/div>$/, '<button class="btn sec" data-s5all style="margin-top:auto">Alle aufdecken</button></div>')}</div>`; },
+  bind(el) { el.querySelectorAll("[data-sp]").forEach((g) => { const f = () => { const s = state.pic.s5; s.found[+g.dataset.sp] = 1; s.sel = +g.dataset.sp; rePic(); }; g.onclick = f; g.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; });
+    const a = el.querySelector("[data-s5all]"); if (a) a.onclick = () => { const s = state.pic.s5; for (let k = 0; k < 6; k++) s.found[k] = 1; s.sel = 0; rePic(); }; }
+};
+
+PIC.pdca = {
+  html(m, ex) { const s = state.pic.pdca || (state.pic.pdca = { ph: "P" }); const N = { P: "Plan", D: "Do", C: "Check", A: "Act" }, C = { P: "#001C49", D: "#0A3A7A", C: "#0077B6", A: "#009EE3" };
+    const arc = (a0, a1, r0, r1) => { const p = (a, r) => [200 + r * Math.cos(a), 200 + r * Math.sin(a)]; const [x0, y0] = p(a0, r1), [x1, y1] = p(a1, r1), [x2, y2] = p(a1, r0), [x3, y3] = p(a0, r0);
+      return `M${x0} ${y0} A${r1} ${r1} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`; };
+    const segs = [["A", -Math.PI, -Math.PI / 2], ["P", -Math.PI / 2, 0], ["D", 0, Math.PI / 2], ["C", Math.PI / 2, Math.PI]];
+    const svg = `<svg viewBox="0 0 400 400" role="img" aria-label="PDCA-Rad" style="max-width:420px;margin:0 auto">
+      ${segs.map(([k, a0, a1]) => { const mid = (a0 + a1) / 2, tx = 200 + 120 * Math.cos(mid), ty = 200 + 120 * Math.sin(mid), on = k === s.ph;
+        return `<g class="hot" data-ph="${k}" role="button" tabindex="0" aria-label="${N[k]}"><path d="${arc(a0 + .03, a1 - .03, 62, on ? 186 : 176)}" fill="${C[k]}" opacity="${on ? 1 : .55}"/>
+        <text x="${tx}" y="${ty - 4}" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,system-ui">${k}</text>
+        <text x="${tx}" y="${ty + 20}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Plus Jakarta Sans,system-ui">${N[k]}</text></g>`; }).join("")}
+      <circle cx="200" cy="200" r="56" fill="#fff" stroke="#DCE4EE" stroke-width="2"/><text x="200" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#001C49" font-family="Plus Jakarta Sans,system-ui">Standard</text><text x="200" y="214" text-anchor="middle" font-size="11" fill="#4D6A86" font-family="Plus Jakarta Sans,system-ui">sichert das Erreichte</text>
+      
+    </svg>`;
+    const list = (ex.data[s.ph] || []).filter(Boolean);
+    return `<div class="picbox"><div class="stage">${svg}</div>${panel(`<span class="lab">${esc(ex.intro)}</span><span class="big">${N[s.ph]}</span><ul style="margin:0;padding-left:18px">${list.map((x) => `<li style="margin-bottom:6px">${esc(x)}</li>`).join("")}</ul>
+      <div style="display:flex;gap:8px;margin-top:auto"><button class="btn pri" data-phnext>Nächste Phase →</button></div>`)}</div>`; },
+  bind(el) { el.querySelectorAll("[data-ph]").forEach((g) => { const f = () => { state.pic.pdca.ph = g.dataset.ph; rePic(); }; g.onclick = f; g.onkeydown = (e) => { if (e.key === "Enter") f(); }; });
+    el.querySelector("[data-phnext]").onclick = () => { const o = ["P", "D", "C", "A"], s = state.pic.pdca; s.ph = o[(o.indexOf(s.ph) + 1) % 4]; rePic(); }; }
+};
+
+PIC.why5 = {
+  html(m, ex) { const s = state.pic.why5 || (state.pic.why5 = { n: 0 }); const d = ex.data, n = s.n;
+    const boxes = [`<div class="box p"><b>Problem</b><span>${esc(d.problem)}</span></div>`];
+    d.whys.slice(0, n).forEach((w, i) => boxes.push(`<div class="arr" aria-hidden="true">↓ Warum?</div><div class="box"><b>Warum ${i + 1}</b><span>${esc(w)}</span></div>`));
+    if (n > d.whys.length - 1) boxes.push(`<div class="arr" aria-hidden="true">↓</div><div class="box r"><b>Ursache</b><span>${esc(d.root)}</span></div>`);
+    return `<div class="picbox"><div class="stage"><div class="chain">${boxes.join("")}</div></div>${panel(n <= d.whys.length - 1
+      ? `<span class="lab">Schritt ${n + 1}</span><span class="big">Was glaubst du: Warum?</span><p class="hint">Überlege zuerst selbst die nächste Antwort – dann aufdecken.</p><button class="btn pri" data-wnext>Warum? aufdecken</button>`
+      : `<span class="lab">Maßnahme an der Ursache</span><span class="big">${esc(d.fix)}</span><p class="hint">Gegenprobe: Lies die Kette rückwärts mit „deshalb“ – passt jeder Schritt?</p><button class="btn sec" data-wreset>Von vorn</button>`)}</div>`; },
+  bind(el) { const a = el.querySelector("[data-wnext]"); if (a) a.onclick = () => { state.pic.why5.n++; rePic(); }; const b = el.querySelector("[data-wreset]"); if (b) b.onclick = () => { state.pic.why5.n = 0; rePic(); }; }
+};
+
+PIC.ishikawa = {
+  html(m, ex) { const s = state.pic.ishikawa || (state.pic.ishikawa = { bone: "Methode", root: false }); const B = ex.data.bones, names = Object.keys(B);
+    const top = ["Mensch", "Maschine", "Material"], bot = ["Methode", "Messung", "Mitwelt"];
+    const bone = (nm, i, up) => { const x = 120 + i * 190, on = s.bone === nm, isRoot = s.root && ex.data.root[0] === nm;
+      return `<g class="hot" data-bone="${esc(nm)}" role="button" tabindex="0" aria-label="${esc(nm)}">
+        <line x1="${x}" y1="${up ? 60 : 300}" x2="${x + 90}" y2="180" stroke="${on ? "#009EE3" : "#8BA3BC"}" stroke-width="${on ? 6 : 4}" stroke-linecap="round"/>
+        <rect x="${x - 58}" y="${up ? 30 : 302}" width="116" height="32" rx="8" fill="${on ? "#001C49" : "#fff"}" stroke="${on ? "#001C49" : "#C9D6E3"}" stroke-width="2"/>
+        <text x="${x}" y="${up ? 51 : 323}" text-anchor="middle" font-size="14" font-weight="800" fill="${on ? "#fff" : "#001C49"}" font-family="Plus Jakarta Sans,system-ui">${esc(nm)}</text>
+        <circle cx="${x + 45}" cy="${up ? 120 : 240}" r="13" fill="${isRoot ? "#D64545" : "#E6F4FC"}" stroke="${isRoot ? "#fff" : "#9FD6F2"}" stroke-width="2"/>
+        <text x="${x + 45}" y="${up ? 125 : 245}" text-anchor="middle" font-size="12" font-weight="800" fill="${isRoot ? "#fff" : "#0077B6"}" font-family="Plus Jakarta Sans,system-ui">${isRoot ? "!" : B[nm].length}</text></g>`; };
+    const svg = `<svg viewBox="0 0 800 360" role="img" aria-label="Ishikawa-Diagramm">
+      <line x1="40" y1="180" x2="640" y2="180" stroke="#001C49" stroke-width="6" stroke-linecap="round"/>
+      <path d="M640 140 L760 140 Q785 180 760 220 L640 220Z" fill="#D64545"/>
+      <foreignObject x="648" y="146" width="110" height="68"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#fff;font:700 13px/1.25 Plus Jakarta Sans,system-ui;display:flex;align-items:center;height:68px">${esc(ex.data.effect)}</div></foreignObject>
+      ${top.map((nm, i) => bone(nm, i, true)).join("")}${bot.map((nm, i) => bone(nm, i, false)).join("")}</svg>`;
+    const rootIdx = ex.data.root[0] === s.bone ? ex.data.root[1] : -1;
+    return `<div class="picbox"><div class="stage">${svg}<p class="note" style="margin:6px 0 0">Zahl = gesammelte mögliche Ursachen je Gräte. Tippe eine Gräte an.</p></div>${panel(`<span class="lab">Gräte</span><span class="big">${esc(s.bone)}</span>
+      <ul style="margin:0;padding-left:18px">${(B[s.bone] || []).map((c, k) => `<li style="margin-bottom:6px;${s.root && k === rootIdx ? "color:#D64545;font-weight:700" : ""}">${esc(c)}${s.root && k === rootIdx ? " – bestätigte Hauptursache" : ""}</li>`).join("") || "<li>keine</li>"}</ul>
+      <p class="hint">Was davon ist nur Vermutung? Welche drei Ursachen würdest du zuerst prüfen?</p>
+      <button class="btn ${s.root ? "sec" : "pri"}" data-root>${s.root ? "Hauptursache ausblenden" : "Geprüfte Hauptursache zeigen"}</button>`)}</div>`; },
+  bind(el) { el.querySelectorAll("[data-bone]").forEach((g) => { const f = () => { state.pic.ishikawa.bone = g.dataset.bone; rePic(); }; g.onclick = f; g.onkeydown = (e) => { if (e.key === "Enter") f(); }; });
+    el.querySelector("[data-root]").onclick = () => { const s = state.pic.ishikawa, ex = cur().examples[state.ex]; s.root = !s.root; if (s.root) s.bone = ex.data.root[0]; rePic(); }; }
+};
+
+PIC.pareto = {
+  html(m, ex) { const s = state.pic.pareto || (state.pic.pareto = { by: "n", sel: 0 }); const d = ex.data, hasC = d.items.some((x) => x[2]);
+    if (!hasC) s.by = "n";
+    const val = (x) => s.by === "n" ? x[1] : x[1] * x[2];
+    const items = d.items.slice().sort((a, b) => (a[0] === "Sonstiges") - (b[0] === "Sonstiges") || val(b) - val(a));
+    const tot = items.reduce((a, x) => a + val(x), 0), max = Math.max(...items.map(val));
+    const W = 760, H = 330, L = 60, R = 50, T = 20, Bt = 70, bw = (W - L - R) / items.length;
+    let cum = 0; const pts = items.map((x, i) => { cum += val(x); return [L + bw * i + bw / 2, T + (H - T - Bt) * (1 - cum / tot), Math.round(cum / tot * 100)]; });
+    const fmt = (v) => s.by === "n" ? v.toLocaleString("de-DE") : v.toLocaleString("de-DE") + " €";
+    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pareto-Diagramm">
+      <line x1="${L}" y1="${H - Bt}" x2="${W - R}" y2="${H - Bt}" stroke="#B9C6D4"/>
+      <line x1="${L}" y1="${T + (H - T - Bt) * .2}" x2="${W - R}" y2="${T + (H - T - Bt) * .2}" stroke="#D64545" stroke-dasharray="6 5"/><text x="${W - R + 6}" y="${T + (H - T - Bt) * .2 + 4}" font-size="12" font-weight="700" fill="#D64545" font-family="Plus Jakarta Sans,system-ui">80 %</text>
+      ${items.map((x, i) => { const h = (H - T - Bt) * val(x) / max * .92, on = i === s.sel, inA = (pts[i - 1] ? pts[i - 1][2] : 0) < 80;
+        return `<g class="hot" data-bar="${i}" role="button" tabindex="0" aria-label="${esc(x[0])}"><rect x="${L + bw * i + 8}" y="${H - Bt - h}" width="${bw - 16}" height="${h}" rx="4" fill="${on ? "#001C49" : inA ? "#0077B6" : "#9FB8D3"}"/>
+          <text x="${L + bw * i + bw / 2}" y="${H - Bt - h - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="#001C49" font-family="Plus Jakarta Sans,system-ui">${fmt(val(x))}</text>
+          <foreignObject x="${L + bw * i + 2}" y="${H - Bt + 6}" width="${bw - 4}" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 11.5px/1.2 Plus Jakarta Sans,system-ui;color:#4D6A86;text-align:center">${esc(x[0])}</div></foreignObject></g>`; }).join("")}
+      <polyline points="${pts.map((p) => p[0] + "," + p[1]).join(" ")}" fill="none" stroke="#009EE3" stroke-width="3"/>
+      ${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#fff" stroke="#009EE3" stroke-width="2.5"/>`).join("")}
+    </svg>`;
+    const x = items[s.sel], p = pts[s.sel];
+    return `<div class="picbox"><div class="stage"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center"><span class="hint" style="padding:6px 10px">${esc(ex.intro)}</span>${hasC ? `<div class="chips"><button class="chip" data-by="n" aria-pressed="${s.by === "n"}">nach Anzahl</button><button class="chip" data-by="c" aria-pressed="${s.by === "c"}">nach Kosten</button></div>` : ""}</div>${svg}</div>
+      ${panel(`<span class="lab">Kategorie ${s.sel + 1}</span><span class="big">${esc(x[0])}</span><p style="margin:0">${fmt(val(x))}${s.by === "n" ? " " + esc(d.unit) : ""} · ${Math.round(val(x) / tot * 100)} % vom Gesamt</p><p style="margin:0">Kumuliert bis hier: <b>${p[2]} %</b></p>
+      <p class="hint">${hasC ? "Wechsle zwischen Anzahl und Kosten: Ändert sich die Reihenfolge? Welches Thema würdest du zuerst starten?" : "Welche Kategorien liegen links der 80-%-Linie? Dort lohnt es sich anzufangen."}</p>`)}</div>`; },
+  bind(el) { el.querySelectorAll("[data-bar]").forEach((g) => { const f = () => { state.pic.pareto.sel = +g.dataset.bar; rePic(); }; g.onclick = f; g.onkeydown = (e) => { if (e.key === "Enter") f(); }; });
+    el.querySelectorAll("[data-by]").forEach((b) => b.onclick = () => { state.pic.pareto.by = b.dataset.by; state.pic.pareto.sel = 0; rePic(); }); }
+};
+
+PIC.a3 = {
+  F: [["bg", "Hintergrund", "Warum ist das Thema wichtig?"], ["ist", "Ist-Zustand", "Was passiert heute – mit Fakten?"], ["ziel", "Ziel", "Was wollen wir bis wann erreichen?"], ["analyse", "Ursachenanalyse", "Warum ist es so?"],
+      ["mass", "Maßnahmen", "Wer macht was bis wann?"], ["check", "Überprüfung", "Hat es gewirkt?"], ["std", "Standardisieren", "Was wird festgeschrieben?"]],
+  html(m, ex) { const s = state.pic.a3 || (state.pic.a3 = { open: {}, sel: "bg" }); const d = ex.data;
+    const cell = ([k, t, q]) => { const o = s.open[k], v = Array.isArray(d[k]) ? d[k].join(" · ") : d[k];
+      return `<button data-a3="${k}" aria-pressed="${s.sel === k}" class="${o ? "open" : ""}"><small>${esc(t)}</small><span>${o ? esc(v) : esc(q) + " – antippen"}</span></button>`; };
+    const sel = this.F.find((f) => f[0] === s.sel), v = d[s.sel];
+    return `<div class="picbox"><div class="stage"><div class="a3"><div class="t"><span>A3 · ${esc(ex.t)}</span><span style="font-weight:600;font-size:13px">${esc(d.owner)}</span></div>
+      <div class="col">${this.F.slice(0, 4).map(cell).join("")}</div><div class="col">${this.F.slice(4).map(cell).join("")}</div></div>
+      <p class="note" style="margin:8px 0 0">Links das Problem, rechts die Lösung. Überlege bei jedem Feld zuerst, was hineingehört.</p></div>
+      ${panel(`<span class="lab">${esc(sel[1])}</span><span class="big">${esc(sel[2])}</span>${Array.isArray(v) ? `<ul style="margin:0;padding-left:18px">${v.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p style="margin:0">${esc(v)}</p>`}
+      <button class="btn sec" data-a3all style="margin-top:auto">Alle Felder aufdecken</button>`)}</div>`; },
+  bind(el) { el.querySelectorAll("[data-a3]").forEach((b) => b.onclick = () => { const s = state.pic.a3; s.sel = b.dataset.a3; s.open[b.dataset.a3] = 1; rePic(); });
+    el.querySelector("[data-a3all]").onclick = () => { const s = state.pic.a3; this.F.forEach((f) => s.open[f[0]] = 1); rePic(); }; }
+};
+
+PIC.d8 = {
+  N: ["Team", "Problem", "Sofort", "Ursache", "Abstellen", "Einführen", "Vorbeugen", "Abschluss"],
+  html(m, ex) { const s = state.pic.d8 || (state.pic.d8 = { i: 0, seen: {} }); s.seen[s.i] = 1;
+    const tr = `<svg viewBox="0 0 760 90" role="img" aria-label="Fortschritt durch die acht Disziplinen"><line x1="40" y1="45" x2="720" y2="45" stroke="#DCE4EE" stroke-width="6" stroke-linecap="round"/>
+      <line x1="40" y1="45" x2="${40 + s.i * (680 / 7)}" y2="45" stroke="#009EE3" stroke-width="6" stroke-linecap="round"/>
+      <g transform="translate(${40 + s.i * (680 / 7) - 20},-18)">${walker(0.8)}</g></svg>`;
+    return `<div class="picbox"><div class="stage">${tr}<div class="d8s">${this.N.map((n, k) => `<button data-d8="${k}" aria-pressed="${k === s.i}" class="${s.seen[k] ? "done" : ""}">D${k + 1}<small>${n}</small></button>`).join("")}</div>
+      <p class="note" style="margin:10px 0 0">${esc(ex.t)} · ${esc(ex.area)}</p></div>
+      ${panel(`<span class="lab">D${s.i + 1} · ${esc(m.steps[s.i][0].replace(/^D\d /, ""))}</span><span class="big">${esc(ex.data.D[s.i])}</span><p class="hint">${esc(m.steps[s.i][1])}</p>
+      <div style="display:flex;gap:8px;margin-top:auto"><button class="btn sec" data-d8p ${s.i === 0 ? "disabled" : ""}>←</button><button class="btn pri" data-d8n ${s.i === 7 ? "disabled" : ""}>Nächste Disziplin →</button></div>`)}</div>`; },
+  bind(el) { el.querySelectorAll("[data-d8]").forEach((b) => b.onclick = () => { state.pic.d8.i = +b.dataset.d8; rePic(); });
+    el.querySelector("[data-d8p]").onclick = () => { state.pic.d8.i = Math.max(0, state.pic.d8.i - 1); rePic(); };
+    el.querySelector("[data-d8n]").onclick = () => { state.pic.d8.i = Math.min(7, state.pic.d8.i + 1); rePic(); }; }
+};
+
+PIC.gemba = {
+  html(m, ex) { const s = state.pic.gemba || (state.pic.gemba = { i: 0 }); const st = ex.data.stations, n = st.length, x0 = 90, gap = 600 / (n - 1);
+    const svg = `<svg viewBox="0 0 780 300" role="img" aria-label="Hallenplan mit Rundgang">
+      <rect x="10" y="10" width="760" height="280" rx="14" fill="#F3F7FB" stroke="#DCE4EE" stroke-width="2"/>
+      <path d="M${x0} 230 H${x0 + gap * (n - 1)}" stroke="#F2C230" stroke-width="3" stroke-dasharray="12 8" opacity=".8"/>
+      ${st.map((x, k) => { const cx = x0 + gap * k, on = k === s.i;
+        return `<g class="hot" data-gs="${k}" role="button" tabindex="0" aria-label="${esc(x[0])}"><rect x="${cx - 62}" y="60" width="124" height="96" rx="10" fill="${on ? "#001C49" : "#0E3466"}" opacity="${on ? 1 : .8}"/>
+          <rect x="${cx - 48}" y="74" width="96" height="10" rx="4" fill="#2A5A94"/><circle cx="${cx + 36}" cy="138" r="7" fill="${on ? "#009EE3" : "#2A5A94"}"/>
+          <text x="${cx}" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,system-ui">${esc(x[0])}</text>
+          <circle cx="${cx - 52}" cy="64" r="11" fill="#D64545"/><text x="${cx - 52}" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${k + 1}</text></g>`; }).join("")}
+      <g id="gwk" data-x="${x0 + gap * s.i - 40}" style="transition:transform .9s cubic-bezier(.4,.1,.3,1);transform:translate(${s.px != null ? s.px : x0 + gap * s.i - 40}px,176px)">${walker(1)}</g></svg>`;
+    const x = st[s.i];
+    return `<div class="picbox"><div class="stage">${svg}</div>${panel(`<span class="lab">Station ${s.i + 1} von ${n}</span><span class="big">${esc(x[0])}</span>
+      <span class="lab">Beobachtung</span><p style="margin:0">${esc(x[1])} <span class="pill red">${esc(x[2])}</span></p>
+      <span class="lab">Mitarbeiter sagt</span><p style="margin:0;font-style:italic">${esc(x[3])}</p>
+      <span class="lab">Daraus KVP-Idee</span><p style="margin:0;font-weight:700">${esc(x[4])}</p>
+      <div style="display:flex;gap:8px;margin-top:auto"><button class="btn pri" data-gn>${s.i < n - 1 ? "Weiter zur nächsten Station →" : "Rundgang von vorn"}</button></div>`)}</div>
+      <p class="note" style="margin:8px 2px 0">Den echten Gemba-Walk mit Route über die KST, Mitarbeiter-Feedback und KVP-Maßnahmen findest du im KPI Cockpit unter <a href="gemba.html">Gemba-Walk</a>.</p>`; },
+  bind(el) { const w = el.querySelector("#gwk"), tx = +w.dataset.x; if (state.pic.gemba.px !== tx) requestAnimationFrame(() => requestAnimationFrame(() => { w.style.transform = `translate(${tx}px,176px)`; })); state.pic.gemba.px = tx;
+    el.querySelectorAll("[data-gs]").forEach((g) => { const f = () => { state.pic.gemba.i = +g.dataset.gs; rePic(); }; g.onclick = f; g.onkeydown = (e) => { if (e.key === "Enter") f(); }; });
+    el.querySelector("[data-gn]").onclick = () => { const s = state.pic.gemba, n = cur().examples[state.ex].data.stations.length; s.i = (s.i + 1) % n; rePic(); }; }
+};
+
+PIC.sfm = {
+  html(m, ex) { const s = state.pic.sfm || (state.pic.sfm = { i: 0 }); const d = ex.data, L = d.levels[s.i];
+    return `<div class="picbox"><div class="stage"><span class="lab" style="font-size:12px;font-weight:800;letter-spacing:.8px;color:#6B8299">TEAM-BOARD HEUTE</span>
+      <div class="board" style="margin-top:8px">${d.board.map(([k, v, ok]) => `<div class="${ok ? "ok" : "no"}"><b>${k} ${ok ? "✓" : "✕"}</b><span>${esc(v)}</span></div>`).join("")}</div>
+      <div class="ladder">${d.levels.map((l, k) => `<button data-lv="${k}" aria-pressed="${k === s.i}"><i>${esc(l[1])}</i><b>${esc(l[0])}</b><span style="font-size:13px;opacity:.8">${esc(l[2])}</span></button>`).join("")}</div></div>
+      ${panel(`<span class="lab">${esc(L[0])} · ${esc(L[1])}</span><span class="big">${esc(L[2])}</span><p style="margin:0">${esc(L[3])}</p>
+      <p class="hint">Status mit Symbol und Farbe: ✓ Ziel erreicht, ✕ nicht erreicht. Eskaliert wird nur, was die Ebene nicht selbst lösen kann.</p>
+      <button class="btn pri" data-lvn style="margin-top:auto">${s.i < d.levels.length - 1 ? "Nächste Ebene →" : "Ablauf von vorn"}</button>`)}</div>`; },
+  bind(el) { el.querySelectorAll("[data-lv]").forEach((b) => b.onclick = () => { state.pic.sfm.i = +b.dataset.lv; rePic(); });
+    el.querySelector("[data-lvn]").onclick = () => { const s = state.pic.sfm, n = cur().examples[state.ex].data.levels.length; s.i = (s.i + 1) % n; rePic(); }; }
+};
+
+/* ---------- Ablauf ---------- */
+const cur = () => byId[state.mod];
+function rePic() { const m = cur(), el = $("#pic"); el.innerHTML = PIC[m.pic].html(m, m.examples[state.ex]); PIC[m.pic].bind.call(PIC[m.pic], el); }
+function reQuiz() { $("#quiz").innerHTML = vQuiz(cur()); }
+function route() {
+  const h = location.hash.slice(1);
+  if (byId[h]) { if (state.mod !== h) { state.mod = h; state.ex = 0; state.pic = {}; } P.seen[h] = 1; save(); $("#app").innerHTML = vMod(byId[h]); PIC[byId[h].pic].bind.call(PIC[byId[h].pic], $("#pic")); }
+  else { state.mod = null; $("#app").innerHTML = vHome(); }
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", (e) => {
+  const go = e.target.closest("[data-go]"); if (go) { location.hash = go.dataset.go; return; }
+  if (e.target.closest("[data-home]")) { location.hash = ""; route(); return; }
+  const ex = e.target.closest("[data-ex]"); if (ex) { state.ex = +ex.dataset.ex; state.pic = {}; const y = window.scrollY; $("#app").innerHTML = vMod(cur()); PIC[cur().pic].bind.call(PIC[cur().pic], $("#pic")); window.scrollTo(0, y); return; }
+  const qb = e.target.closest("[data-qi]"); if (qb) { const m = cur(), st = state.quiz[m.id]; st[+qb.dataset.qi] = +qb.dataset.qj;
+    if (Object.keys(st).length === m.quiz.length) { const pct = Math.round(m.quiz.filter((q, i) => st[i] === q.c).length / m.quiz.length * 100); P.quiz[m.id] = Math.max(P.quiz[m.id] || 0, pct); save();
+      document.querySelectorAll(".side button").forEach((b) => { const d = b.querySelector(".d"); if (d && done(b.dataset.go)) { d.classList.add("ok"); d.textContent = "✓"; } }); }
+    reQuiz(); return; }
+  if (e.target.closest("[data-qreset]")) { state.quiz[cur().id] = {}; reQuiz(); }
+});
+document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("g[data-go]")) { e.preventDefault(); location.hash = e.target.dataset.go; } });
+$("#toHome").onclick = () => { history.pushState(null, "", location.pathname); route(); };
+window.addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
