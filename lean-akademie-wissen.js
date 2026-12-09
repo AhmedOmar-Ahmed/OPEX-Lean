@@ -1,0 +1,186 @@
+/* Lean-Akademie · Wissen: ausführliche Lesetexte. Blöcke: h, p, ul, ol, tip, warn, ex, tbl, check, fig */
+window.LAW = [
+/* =================================================================== Shopfloor Management */
+{ id: "shopfloor", title: "Shopfloor Management", cat: "Führung & Kommunikation", mins: 9, rel: ["sfm", "kpi", "gemba", "hoshin"],
+  lead: "Shopfloor Management ist die Art, wie ein Werk jeden Tag geführt wird: am Ort der Wertschöpfung, mit wenigen klaren Kennzahlen, kurzen Runden und einer festen Eskalation nach oben – und Rückmeldung nach unten.",
+  b: [
+  ["h", "Worum es geht"],
+  ["p", "In vielen Werken wissen die Ebenen wenig voneinander: Die Schicht kennt das Werksziel nicht, die Werkleitung erfährt Probleme erst Tage später aus Berichten, und Entscheidungen kommen nie bis zur Maschine zurück. Shopfloor Management schließt diese Lücke. Es verbindet drei Dinge zu einem täglichen Regelkreis: sichtbare Kennzahlen, kurze strukturierte Runden und klare Verantwortung für Maßnahmen."],
+  ["p", "Wichtig ist der Gedanke dahinter: Probleme werden so nah wie möglich an ihrer Entstehung gelöst. Nur was eine Ebene nicht selbst lösen kann, geht eine Ebene höher – und die Antwort fließt verlässlich zurück."],
+  ["fig", "sfm"],
+  ["h", "Die vier Bausteine"],
+  ["ol", ["Kennzahlen am Board: SQDIP – Sicherheit, Qualität, Lieferung, Bestand, Produktivität – mit Ziel, Ist und Status. Wenige Zahlen, die das Team selbst beeinflussen kann.",
+          "Die tägliche Runde: 10 bis 15 Minuten, im Stehen, am Board, feste Uhrzeit, feste Agenda. Es werden Abweichungen besprochen, keine Zahlen vorgelesen.",
+          "Maßnahmen: Jede Abweichung, die nicht sofort gelöst ist, bekommt eine Maßnahme mit Verantwortlichem und Termin – sichtbar am Board.",
+          "Eskalation und Rückmeldung: Eine Kaskade von Runden (Team → Abteilung → Werk), zeitlich so getaktet, dass ein Problem am selben Vormittag oben ankommt und die Entscheidung am selben Tag unten."]],
+  ["h", "Die Runden-Kaskade"],
+  ["tbl", ["Ebene", "Wann", "Wer", "Fokus"], [
+    ["Team / Schicht", "Schichtbeginn, 10 Min.", "Schichtführer, Team", "Gestern / heute, Sicherheit, Störungen, Maßnahmen"],
+    ["Abteilung", "ca. 1 Std. später, 15 Min.", "Abteilungsleitung, Schichtführer, Qualität, Instandhaltung", "Eskalationen der Teams, bereichsübergreifende Themen"],
+    ["Werk", "ca. 2 Std. später, 15–20 Min.", "Werkleitung, Abteilungsleiter", "Werkskennzahlen, Entscheidungen, Ressourcen"],
+    ["Rückmeldung", "spätestens nächste Runde", "jeweils die Führungskraft", "Was entschieden wurde – zurück ans Team"]]],
+  ["h", "So läuft eine gute Runde"],
+  ["ol", ["Sicherheit zuerst: Gab es Unfälle, Beinahe-Unfälle, Gefahren?", "Kennzahlen: Nur die roten oder auffälligen Werte besprechen. Was ist passiert? Ist die Ursache klar?", "Maßnahmen: Was ist fällig? Was ist erledigt? Was hängt?", "Eskalationen: Was können wir nicht selbst lösen? Wer nimmt es mit in die nächste Runde?", "Kurz und pünktlich enden. Lange Diskussionen werden ausgelagert („nach der Runde mit …“)."]],
+  ["tip", "Der Test für eine gute Runde: Nach 15 Minuten weiß jeder, was heute wichtig ist und wer was tut."],
+  ["h", "Einführung in fünf Schritten"],
+  ["ol", ["Pilotbereich wählen: ein Team mit einer offenen, interessierten Führungskraft.", "Kennzahlen festlegen: 4 bis 6 Werte nach SQDIP, die das Team täglich erfassen und beeinflussen kann.", "Board gestalten – zusammen mit dem Team. Einfach anfangen, später verfeinern.", "Runde trainieren: Die Führungskraft moderiert, ein Coach begleitet die ersten Wochen und gibt Feedback.", "Kaskade aufbauen: Erst wenn die Teamrunde stabil läuft, die nächste Ebene anschließen."]],
+  ["ex", "Beispiel aus der Folienveredelung", "Um 7:30 meldet die Schicht an Druckmaschine 2 eine Farbabweichung; die Rolle wird gesperrt, die Ursache bleibt unklar. In der Abteilungsrunde um 9:00 übernehmen Farbküche und Instandhaltung, ab sofort wird je Rolle gemessen. In der Werksrunde um 10:30 entscheidet die Werkleitung, eine Viskositätsregelung zu beschaffen. Am nächsten Morgen erfährt das Team die Entscheidung am Board. Vom Problem bis zur Werksentscheidung vergeht ein Vormittag."],
+  ["h", "Typische Fehler"],
+  ["warn", "Berichtsrunde statt Problemrunde: Alle Zahlen werden vorgelesen, für Abweichungen bleibt keine Zeit."],
+  ["ul", ["Boards, die nicht aktuell sind – dann schaut niemand mehr hin.", "Maßnahmen ohne Termin oder ohne Namen.", "Eskalation ohne Rückmeldung: Das Team meldet, hört nie wieder etwas und hört auf zu melden.", "Zu viele Kennzahlen, die das Team nicht beeinflussen kann.", "Die Führung erscheint unregelmäßig – das Signal ist: nicht wichtig."]],
+  ["h", "Checkliste"],
+  ["check", ["Jede Ebene hat eine feste Runde mit fester Uhrzeit und Agenda.", "Das Board ist vor der Runde aktualisiert.", "Jede Abweichung hat eine Ursache oder eine Maßnahme.", "Jede Maßnahme hat Verantwortlichen und Termin.", "Eskalationen kommen am selben Tag oben an.", "Rückmeldungen kommen spätestens am nächsten Tag unten an.", "Die Führungskraft ist regelmäßig dabei."]]
+  ] },
+
+/* =================================================================== KPI-Visualisierung */
+{ id: "kpi", title: "KPI-Visualisierung", cat: "Führung & Kommunikation", mins: 9, rel: ["shopfloor", "oee", "hoshin"],
+  lead: "Eine gute Kennzahl-Darstellung beantwortet in Sekunden drei Fragen: Sind wir im Ziel? Wird es besser oder schlechter? Was tun wir dagegen? Alles andere ist Dekoration.",
+  b: [
+  ["h", "Wozu Kennzahlen am Shopfloor?"],
+  ["p", "Kennzahlen machen sichtbar, ob ein Prozess läuft – für alle, nicht nur für die Führung. Sie sind die gemeinsame Sprache zwischen Schicht, Abteilung und Werk. Damit das funktioniert, müssen sie verständlich, aktuell und beeinflussbar sein."],
+  ["h", "Was macht eine gute Kennzahl aus?"],
+  ["ul", ["Beeinflussbar: Das Team kann den Wert durch eigenes Handeln verändern.", "Eindeutig definiert: Formel, Einheit, Datenquelle und Zeitraum sind festgelegt (Kennzahl-Steckbrief).", "Aktuell: Der Wert ist zur Runde da – nicht erst nächste Woche.", "Mit Ziel: Ohne Ziel kein Rot oder Grün.", "Wenige: Lieber fünf Kennzahlen, die genutzt werden, als zwanzig, die keiner liest."]],
+  ["h", "Der Kennzahl-Steckbrief"],
+  ["tbl", ["Feld", "Beispiel: Ausschussquote Blasfolie"], [
+    ["Name", "Ausschussquote"], ["Formel", "Ausschuss in kg ÷ produzierte Menge in kg × 100"], ["Einheit", "%"], ["Datenquelle", "Waage Randbeschnitt + Maschinendaten"],
+    ["Erfassung", "je Schicht, automatisch"], ["Ziel", "vom Werksziel abgeleitet, je Linie"], ["Verantwortlich", "Schichtführer Blasfolie"], ["Reaktion bei Rot", "Ursache in der Teamrunde, ggf. 5-Why"]]],
+  ["h", "SQDIP: die fünf Bereiche"],
+  ["p", "Sicherheit steht immer zuerst. Danach Qualität (z. B. Reklamationen, Ausschuss), Lieferung (Liefertreue), Bestand (Material zwischen den Schritten) und Produktivität (Ausbringung je Zeit oder Person, OEE). Maschinennahe Kennzahlen wie Ausfallzeit und Rüstzeit ergänzen die Produktivität."],
+  ["fig", "kpi"],
+  ["h", "Regeln für die Darstellung"],
+  ["ol", ["Status mit Farbe UND Symbol: ✓ erreicht, ✕ nicht erreicht. So können es auch farbenblinde Kollegen und Schwarz-Weiß-Ausdrucke lesen.", "Ziel und Ist nebeneinander – der Abstand muss sichtbar sein.", "Trend zeigen: Ein Verlauf über Tage oder Wochen sagt mehr als ein einzelner Wert.", "Lesbar aus Entfernung: Am Hallenbildschirm Zahlen mindestens doppelt so groß wie Beschriftungen, eine kurze Zeile Text pro Kachel.", "Richtige Diagrammform: Verlauf über Zeit = Linie; Vergleich zwischen Linien = Balken; Anteile = gestapelter Balken statt Torte.", "Nie zwei Skalen in einem Diagramm – lieber zwei Diagramme."]],
+  ["tip", "Der 10-Sekunden-Test: Jemand Fremdes schaut auf das Board. Weiß er nach 10 Sekunden, ob alles läuft?"],
+  ["h", "Manuell oder automatisch?"],
+  ["p", "Maschinendaten (Ausbringung, Stillstände, Ausschuss aus Waagen) sollten automatisch kommen, z. B. über ein Dashboard-Werkzeug wie Grafana. Das spart Zeit und vermeidet Tippfehler. Manche Werte entstehen aber nur im Team: Sicherheitsereignisse, Ursachen, Maßnahmen. Die beste Lösung verbindet beides: automatische Zahlen und vom Team erfasste Ursachen und Maßnahmen auf einem Board."],
+  ["ex", "Beispiel", "Die Liefertreue einer Linie liegt drei Tage hintereinander unter 80 %. Am Board ist die Kachel rot mit ✕, der Trendpfeil zeigt nach unten. In der Teamrunde wird die Ursache notiert (Stillstand Heizband), eine Maßnahme angelegt und – weil ein Ersatzteil fehlt – eskaliert."],
+  ["h", "Typische Fehler"],
+  ["ul", ["Kennzahlen, die das Team nicht versteht oder nicht beeinflussen kann.", "Zahlen ohne Ziel – niemand weiß, ob gut oder schlecht.", "Bunte Dashboards mit vielen Diagrammen, aber ohne Aussage.", "Nur Farbe ohne Symbol.", "Rote Werte ohne Ursache und Maßnahme daneben."]],
+  ["h", "Checkliste"],
+  ["check", ["Für jede Kennzahl gibt es einen Steckbrief.", "Jede Kennzahl hat ein Ziel, das vom Werksziel abgeleitet ist.", "Status mit Farbe und Symbol.", "Trend ist sichtbar.", "Bei jedem roten Wert steht eine Ursache oder Maßnahme.", "Aus 4 m Entfernung lesbar."]]
+  ] },
+
+/* =================================================================== Gemba */
+{ id: "gemba", title: "Gemba & Gemba-Walk", cat: "Führung & Kommunikation", mins: 8, rel: ["gemba", "shopfloor", "kaizen"],
+  lead: "Gemba ist der Ort, an dem Wert entsteht – die Anlage, nicht der Besprechungsraum. Der Gemba-Walk ist die Gewohnheit, regelmäßig hinzugehen, hinzusehen und den Menschen dort zuzuhören.",
+  b: [
+  ["h", "Die drei „Gen“"],
+  ["ul", ["Gemba – der wirkliche Ort: dorthin gehen, wo es passiert.", "Gembutsu – das wirkliche Ding: das Teil, die Rolle, die Maschine ansehen.", "Genjitsu – die wirklichen Fakten: beobachten und messen statt vermuten."]],
+  ["p", "Wer Probleme nur aus Berichten kennt, entscheidet auf Basis von Zusammenfassungen. Am Gemba sieht man Zusammenhänge, die in keiner Tabelle stehen: den Umweg zum Kernlager, den Stapler, auf den alle warten, die Arbeitsanweisung, die keiner nutzt."],
+  ["h", "Was ein Gemba-Walk nicht ist"],
+  ["warn", "Kein Audit, keine Kontrolle, keine Suche nach Schuldigen. Wer mit dem Klemmbrett Fehler sammelt, bekommt beim nächsten Mal aufgeräumte Arbeitsplätze und keine ehrlichen Antworten."],
+  ["h", "Ablauf"],
+  ["ol", ["Vorbereiten: Welchen Bereich? Welcher Schwerpunkt heute (z. B. Fluss, Sicherheit, Rüsten)?", "Hingehen: Route entlang des Materialflusses, Station für Station (KST).", "Beobachten: An jeder Station einige Minuten nur zusehen. Was stockt? Was wird gesucht, getragen, gewartet?", "Fragen: Offen und respektvoll. Zuhören, nachfragen, wörtlich notieren.", "Gemeinsam ableiten: Welche Beobachtungen werden zu KVP-Ideen? Nutzen und Aufwand abschätzen.", "Rückmelden: Dem Team sagen, was aus den Hinweisen wird – innerhalb weniger Tage."]],
+  ["h", "Gute Fragen"],
+  ["ul", ["Was hat dich diese Woche bei der Arbeit am meisten aufgehalten?", "Was würdest du als Erstes ändern, wenn du entscheiden dürftest?", "Wie weißt du, ob du gut im Plan bist?", "Was passiert, wenn hier ein Fehler auftritt?", "Was brauchst du von uns – Führung, Technik, Planung?", "Hast du auf deine letzte Meldung eine Rückmeldung bekommen?"]],
+  ["tip", "Fragen an den Prozess, nicht an die Person: „Was macht es schwer?“ statt „Warum machst du das so?“"],
+  ["h", "Wie oft und wer?"],
+  ["p", "Bewährt ist ein fester Rhythmus: Teamleitung täglich, Abteilungsleitung wöchentlich, Werkleitung alle zwei Wochen je Bereich. Wichtiger als die Häufigkeit ist die Verlässlichkeit – und dass aus den Walks sichtbar etwas wird."],
+  ["ex", "Beispiel Blasfolie", "Beim Walk fällt auf: Fertige Rollen stehen im Gang und warten auf den Stapler; leere Kerne werden aus dem Nachbarlager geholt. Ein Maschinenführer sagt: „Auf unsere Meldungen kam nie eine Antwort.“ Daraus entstehen ein Pufferplatz, ein Kernvorrat per Kanban – und eine feste Rückmelderunde. Die wichtigste Erkenntnis war ein Führungsthema, kein Technikthema."],
+  ["h", "Typische Fehler"],
+  ["ul", ["Vor Ort Lösungen anordnen, statt erst zu verstehen.", "Zu viele Themen auf einmal – ein Schwerpunkt reicht.", "Keine Rückmeldung an das Team.", "Walks nur, wenn es brennt."]],
+  ["h", "Checkliste"],
+  ["check", ["Schwerpunkt vorher festgelegt.", "An jeder Station zuerst beobachtet, dann gefragt.", "Antworten wörtlich notiert.", "KVP-Ideen mit Verantwortlichem und Termin abgeleitet.", "Rückmeldung an das Team terminiert."]]
+  ] },
+
+/* =================================================================== 5S */
+{ id: "s5", title: "5S im Detail", cat: "Arbeitsplatz & Standard", mins: 9, rel: ["s5", "standard", "smed"],
+  lead: "5S ist die Grundlage für alles Weitere: Ein Arbeitsplatz, an dem man auf einen Blick sieht, ob alles da ist und alles stimmt. Ohne 5S kein stabiler Standard, kein schnelles Rüsten, keine sichere Arbeit.",
+  b: [
+  ["h", "Die fünf Schritte"],
+  ["tbl", ["S", "Japanisch", "Was passiert", "Hilfsmittel"], [
+    ["Sortieren", "Seiri", "Alles Unnötige entfernen", "Rote-Karte-Aktion, Sperrfläche"],
+    ["Setzen", "Seiton", "Fester, gekennzeichneter Platz für alles", "Schattenbrett, Bodenmarkierung, Beschriftung"],
+    ["Säubern", "Seiso", "Reinigen und dabei inspizieren", "Reinigungsplan, Mängelkarte"],
+    ["Standardisieren", "Seiketsu", "Den guten Zustand festhalten", "Foto-Standard, Checkliste"],
+    ["Selbstdisziplin", "Shitsuke", "Zur Gewohnheit machen", "Audit, Selbst-Check, Board"]]],
+  ["h", "1. Sortieren"],
+  ["p", "Alles, was nicht regelmäßig gebraucht wird, bekommt eine rote Karte und kommt auf eine Sperrfläche. Nach einer festen Frist wird entschieden: zurück, woanders lagern oder entsorgen. Faustregel: Was täglich gebraucht wird, liegt am Platz; was wöchentlich gebraucht wird, im Bereich; der Rest im Lager."],
+  ["h", "2. Setzen"],
+  ["p", "Jedes Teil hat einen festen Platz, der so gekennzeichnet ist, dass man sofort sieht, wenn etwas fehlt. Häufig Gebrauchtes in Greifweite, Schweres unten. Bodenmarkierungen für Abstellflächen, Wege und Fluchtwege."],
+  ["h", "3. Säubern"],
+  ["p", "Reinigen ist Inspizieren: Beim Putzen findet man Lecks, lose Schrauben, Verschleiß. Wichtiger als häufiges Putzen ist, die Quellen von Schmutz zu beseitigen – etwa den undichten Granulattrichter."],
+  ["h", "4. Standardisieren"],
+  ["p", "Der gute Zustand wird mit Fotos festgehalten und am Platz ausgehängt. Kurze Checklisten und Reinigungspläne werden in feste Abläufe eingebaut, z. B. in die Schichtübergabe."],
+  ["h", "5. Selbstdisziplin"],
+  ["p", "Regelmäßige Audits – am besten zuerst durch das Team selbst, ergänzt durch Audits der Führung. Ergebnisse sichtbar am Board. Abweichungen werden als Maßnahmen verfolgt."],
+  ["h", "Einführung"],
+  ["ol", ["Pilotbereich wählen und Vorher-Fotos machen.", "Team schulen (eine Stunde reicht), dann gemeinsam sortieren.", "Plätze festlegen und kennzeichnen.", "Reinigungsplan und Foto-Standard erstellen.", "Audit-Rhythmus festlegen und starten.", "Nachher-Fotos neben die Vorher-Fotos hängen."]],
+  ["ex", "Beispiel Rüstplatz Druckmaschine", "Alte Klischees auf der Werkbank, Werkzeug ohne festen Platz, Farbspritzer am Boden. Nach 5S: Rüstwagen mit Schattenbrett, Klischees im Archiv, Reinigung als Teil des Rüstens. Das Rüsten wurde kürzer, weil nichts mehr gesucht werden musste. Ohne festen Audit-Termin war die Werkbank nach sechs Wochen allerdings wieder voll – erst mit Selbst-Checks blieb es."],
+  ["h", "Typische Fehler"],
+  ["ul", ["5S als einmalige Aufräumaktion.", "Für das Team statt mit dem Team.", "Audit nur durch die Führung – dann ist es nur am Audittag ordentlich.", "Sicherheit und Ergonomie vergessen."]],
+  ["h", "Checkliste"],
+  ["check", ["Nichts Unnötiges am Arbeitsplatz.", "Jedes Werkzeug hat einen gekennzeichneten Platz.", "Schmutzquellen sind bekannt und werden beseitigt.", "Foto-Standard hängt aus.", "Audit-Termine stehen fest, Ergebnisse am Board."]]
+  ] },
+
+/* =================================================================== Problemlösung Überblick */
+{ id: "probleme", title: "Problemlösungsmethoden im Überblick", cat: "Problemlösung", mins: 10, rel: ["why5", "ishikawa", "pareto", "pdca", "a3", "d8"],
+  lead: "Nicht jedes Problem braucht einen 8D-Report – und nicht jedes ist mit einer schnellen Maßnahme erledigt. Die Kunst ist, die passende Methode für die Größe des Problems zu wählen.",
+  b: [
+  ["h", "Die Problemlösungstreppe"],
+  ["p", "Je größer, unklarer oder teurer ein Problem ist, desto mehr Struktur braucht es. Kleine Probleme löst das Team sofort am Shopfloor. Größere gehen eine Stufe höher – mit mehr Analyse, mehr Beteiligten und mehr Zeit."],
+  ["fig", "treppe"],
+  ["tbl", ["Methode", "Wann", "Dauer", "Wer"], [
+    ["Sofortmaßnahme", "Ursache klar, Lösung einfach", "Minuten", "Team"],
+    ["5-Why", "Einzelnes Problem, Ursachenkette", "15–30 Min.", "Team, vor Ort"],
+    ["PDCA", "Wirkung einer Maßnahme unsicher", "Tage bis Wochen", "Team + Führung"],
+    ["Ishikawa + Pareto", "Viele mögliche Ursachen / viele Fehlerarten", "1–2 Workshops", "bereichsübergreifend"],
+    ["A3", "Größeres Thema, Entscheidung nötig", "Wochen", "Verantwortlicher + Coach"],
+    ["8D", "Kundenreklamation, Wiederholfehler", "Tage bis Wochen", "Team aus allen Bereichen"],
+    ["DMAIC (Six Sigma)", "Komplex, datenlastig, Streuung", "Monate", "Projektteam"]]],
+  ["h", "Gemeinsame Grundregeln"],
+  ["ol", ["Problem genau beschreiben: Was, wo, wann, wie oft, wie viel? Fakten statt Meinung.", "Erst Ursache, dann Lösung. Wer sofort Lösungen diskutiert, löst oft das Symptom.", "Ursachen prüfen: Vermutungen mit Daten oder vor Ort bestätigen.", "Maßnahmen an der Ursache ansetzen – mit Verantwortlichem und Termin.", "Wirkung prüfen (Check). Ohne Check keine Gewissheit.", "Standardisieren und übertragen – damit das Problem nicht wiederkommt."]],
+  ["h", "Werkzeuge in der Analyse"],
+  ["ul", ["Pareto: Welche Fehlerart oder welcher Stillstand ist am größten? → Schwerpunkt wählen.", "Ishikawa: Welche Ursachen kommen in Frage? → nichts übersehen.", "5-Why: Warum genau? → von der Wirkung zur Ursache.", "Daten und Beobachtung: Messungen, Strichlisten, Videoanalyse, Gemba."]],
+  ["tip", "Gute Kombination für viele Themen: Pareto wählt das Thema → Ishikawa sammelt Ursachen → 5-Why vertieft die wichtigste → PDCA prüft die Maßnahme."],
+  ["h", "DMAIC kurz erklärt"],
+  ["p", "Define – Measure – Analyze – Improve – Control ist der Ablauf aus Six Sigma für komplexe Probleme mit viel Streuung, z. B. schwankende Foliendicke über viele Einflussgrößen. Er nutzt statistische Werkzeuge wie Prozessfähigkeit, Regression oder Versuchsplanung. Für die meisten Shopfloor-Themen reichen die einfacheren Methoden."],
+  ["ex", "Beispiel: Wie die Methoden zusammenspielen", "Das Stillstands-Pareto einer Blasfolienanlage zeigt Farbwechsel und Folienriss als größte Blöcke. Für den Folienriss führt eine 5-Why-Analyse zur fehlenden Wartung der Tänzerwalze. Die Maßnahme wird per PDCA getestet und nach erfolgreichem Check in den Wartungsplan übernommen – und auf baugleiche Anlagen übertragen. Der Farbwechsel wird ein eigenes SMED-Thema mit A3."],
+  ["h", "Typische Fehler"],
+  ["ul", ["Zu große Methode für ein kleines Problem – oder umgekehrt.", "Ursachen nicht geprüft.", "Maßnahmen ohne Wirkungskontrolle.", "Kein Standard am Ende – das Problem kommt wieder."]]
+  ] },
+
+/* =================================================================== Ishikawa */
+{ id: "ishikawa", title: "Ishikawa-Diagramm ausführlich", cat: "Problemlösung", mins: 7, rel: ["ishikawa", "why5", "probleme"],
+  lead: "Das Ishikawa- oder Fischgrät-Diagramm ordnet alle möglichen Ursachen eines Problems. Es ist vor allem ein Moderationswerkzeug: Es bringt das Wissen vieler Leute strukturiert zusammen.",
+  b: [
+  ["h", "Aufbau"],
+  ["p", "Rechts am Kopf steht die Wirkung – das Problem. Die Hauptgräten sind Ursachenkategorien, meist die 6M. An die Gräten werden mögliche Ursachen geschrieben, bei Bedarf mit Unterursachen."],
+  ["fig", "fisch"],
+  ["tbl", ["M", "Fragen", "Beispiele Folienproduktion"], [
+    ["Mensch", "Qualifikation, Einweisung, Belastung?", "Neuer Drucker nicht eingewiesen"],
+    ["Maschine", "Zustand, Verschleiß, Einstellung?", "Rakel verschlissen, Kühlring verschmutzt"],
+    ["Material", "Rohstoff, Charge, Lagerung?", "Granulat feucht, Farbcharge abweichend"],
+    ["Methode", "Ablauf, Anweisung, Reihenfolge?", "Viskosität nur bei Auftragsstart gemessen"],
+    ["Messung", "Messmittel, Häufigkeit, Verfahren?", "Messgerät nicht kalibriert"],
+    ["Mitwelt", "Umgebung, Temperatur, Feuchte?", "Zugluft durch offenes Hallentor"]]],
+  ["p", "Je nach Thema kommen weitere M dazu, z. B. Management oder Money (8M). Im Büro oder in der Logistik passen auch andere Kategorien, etwa Information, System oder Partner."],
+  ["h", "Workshop-Ablauf (60–90 Minuten)"],
+  ["ol", ["Problem gemeinsam formulieren und an den Kopf schreiben – messbar und konkret.", "Kategorien festlegen (6M).", "Ideen sammeln: jeder schreibt still auf Karten, dann vorlesen und an die Gräten hängen.", "Zusammenfassen und doppelte Karten zusammenlegen.", "Bewerten: Jeder markiert die drei Ursachen, die er für am wahrscheinlichsten hält.", "Prüfplan: Für die Favoriten festlegen, wie sie mit Daten oder vor Ort geprüft werden.", "Für bestätigte Ursachen mit 5-Why in die Tiefe gehen."]],
+  ["tip", "Leute vom Prozess einladen – Maschinenführer und Einrichter wissen oft mehr als Ingenieure."],
+  ["h", "Vermutung oder Ursache?"],
+  ["warn", "Ein Ishikawa nach dem Workshop ist eine Sammlung von Vermutungen. Erst die Prüfung macht daraus eine Ursache. Viele Teams überspringen diesen Schritt und stellen das Falsche ab."],
+  ["ex", "Beispiel Farbabweichung", "Im Workshop wurden zwölf mögliche Ursachen gesammelt. Favoriten waren Farbcharge, Lichtverhältnisse beim Vergleich und Viskosität. Die Daten zeigten: Charge und Licht waren unauffällig, aber die Viskosität driftete im Lauf des Auftrags. Lösung: Viskositätsregelung und Messung je Rolle."],
+  ["h", "Checkliste"],
+  ["check", ["Problem ist konkret und messbar formuliert.", "Alle 6M wurden betrachtet.", "Leute aus dem Prozess waren beteiligt.", "Favoriten wurden geprüft, nicht nur vermutet.", "Bestätigte Ursache mit 5-Why vertieft."]]
+  ] },
+
+/* =================================================================== 5-Why */
+{ id: "why5", title: "5-Why richtig anwenden", cat: "Problemlösung", mins: 6, rel: ["why5", "ishikawa", "probleme"],
+  lead: "Fünfmal „Warum?“ – klingt einfach, ist es auch. Aber nur, wenn jede Antwort eine prüfbare Tatsache ist und man nicht beim ersten bequemen Schuldigen stehen bleibt.",
+  b: [
+  ["h", "Grundidee"],
+  ["p", "Man startet bei der sichtbaren Wirkung und fragt so lange nach dem Warum, bis man eine Ursache erreicht, die man abstellen kann. Fünf ist eine Faustregel – manchmal reichen drei, manchmal braucht es sieben."],
+  ["h", "Regeln"],
+  ["ol", ["Mit einer genauen Problembeschreibung starten.", "Jede Antwort muss eine Tatsache sein, die man prüfen kann – keine Vermutung.", "Vor Ort fragen, am Teil, an der Anlage.", "Nicht bei „menschlicher Fehler“ stoppen: Warum war der Fehler möglich?", "Gegenprobe: Kette rückwärts mit „deshalb“ lesen.", "Die Maßnahme setzt an der letzten Ursache an, nicht am Symptom."]],
+  ["ex", "Beispiel Folienriss", "Die Folie reißt am Wickler. Warum? Die Bahnspannung steigt kurz stark an. Warum? Die Tänzerwalze schlägt ruckartig aus. Warum? Ihr Lager ist schwergängig. Warum? Es wurde lange nicht geschmiert. Warum? Die Tänzerwalze steht nicht im Wartungsplan. → Maßnahme: Lager tauschen, Wartungsplan ergänzen, baugleiche Anlagen prüfen."],
+  ["h", "Zwei Ketten für Reklamationen"],
+  ["p", "Bei Qualitätsproblemen lohnt es sich, zwei Ketten zu bilden: Warum ist der Fehler entstanden? Und: Warum wurde er nicht entdeckt? Beide Lücken müssen geschlossen werden."],
+  ["warn", "Die häufigste Falle: Die Kette endet bei einer Person („Einrichter hat falsch eingestellt“). Weiterfragen führt fast immer zu einem Ablauf, einer Unterlage oder einem fehlenden Standard."],
+  ["h", "5-Why in der Teamrunde"],
+  ["p", "Für viele Störungen reicht eine kurze 5-Why-Analyse direkt nach der Shopfloor-Runde: 15 Minuten, vor Ort, mit den Beteiligten. Das Ergebnis kommt als Maßnahme ans Board. Größere oder unklare Themen gehen weiter in Ishikawa, A3 oder 8D."],
+  ["h", "Beispiel aus der Logistik"],
+  ["p", "LKW warten lange am Tor. Warum? Die Ware ist nicht kommissioniert. Warum? Die Kommissionierung startet erst bei Ankunft. Warum? Die Ladeliste kommt erst am Morgen. Warum? Abholzeiten stehen nicht in der Planung. Warum? Spediteure melden sie telefonisch und niemand trägt sie ein. Maßnahme: Zeitfenster-Buchung und Kommissionierung am Vortag."],
+  ["h", "Checkliste"],
+  ["check", ["Problem konkret beschrieben.", "Jede Antwort ist geprüft.", "Kette rückwärts gelesen und schlüssig.", "Ursache ist abstellbar.", "Bei Qualitätsfehlern auch „warum nicht entdeckt?“ gefragt."]]
+  ] }
+];

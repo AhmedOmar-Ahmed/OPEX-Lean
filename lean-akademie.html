@@ -220,6 +220,53 @@ h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
 .badge{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;font-weight:700;color:var(--ink3)}
 .badge i{width:30px;height:30px;border-radius:50%;background:#EEF2F6;display:grid;place-items:center;font-style:normal;font-size:15px}
 .badge.on{color:var(--navy);border-color:#9FD6F2}.badge.on i{background:linear-gradient(135deg,#F2C230,#E59A00);color:#fff;box-shadow:0 2px 0 #B87500}
+
+/* ---- Wissen ---- */
+.lib-h{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.lib-h h1{font-size:clamp(28px,3vw,38px);font-weight:800}
+.srch{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.srch input{flex:1 1 280px;font:16px var(--f);padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.art{text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;min-height:170px;border-top:4px solid var(--blue)}
+.art:hover{border-color:var(--blue)}
+.art b{font-size:17px}.art p{margin:0;color:var(--ink2);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.art .meta{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.art.read{border-top-color:var(--navy)}
+.rd{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.toc b{display:block;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.toc a{display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink2);font-size:14px;font-weight:600}
+.toc a:hover{background:var(--soft);color:var(--navy)}
+@media(max-width:900px){.rd{grid-template-columns:1fr}.toc{position:static}}
+.artx{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3.5vw,44px);max-width:860px}
+.artx h1{font-size:clamp(28px,3.2vw,40px);font-weight:800;margin:4px 0 12px}
+.artx .lead{font-size:18px;line-height:1.55;color:var(--ink2);margin:0 0 8px}
+.artx h2{font-size:22px;margin:30px 0 10px;scroll-margin-top:84px}
+.artx p,.artx li{font-size:16px;line-height:1.65}
+.artx p{margin:0 0 12px;max-width:70ch}
+.artx ul,.artx ol{margin:0 0 14px;padding-left:22px}.artx li{margin-bottom:6px;max-width:68ch}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15.5px;line-height:1.55;display:flex;gap:12px}
+.box svg{flex:0 0 22px;margin-top:2px}
+.box.tip{background:var(--sky);color:#0B4A72}.box.warn{background:var(--red-l);color:#8A2424}
+.exb{border:1px solid #9FD6F2;background:#F5FBFE;border-radius:12px;padding:16px 18px;margin:16px 0}
+.exb small{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--blue-d)}
+.exb b{display:block;font-size:16px;margin:2px 0 6px}.exb p{margin:0}
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:12px}
+.tw table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tw th{background:var(--soft);text-align:left;padding:10px 12px;font-weight:800;color:var(--navy);white-space:nowrap}
+.tw td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.chk{list-style:none;padding:0!important}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--navy);flex:0 0 auto}
+.figw{margin:16px 0 18px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
+.figw svg{width:100%;height:auto;display:block}
+.figw figcaption{font-size:13px;color:var(--ink2);margin-top:8px}
+.endart{margin-top:30px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:12px}
+.relx{display:flex;flex-wrap:wrap;gap:8px}
+.relx button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--blue-d);min-height:40px}
+.relx button.t{background:var(--navy);color:#fff;border-color:var(--navy)}
+#rprog{position:fixed;left:0;top:0;height:4px;background:var(--blue);z-index:40;width:0;transition:width .1s}
+.readmore{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 </style>
 </head>
 <body>
@@ -227,7 +274,7 @@ h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
   <img src="bk-logo.jpg" alt="Bischof+Klein – zur Übersicht" id="logoHome" style="cursor:pointer">
   <span class="sep"></span>
   <b>Lean-Akademie</b>
-  <button class="home" id="toHome">Übersicht</button>
+  <button class="home" id="toHome">Übersicht</button><button class="home" data-go="wissen">Wissen</button>
   <span class="sp"></span>
   <div class="xp" id="xpBox" title="Deine Punkte und dein Level"></div>
   <button class="snd" id="sndBtn" aria-pressed="false" aria-label="Töne an/aus" title="Töne an/aus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button>
@@ -236,6 +283,8 @@ h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
 <main class="wrap" id="app"></main>
 <script src="lean-akademie-data.js"></script>
 <script src="lean-akademie-game.js"></script>
+<script src="lean-akademie-wissen.js"></script>
+<script src="lean-akademie-wissen2.js"></script>
 <script>
 {
 const M = LA.modules, byId = Object.fromEntries(M.map((m) => [m.id, m]));
@@ -276,6 +325,8 @@ function vHome() {
     </svg></div></section>
   ${vDaily()}
   <div class="badges" aria-label="Abzeichen">${order.map((m) => `<span class="badge ${done(m.id) ? "on" : ""}" title="${done(m.id) ? "Abzeichen verdient" : "Quiz mit 75 % schaltet das Abzeichen frei"}"><i>${done(m.id) ? "★" : "·"}</i>${esc(m.name)}${P.games && P.games[m.id] ? " " + "★".repeat(P.games[m.id]) : ""}</span>`).join("")}</div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:26px 0 0;flex-wrap:wrap"><h2 style="margin:0;font-size:22px">Wissen zum Nachlesen</h2><button class="btn sec" data-go="wissen">Alle ${W.length} Artikel →</button></div>
+  <div class="arts" style="margin-top:14px">${["shopfloor", "kpi", "gemba", "probleme", "hoshin", "s5"].map((id) => wById[id]).filter(Boolean).map((a) => `<button class="art ${(P.read || {})[a.id] ? "read" : ""}" data-go="w-${a.id}"><span class="eyebrow">${esc(a.cat)}</span><b>${esc(a.title)}</b><p>${esc(a.lead)}</p><div class="meta"><span class="pill gray">${a.mins} Min.</span>${(P.read || {})[a.id] ? '<span class="pill">✓ gelesen</span>' : ""}</div></button>`).join("")}</div>
   <h2 style="margin:26px 0 0;font-size:22px">Alle Werkzeuge</h2>
   <div class="mods">${order.map((m, i) => `<button class="mod ${done(m.id) ? "ok" : ""}" data-go="${m.id}">
       <div class="h"><span class="n">${done(m.id) ? "✓" : i + 1}</span><b>${esc(m.name)}</b></div>
@@ -301,6 +352,7 @@ function vMod(m) {
   <nav class="side" aria-label="Werkzeuge">${LA.path.map((id) => `<button data-go="${id}" aria-current="${id === m.id}"><span class="d ${done(id) ? "ok" : ""}">${done(id) ? "✓" : ""}</span>${esc(byId[id].name)}</button>`).join("")}</nav>
   <div>
     <div class="mh"><div><p class="eyebrow">${esc(m.cat)} · ${m.mins} Minuten</p><h1>${esc(m.name)}</h1><p>${esc(m.short)}</p></div></div>
+    ${(() => { const r = W.filter((a) => (a.rel || []).includes(m.id) || a.id === m.id); return r.length ? `<div class="readmore"><span class="note">Ausführlich nachlesen:</span>${r.slice(0, 3).map((a) => `<button class="chip" data-go="w-${a.id}">${esc(a.title)} · ${a.mins} Min.</button>`).join("")}</div>` : ""; })()}
     <section class="sec"><h2><span class="no">1</span>Verstehen</h2>
       <div class="g3">
         <div class="card"><h3>Wann einsetzen?</h3><ul>${m.when.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>
@@ -532,6 +584,93 @@ function gameResult(r) {
 }
 setInterval(() => { const t = document.getElementById("gTime"), g = LAG.G.s; if (t && g && !g.done) t.textContent = Math.round((Date.now() - g.t0) / 1000); }, 1000);
 
+/* ---------- Wissen ---------- */
+const W = window.LAW || [], wById = Object.fromEntries(W.map((a) => [a.id, a]));
+const ICO = { tip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18h.01"/></svg>' };
+const T = (x, y, t, o) => `<text x="${x}" y="${y}" text-anchor="${(o && o.a) || "middle"}" font-size="${(o && o.s) || 13}" font-weight="${(o && o.w) || 700}" fill="${(o && o.c) || "#001C49"}" font-family="Plus Jakarta Sans,system-ui">${esc(t)}</text>`;
+const BOX = (x, y, w, h, f, t, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${f}"/>${T(x + w / 2, y + h / 2 + 5, t, { c: c || "#fff" })}`;
+const FIG = {
+  sfm: ["Die Runden-Kaskade: Probleme gehen bei Bedarf nach oben, Entscheidungen kommen zurück.", () => `<svg viewBox="0 0 720 230" role="img" aria-label="Runden-Kaskade">
+    ${BOX(30, 150, 180, 52, "#0077B6", "Team · 07:30")}${BOX(270, 90, 180, 52, "#0A3A7A", "Abteilung · 09:00")}${BOX(510, 30, 180, 52, "#001C49", "Werk · 10:30")}
+    <path d="M210 160 C 240 150, 245 125, 268 118" stroke="#D64545" stroke-width="3" fill="none" marker-end="url(#ar)"/><path d="M450 100 C 480 90, 485 65, 508 58" stroke="#D64545" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+    <path d="M600 84 C 600 200, 300 215, 120 204" stroke="#009EE3" stroke-width="3" fill="none" stroke-dasharray="7 6" marker-end="url(#ab)"/>
+    ${T(250, 160, "Eskalation", { c: "#D64545", s: 12 })}${T(490, 100, "Eskalation", { c: "#D64545", s: 12 })}${T(400, 222, "Rückmeldung an das Team", { c: "#0077B6", s: 12 })}
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D64545"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#009EE3"/></marker></defs></svg>`],
+  kpi: ["Eine gute Kennzahl-Kachel: Status mit Symbol, Ziel und Ist, Trend – und die Maßnahme daneben.", () => `<svg viewBox="0 0 720 200" role="img" aria-label="Beispiel einer Kennzahl-Kachel">
+    <rect x="20" y="20" width="300" height="160" rx="14" fill="#fff" stroke="#DCE4EE" stroke-width="2"/><rect x="20" y="20" width="300" height="8" rx="4" fill="#D64545"/>
+    ${T(44, 60, "D · Liefertreue", { a: "start", s: 15 })}<circle cx="290" cy="56" r="14" fill="#D64545"/>${T(290, 61, "✕", { c: "#fff", s: 14 })}
+    ${T(44, 112, "76 %", { a: "start", s: 40, w: 800 })}${T(44, 140, "Ziel 80 %  ·  Beispielwerte", { a: "start", s: 13, c: "#4D6A86", w: 600 })}
+    <polyline points="200,140 225,120 250,128 275,112 300,135" fill="none" stroke="#D64545" stroke-width="3"/><line x1="200" y1="118" x2="300" y2="118" stroke="#4D6A86" stroke-dasharray="4 4"/>
+    <rect x="360" y="20" width="340" height="160" rx="14" fill="#F3F7FB" stroke="#DCE4EE" stroke-width="2"/>${T(384, 54, "Ursache & Maßnahme", { a: "start", s: 15 })}
+    ${T(384, 86, "Ursache: Stillstand Heizband Anlage 3", { a: "start", s: 13, w: 600, c: "#4D6A86" })}${T(384, 112, "Maßnahme: Ersatzteil-Lager aufbauen", { a: "start", s: 13, w: 600, c: "#4D6A86" })}${T(384, 138, "Wer / bis wann: Instandhaltung · Freitag", { a: "start", s: 13, w: 600, c: "#4D6A86" })}</svg>`],
+  treppe: ["Die Problemlösungstreppe: je größer das Problem, desto mehr Struktur.", () => { const st = [["Sofort", "#9FD6F2", "#001C49"], ["5-Why", "#5BBDE8", "#001C49"], ["PDCA", "#009EE3", "#fff"], ["Ishikawa · Pareto", "#0077B6", "#fff"], ["A3 · 8D", "#0A3A7A", "#fff"], ["DMAIC", "#001C49", "#fff"]];
+    return `<svg viewBox="0 0 720 240" role="img" aria-label="Problemlösungstreppe">${st.map((x, i) => `<rect x="${20 + i * 115}" y="${200 - (i + 1) * 30}" width="112" height="${(i + 1) * 30}" rx="6" fill="${x[1]}"/>${T(76 + i * 115, 192 - (i + 1) * 30 + 26, x[0], { c: x[2], s: 12.5 })}`).join("")}
+    ${T(20, 228, "einfach · schnell · Team", { a: "start", s: 12, c: "#4D6A86" })}${T(700, 228, "komplex · datenlastig · Projektteam", { a: "end", s: 12, c: "#4D6A86" })}</svg>`; }],
+  fisch: ["Aufbau des Ishikawa-Diagramms mit den 6M.", () => `<svg viewBox="0 0 720 220" role="img" aria-label="Fischgrät-Diagramm"><line x1="30" y1="110" x2="560" y2="110" stroke="#001C49" stroke-width="5"/>
+    <path d="M560 80 L680 80 Q700 110 680 140 L560 140Z" fill="#D64545"/>${T(622, 115, "Wirkung", { c: "#fff", s: 14 })}
+    ${["Mensch", "Maschine", "Material"].map((n, i) => `<line x1="${110 + i * 160}" y1="30" x2="${180 + i * 160}" y2="110" stroke="#0077B6" stroke-width="4"/>${T(110 + i * 160, 22, n)}`).join("")}
+    ${["Methode", "Messung", "Mitwelt"].map((n, i) => `<line x1="${110 + i * 160}" y1="190" x2="${180 + i * 160}" y2="110" stroke="#0077B6" stroke-width="4"/>${T(110 + i * 160, 208, n)}`).join("")}</svg>`],
+  vsm: ["Wertstrom vereinfacht: Prozessschritte, Bestände (Dreiecke) und die Zeitlinie darunter.", () => { const P = ["Blasfolie", "Druck", "Kaschierung", "Schneiden", "Konfektion"];
+    return `<svg viewBox="0 0 720 220" role="img" aria-label="Wertstrom">${P.map((n, i) => `${BOX(20 + i * 142, 40, 112, 50, "#001C49", n)}${i < 4 ? `<path d="M${140 + i * 142} 82 l9 -16 l9 16z" fill="#F2C230" stroke="#B87500"/>` : ""}`).join("")}
+    <polyline points="20,150 ${P.map((_, i) => `${20 + i * 142},150 ${20 + i * 142},170 ${132 + i * 142},170 ${132 + i * 142},150`).join(" ")} 700,150" fill="none" stroke="#4D6A86" stroke-width="2"/>
+    ${T(76, 142, "Liegezeit", { s: 11, c: "#D64545" })}${T(76, 188, "Bearbeitung", { s: 11, c: "#0077B6" })}${T(360, 214, "Durchlaufzeit = Summe der Liegezeiten + Bearbeitungszeiten", { s: 12, c: "#4D6A86", w: 600 })}</svg>`; }],
+  smed: ["SMED: Externe Tätigkeiten vor den Stopp verlagern, interne verkürzen.", () => `<svg viewBox="0 0 720 190" role="img" aria-label="Rüstzeit vorher und nachher">
+    ${T(20, 34, "Vorher", { a: "start" })}<rect x="110" y="16" width="300" height="28" rx="6" fill="#D64545"/>${T(260, 35, "intern + extern während Stillstand", { c: "#fff", s: 12 })}<rect x="410" y="16" width="200" height="28" rx="6" fill="#F28C8C"/>${T(510, 35, "Suchen, Holen, Warten", { c: "#fff", s: 12 })}
+    ${T(20, 94, "Schritt 1", { a: "start" })}<rect x="20" y="104" width="80" height="0"/><rect x="110" y="76" width="300" height="28" rx="6" fill="#D64545"/>${T(260, 95, "nur noch intern", { c: "#fff", s: 12 })}<rect x="420" y="76" width="190" height="28" rx="6" fill="#9FD6F2"/>${T(515, 95, "extern bei laufender Maschine", { s: 12 })}
+    ${T(20, 154, "Schritt 2", { a: "start" })}<rect x="110" y="136" width="170" height="28" rx="6" fill="#0077B6"/>${T(195, 155, "intern verkürzt", { c: "#fff", s: 12 })}<rect x="290" y="136" width="190" height="28" rx="6" fill="#9FD6F2"/>${T(385, 155, "extern vorbereitet", { s: 12 })}</svg>`],
+  oee: ["Von der geplanten Zeit zur Gutmenge: Jeder Faktor zieht Verluste ab (Beispiel).", () => { const b = [["Geplante Zeit", 100, "#001C49"], ["nach Verfügbarkeit", 80, "#0A3A7A"], ["nach Leistung", 66, "#0077B6"], ["nach Qualität = OEE", 62, "#009EE3"]];
+    return `<svg viewBox="0 0 720 200" role="img" aria-label="OEE-Wasserfall">${b.map((x, i) => `<rect x="${20 + i * 175}" y="${170 - x[1] * 1.4}" width="140" height="${x[1] * 1.4}" rx="6" fill="${x[2]}"/>${T(90 + i * 175, 162 - x[1] * 1.4, x[1] + " %", { s: 14 })}${T(90 + i * 175, 190, x[0], { s: 12, c: "#4D6A86" })}`).join("")}</svg>`; }],
+  kaskade: ["Zielkaskade: Werksziele werden Ebene für Ebene übersetzt – und im Gespräch (Catchball) abgestimmt.", () => `<svg viewBox="0 0 720 230" role="img" aria-label="Zielkaskade">${BOX(260, 14, 200, 50, "#001C49", "Werksziel")}
+    ${[0, 1].map((i) => `${BOX(110 + i * 300, 94, 200, 46, "#0A3A7A", i ? "Abteilungsziel Veredelung" : "Abteilungsziel Folie")}<line x1="360" y1="64" x2="${210 + i * 300}" y2="94" stroke="#9FB8D3" stroke-width="3"/>`).join("")}
+    ${[0, 1, 2, 3].map((i) => `${BOX(20 + i * 175, 172, 160, 42, "#0077B6", "Linienziel " + (i + 1))}<line x1="${210 + Math.floor(i / 2) * 300}" y1="140" x2="${100 + i * 175}" y2="172" stroke="#9FB8D3" stroke-width="3"/>`).join("")}
+    <path d="M640 40 C 690 80, 690 150, 640 190" stroke="#009EE3" stroke-width="3" fill="none" stroke-dasharray="6 5"/><path d="M600 40 C 560 80, 560 150, 600 190" stroke="#0A3A7A" stroke-width="3" fill="none"/>${T(668, 120, "↑", { s: 18, c: "#009EE3" })}${T(574, 120, "↓", { s: 18, c: "#0A3A7A" })}${T(620, 28, "Catchball", { s: 12, c: "#4D6A86" })}</svg>`]
+};
+function blocks(a) {
+  let hi = 0;
+  return a.b.map((x) => { const [k, v, w] = x;
+    if (k === "h") return `<h2 id="h-${hi++}">${esc(v)}</h2>`;
+    if (k === "p") return `<p>${esc(v)}</p>`;
+    if (k === "ul") return `<ul>${v.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+    if (k === "ol") return `<ol>${v.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>`;
+    if (k === "tip" || k === "warn") return `<div class="box ${k}">${ICO[k]}<span>${esc(v)}</span></div>`;
+    if (k === "ex") return `<div class="exb"><small>Beispiel aus der Praxis · Testdaten</small><b>${esc(v)}</b><p>${esc(w)}</p></div>`;
+    if (k === "tbl") return `<div class="tw"><table><thead><tr>${v.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${w.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    if (k === "check") { const C = (P.chk || {})[a.id] || {}; return `<ul class="chk">${v.map((i, j) => `<li><label><input type="checkbox" data-chk="${a.id}:${j}" ${C[j] ? "checked" : ""}> ${esc(i)}</label></li>`).join("")}</ul>`; }
+    if (k === "fig" && FIG[v]) return `<figure class="figw" style="margin-inline:0">${FIG[v][1]()}<figcaption>${esc(FIG[v][0])}</figcaption></figure>`;
+    return ""; }).join("");
+}
+function vLib(q, cat) {
+  q = (q || "").toLowerCase(); const cats = [...new Set(W.map((a) => a.cat))];
+  const list = W.filter((a) => (!cat || a.cat === cat) && (!q || (a.title + " " + a.lead + " " + JSON.stringify(a.b)).toLowerCase().includes(q)));
+  return `<div class="lib-h"><div><p class="eyebrow">Lean-Akademie · Wissen</p><h1>Zum Nachlesen – ausführlich</h1><p class="muted" style="margin:6px 0 0;max-width:64ch">Jedes Thema mit Grundlagen, Schritt-für-Schritt-Anleitung, Beispiel aus unseren Prozessen, typischen Fehlern und Checkliste. ${W.length} Artikel, ${W.reduce((s, a) => s + a.mins, 0)} Minuten Lesezeit.</p></div>
+    <span class="pill">${W.filter((a) => (P.read || {})[a.id]).length} von ${W.length} gelesen</span></div>
+    <div class="srch"><input id="libQ" type="search" placeholder="Suchen, z. B. Eskalation, Rüsten, Kennzahl …" value="${esc(q)}" aria-label="Artikel durchsuchen">
+      <div class="chips"><button class="chip" data-cat="" aria-pressed="${!cat}">Alle</button>${cats.map((c) => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${cat === c}">${esc(c)}</button>`).join("")}</div></div>
+    <div class="arts">${list.map((a) => `<button class="art ${(P.read || {})[a.id] ? "read" : ""}" data-go="w-${a.id}"><span class="eyebrow">${esc(a.cat)}</span><b>${esc(a.title)}</b><p>${esc(a.lead)}</p>
+      <div class="meta"><span class="pill gray">${a.mins} Min. Lesezeit</span>${(P.read || {})[a.id] ? '<span class="pill">✓ gelesen</span>' : ""}</div></button>`).join("") || '<p class="muted">Nichts gefunden.</p>'}</div>`;
+}
+function vArt(a) {
+  const hs = a.b.filter((x) => x[0] === "h").map((x) => x[1]);
+  const rel = (a.rel || []).map((r) => byId[r] ? `<button class="t" data-go="${r}">Interaktiv üben: ${esc(byId[r].name)}</button>` : wById[r] && r !== a.id ? `<button data-go="w-${r}">Lesen: ${esc(wById[r].title)}</button>` : "").join("");
+  const i = W.indexOf(a), nx = W[i + 1];
+  return `<div id="rprog"></div><div class="rd"><nav class="toc" aria-label="Inhalt"><b>Inhalt</b>${hs.map((h, k) => `<a href="#w-${a.id}" data-toc="h-${k}">${esc(h)}</a>`).join("")}<a href="#wissen" style="margin-top:8px;color:var(--blue-d)">← Alle Artikel</a></nav>
+    <article class="artx"><p class="eyebrow">${esc(a.cat)} · ${a.mins} Min. Lesezeit</p><h1>${esc(a.title)}</h1><p class="lead">${esc(a.lead)}</p>${blocks(a)}
+      <div class="endart" id="artEnd"><b>Weiter</b><div class="relx">${rel}</div>${nx ? `<div><button class="btn pri" data-go="w-${nx.id}">Nächster Artikel: ${esc(nx.title)} →</button></div>` : ""}</div></article></div>`;
+}
+function markRead(a) { P.read = P.read || {}; if (P.read[a.id]) return; P.read[a.id] = 1; save(); LAG.addXp(P, 10, save, "Artikel gelesen"); LAG.kai("Artikel „" + a.title + "“ gelesen – gut gemacht! Probier es gleich interaktiv aus.", "yay", P); }
+let artObs = null;
+function bindArt(a) {
+  const end = $("#artEnd"); if (artObs) artObs.disconnect();
+  const t0 = Date.now(), need = Math.min(60000, a.mins * 6000); let vis = false;
+  const chk = () => { if (vis && Date.now() - t0 >= need) markRead(a); else if (vis) setTimeout(chk, 2000); };
+  artObs = new IntersectionObserver((es) => { vis = es.some((e) => e.isIntersecting); chk(); }, { threshold: .3 }); artObs.observe(end);
+  document.querySelectorAll("[data-toc]").forEach((l) => l.onclick = (e) => { e.preventDefault(); const t = document.getElementById(l.dataset.toc); if (t) t.scrollIntoView({ behavior: "smooth" }); });
+}
+window.addEventListener("scroll", () => { const r = document.getElementById("rprog"); if (!r) return; const h = document.documentElement; r.style.width = Math.min(100, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%"; }, { passive: true });
+document.addEventListener("input", (e) => { if (e.target.id === "libQ") { const v = e.target.value, c = (document.querySelector('[data-cat][aria-pressed="true"]') || {}).dataset; $("#app").innerHTML = vLib(v, c && c.cat); const i = $("#libQ"); i.focus(); i.setSelectionRange(v.length, v.length); } });
+document.addEventListener("change", (e) => { const c = e.target.closest("[data-chk]"); if (!c) return; const [id, j] = c.dataset.chk.split(":"); P.chk = P.chk || {}; P.chk[id] = P.chk[id] || {}; P.chk[id][j] = c.checked; save(); });
+
 /* ---------- Ablauf ---------- */
 const cur = () => byId[state.mod];
 function rePic() { const m = cur(), el = $("#pic"); el.innerHTML = PIC[m.pic].html(m, m.examples[state.ex]); PIC[m.pic].bind.call(PIC[m.pic], el); }
@@ -539,6 +678,8 @@ function reQuiz() { $("#quiz").innerHTML = vQuiz(cur()); }
 function route() {
   const h = location.hash.slice(1);
   if (byId[h]) { if (state.mod !== h) { state.mod = h; state.ex = 0; state.pic = {}; LAG.G.s = null; setTimeout(() => LAG.kai(LAG.FUN[h][Math.floor(Math.random() * LAG.FUN[h].length)], "hi", P), 700); } P.seen[h] = 1; save(); exXp(); $("#app").innerHTML = vMod(byId[h]); PIC[byId[h].pic].bind.call(PIC[byId[h].pic], $("#pic")); }
+  else if (h === "wissen") { state.mod = null; $("#app").innerHTML = vLib(); }
+  else if (h.startsWith("w-") && wById[h.slice(2)]) { state.mod = null; $("#app").innerHTML = vArt(wById[h.slice(2)]); bindArt(wById[h.slice(2)]); }
   else { state.mod = null; $("#app").innerHTML = vHome(); }
   window.scrollTo(0, 0);
 }
@@ -546,6 +687,7 @@ document.addEventListener("click", (e) => {
   const go = e.target.closest("[data-go]"); if (go) { location.hash = go.dataset.go; return; }
   if (e.target.closest("[data-home]")) { location.hash = ""; route(); return; }
   const ex = e.target.closest("[data-ex]"); if (ex) { state.ex = +ex.dataset.ex; state.pic = {}; LAG.G.s = null; exXp(); const y = window.scrollY; $("#app").innerHTML = vMod(cur()); PIC[cur().pic].bind.call(PIC[cur().pic], $("#pic")); window.scrollTo(0, y); return; }
+  const ct = e.target.closest("[data-cat]"); if (ct) { const q = ($("#libQ") || {}).value || ""; $("#app").innerHTML = vLib(q, ct.dataset.cat); return; }
   if (e.target.closest("[data-gstart]")) { LAG.start(cur(), cur().examples[state.ex]); reGame(); return; }
   const gb = e.target.closest("[data-gb]"); if (gb) { gameResult(LAG.answer("b", gb.dataset.gb)); return; }
   const go2 = e.target.closest("[data-go2]"); if (go2) { gameResult(LAG.answer("o", go2.dataset.go2)); return; }
