@@ -12,7 +12,7 @@
 :root{--navy:#001C49;--blue:#009EE3;--blue-d:#0077B6;--ink:#001C49;--ink2:#4D6A86;--ink3:#6B8299;--bg:#EEF3F8;--card:#fff;--line:#DCE4EE;--soft:#F3F7FB;--sky:#E6F4FC;--red:#D64545;--red-l:#FDECEC;--r:14px;--f:"Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f)}
-body{overflow-x:clip}
+html,body{overflow-x:clip}
 @media(max-width:600px){.top{padding:10px 12px;gap:8px}.top .sep,.top b{display:none}.wrap{padding:16px 12px 60px}.hero{padding:22px 18px}}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--blue-d)}
@@ -145,19 +145,97 @@ h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
 .score{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px 18px}
 .score b{font-size:28px}
 .nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* ---- Spiele & Spaß ---- */
+.xp{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:6px 12px 6px 6px}
+.xp .lv{background:var(--navy);color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:5px 8px}
+.xp .xpt{display:flex;flex-direction:column;gap:3px;min-width:120px}.xp .xpt b{font-size:12.5px}
+.xp .xpt i{display:block;height:6px;border-radius:3px;background:#DCE4EE;overflow:hidden}.xp .xpt em{display:block;height:100%;background:var(--blue);transition:width .6s}
+.xp .xpn{font-size:12px;font-weight:700;color:var(--ink2)}
+.snd{background:none;border:1px solid var(--line);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;color:var(--ink2)}
+.snd[aria-pressed=true]{background:var(--sky);color:var(--blue-d);border-color:#9FD6F2}
+@media(max-width:760px){.xp .xpt,.xp .xpn{display:none}.xp{padding:4px}.xp .lv{white-space:nowrap}}
+@media(max-width:600px){.top .home{display:none}.top a.back .lg{display:none}.top img{height:24px}.hero .bar i{flex:1 1 auto}.hero .bar span{white-space:nowrap;font-size:14px}}
+.game{display:flex;flex-direction:column;gap:14px}
+.gstart{flex-direction:row;align-items:center;gap:20px;background:linear-gradient(135deg,#001C49,#0A3A7A);color:#fff;border:0}
+.gstart .muted{color:#B4C9DF}.gstart .gpic{flex:0 0 90px}.gstart .gpic svg{width:90px;animation:bob 1.6s ease-in-out infinite alternate}
+.gstart .btn.pri{background:var(--blue)}
+@keyframes bob{to{transform:translateY(-6px)}}
+.gt{font-size:19px}
+.ghead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.gstat{font-size:14px;color:var(--ink2);white-space:nowrap;background:var(--soft);border-radius:999px;padding:6px 12px}
+.gprog{height:8px;border-radius:4px;background:#E7EEF5;overflow:hidden}.gprog i{display:block;height:100%;background:linear-gradient(90deg,#009EE3,#0077B6);transition:width .4s}
+.gcard{align-self:center;width:min(560px,100%);background:#fff;border:2px solid var(--navy);border-radius:16px;padding:22px 24px;box-shadow:0 10px 0 #001C49,0 18px 30px rgba(0,28,73,.15);animation:cardin .35s cubic-bezier(.2,1.2,.4,1) both;text-align:center}
+.gcard small{font-size:12px;font-weight:700;color:var(--ink3)}.gcard p{margin:8px 0 0;font-size:18px;font-weight:700;line-height:1.35}
+@keyframes cardin{from{opacity:0;transform:translateY(24px) rotate(-3deg) scale(.95)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.buckets{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.buckets.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.buckets.b6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.buckets button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 10px;min-height:64px;font-weight:800;font-size:15px;color:var(--navy);transition:transform .12s,background .2s}
+.buckets button:hover{border-color:var(--blue);transform:translateY(-2px)}
+.buckets button:active{transform:scale(.97)}
+.buckets button.bad{background:var(--red-l);border-color:var(--red);color:var(--red);animation:shake .4s}
+.buckets button.hintok{border-color:var(--blue);background:var(--sky);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(0,158,227,.25)}}
+@media(max-width:640px){.buckets,.buckets.b6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.olist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:o}
+.olist li{counter-increment:o;display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:9px 12px;font-size:14px}
+.olist li::before{content:counter(o);flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+.olist li.in{background:var(--sky);animation:cardin .3s both}.olist li.in::before{background:var(--blue-d);color:#fff}
+.olist li.slot{border:2px dashed #C9D6E3;color:var(--ink3)}.olist li.slot::before{background:#EEF2F6;color:var(--ink3)}
+.opool{display:flex;flex-wrap:wrap;gap:8px}
+.opool button{flex:1 1 260px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;min-height:48px}
+.opool button:hover{border-color:var(--blue)}.opool button.bad{border-color:var(--red);background:var(--red-l);animation:shake .4s}
+.mgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;min-height:52px}
+.mcol button:hover:not(:disabled){border-color:var(--blue)}
+.mcol button.sel{border-color:var(--navy);background:var(--navy);color:#fff}
+.mcol button.ok{background:var(--sky);border-color:#9FD6F2;color:var(--blue-d);opacity:.75}
+.mcol button.bad{border-color:var(--red);background:var(--red-l);animation:shake .4s}
+@media(max-width:640px){.mgrid{grid-template-columns:1fr}}
+.gend{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:10px 0}
+.stars{display:flex;gap:8px}.stars span{font-size:46px;color:#DCE4EE;line-height:1}
+.stars span.on{color:#F2B705;animation:star .5s cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 3px 0 #C99400}
+@keyframes star{from{transform:scale(0) rotate(-40deg)}}
+.rev{text-align:left;margin:6px 0;padding-left:22px}.rev li{margin-bottom:4px}.rev span{color:var(--ink2);margin-left:8px}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.cf i{position:absolute;top:-20px;border-radius:2px;animation:fall 2.4s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
+.xpfly{position:fixed;right:24px;top:70px;z-index:95;background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;animation:xpf 1.5s ease forwards;box-shadow:0 8px 20px rgba(0,28,73,.25)}
+@keyframes xpf{0%{opacity:0;transform:translateY(10px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+#kai{position:fixed;right:18px;bottom:16px;z-index:80;display:flex;align-items:flex-end;gap:6px}
+#kai .kai-f{width:74px;height:94px;border:0;background:none;padding:0;filter:drop-shadow(0 6px 10px rgba(0,28,73,.2))}
+#kai .kai-f svg{width:100%;height:100%}
+#kai .kai-b{position:relative;max-width:300px;background:#fff;border:2px solid var(--navy);border-radius:16px 16px 4px 16px;padding:12px 30px 12px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 24px rgba(0,28,73,.18);animation:cardin .3s both}
+#kai .kai-x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:18px;color:var(--ink3);width:24px;height:24px}
+#kai.hide .kai-b{display:none}
+#kai.jump .kai-f{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jump{40%{transform:translateY(-22px) rotate(-6deg)}}
+@media(max-width:600px){#kai .kai-f{width:56px;height:72px}#kai .kai-b{max-width:230px;font-size:13px}}
+.daily{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.daily .ic{width:58px;height:58px;border-radius:16px;background:var(--sky);display:grid;place-items:center;font-size:28px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.badge{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;font-weight:700;color:var(--ink3)}
+.badge i{width:30px;height:30px;border-radius:50%;background:#EEF2F6;display:grid;place-items:center;font-style:normal;font-size:15px}
+.badge.on{color:var(--navy);border-color:#9FD6F2}.badge.on i{background:linear-gradient(135deg,#F2C230,#E59A00);color:#fff;box-shadow:0 2px 0 #B87500}
 </style>
 </head>
 <body>
 <header class="top">
-  <img src="bk-logo.jpg" alt="Bischof+Klein">
+  <img src="bk-logo.jpg" alt="Bischof+Klein – zur Übersicht" id="logoHome" style="cursor:pointer">
   <span class="sep"></span>
   <b>Lean-Akademie</b>
   <button class="home" id="toHome">Übersicht</button>
   <span class="sp"></span>
-  <a class="back" href="index.html">← KPI Cockpit</a>
+  <div class="xp" id="xpBox" title="Deine Punkte und dein Level"></div>
+  <button class="snd" id="sndBtn" aria-pressed="false" aria-label="Töne an/aus" title="Töne an/aus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button>
+  <a class="back" href="index.html">← <span class="lg">KPI </span>Cockpit</a>
 </header>
 <main class="wrap" id="app"></main>
 <script src="lean-akademie-data.js"></script>
+<script src="lean-akademie-game.js"></script>
 <script>
 {
 const M = LA.modules, byId = Object.fromEntries(M.map((m) => [m.id, m]));
@@ -196,11 +274,23 @@ function vHome() {
         <text y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B4C9DF" font-family="Plus Jakarta Sans,system-ui">${esc(p.m.name.replace("8 Verschwendungsarten", "Verschwendung").replace("Shopfloor Management", "Shopfloor").replace("-Diagramm", "").replace("-Analyse", "").replace("-Report", "").replace("-Zyklus", ""))}</text></g>`).join("")}
       <g transform="translate(${pts[Math.min(n, 9)].x + 30},${pts[Math.min(n, 9)].y - 50})">${walker(0.75)}</g>
     </svg></div></section>
+  ${vDaily()}
+  <div class="badges" aria-label="Abzeichen">${order.map((m) => `<span class="badge ${done(m.id) ? "on" : ""}" title="${done(m.id) ? "Abzeichen verdient" : "Quiz mit 75 % schaltet das Abzeichen frei"}"><i>${done(m.id) ? "★" : "·"}</i>${esc(m.name)}${P.games && P.games[m.id] ? " " + "★".repeat(P.games[m.id]) : ""}</span>`).join("")}</div>
   <h2 style="margin:26px 0 0;font-size:22px">Alle Werkzeuge</h2>
   <div class="mods">${order.map((m, i) => `<button class="mod ${done(m.id) ? "ok" : ""}" data-go="${m.id}">
       <div class="h"><span class="n">${done(m.id) ? "✓" : i + 1}</span><b>${esc(m.name)}</b></div>
       <p>${esc(m.short)}</p>
       <div class="meta"><span class="pill gray">${esc(m.cat)}</span><span class="pill gray">${m.mins} Min.</span><span class="pill gray">${m.examples.length} Beispiele</span>${P.quiz[m.id] != null ? `<span class="pill ${done(m.id) ? "" : "red"}">Quiz ${P.quiz[m.id]} %</span>` : ""}</div></button>`).join("")}</div>`;
+}
+
+/* ---------- Frage des Tages ---------- */
+function todayKey() { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+function dailyQ() { const all = M.flatMap((m) => m.quiz.map((q, i) => ({ m, q, i }))); const k = todayKey(); let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) % 100003; return all[h % all.length]; }
+function vDaily() {
+  const d = dailyQ(), a = (P.daily || {})[todayKey()];
+  return `<section class="card daily"><div class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0077B6" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#F2C230" stroke="#E59A00"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></div><div><p class="eyebrow">Frage des Tages · ${esc(d.m.name)} · +15 XP</p><h3 style="font-size:18px;margin:4px 0 10px">${esc(d.q.q)}</h3>
+    <div class="q" style="border:0;padding:0"><div class="opts">${d.q.a.map((o, j) => `<button data-daily="${j}" ${a != null ? "disabled" : ""} class="${a == null ? "" : j === d.q.c ? "right" : j === a ? "wrong" : ""}">${esc(o)}</button>`).join("")}</div>
+    ${a != null ? `<p class="ex"><b>${a === d.q.c ? "Richtig!" : "Nicht ganz."}</b> ${esc(d.q.e)} Morgen gibt es eine neue Frage.</p>` : ""}</div></div></section>`;
 }
 
 /* ---------- Modul ---------- */
@@ -225,7 +315,8 @@ function vMod(m) {
         <div class="card"><h3>Ergebnis</h3><p style="margin:0">${esc(ex.result)}</p></div>
         <div class="card" style="border-color:#9FD6F2;background:#F5FBFE"><h3>Lessons Learned</h3><ul>${ex.lessons.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>
       </div></section>
-    <section class="sec"><h2><span class="no">3</span>Quiz</h2><div id="quiz">${vQuiz(m)}</div></section>
+    <section class="sec"><h2><span class="no">3</span>Mini-Spiel</h2><div id="game">${LAG.html(esc, P)}</div></section>
+    <section class="sec"><h2><span class="no">4</span>Quiz</h2><div id="quiz">${vQuiz(m)}</div></section>
     <div class="nav2">${prev ? `<button class="btn sec" data-go="${prev}">← ${esc(byId[prev].name)}</button>` : "<span></span>"}${next ? `<button class="btn pri" data-go="${next}">Weiter: ${esc(byId[next].name)} →</button>` : `<button class="btn pri" data-home>Zur Übersicht</button>`}</div>
   </div></div>`;
 }
@@ -428,28 +519,54 @@ PIC.sfm = {
     el.querySelector("[data-lvn]").onclick = () => { const s = state.pic.sfm, n = cur().examples[state.ex].data.levels.length; s.i = (s.i + 1) % n; rePic(); }; }
 };
 
+/* ---------- Punkte & Spiel ---------- */
+function exXp() { const k = state.mod + ":" + state.ex; P.exs = P.exs || {}; if (!P.exs[k]) { P.exs[k] = 1; LAG.addXp(P, 5, save, "Beispiel entdeckt"); } }
+function reGame(fx) { const el = $("#game"); if (!el) return; el.innerHTML = LAG.html(esc, P); if (fx === "bad") { const c = $("#gCard"); if (c) c.classList.add("shake"); } }
+function gameResult(r) {
+  LAG.beep(r !== "bad", P);
+  if (r === "end") { const g = LAG.G.s, st = LAG.stars(g); P.games = P.games || {}; const first = !P.games[g.m]; const best = Math.max(P.games[g.m] || 0, st); const gain = first ? 10 + st * 10 : (st > (P.games[g.m] || 0) ? (st - P.games[g.m]) * 10 : 2);
+    P.games[g.m] = best; save(); LAG.addXp(P, gain, save, st + " ★"); if (st === 3) LAG.confetti(120);
+    LAG.kai(st === 3 ? "Fehlerfrei! Du bist ein Naturtalent." : st === 2 ? "Stark gespielt! Für drei Sterne: nochmal ohne Fehler?" : "Geschafft! Beim zweiten Mal geht's schneller.", st >= 2 ? "yay" : "hi", P); }
+  else if (r === "bad") { if (Math.random() < .35) LAG.kai(["Fast! Lies die Karte nochmal genau.", "Kein Problem – Fehler sind zum Lernen da.", "Tipp: Denk an die Definition aus „Verstehen“."][Math.floor(Math.random() * 3)], "hmm", P); }
+  reGame(r);
+}
+setInterval(() => { const t = document.getElementById("gTime"), g = LAG.G.s; if (t && g && !g.done) t.textContent = Math.round((Date.now() - g.t0) / 1000); }, 1000);
+
 /* ---------- Ablauf ---------- */
 const cur = () => byId[state.mod];
 function rePic() { const m = cur(), el = $("#pic"); el.innerHTML = PIC[m.pic].html(m, m.examples[state.ex]); PIC[m.pic].bind.call(PIC[m.pic], el); }
 function reQuiz() { $("#quiz").innerHTML = vQuiz(cur()); }
 function route() {
   const h = location.hash.slice(1);
-  if (byId[h]) { if (state.mod !== h) { state.mod = h; state.ex = 0; state.pic = {}; } P.seen[h] = 1; save(); $("#app").innerHTML = vMod(byId[h]); PIC[byId[h].pic].bind.call(PIC[byId[h].pic], $("#pic")); }
+  if (byId[h]) { if (state.mod !== h) { state.mod = h; state.ex = 0; state.pic = {}; LAG.G.s = null; setTimeout(() => LAG.kai(LAG.FUN[h][Math.floor(Math.random() * LAG.FUN[h].length)], "hi", P), 700); } P.seen[h] = 1; save(); exXp(); $("#app").innerHTML = vMod(byId[h]); PIC[byId[h].pic].bind.call(PIC[byId[h].pic], $("#pic")); }
   else { state.mod = null; $("#app").innerHTML = vHome(); }
   window.scrollTo(0, 0);
 }
 document.addEventListener("click", (e) => {
   const go = e.target.closest("[data-go]"); if (go) { location.hash = go.dataset.go; return; }
   if (e.target.closest("[data-home]")) { location.hash = ""; route(); return; }
-  const ex = e.target.closest("[data-ex]"); if (ex) { state.ex = +ex.dataset.ex; state.pic = {}; const y = window.scrollY; $("#app").innerHTML = vMod(cur()); PIC[cur().pic].bind.call(PIC[cur().pic], $("#pic")); window.scrollTo(0, y); return; }
+  const ex = e.target.closest("[data-ex]"); if (ex) { state.ex = +ex.dataset.ex; state.pic = {}; LAG.G.s = null; exXp(); const y = window.scrollY; $("#app").innerHTML = vMod(cur()); PIC[cur().pic].bind.call(PIC[cur().pic], $("#pic")); window.scrollTo(0, y); return; }
+  if (e.target.closest("[data-gstart]")) { LAG.start(cur(), cur().examples[state.ex]); reGame(); return; }
+  const gb = e.target.closest("[data-gb]"); if (gb) { gameResult(LAG.answer("b", gb.dataset.gb)); return; }
+  const go2 = e.target.closest("[data-go2]"); if (go2) { gameResult(LAG.answer("o", go2.dataset.go2)); return; }
+  const ml = e.target.closest("[data-ml]"); if (ml) { LAG.answer("l", ml.dataset.ml); reGame(); return; }
+  const mr = e.target.closest("[data-mr]"); if (mr) { const r = LAG.answer("r", mr.dataset.mr); if (r === "sel") reGame(); else gameResult(r); return; }
+  const dq = e.target.closest("[data-daily]"); if (dq) { const d = dailyQ(), j = +dq.dataset.daily; P.daily = P.daily || {}; P.daily[todayKey()] = j; save();
+    if (j === d.q.c) { LAG.addXp(P, 15, save, "Frage des Tages"); LAG.confetti(60); LAG.kai("Richtig! Bis morgen zur nächsten Frage.", "yay", P); } else LAG.kai("Knapp daneben – die Erklärung hilft.", "hmm", P);
+    LAG.beep(j === d.q.c, P); const y = window.scrollY; $("#app").innerHTML = vHome(); window.scrollTo(0, y); return; }
   const qb = e.target.closest("[data-qi]"); if (qb) { const m = cur(), st = state.quiz[m.id]; st[+qb.dataset.qi] = +qb.dataset.qj;
-    if (Object.keys(st).length === m.quiz.length) { const pct = Math.round(m.quiz.filter((q, i) => st[i] === q.c).length / m.quiz.length * 100); P.quiz[m.id] = Math.max(P.quiz[m.id] || 0, pct); save();
+    { const ok = +qb.dataset.qj === m.quiz[+qb.dataset.qi].c, k = m.id + ":" + qb.dataset.qi; P.qx = P.qx || {}; LAG.beep(ok, P);
+      if (ok && !P.qx[k]) { P.qx[k] = 1; LAG.addXp(P, 10, save, "richtig"); } if (ok && Math.random() < .3) LAG.kai(["Richtig!", "Genau so!", "Stark!"][Math.floor(Math.random() * 3)], "yay", P); else if (!ok) LAG.kai("Nicht ganz – lies die Erklärung, dann sitzt es.", "hmm", P); }
+    if (Object.keys(st).length === m.quiz.length) { const pct = Math.round(m.quiz.filter((q, i) => st[i] === q.c).length / m.quiz.length * 100); const wasDone = done(m.id); P.quiz[m.id] = Math.max(P.quiz[m.id] || 0, pct); save(); if (pct === 100) LAG.confetti(110); if (!wasDone && done(m.id)) { LAG.addXp(P, 25, save, "Abzeichen " + m.name); setTimeout(() => LAG.kai("Abzeichen „" + m.name + "“ verdient! Weiter zum nächsten Werkzeug?", "yay", P), 900); }
       document.querySelectorAll(".side button").forEach((b) => { const d = b.querySelector(".d"); if (d && done(b.dataset.go)) { d.classList.add("ok"); d.textContent = "✓"; } }); }
     reQuiz(); return; }
   if (e.target.closest("[data-qreset]")) { state.quiz[cur().id] = {}; reQuiz(); }
 });
 document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("g[data-go]")) { e.preventDefault(); location.hash = e.target.dataset.go; } });
-$("#toHome").onclick = () => { history.pushState(null, "", location.pathname); route(); };
+{ const sb = $("#sndBtn"); sb.setAttribute("aria-pressed", !!P.sound); sb.onclick = () => { P.sound = !P.sound; save(); sb.setAttribute("aria-pressed", P.sound); if (P.sound) LAG.beep(true, P); }; }
+LAG.paintXp(P);
+if (!P.welcomed) { P.welcomed = 1; save(); setTimeout(() => LAG.kai("Hallo, ich bin Kai! Ich begleite dich durch die Lean-Akademie. Sammle XP mit Beispielen, Spielen und Quiz.", "yay", P), 900); }
+$("#toHome").onclick = $("#logoHome").onclick = () => { history.pushState(null, "", location.pathname); route(); };
 window.addEventListener("hashchange", route);
 route();
 }
