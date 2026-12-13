@@ -72,9 +72,20 @@ nav.tabs a[aria-current=page]{color:#fff;border-color:#ffc400}
 .tb .sep{width:1px;height:26px;background:var(--line);margin:0 2px}
 .ms{font-size:12.5px;padding:4px 10px;border-radius:99px;white-space:nowrap;margin-left:auto}
 .ms.ok{background:#e6f6ec;color:#166534}.ms.sv{background:#fdf0d5;color:#8a5a00}.ms.err{background:#fdecec;color:#b91c1c}
-.canvas{height:max(540px,calc(100vh - 200px));background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;color:#14202e}
+.canvas{height:max(460px,calc(100vh - 128px));background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;color:#14202e}
 .mod.fs .canvas{height:calc(100vh - 78px)}
 .mod.fs .side,.mod.fs .pan{max-height:calc(100vh - 20px);overflow:auto}
+.navpad{position:absolute;right:254px;bottom:46px;z-index:4;display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px);gap:3px}
+.navpad button{border:1px solid var(--line);background:#fffffff0;border-radius:9px;cursor:pointer;font-size:16px;color:var(--bk2);min-height:0;padding:0;box-shadow:0 2px 6px #0001}
+.navpad button:hover{background:#e8f0fa}
+.mini{position:absolute;right:12px;bottom:46px;z-index:4;width:230px;height:150px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 14px #0002;overflow:hidden;cursor:pointer;touch-action:none}
+.mini[hidden]{display:none}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.mini .vp{position:absolute;border:2px solid var(--bk);background:rgba(11,92,171,.12);border-radius:3px;pointer-events:none}
+.mini .lbl{position:absolute;left:6px;top:4px;font-size:11px;font-weight:600;color:var(--mute);pointer-events:none}
+.canvas.pan,.canvas.pan *{cursor:grabbing!important}
+.subbar{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;background:#fff8e1;border:1px solid #f0d58a;border-radius:99px;padding:4px 6px 4px 14px;display:flex;gap:10px;align-items:center;font-size:13px;box-shadow:0 2px 8px #0001}
+.subbar[hidden]{display:none}
+.bjs-breadcrumbs{display:none!important}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#fff;z-index:5}
 .empty[hidden]{display:none}
 .pan label{display:grid;gap:3px;font-size:12px;color:var(--mute)}
@@ -97,12 +108,15 @@ nav.tabs a[aria-current=page]{color:#fff;border-color:#ffc400}
 </aside>
 <div class="cv">
 <div class="tb">
-<button class="btn sm" id="tUndo" title="Rückgängig (Strg+Z)">↶ Rückgängig</button><button class="btn sm" id="tRedo" title="Wiederholen (Strg+Y)">↷</button><span class="sep"></span>
-<button class="btn sm" id="tOut" aria-label="Verkleinern">−</button><button class="btn sm" id="tIn" aria-label="Vergrößern">+</button><button class="btn sm" id="tFit">Alles zeigen</button><button class="btn sm" id="tFs">Vollbild</button><span class="sep"></span>
-<button class="btn sm" id="tPng">Bild (PNG)</button><button class="btn sm" id="tSvg">SVG</button><button class="btn sm" id="tBpmn">.bpmn</button>
+<button class="btn sm" id="tUndo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button><button class="btn sm" id="tRedo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen">↷</button><span class="sep"></span>
+<button class="btn sm" id="tOut" aria-label="Verkleinern" title="Verkleinern">−</button><button class="btn sm" id="tIn" aria-label="Vergrößern" title="Vergrößern">+</button><button class="btn sm" id="tFit" title="Ganzes Diagramm zeigen">Alles zeigen</button><button class="btn sm" id="tFs">Vollbild</button><button class="btn sm on" id="tMini" aria-pressed="true">Übersicht</button><span class="sep"></span>
+<button class="btn sm" id="tPng" title="Als Bild herunterladen">PNG</button><button class="btn sm" id="tSvg">SVG</button><button class="btn sm" id="tBpmn">.bpmn</button>
 <span class="ms ok" id="mState">–</span>
 </div>
 <div class="canvas" id="canvasWrap"><div id="canvas" style="position:absolute;inset:0"></div>
+<div class="subbar" id="subbar" hidden><span id="subName">Teilschritte</span><button class="btn sm pri" id="tBack">← Zurück zum Hauptprozess</button></div>
+<div class="navpad" aria-label="Ansicht verschieben"><span></span><button data-pan="0,-1" aria-label="Nach oben" title="Nach oben (Pfeiltaste)">▲</button><span></span><button data-pan="-1,0" aria-label="Nach links" title="Nach links">◀</button><button data-pan="fit" aria-label="Alles zeigen" title="Alles zeigen">⤢</button><button data-pan="1,0" aria-label="Nach rechts" title="Nach rechts">▶</button><span></span><button data-pan="0,1" aria-label="Nach unten" title="Nach unten">▼</button><span></span></div>
+<div class="mini" id="mini" title="Übersicht: klicken oder ziehen, um dorthin zu springen"><img id="miniImg" alt=""><div class="vp" id="miniVp"></div><span class="lbl">Übersicht</span></div>
 <div class="empty" id="mEmpty"><div><b style="font-size:17px">Modeler wird geladen …</b></div></div></div>
 </div>
 <aside class="pan" id="pan"></aside>
@@ -253,6 +267,7 @@ const VIEWS=["fragen","prozess","plan","rollen","punkte"];
 function route(){let v=(location.hash||"#fragen").slice(1);if(v==="modeler")v="prozess";const ok=VIEWS.includes(v)?v:"fragen";
 document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==ok);
 document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+if(ok==="prozess"){const y=$("header").offsetHeight;if(scrollY<y)scrollTo(0,y)}
 if(ok==="prozess")loadModeler().then(()=>{M.get("canvas").resized()}).catch(()=>{})}
 addEventListener("hashchange",route);
 
@@ -279,17 +294,21 @@ function setMState(k){const e=$("#mState");const m={ok:["ok","✓ Gespeichert "+
 function loadModeler(){if(mLoading)return mLoading;
 mLoading=new Promise((res,rej)=>{["assets/diagram-js.css","assets/bpmn-js.css","assets/bpmn-font/css/bpmn-embedded.css"].forEach(p=>{const l=document.createElement("link");l.rel="stylesheet";l.href=BASE+p;document.head.appendChild(l)});
 const sc=document.createElement("script");sc.src=BASE+"bpmn-modeler.production.min.js";
-sc.onload=async()=>{try{M=new BpmnJS({container:"#canvas"});
+sc.onload=async()=>{try{M=new BpmnJS({container:"#canvas",keyboard:{bind:true}});
 M.on("commandStack.changed",()=>{if(MS.importing)return;markDirty();updUndo()});
 M.on("selection.changed",e=>{MS.sel=e.newSelection.length===1?e.newSelection[0]:null;rPanel(true)});
 M.on("element.changed",e=>{if(MS.sel&&e.element===MS.sel)rPanel(false)});
-M.on("import.done",()=>{paintOverlays();updUndo()});
-res(M);await firstLoad;await openInitial()}catch(e){$("#mEmpty").innerHTML="<div><b>Der Modeler konnte nicht gestartet werden.</b><br>Bitte die Seite neu laden.</div>";rej(e)}};
+M.on("import.done",()=>{paintOverlays();updUndo();MS.main=M.get("canvas").getRootElement();setSub();miniSoon()});
+M.on("root.set",()=>{setSub();miniSoon()});
+M.on("element.click",1500,e=>{const s=M.get("selection");const oe=e.originalEvent||{};if(e.element&&e.element!==M.get("canvas").getRootElement()&&s.isSelected(e.element)&&s.get().length===1&&!oe.shiftKey&&!oe.ctrlKey&&!oe.metaKey)return false});
+M.on("canvas.viewbox.changed",()=>drawVp());
+M.on("commandStack.changed",()=>miniSoon());
+res(M);await firstLoad;await openInitial();if(!$("#prozess").hidden){const y=$("header").offsetHeight;if(scrollY<y)scrollTo(0,y)}}catch(e){$("#mEmpty").innerHTML="<div><b>Der Modeler konnte nicht gestartet werden.</b><br>Bitte die Seite neu laden.</div>";rej(e)}};
 sc.onerror=()=>{$("#mEmpty").innerHTML="<div><b>Der Modeler konnte nicht geladen werden.</b><br>Internetverbindung prüfen und Seite neu laden.</div>";rej()};
 document.body.appendChild(sc)});mLoading.catch(()=>{});return mLoading}
-function fitView(all){if(!M)return;const cv=M.get("canvas");const sz=cv.getSize();const els=M.get("elementRegistry").filter(e=>e.type!=="label"&&e.parent&&!e.waypoints||e.waypoints);
+function fitView(all){if(!M)return;const cv=M.get("canvas");const sz=cv.getSize();const root=cv.getRootElement();const els=M.get("elementRegistry").filter(e=>e!==root&&e.type!=="label"&&(e.waypoints||e.parent)&&(cv.findRoot?cv.findRoot(e)===root:true));
 if(!els.length)return;let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;els.forEach(e=>{if(e.waypoints){e.waypoints.forEach(p=>{x1=Math.min(x1,p.x);y1=Math.min(y1,p.y);x2=Math.max(x2,p.x);y2=Math.max(y2,p.y)})}else if(e.width!=null){x1=Math.min(x1,e.x);y1=Math.min(y1,e.y);x2=Math.max(x2,e.x+e.width);y2=Math.max(y2,e.y+e.height)}});
-if(x1>x2||sz.width<200||sz.height<120)return;const PL=140,PD=30;const zw=(sz.width-PL-PD)/Math.max(1,x2-x1),zh=(sz.height-2*PD)/Math.max(1,y2-y1);const z=all?Math.max(.15,Math.min(1,zw,zh)):Math.max(.5,Math.min(1,Math.max(zw,zh)));if(!isFinite(z))return;cv.viewbox({x:x1-PL/z,y:y1-PD/z,width:sz.width/z,height:sz.height/z})}
+if(x1>x2||sz.width<200||sz.height<120)return;const PL=140,PD=30,PT=inSub()?80:30;const zw=(sz.width-PL-PD)/Math.max(1,x2-x1),zh=(sz.height-PD-PT)/Math.max(1,y2-y1);const z=all?Math.max(.15,Math.min(1,zw,zh)):Math.max(.5,Math.min(1,Math.max(zw,zh)));if(!isFinite(z))return;cv.viewbox({x:x1-PL/z,y:y1-PT/z,width:sz.width/z,height:sz.height/z})}
 function markDirty(){MS.dirty=true;MS.lastEdit=Date.now();setMState("sv");clearTimeout(MS.timer);MS.timer=setTimeout(saveNow,1000)}
 async function saveNow(){clearTimeout(MS.timer);if(!M||!MS.cur||!MS.dirty&&!MS.again)return;if(MS.saving){MS.again=true;return}
 MS.saving=true;setMState("sv");
@@ -299,7 +318,7 @@ catch(e){MS.dirty=true;setMState("err");MS.timer=setTimeout(saveNow,5000)}
 finally{MS.saving=false;if(MS.again){MS.again=false;MS.dirty=true;saveNow()}}}
 addEventListener("beforeunload",e=>{if(MS.dirty||MS.saving){saveNow();e.preventDefault();e.returnValue=""}});
 async function importXml(xml,fit){const cv=M.get("canvas");const vb=fit?null:cv.viewbox();MS.importing=true;
-try{await M.importXML(xml);if(fit)fitView();else if(vb)cv.viewbox(vb);MS.loaded=xml;MS.dirty=false;setMState("ok");return true}
+const prevRoot=!fit&&cv.getRootElement()?cv.getRootElement().id:null;try{await M.importXML(xml);if(prevRoot){const r=M.get("elementRegistry").get(prevRoot);if(r&&r!==cv.getRootElement())cv.setRootElement(r)}if(fit)fitView();else if(vb)cv.viewbox(vb);MS.loaded=xml;MS.dirty=false;setMState("ok");return true}
 catch(e){toast("Diagramm konnte nicht gelesen werden: "+(e.message||e),5000);return false}finally{MS.importing=false}}
 function showEmpty(on){const e=$("#mEmpty");e.hidden=!on;if(on)e.innerHTML=`<div><b style="font-size:17px">Noch kein Diagramm</b><p class="mute" style="max-width:44ch">Lege ein Swimlane-Diagramm an. Du wählst die Rollen, jede Rolle wird eine Bahn. Oder starte mit der Vorlage für Farbe oder Klischee.</p><button class="btn pri" id="emNew">+ Neues Diagramm</button></div>`}
 $("#mEmpty").addEventListener("click",e=>{if(e.target.id==="emNew")openNew()});
@@ -357,7 +376,7 @@ $("#tRedo").addEventListener("click",()=>{if(M)M.get("commandStack").redo()});
 $("#tIn").addEventListener("click",()=>{if(M){const c=M.get("canvas");c.zoom(Math.min(4,c.zoom()*1.2))}});
 $("#tOut").addEventListener("click",()=>{if(M){const c=M.get("canvas");c.zoom(Math.max(.2,c.zoom()/1.2))}});
 $("#tFit").addEventListener("click",()=>{if(M)fitView(true)});
-function setFs(on){$("#mod").classList.toggle("fs",on);$("#tFs").textContent=on?"Vollbild beenden":"Vollbild";$("#tFs").classList.toggle("on",on);if(M)setTimeout(()=>{M.get("canvas").resized();fitView()},60)}
+function setFs(on){$("#mod").classList.toggle("fs",on);$("#tFs").textContent=on?"Vollbild beenden":"Vollbild";$("#tFs").classList.toggle("on",on);if(M)setTimeout(()=>{M.get("canvas").resized();fitView();renderMini()},60)}
 $("#tFs").addEventListener("click",()=>setFs(!$("#mod").classList.contains("fs")));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#mod").classList.contains("fs")&&!document.querySelector("dialog[open]")&&!document.querySelector(".djs-direct-editing-parent[style*='display: block'],.djs-direct-editing-content:focus"))setFs(false)});
 const curName=()=>(S.bpmn.find(x=>x.id===MS.cur)||{}).name||"prozess";
@@ -366,6 +385,41 @@ $("#tSvg").addEventListener("click",async()=>{if(!M||!MS.cur)return;const {svg}=
 $("#tPng").addEventListener("click",async()=>{if(!M||!MS.cur)return;const {svg}=await M.saveSVG();const im=new Image();
 im.onload=()=>{const k=2,c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.scale(k,k);g.drawImage(im,0,0);c.toBlob(b=>download(fname(curName())+".png",b),"image/png")};
 im.onerror=()=>toast("Bild konnte nicht erzeugt werden – bitte SVG nutzen.");im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
+/* Navigation: Pfeile, rechte Maustaste, Leertaste, Übersicht */
+function pan(dx,dy){if(M)M.get("canvas").scroll({dx,dy})}
+document.querySelector(".navpad").addEventListener("click",e=>{const b=e.target.closest("[data-pan]");if(!b||!M)return;if(b.dataset.pan==="fit"){fitView(true);return}const [x,y]=b.dataset.pan.split(",").map(Number);const s=M.get("canvas").getSize();pan(-x*s.width*.4,-y*s.height*.4)});
+{const wrap=$("#canvasWrap");let pg=null;
+wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".navpad,.mini,.subbar"))return;if(e.button===1||e.button===2){e.preventDefault();e.stopPropagation();pg={x:e.clientX,y:e.clientY,id:e.pointerId};wrap.classList.add("pan");wrap.setPointerCapture(e.pointerId)}},true);
+wrap.addEventListener("pointermove",e=>{if(!pg)return;e.stopPropagation();pan(e.clientX-pg.x,e.clientY-pg.y);pg.x=e.clientX;pg.y=e.clientY},true);
+const end=e=>{if(!pg)return;e.stopPropagation();pg=null;wrap.classList.remove("pan")};wrap.addEventListener("pointerup",end,true);wrap.addEventListener("pointercancel",end,true);
+wrap.addEventListener("contextmenu",e=>e.preventDefault());wrap.addEventListener("mousedown",e=>{if(e.button===1)e.preventDefault()})}
+addEventListener("keydown",e=>{if(!M||$("#prozess").hidden||document.querySelector("dialog[open]"))return;const t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;
+const k={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!k||e.ctrlKey||e.metaKey)return;if(M.get("selection").get().length)return;e.preventDefault();const st=e.shiftKey?400:120;pan(k[0]*st,k[1]*st)});
+const MINI={bb:null,t:null};
+function miniSoon(){clearTimeout(MINI.t);MINI.t=setTimeout(renderMini,500)}
+async function renderMini(){if(!M||$("#mini").hidden)return;try{const {svg}=await M.saveSVG();const m=/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/.exec(svg);if(!m)return;MINI.bb={x:+m[1],y:+m[2],w:+m[3],h:+m[4]};$("#miniImg").src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);drawVp()}catch(e){}}
+function miniGeo(){const W=230,H=150,b=MINI.bb;const s=Math.min(W/b.w,H/b.h);return{s,ox:(W-b.w*s)/2,oy:(H-b.h*s)/2,b}}
+function drawVp(){const vp=$("#miniVp");if(!M||!MINI.bb||$("#mini").hidden)return;const g=miniGeo(),v=M.get("canvas").viewbox();
+const l=g.ox+(v.x-g.b.x)*g.s,t=g.oy+(v.y-g.b.y)*g.s,w=v.width*g.s,hh=v.height*g.s;Object.assign(vp.style,{left:Math.max(-2,l)+"px",top:Math.max(-2,t)+"px",width:Math.min(234,w)+"px",height:Math.min(154,hh)+"px"})}
+{const mi=$("#mini");let on=false;const go=e=>{if(!M||!MINI.bb)return;const r=mi.getBoundingClientRect(),g=miniGeo(),cv=M.get("canvas"),v=cv.viewbox();const x=g.b.x+(e.clientX-r.left-g.ox)/g.s,y=g.b.y+(e.clientY-r.top-g.oy)/g.s;cv.viewbox({x:x-v.width/2,y:y-v.height/2,width:v.width,height:v.height})};
+mi.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();on=true;mi.setPointerCapture(e.pointerId);go(e)});mi.addEventListener("pointermove",e=>{if(on)go(e)});mi.addEventListener("pointerup",()=>{on=false})}
+$("#tMini").addEventListener("click",()=>{const m=$("#mini");m.hidden=!m.hidden;$("#tMini").classList.toggle("on",!m.hidden);$("#tMini").setAttribute("aria-pressed",!m.hidden);if(!m.hidden)renderMini()});
+/* Teilschritte (Unterprozess) */
+function inSub(){return M&&MS.main&&M.get("canvas").getRootElement()!==MS.main}
+function setSub(){const on=inSub();$("#subbar").hidden=!on;if(on){const r=M.get("canvas").getRootElement();const sp=M.get("elementRegistry").get(String(r.id).replace(/_plane$/,""));$("#subName").textContent="Teilschritte von: "+((sp&&sp.businessObject.name)||"Schritt")}if(!MS.sel)rPanel(true)}
+function openSub(el){const cv=M.get("canvas"),reg=M.get("elementRegistry");const plane=reg.get(el.id+"_plane");if(!plane){toast("Teilschritte konnten nicht geöffnet werden.");return}
+cv.setRootElement(plane);const kids=plane.children.filter(c=>!c.labelTarget);
+let s=null;if(!kids.length){const mod=M.get("modeling"),ef=M.get("elementFactory");s=mod.createShape(ef.createShape({type:"bpmn:StartEvent"}),{x:220,y:200},plane)}
+setTimeout(()=>{fitView(false);if(s)M.get("selection").select(s)},80);toast("Teilschritte: Element anklicken → „+ Nächster Schritt“. Zurück mit „← Zurück zum Hauptprozess“.",5000)}
+function backMain(){if(!M||!MS.main)return;const cv=M.get("canvas");const r=cv.getRootElement();cv.setRootElement(MS.main);const sp=M.get("elementRegistry").get(String(r.id).replace(/_plane$/,""));setTimeout(()=>{if(sp){try{cv.scrollToElement(sp,{top:120,bottom:120,left:200,right:200})}catch(e){fitView(false)}M.get("selection").select(sp)}else fitView(false)},60)}
+$("#tBack").addEventListener("click",backMain);
+/* Swimlanes zu einem Diagramm ohne Pool hinzufügen */
+function addPool(){const cv=M.get("canvas"),root=cv.getRootElement();if(root.type!=="bpmn:Process"){toast("Dieses Diagramm hat schon Swimlanes.");return}
+const mod=M.get("modeling"),ef=M.get("elementFactory");const kids=root.children.filter(c=>!c.labelTarget&&!c.waypoints);
+let cx=500,cy=250;if(kids.length){const x1=Math.min(...kids.map(k=>k.x)),x2=Math.max(...kids.map(k=>k.x+k.width)),y1=Math.min(...kids.map(k=>k.y)),y2=Math.max(...kids.map(k=>k.y+k.height));cx=(x1+x2)/2;cy=(y1+y2)/2}
+const part=mod.createShape(ef.createParticipantShape(),{x:cx,y:cy},cv.getRootElement());const ln=mod.addLane(part,"bottom");MS.main=cv.getRootElement();
+setTimeout(()=>{fitView(false);const lanes=M.get("elementRegistry").filter(e=>e.type==="bpmn:Lane");const first=lanes.sort((a,b)=>a.y-b.y)[0]||ln;M.get("selection").select(first);M.get("directEditing").activate(first)},80);
+toast("Swimlanes angelegt: Namen der ersten Rolle eintippen. Weitere Bahnen über „Bahn unterhalb“.",5500)}
 /* Statusmarken an den Schritten */
 const isAct=t=>/Task$|SubProcess$|CallActivity$/.test(t);
 const infoOf=elId=>S.elinfo.find(x=>x.diag===MS.cur&&x.el===elId)||null;
@@ -379,15 +433,16 @@ function rPanel(force){const p=$("#pan");const el=MS.sel;const key=el?el.id:"non
 if(!force&&p.dataset.key===key){if(el){const n=$("#pName");if(n&&n!==document.activeElement)n.value=el.businessObject.name||""}return}
 p.dataset.key=key;
 if(!M||!MS.cur){p.innerHTML=`<h3>So funktioniert es</h3><div class="tips"><div><b>1. Diagramm anlegen</b>„+ Neues Diagramm“, Rollen wählen. Jede Rolle wird eine Bahn.</div><div><b>2. Schritte ergänzen</b>Element anklicken, dann rechts „+ Nächster Schritt“.</div><div><b>3. Details erfassen</b>Schritt anklicken: Wer, System, Probleme, Fotos.</div></div>`;return}
-if(!el){const d=S.bpmn.find(x=>x.id===MS.cur)||{};
-p.innerHTML=`<h3>Diagramm</h3><label for="pDName">Name<input id="pDName" value="${esc(d.name||"")}"></label>
+if(!el){const d=S.bpmn.find(x=>x.id===MS.cur)||{};const noPool=M.get("canvas").getRootElement().type==="bpmn:Process";
+if(inSub()){p.innerHTML=`<h3>${esc($("#subName").textContent)}</h3><p class="small">Du bist innerhalb eines Schritts. Hier zeichnest du die Teilschritte: Element anklicken → „+ Nächster Schritt“.</p><button class="btn pri" id="pBack">← Zurück zum Hauptprozess</button>`;return}
+p.innerHTML=(noPool?`<div class="hint" style="display:grid;gap:8px"><b>Dieses Diagramm hat noch keine Swimlanes.</b><button class="btn pri" id="pPool">Swimlanes hinzufügen</button></div>`:"")+`<h3>Diagramm</h3><label for="pDName">Name<input id="pDName" value="${esc(d.name||"")}"></label>
 <div class="row"><button class="btn sm" id="pDup">Duplizieren</button><button class="btn sm del" id="pDDel">Diagramm löschen</button></div>
 <h3 style="margin-top:6px">Bedienung</h3><div class="tips">
 <div><b>Schritt hinzufügen</b>Element anklicken → „+ Nächster Schritt“. Oder Bahn anklicken → „+ Schritt in dieser Bahn“.</div>
 <div><b>Bahn (Rolle) hinzufügen</b>Pool oder Bahn anklicken → „Bahn oberhalb/unterhalb“.</div>
-<div><b>Verschieben</b>Elemente mit der Maus ziehen, auch in eine andere Bahn.</div>
+<div><b>Teilschritte</b>Schritt anklicken → „In Teilschritte aufteilen“. Ein Klick auf das ⊞-Symbol am Schritt öffnet sie wieder.</div><div><b>Elemente verschieben</b>Mit der Maus ziehen, auch in eine andere Bahn. Der Schritt gehört dann zu dieser Rolle.</div>
 <div><b>Verbinden</b>Element anklicken, im Kontextmenü den Pfeil ziehen.</div>
-<div><b>Ansicht</b>Mausrad = scrollen, Strg + Mausrad = zoomen, „Alles zeigen“ holt alles ins Bild.</div>
+<div><b>Im Bild bewegen</b>Rechte Maustaste gedrückt halten und ziehen · oder Leertaste halten und ziehen · Pfeiltasten · Pfeilknöpfe unten links · in der Übersicht unten rechts klicken. Mausrad = hoch/runter, Umschalt + Mausrad = links/rechts, Strg + Mausrad = Zoom.</div>
 <div><b>Speichern</b>passiert automatisch nach jeder Änderung.</div></div>`;return}
 const T=el.type,bo=el.businessObject;const isFlow=/Task$|Event$|Gateway$|SubProcess$|CallActivity$/.test(T);
 let h=`<span class="tp">${esc(TYPN[T]||T.replace("bpmn:",""))}</span>`;
@@ -395,6 +450,8 @@ if(T!=="bpmn:SequenceFlow"||true)h+=`<label for="pName">Bezeichnung<textarea id=
 if(isFlow&&T!=="bpmn:EndEvent")h+=`<div class="row"><button class="btn sm pri" data-a="task">+ Nächster Schritt</button><button class="btn sm" data-a="gw">+ Entscheidung</button><button class="btn sm" data-a="end">+ Ende</button></div>`;
 if(T==="bpmn:Lane")h+=`<div class="row"><button class="btn sm pri" data-a="inlane">+ Schritt in dieser Bahn</button><button class="btn sm" data-a="top">Bahn oberhalb</button><button class="btn sm" data-a="bottom">Bahn unterhalb</button></div>`;
 if(T==="bpmn:Participant")h+=`<div class="row"><button class="btn sm" data-a="bottom">+ Bahn hinzufügen</button></div>`;
+if(/Task$/.test(T))h+=`<button class="btn sm" data-a="split">⊞ In Teilschritte aufteilen</button>`;
+if(T==="bpmn:SubProcess"&&!(el.di&&el.di.isExpanded)){const pl=M.get("elementRegistry").get(el.id+"_plane");const nk=pl?pl.children.filter(c=>isAct(c.type)).length:0;h+=`<button class="btn sm pri" data-a="open">⊞ Teilschritte öffnen (${nk})</button>`}
 if(isAct(T)){const i=infoOf(el.id)||{};h+=`<h3 style="margin-top:4px">Details zum Schritt</h3>`+INF.map(([k,l,t,o])=>t==="sel"?`<label for="i_${k}">${l}<select id="i_${k}" data-i="${k}">${o.map(x=>`<option${(i[k]||"zu prüfen")===x?" selected":""}>${x}</option>`).join("")}</select></label>`:t==="area"?`<label for="i_${k}">${l}<textarea id="i_${k}" data-i="${k}">${esc(i[k]||"")}</textarea></label>`:`<label for="i_${k}">${l}<input id="i_${k}" data-i="${k}" value="${esc(i[k]||"")}"></label>`).join("");
 h+=`<div><div class="small" style="margin-bottom:4px">Fotos</div><div class="thumbs" id="pThumbs"></div><label class="up" style="margin-top:6px">+ Fotos<input type="file" accept="image/*" multiple id="pUp" hidden></label></div><span class="small" id="pInfoSt"></span>`}
 if(T!=="bpmn:Process"&&T!=="bpmn:Collaboration")h+=`<div class="row" style="margin-top:4px"><button class="btn sm del" data-a="del">Element löschen</button></div>`;
@@ -410,17 +467,19 @@ $("#pan").addEventListener("change",async e=>{const t=e.target;
 if(t.id==="pDName"&&MS.cur){const v=t.value.trim()||"Ohne Namen";await saveNow();const d=S.bpmn.find(x=>x.id===MS.cur);if(d){try{await db.doc("bpmn/"+MS.cur).set({...d,name:v,id:undefined,geaendert:nowStr()});toast("Umbenannt.")}catch(err){wfail(err)}}}
 if(t.dataset.i==="status"&&MS.sel){clearTimeout(MS.infoT);saveInfo(curInfo())}
 if(t.id==="pUp"&&MS.sel){const files=[...t.files];t.value="";const elId=MS.sel.id;for(const f of files){try{toast("Lade Foto hoch …");const pid=await uploadPhoto(f);const sel=MS.sel&&MS.sel.id===elId;const d=sel?curInfo():{...(infoOf(elId)||{diag:MS.cur,el:elId})};d.fotos=[...((infoOf(elId)||{}).fotos||[]),pid];await saveInfo(d);if(sel)rPThumbs();toast("Foto gespeichert.")}catch(err){toast("Foto konnte nicht hochgeladen werden: "+err.message,4500)}}}});
-$("#pan").addEventListener("click",async e=>{const lb=e.target.closest("[data-lb]");if(lb){openLb(lb.dataset.lb);return}
+$("#pan").addEventListener("click",async e=>{if(e.target.id==="pPool"){addPool();return}if(e.target.id==="pBack"){backMain();return}const lb=e.target.closest("[data-lb]");if(lb){openLb(lb.dataset.lb);return}
 const rm=e.target.closest("[data-prm]");if(rm&&MS.sel){const d=curInfo();d.fotos=((infoOf(MS.sel.id)||{}).fotos||[]).filter((_,i)=>i!==+rm.dataset.prm);await saveInfo(d);rPThumbs();return}
 if(e.target.id==="pDup"&&MS.cur){await saveNow();const d=S.bpmn.find(x=>x.id===MS.cur);const id=crypto.randomUUID();try{await db.doc("bpmn/"+id).set({name:(d.name||"Diagramm")+" (Kopie)",xml:d.xml,ts:Date.now(),geaendert:nowStr()});await openDiagram(id);toast("Kopie angelegt.")}catch(err){wfail(err)}return}
 if(e.target.id==="pDDel"&&MS.cur){if(!MS.delC){MS.delC=1;e.target.textContent="Wirklich löschen? Nochmal klicken";return}const id=MS.cur;MS.dirty=false;clearTimeout(MS.timer);try{await db.doc("bpmn/"+id).delete();MS.cur=null;LS.set("fk_lastDiag","");const L=S.bpmn;if(L.length)await openDiagram(L[0].id);else{M.clear();showEmpty(true);rPanel(true)}rMList();toast("Diagramm gelöscht.")}catch(err){wfail(err)}return}
 const a=e.target.closest("[data-a]");if(!a||!M||!MS.sel)return;const el=MS.sel;const mod=M.get("modeling"),ef=M.get("elementFactory"),sel=M.get("selection"),de=M.get("directEditing");
-try{if(a.dataset.a==="task"||a.dataset.a==="gw"||a.dataset.a==="end"){const type={task:"bpmn:Task",gw:"bpmn:ExclusiveGateway",end:"bpmn:EndEvent"}[a.dataset.a];const n=M.get("autoPlace").append(el,ef.createShape({type}));sel.select(n);if(a.dataset.a==="task")de.activate(n);scrollTo(n)}
+try{if(a.dataset.a==="task"||a.dataset.a==="gw"||a.dataset.a==="end"){const type={task:"bpmn:Task",gw:"bpmn:ExclusiveGateway",end:"bpmn:EndEvent"}[a.dataset.a];const n=M.get("autoPlace").append(el,ef.createShape({type}));sel.select(n);if(a.dataset.a==="task")de.activate(n);scrollToEl(n)}
 else if(a.dataset.a==="top"||a.dataset.a==="bottom"){const n=mod.addLane(el,a.dataset.a);sel.select(n);de.activate(n);toast("Namen der neuen Rolle eintippen, dann Enter.")}
 else if(a.dataset.a==="inlane"){let part=el;while(part&&part.type!=="bpmn:Participant")part=part.parent;const inL=M.get("elementRegistry").filter(x=>x.type!=="label"&&!x.waypoints&&x.type!=="bpmn:Lane"&&x.type!=="bpmn:Participant"&&x.y+x.height/2>el.y&&x.y+x.height/2<el.y+el.height&&x.x>el.x);
-const xr=inL.length?Math.max(...inL.map(x=>x.x+x.width))+100:el.x+120;const n=mod.createShape(ef.createShape({type:"bpmn:Task"}),{x:xr,y:el.y+el.height/2},part);sel.select(n);de.activate(n);scrollTo(n)}
+const xr=inL.length?Math.max(...inL.map(x=>x.x+x.width))+100:el.x+120;const n=mod.createShape(ef.createShape({type:"bpmn:Task"}),{x:xr,y:el.y+el.height/2},part);sel.select(n);de.activate(n);scrollToEl(n)}
+else if(a.dataset.a==="split"){const n=M.get("bpmnReplace").replaceElement(el,{type:"bpmn:SubProcess",isExpanded:false});openSub(n)}
+else if(a.dataset.a==="open"){openSub(el)}
 else if(a.dataset.a==="del"){mod.removeElements([el]);MS.sel=null;rPanel(true)}}catch(err){toast("Das ging an dieser Stelle nicht: "+(err.message||err),4500)}});
-function scrollTo(n){const c=M.get("canvas"),vb=c.viewbox();if(n.x+n.width>vb.x+vb.width-40||n.x<vb.x||n.y<vb.y||n.y+n.height>vb.y+vb.height)c.scroll({dx:vb.x+vb.width/2-(n.x+n.width/2),dy:0})}
+function scrollToEl(n){const c=M.get("canvas"),vb=c.viewbox();if(n.x+n.width>vb.x+vb.width-40||n.x<vb.x||n.y<vb.y||n.y+n.height>vb.y+vb.height)c.scroll({dx:vb.x+vb.width/2-(n.x+n.width/2),dy:0})}
 
 /* ================= Hallenplan ================= */
 let editMode=false;
