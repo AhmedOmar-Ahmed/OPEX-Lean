@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farblager & Klischee LEN</title>
+<link rel="icon" href="../bk-logo.jpg">
+<meta name="claude:search" content="Gemeinsame Arbeits-App zur Bestandsaufnahme von Farblager und Klischeevorbereitung in einem Werk für flexible Verpackung. Man beantwortet einen Fragenkatalog, pflegt Prozesse als Swimlane nach Rollen, zeichnet Flächen auf einem Hallenplan mit Fotos ein, erfasst Personen und eine RACI-Matrix und sammelt offene Punkte. Blaue Kopfleiste mit Reitern, Farbe in Magenta und Klischee in Grün, ähnlich einer Prozesslandkarte oder einem Swimlane-Diagramm.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich, für Werkleitung und Kollegen; IDEA: Swimlane wie an der Moderationswand; COLOUR: B+K-Blau, Farbe Magenta, Klischee Grün */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0f1722);--card:light-dark(#fff,#18222f);--ink:light-dark(#14202e,#e8edf3);--mute:light-dark(#5b6878,#9aa8b8);--line:light-dark(#dde3ea,#2a3747);--soft:light-dark(#eef2f7,#141e2a);--bk:#0b5cab;--fa:#c2185b;--kl:#12805c;--bo:#6b4fbb;--ok:#1d8a4f;--wa:#d98a00;--no:#8a96a5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{font-size:14px;min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.btn.pri{background:var(--bk);border-color:var(--bk);color:#fff}.btn.del{color:#c62828;border-color:#e8b4b4}.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.step:focus-visible,.z:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
+.scroll{overflow-x:auto}.mute{color:var(--mute)}.small{font-size:13px;color:var(--mute)}
+.band{padding:20px max(4vw,16px) 36px}.wrap{max-width:1400px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>
+header{background:var(--bk);color:#fff;padding:20px max(4vw,16px) 0}
+header h1{font-size:clamp(24px,3.4vw,36px);font-weight:600}
+header p{margin:6px 0 0;opacity:.88;font-size:14px;max-width:80ch}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.kpi{background:rgba(255,255,255,.13);border-radius:12px;padding:8px 14px;min-width:120px}
+.kpi b{display:block;font-size:24px;line-height:1.1}.kpi span{font-size:12.5px;opacity:.9}
+.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:14px}
+.tabs a{flex:none;color:#dbe8f6;text-decoration:none;font-weight:500;padding:10px 14px 12px;border-bottom:4px solid transparent}
+.tabs a[aria-current=page]{color:#fff;border-color:#ffc400}
+.sync{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.18);margin-left:8px;vertical-align:middle}
+@media(min-width:900px){header{position:sticky;top:0;z-index:5}}
+</style>
+<header><div class="wrap">
+<a href="../" style="color:#cfe0f5;font-size:13px;text-decoration:none">← OPEX-Dashboard</a>
+<h1>Farblager &amp; Klischee: Wer, wo, wie?</h1>
+<p>Bestandsaufnahme für Tim im Werk Lengerich: Flächen, Prozesse von der Planung bis zur Maschine, Zuständigkeiten und Schnittstellen zu PrePress/Repro und Konzell. Farbe: Anna · Klischee/Flexo: Ahmed <span class="sync" id="sync">Verbinde …</span></p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs" id="tabs"><a href="#fragen">Tims 8 Fragen</a><a href="#prozess">Prozess (Swimlane)</a><a href="#modeler">BPMN-Modeler</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
+</div></header>
+
+<style>
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;border-top:6px solid var(--qc,var(--no))}
+.q .hd{display:flex;gap:10px;align-items:flex-start}
+.q .nr{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bk);color:#fff;display:grid;place-items:center;font-weight:600}
+.q h3{font-size:16px;font-weight:600}
+.q .ans{white-space:pre-wrap;font-size:14px}
+.q .ft{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;color:#fff;background:var(--pc,var(--no));white-space:nowrap}
+.intro{max-width:75ch}
+</style>
+<section class="band" data-view="fragen" id="fragen"><div class="wrap">
+<h2 style="font-size:26px">Tims 8 Fragen</h2>
+<p class="intro mute">Jede Frage bekommt eine Antwort, eine Quelle (wer hat es gesagt, wann) und einen Beleg in den anderen Reitern. Status „geklärt“ erst, wenn der Beleg da ist.</p>
+<div class="qs" id="qs"><p class="mute">Lade …</p></div>
+</div></section>
+
+<style>
+.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:42px;padding:6px 16px;background:var(--card);cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--fc,var(--bk));color:#fff}
+.lanesbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:auto}
+.lanes{position:relative;display:grid;gap:0;min-width:max-content}
+.lane-bg{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.lane-bg:nth-child(4n+1){background:var(--soft)}
+.lane-lb{position:sticky;left:0;z-index:2;background:inherit;padding:12px;font-weight:600;font-size:13px;display:flex;align-items:center;border-right:2px solid var(--line);background:var(--card)}
+.step{position:relative;z-index:2;margin:12px 14px;align-self:center;background:var(--card);border:2px solid var(--sc);border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left;width:190px;min-height:0;box-shadow:0 2px 6px #0000000f}
+.step .sn{font-size:11.5px;font-weight:700;color:var(--sc)}
+.step .st{font-size:13.5px;font-weight:500;line-height:1.3;display:block}
+.step .sw{font-size:12px;color:var(--mute);display:block;margin-top:3px}
+.step .dot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--dc)}
+.step.dim{opacity:.25}
+.step.hi{box-shadow:0 0 0 4px color-mix(in srgb,var(--sc) 30%,transparent)}
+svg.arrows{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+</style>
+<section class="band" data-view="prozess" id="prozess" hidden><div class="wrap">
+<h2 style="font-size:26px">Prozess als Swimlane</h2>
+<p class="intro mute">Jede Bahn ist eine Rolle, jede Karte ein Schritt. Klick auf eine Karte zum Ansehen und Bearbeiten. Vorbefüllte Schritte sind Annahmen und stehen auf „zu prüfen“, bis sie im Gespräch bestätigt sind.</p>
+<div class="ptools">
+<div class="seg" id="flowseg"><button data-f="farbe" style="--fc:var(--fa)">Farbe</button><button data-f="klischee" style="--fc:var(--kl)">Klischee</button></div>
+<div class="seg" id="focseg"><button data-x="">Alle Schritte</button><button data-x="ko">Konzell</button><button data-x="we">Wareneingang &amp; QK</button><button data-x="pp">PrePress</button></div>
+<button class="btn pri" id="addStep">+ Schritt</button>
+</div>
+<div class="lanesbox" id="lanesbox"><div class="lanes" id="lanes"></div><svg class="arrows" id="arrows"></svg></div>
+<div class="legend"><span><i style="background:var(--wa)"></i>zu prüfen</span><span><i style="background:var(--ok)"></i>bestätigt</span><span><i style="background:#c62828"></i>Problem gefunden</span><span>Kamera-Symbol = Fotos vorhanden</span></div>
+</div></section>
+
+<style>
+.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.mbar select,.mbar input[type=text]{font-size:16px;min-height:42px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);max-width:100%}
+.canvas{height:72vh;min-height:460px;background:#fff;color:#14202e;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+.canvas .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#5b6878}
+.dirty{font-size:12.5px;padding:3px 10px;border-radius:99px;background:#fdf0d5;color:#8a5a00}
+.clean{font-size:12.5px;padding:3px 10px;border-radius:99px;background:#e3f4ea;color:#1d6b3f}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px}
+.tips div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.tips b{display:block}
+</style>
+<section class="band" data-view="modeler" id="modeler" hidden><div class="wrap">
+<h2 style="font-size:26px">BPMN-Modeler: Prozesse frei zeichnen</h2>
+<p class="intro mute">Ein Werkzeug zur Prozessmodellierung nach BPMN 2.0: Pools, Bahnen (Rollen), Aufgaben, Entscheidungen und Ereignisse per Palette links und Kontextmenü am Element. Jedes Diagramm wird für alle gespeichert. Start am schnellsten mit „Aus Swimlane erzeugen“.</p>
+<div class="mbar">
+<select id="mSel" aria-label="Diagramm auswählen"><option value="">– Diagramm wählen –</option></select>
+<input type="text" id="mName" placeholder="Name des Diagramms" aria-label="Name des Diagramms">
+<button class="btn pri" id="mSave">Speichern</button><span id="mState"></span>
+</div>
+<div class="mbar">
+<button class="btn" id="mFromFa">Aus Swimlane erzeugen: Farbe</button>
+<button class="btn" id="mFromKl">Aus Swimlane erzeugen: Klischee</button>
+<button class="btn" id="mNew">Leeres Diagramm</button>
+<label class="btn" style="display:inline-flex;align-items:center">.bpmn importieren<input type="file" accept=".bpmn,.xml,text/xml" id="mImp" hidden></label>
+<button class="btn" id="mDl">.bpmn herunterladen</button><button class="btn" id="mCopy">BPMN-XML kopieren</button>
+<button class="btn" id="mFit">Ganz anzeigen</button>
+<button class="btn del" id="mDel">Löschen</button>
+</div>
+<div class="canvas" id="canvas"><div class="msg" id="cmsg">Modeler wird geladen, sobald du diesen Reiter öffnest …</div></div>
+<div class="tips">
+<div><b>Bahn hinzufügen</b>Pool anklicken, dann im Kontextmenü „Bahn oberhalb/unterhalb hinzufügen“.</div>
+<div><b>Schritt anlegen</b>In der Palette links „Aufgabe“ wählen und in eine Bahn ziehen. Doppelklick zum Beschriften.</div>
+<div><b>Verbinden</b>Element anklicken, Pfeil-Symbol im Kontextmenü ziehen bis zum nächsten Element.</div>
+<div><b>Austausch</b>„.bpmn herunterladen“: die Datei lässt sich in Signavio, Camunda oder bpmn.io öffnen.</div>
+</div>
+</div></section>
+
+<style>
+.plan{position:relative;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:pan-y}
+.plan img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.plan .ph{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
+.plan.drawing{cursor:crosshair;touch-action:none}
+.z{position:absolute;border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);border-radius:4px;cursor:pointer;padding:0}
+.z:hover{background:color-mix(in srgb,var(--c) 40%,transparent)}
+.z .n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;white-space:nowrap}
+.draw{position:absolute;border:2.5px dashed var(--bk);background:rgba(11,92,171,.15);pointer-events:none}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:500;background:var(--card)}
+tbody tr.cl{cursor:pointer}tbody tr.cl:hover{background:color-mix(in srgb,var(--bk) 7%,transparent)}
+.tcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band" data-view="plan" id="plan" hidden><div class="wrap">
+<h2 style="font-size:26px">Hallenplan mit Flächen</h2>
+<p class="intro mute">Lade den Hallenplan als Foto oder Zeichnung hoch. Dann „Fläche einzeichnen“ wählen und auf dem Plan ein Rechteck aufziehen. Für jede Fläche: Funktion, Verantwortung, Organisation und Fotos.</p>
+<div class="ptools">
+<label class="btn" id="upLayoutL" style="display:inline-flex;align-items:center">Hallenplan hochladen<input type="file" accept="image/*" id="upLayout" hidden></label>
+<button class="btn" id="drawBtn" aria-pressed="false">Fläche einzeichnen</button>
+<span class="small" id="drawHint"></span>
+</div>
+<div class="plan" id="planBox"></div>
+<div class="tcard scroll"><table class="stack"><thead><tr><th>Nr.</th><th>Fläche</th><th>Bereich</th><th>Funktion</th><th>Verantwortlich</th><th>Organisation / Betrieb</th><th>Fotos</th></tr></thead><tbody id="frows"></tbody></table></div>
+</div></section>
+
+<style>
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}
+.pp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;min-height:0}
+.pp b{display:block;font-size:15px}.pp span{display:block;font-size:13px;color:var(--mute)}
+.raci td,.raci th{text-align:center;padding:6px}.raci td:first-child,.raci th:first-child{text-align:left;min-width:220px}
+.raci select{font-size:14px;padding:4px;border-radius:6px;border:1px solid var(--line);background:var(--card);min-height:36px;width:56px;font-weight:600}
+.raci th{font-size:11.5px;line-height:1.25;min-width:84px}
+.ok{color:var(--ok);font-weight:600}.bad{color:#c62828;font-weight:600}
+</style>
+<section class="band" data-view="rollen" id="rollen" hidden><div class="wrap">
+<h2 style="font-size:26px">Personen &amp; Rollen</h2>
+<p class="intro mute">Wer sitzt wo, in welcher Funktion und in welchem Team? Eine Karte pro Person.</p>
+<div class="ptools"><button class="btn pri" id="addPers">+ Person</button></div>
+<div class="people" id="people"></div>
+<h2 style="font-size:26px;margin-top:34px">RACI: Wer macht was?</h2>
+<p class="intro mute">R = macht es · A = verantwortlich (genau eine Rolle pro Zeile) · C = wird gefragt · I = wird informiert. Änderungen werden sofort gespeichert.</p>
+<div class="ptools"><button class="btn" id="addTask">+ Aufgabe</button></div>
+<div class="tcard scroll"><table class="raci" id="raci"></table></div>
+</div></section>
+
+<section class="band" data-view="punkte" id="punkte" hidden><div class="wrap">
+<h2 style="font-size:26px">Offene Punkte &amp; Auffälligkeiten</h2>
+<p class="intro mute">Alles, was bei Begehungen und Gesprächen auffällt. Daraus entsteht die Zusammenfassung für Tim.</p>
+<div class="ptools"><button class="btn pri" id="addPkt">+ Punkt</button></div>
+<div class="tcard scroll"><table class="stack"><thead><tr><th>Thema</th><th>Beschreibung</th><th>Bereich</th><th>Wer</th><th>Bis wann</th><th>Status</th></tr></thead><tbody id="prows"></tbody></table></div>
+</div></section>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0a1422aa}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:18px;font-weight:600}
+.db{padding:14px 18px;display:grid;gap:10px;max-height:70vh;overflow:auto}
+.db label{display:grid;gap:3px;font-size:12.5px;color:var(--mute)}
+.db input,.db textarea,.db select{font-size:16px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);width:100%}
+.db textarea{min-height:76px;resize:vertical}
+.df{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.df .sp{flex:1}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs div{position:relative;width:96px;height:72px;border-radius:8px;overflow:hidden;background:var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.thumbs button{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;line-height:1}
+.up{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px dashed var(--bk);color:var(--bk);cursor:pointer;font-size:14px;width:max-content}
+#lb{width:min(1100px,96vw)}#lb img{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;background:#000}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+</style>
+<dialog id="dlg"><form method="dialog" id="dform"><div class="dh"><h3 id="dtitle"></h3><button class="btn" value="x" aria-label="Schließen">✕</button></div><div class="db" id="dbody"></div><div class="df"><button type="button" class="btn del" id="ddel">Löschen</button><span class="sp"></span><button class="btn" value="x">Abbrechen</button><button type="button" class="btn pri" id="dsave">Speichern</button></div></form></dialog>
+<dialog id="lb"><form method="dialog"><img id="lbimg" alt="Foto"><div class="df"><button class="btn">Schließen</button></div></form></dialog>
+<dialog id="xd"><form method="dialog"><div class="dh"><h3>BPMN-XML</h3><button class="btn" aria-label="Schließen">✕</button></div><div class="db"><p class="small">Kopieren war nicht direkt möglich. Text markieren, kopieren und als Datei mit Endung .bpmn speichern.</p><textarea id="xta" style="min-height:300px;font:12px/1.4 monospace" readonly></textarea></div><div class="df"><button class="btn">Schließen</button></div></form></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const LANES=[["prepress","PrePress / Repro (COO)"],["planung","Produktions­planung"],["dispo","Disposition"],["einkauf","Einkauf"],["konzell","Konzell"],["we","Waren­eingang"],["qs","QS"],["farblager","Farblager"],["klischee","Klischee­vorbereitung"],["druck","Druckerei / Maschine"]];
+const LN=Object.fromEntries(LANES.map(([k,v])=>[k,v.replace(/­/g,'')]));
+const BER={Farbe:"var(--fa)",Klischee:"var(--kl)",Beide:"var(--bo)"};
+const STC={"offen":"var(--no)","in Klärung":"var(--wa)","geklärt":"var(--ok)","zu prüfen":"var(--wa)","bestätigt":"var(--ok)","Problem":"#c62828","erledigt":"var(--ok)"};
+const S={fragen:[],schritte:[],flaechen:[],personen:[],raci:[],punkte:[],cfg:{}};
+const ui={flow:"farbe",foc:"",drawing:false};
+let ro=null;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+
+/* ---------- Supabase (wie Flexo-Exit) ---------- */
+const SB="https://ewcpsostumhcmhxbjffr.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3Y3Bzb3N0dW1oY21oeGJqZmZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM3OTMwNjksImV4cCI6MjEwOTM2OTA2OX0.ycr3OQrolT63E0w0IryZRBEHxQdg8Hag550cZFPGy5c";
+const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
+async function api(p,o={}){const r=await fetch(SB+p,{headers:{...H,...(o.h||{})},method:o.m||"GET",body:o.b?JSON.stringify(o.b):undefined});if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}throw new Error(m||"HTTP "+r.status)}const t=await r.text();return t?JSON.parse(t):null}
+const PHC={},BL="data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+function hydrate(root){(root||document).querySelectorAll("img[data-ph]").forEach(im=>{const id=im.dataset.ph;if(PHC[id]&&PHC[id]!=="l"){im.src=PHC[id];return}if(PHC[id]==="l")return;PHC[id]="l";
+api("/rest/v1/fk_photos?select=img&id=eq."+encodeURIComponent(id)).then(r=>{PHC[id]=r&&r[0]?r[0].img:"";document.querySelectorAll('img[data-ph="'+CSS.escape(id)+'"]').forEach(x=>{if(PHC[id])x.src=PHC[id]})}).catch(()=>{delete PHC[id]})})}
+async function toJpeg(f,max){const bmp=await createImageBitmap(f);let s=Math.min(1,max/Math.max(bmp.width,bmp.height)),q=.82,u="";
+for(let i=0;i<8;i++){const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);u=c.toDataURL("image/jpeg",q);if(u.length<1400000)return u;if(q>.6)q-=.1;else s*=.8}return u}
+const assets={async upload(f,max){const img=await toJpeg(f,max||1600);const r=await api("/rest/v1/fk_photos",{m:"POST",b:{img},h:{Prefer:"return=representation"}});const id=r[0].id;PHC[id]=img;return {id}}};
+let ROWS=[];const SUBS=[];
+function deliver(){SUBS.forEach(s=>{const rows=ROWS.filter(s.m).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);const k=JSON.stringify(rows.map(x=>[x.id,x.data]));if(k===s.k)return;s.k=k;s.cb(rows)})}
+async function poll(){try{ROWS=await api("/rest/v1/fk_docs?select=col,id,data")||[];setSync("Gespeichert für alle",true);deliver()}catch(e){setSync("Verbindung unterbrochen",false)}}
+const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+function merge(a,b){const o={...a};for(const k in b)o[k]=isObj(b[k])&&isObj(a[k])?merge(a[k],b[k]):b[k];return o}
+function upLocal(c,id,d){const i=ROWS.findIndex(x=>x.col===c&&x.id===id);if(d===null){if(i>=0)ROWS.splice(i,1)}else if(i>=0)ROWS[i]={col:c,id,data:d};else ROWS.push({col:c,id,data:d});deliver()}
+function ref(c,id){const r={id,
+set:async d=>{await api("/rest/v1/fk_docs?on_conflict=col,id",{m:"POST",b:{col:c,id,data:d,updated_at:new Date().toISOString()},h:{Prefer:"resolution=merge-duplicates,return=minimal"}});upLocal(c,id,d)},
+update:async p=>{const cur=(ROWS.find(x=>x.col===c&&x.id===id)||{}).data||{};await r.set(merge(cur,p))},
+delete:async()=>{await api("/rest/v1/fk_docs?col=eq."+encodeURIComponent(c)+"&id=eq."+encodeURIComponent(id),{m:"DELETE"});upLocal(c,id,null)},
+onSnapshot:cb=>{SUBS.push({m:x=>x.col===c&&x.id===id,k:null,cb:rows=>cb({exists:!!rows.length,data:()=>rows[0]&&rows[0].data})})}};return r}
+const db={collection:c=>({onSnapshot:cb=>{SUBS.push({m:x=>x.col===c,k:null,cb:rows=>cb({docs:rows.map(x=>({id:x.id,data:()=>x.data})),metadata:{fromCache:false}})})},doc:id=>ref(c,id||crypto.randomUUID())}),
+doc:p=>{const i=p.indexOf("/");return ref(p.slice(0,i),p.slice(i+1))}};
+
+const byNr=(a,b)=>(+a.nr||0)-(+b.nr||0);
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2600)}
+function wfail(e){toast(e&&e.code==="invalid_argument"?"Speichern nicht möglich: nur Leserechte.":"Speichern fehlgeschlagen, bitte nochmal versuchen.")}
+function pill(s){return `<span class="pill" style="--pc:${STC[s]||"var(--no)"}">${esc(s||"offen")}</span>`}
+
+/* ---------- routing ---------- */
+function route(){const v=(location.hash||"#fragen").slice(1);const ok=["fragen","prozess","modeler","plan","rollen","punkte"].includes(v)?v:"fragen";if(ok==="modeler")loadModeler();
+document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==ok);
+document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+if(ok==="prozess")requestAnimationFrame(drawArrows)}
+addEventListener("hashchange",route);
+
+/* ---------- KPIs ---------- */
+function kpis(){const f=S.fragen,st=S.schritte;
+const k=[[`${f.filter(x=>x.status==="geklärt").length} / ${f.length||8}`,"Fragen geklärt"],[`${st.filter(x=>x.status==="bestätigt").length} / ${st.length}`,"Prozessschritte bestätigt"],[S.flaechen.length,"Flächen erfasst"],[S.personen.length,"Personen erfasst"],[S.punkte.filter(x=>x.status!=="erledigt").length,"offene Punkte"]];
+$("#kpis").innerHTML=k.map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}
+
+/* ---------- Fragen ---------- */
+const TABN={prozess:"Prozess",plan:"Hallenplan",rollen:"Rollen & RACI",punkte:"Offene Punkte"};
+function rFragen(){const el=$("#qs");if(!S.fragen.length){el.innerHTML=`<p class="mute">Noch keine Fragen gespeichert.</p>`;return}
+el.innerHTML=S.fragen.slice().sort(byNr).map(q=>`<article class="q" style="--qc:${STC[q.status]||"var(--no)"}"><div class="hd"><span class="nr">${esc(q.nr)}</span><h3>${esc(q.frage)}</h3></div>
+<div class="ans ${q.antwort?"":"mute"}">${esc(q.antwort||"Noch keine Antwort.")}</div>
+${q.quelle?`<div class="small">Quelle: ${esc(q.quelle)}</div>`:""}
+<div class="ft">${pill(q.status)}<span class="small">${esc(q.wer||"")}</span><span style="flex:1"></span>${q.tab&&TABN[q.tab]?`<a class="btn" href="#${esc(q.tab)}" style="text-decoration:none;display:inline-flex;align-items:center">Beleg: ${esc(TABN[q.tab])}</a>`:""}<button class="btn" data-q="${esc(q.id)}">Antworten</button></div></article>`).join("")}
+$("#qs").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const q=S.fragen.find(x=>x.id===b.dataset.q);if(q)openForm("fragen",q)});
+
+/* ---------- Prozess ---------- */
+const FOC={ko:["konzell"],we:["we","qs"],pp:["prepress"]};
+function stepColor(s){return s.status==="Problem"?"#c62828":s.status==="bestätigt"?"var(--ok)":"var(--wa)"}
+function rProzess(){document.querySelectorAll("#flowseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===ui.flow));
+document.querySelectorAll("#focseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.x===ui.foc));
+const steps=S.schritte.filter(s=>s.flow===ui.flow).sort(byNr);const fc=ui.flow==="farbe"?"var(--fa)":"var(--kl)";
+const used=LANES.filter(([k])=>steps.some(s=>s.lane===k));const el=$("#lanes");
+if(!steps.length){el.style.gridTemplateColumns="1fr";el.innerHTML=`<p class="mute" style="padding:20px">Noch keine Schritte für diesen Ablauf. Mit „+ Schritt“ anlegen.</p>`;drawArrows();return}
+el.style.gridTemplateColumns=`170px repeat(${steps.length},auto)`;
+let h=used.map(([k,n],i)=>`<div class="lane-bg" style="grid-row:${i+1}"></div><div class="lane-lb" style="grid-row:${i+1};grid-column:1">${n}</div>`).join("");
+const hiL=FOC[ui.foc]||null;
+h+=steps.map((s,i)=>{const r=used.findIndex(([k])=>k===s.lane)+1;const dim=hiL&&!hiL.includes(s.lane);const hi=hiL&&!dim;const nf=(s.fotos||[]).length;
+return `<button class="step${dim?" dim":""}${hi?" hi":""}" data-s="${esc(s.id)}" style="grid-row:${r};grid-column:${i+2};--sc:${fc};--dc:${stepColor(s)}"><span class="dot" title="${esc(s.status||"zu prüfen")}"></span><span class="sn">Schritt ${esc(s.nr)}</span><span class="st">${esc(s.titel)}</span><span class="sw">${esc(s.wer||"Wer? offen")}${s.system?" · "+esc(s.system):""}${nf?" · 📷 "+nf:""}</span></button>`}).join("");
+el.innerHTML=h;requestAnimationFrame(drawArrows)}
+function drawArrows(){const box=$("#lanesbox"),svg=$("#arrows");if(!box||box.offsetParent===null){return}
+const steps=[...box.querySelectorAll(".step")];const W=box.scrollWidth,H=box.scrollHeight;svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+const br=box.getBoundingClientRect();const p=e=>{const r=e.getBoundingClientRect();return{l:r.left-br.left+box.scrollLeft,r:r.right-br.left+box.scrollLeft,t:r.top-br.top+box.scrollTop,b:r.bottom-br.top+box.scrollTop}};
+let d="";for(let i=0;i<steps.length-1;i++){const a=p(steps[i]),c=p(steps[i+1]);const y1=(a.t+a.b)/2,y2=(c.t+c.b)/2,x1=a.r,x2=c.l-4,mx=(x1+x2)/2;d+=`<path d="M${x1} ${y1} H${mx} V${y2} H${x2}" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ah)"/>`}
+svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="var(--mute)"/></marker></defs>`+d}
+$("#flowseg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ui.flow=b.dataset.f;rProzess()}});
+$("#focseg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ui.foc=b.dataset.x;rProzess()}});
+$("#lanes").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const s=S.schritte.find(x=>x.id===b.dataset.s);if(s)openForm("schritte",s)});
+$("#addStep").addEventListener("click",()=>{const mx=Math.max(0,...S.schritte.filter(s=>s.flow===ui.flow).map(s=>+s.nr||0));openForm("schritte",{flow:ui.flow,nr:mx+1,status:"zu prüfen",lane:"planung"},true)});
+
+/* ---------- Hallenplan ---------- */
+function rPlan(){const box=$("#planBox");const lay=S.cfg&&S.cfg.layout;
+let h=lay?`<img src="${BL}" data-ph="${esc(lay)}" alt="Hallenplan Farblager und Klischeebereiche" draggable="false">`:`<div class="ph"><div><b>Noch kein Hallenplan</b><br>Lade ein Foto oder eine Zeichnung des Hallenplans hoch. Flächen kannst du auch schon auf dem Raster einzeichnen.</div></div>`;
+h+=S.flaechen.slice().sort(byNr).map(f=>`<button class="z" data-z="${esc(f.id)}" style="left:${+f.x||0}%;top:${+f.y||0}%;width:${+f.w||5}%;height:${+f.h||5}%;--c:${BER[f.bereich]||"var(--bk)"}" title="${esc(f.name)}" aria-label="${esc(f.nr+" "+f.name)}"><span class="n">${esc(f.nr)}</span></button>`).join("");
+box.innerHTML=h;hydrate(box);box.classList.toggle("drawing",ui.drawing);
+$("#frows").innerHTML=S.flaechen.length?S.flaechen.slice().sort(byNr).map(f=>`<tr class="cl" data-z="${esc(f.id)}"><td><b>${esc(f.nr)}</b></td><td>${esc(f.name)}</td><td><span class="pill" style="--pc:${BER[f.bereich]||"var(--bk)"}">${esc(f.bereich||"–")}</span></td><td>${esc(f.funktion)}</td><td>${esc(f.verantwortlich)}</td><td>${esc(f.organisation)}</td><td>${(f.fotos||[]).length}</td></tr>`).join(""):`<tr><td colspan="7" class="mute">Noch keine Flächen. „Fläche einzeichnen“ wählen und auf dem Plan ziehen.</td></tr>`}
+$("#planBox").addEventListener("click",e=>{if(ui.drawing)return;const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)});
+$("#frows").addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)});
+$("#drawBtn").addEventListener("click",()=>{ui.drawing=!ui.drawing;$("#drawBtn").setAttribute("aria-pressed",ui.drawing);$("#drawBtn").classList.toggle("on",ui.drawing);$("#drawHint").textContent=ui.drawing?"Jetzt auf dem Plan ein Rechteck aufziehen.":"";$("#planBox").classList.toggle("drawing",ui.drawing)});
+{let st=null,rect=null;const box=$("#planBox");
+box.addEventListener("pointerdown",e=>{if(!ui.drawing)return;e.preventDefault();const r=box.getBoundingClientRect();st={x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100};rect=document.createElement("div");rect.className="draw";box.appendChild(rect);box.setPointerCapture(e.pointerId)});
+box.addEventListener("pointermove",e=>{if(!st)return;const r=box.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;Object.assign(rect.style,{left:Math.min(x,st.x)+"%",top:Math.min(y,st.y)+"%",width:Math.abs(x-st.x)+"%",height:Math.abs(y-st.y)+"%"})});
+box.addEventListener("pointerup",e=>{if(!st)return;const r=box.getBoundingClientRect();const x=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));
+const g={x:+Math.min(x,st.x).toFixed(2),y:+Math.min(y,st.y).toFixed(2),w:+Math.abs(x-st.x).toFixed(2),h:+Math.abs(y-st.y).toFixed(2)};st=null;rect.remove();
+if(g.w<1||g.h<1)return;const mx=Math.max(0,...S.flaechen.map(f=>+f.nr||0));openForm("flaechen",{...g,nr:mx+1,bereich:"Klischee"},true)})}
+$("#upLayout").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!assets||!db){toast("Hochladen hier nicht möglich (nur Leserechte?).");return}
+try{toast("Lade Hallenplan hoch …");const a=await assets.upload(f,2400);await db.doc("cfg/plan").set({...(S.cfg||{}),layout:a.id});toast("Hallenplan gespeichert.")}catch(err){toast(err&&err.message?err.message:"Hochladen fehlgeschlagen.")}});
+
+/* ---------- Rollen & RACI ---------- */
+function rPers(){$("#people").innerHTML=S.personen.length?S.personen.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(p=>`<button class="pp" data-p="${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc(p.funktion)}${p.team?" · "+esc(p.team):""}</span><span>${esc(p.ort||"")}</span>${p.zustaendig?`<span>Zuständig: ${esc(p.zustaendig)}</span>`:""}${p.interview?`<span>Gespräch: ${esc(p.interview)}</span>`:""}</button>`).join(""):`<p class="mute">Noch keine Personen erfasst.</p>`}
+$("#people").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=S.personen.find(x=>x.id===b.dataset.p);if(p)openForm("personen",p)});
+let raciKey="";
+function chk(t){const n=Object.values(t.roles||{}).filter(v=>v==="A").length;return n===1?`<span class="ok">OK</span>`:n===0?`<span class="bad">A fehlt</span>`:`<span class="bad">A doppelt</span>`}
+function rRaci(){const T=S.raci.slice().sort(byNr);const key=T.map(t=>t.id).join("|");const tb=$("#raci");
+if(key!==raciKey||!tb.rows.length){raciKey=key;
+tb.innerHTML=`<thead><tr><th>Aufgabe</th>${LANES.map(([,n])=>`<th>${n}</th>`).join("")}<th>Prüfung</th></tr></thead><tbody>`+T.map(t=>`<tr data-t="${esc(t.id)}"><td><button class="btn" style="min-height:34px;padding:2px 10px;text-align:left" data-te="${esc(t.id)}">${esc(t.aufgabe)}</button> <span class="pill" style="--pc:${BER[t.bereich]||"var(--bk)"}">${esc(t.bereich||"")}</span></td>${LANES.map(([k,n])=>`<td><select data-k="${k}" aria-label="${esc(t.aufgabe+" – "+n.replace(/­/g,""))}"><option value="">–</option><option>R</option><option>A</option><option>C</option><option>I</option></select></td>`).join("")}<td class="ck"></td></tr>`).join("")+`</tbody>`}
+T.forEach(t=>{const tr=tb.querySelector(`tr[data-t="${CSS.escape(t.id)}"]`);if(!tr)return;tr.querySelectorAll("select").forEach(s=>{if(s!==document.activeElement)s.value=(t.roles||{})[s.dataset.k]||""});tr.querySelector(".ck").innerHTML=chk(t)})}
+$("#raci").addEventListener("change",async e=>{const s=e.target.closest("select");if(!s||!db)return;const id=s.closest("tr").dataset.t;try{await db.doc("raci/"+id).update({roles:{[s.dataset.k]:s.value}})}catch(err){wfail(err)}});
+$("#raci").addEventListener("click",e=>{const b=e.target.closest("[data-te]");if(!b)return;const t=S.raci.find(x=>x.id===b.dataset.te);if(t)openForm("raci",t)});
+$("#addPers").addEventListener("click",()=>openForm("personen",{},true));
+$("#addTask").addEventListener("click",()=>{const mx=Math.max(0,...S.raci.map(t=>+t.nr||0));openForm("raci",{nr:mx+1,bereich:"Beide",roles:{}},true)});
+
+/* ---------- Punkte ---------- */
+function rPunkte(){$("#prows").innerHTML=S.punkte.length?S.punkte.slice().sort((a,b)=>String(a.termin||"9").localeCompare(String(b.termin||"9"))).map(p=>`<tr class="cl" data-k="${esc(p.id)}"><td><b>${esc(p.thema)}</b></td><td>${esc(p.beschreibung)}</td><td>${esc(p.bereich)}</td><td>${esc(p.wer)}</td><td>${esc(p.termin)}</td><td>${pill(p.status||"offen")}</td></tr>`).join(""):`<tr><td colspan="6" class="mute">Noch keine Punkte.</td></tr>`}
+$("#prows").addEventListener("click",e=>{const r=e.target.closest("[data-k]");if(!r)return;const p=S.punkte.find(x=>x.id===r.dataset.k);if(p)openForm("punkte",p)});
+$("#addPkt").addEventListener("click",()=>openForm("punkte",{status:"offen"},true));
+
+/* ---------- Formulare ---------- */
+const WER=["Anna","Ahmed","Anna + Ahmed"];
+const F={
+fragen:{t:"Frage beantworten",f:[["frage","Frage","ro"],["antwort","Antwort","area"],["status","Status","sel",["offen","in Klärung","geklärt"]],["quelle","Quelle (wer, wann)","text"],["wer","Zuständig","sel",WER]],nodel:true},
+schritte:{t:"Prozessschritt",f:[["titel","Tätigkeit","text"],["flow","Ablauf","sel",["farbe","klischee"]],["lane","Rolle (Bahn)","sel",LANES.map(([k])=>k),k=>LN[k]],["nr","Reihenfolge (Nr.)","num"],["wer","Wer (Name)","text"],["system","System / Dokument","text"],["input","Auslöser / Input","text"],["output","Ergebnis / Output","text"],["probleme","Probleme / Auffälligkeiten","area"],["status","Status","sel",["zu prüfen","bestätigt","Problem"]]],fotos:true},
+flaechen:{t:"Fläche",f:[["nr","Nr.","num"],["name","Bezeichnung","text"],["bereich","Bereich","sel",["Farbe","Klischee","Beide"]],["ort","Gebäude / Halle / Ort","text"],["funktion","Funktion","text"],["verantwortlich","Verantwortlich (Name, Team)","text"],["organisation","Organisation & Betrieb (Lagerplätze, FIFO, System, Schichten)","area"],["notiz","Bemerkung / Auffälligkeit","area"]],fotos:true},
+personen:{t:"Person",f:[["name","Name","text"],["funktion","Funktion / Rolle","text"],["team","Team / Abteilung","text"],["ort","Arbeitsplatz / Ort","text"],["vorgesetzt","Vorgesetzte(r)","text"],["zustaendig","Zuständig für","text"],["kontakt","Kontakt","text"],["interview","Gespräch","sel",["","geplant","geführt"]],["notiz","Notizen","area"]]},
+raci:{t:"RACI-Aufgabe",f:[["aufgabe","Aufgabe","text"],["bereich","Bereich","sel",["Farbe","Klischee","Beide"]],["nr","Reihenfolge","num"]]},
+punkte:{t:"Offener Punkt",f:[["thema","Thema","text"],["beschreibung","Beschreibung","area"],["vorschlag","Vorschlag","area"],["bereich","Bereich","sel",["Farbe","Klischee","Beide"]],["wer","Wer","sel",WER],["termin","Bis wann","date"],["status","Status","sel",["offen","in Klärung","erledigt"]]]}};
+let cur=null;
+function openForm(col,obj,isNew){const spec=F[col];cur={col,id:obj.id||null,data:{...obj},fotos:[...(obj.fotos||[])],isNew};delete cur.data.id;
+$("#dtitle").textContent=(isNew?"Neu: ":"")+spec.t;
+let h=spec.f.map(([k,l,t,o,lab])=>{const v=cur.data[k]??"";const id="f_"+k;
+if(t==="ro")return `<div><b>${esc(v)}</b></div>`;
+if(t==="area")return `<label for="${id}">${esc(l)}<textarea id="${id}" data-k="${k}">${esc(v)}</textarea></label>`;
+if(t==="sel")return `<label for="${id}">${esc(l)}<select id="${id}" data-k="${k}">${o.map(x=>`<option value="${esc(x)}"${String(x)===String(v)?" selected":""}>${esc(lab?lab(x):(x||"–"))}</option>`).join("")}</select></label>`;
+return `<label for="${id}">${esc(l)}<input id="${id}" data-k="${k}" type="${t==="num"?"number":t==="date"?"date":"text"}" value="${esc(v)}"></label>`}).join("");
+if(spec.fotos){h+=`<div><div class="small" style="margin-bottom:6px">Fotos</div><div class="thumbs" id="thumbs"></div>${assets?`<label class="up" style="margin-top:8px">+ Fotos hochladen<input type="file" accept="image/*" multiple id="fup" hidden></label>`:`<p class="small">Fotos hochladen ist hier nicht möglich.</p>`}</div>`}
+$("#dbody").innerHTML=h;$("#ddel").hidden=!!(isNew||spec.nodel);
+if(spec.fotos){rThumbs();const up=$("#fup");if(up)up.addEventListener("change",upFotos)}
+$("#dlg").showModal()}
+function rThumbs(){const t=$("#thumbs");if(!t)return;t.innerHTML=cur.fotos.length?cur.fotos.map((id,i)=>`<div><img src="${BL}" data-ph="${esc(id)}" alt="Foto ${i+1}" data-lb="${esc(id)}"><button type="button" data-rm="${i}" aria-label="Foto entfernen">✕</button></div>`).join(""):`<span class="small">Noch keine Fotos.</span>`;hydrate(t)}
+async function upFotos(e){const files=[...e.target.files];e.target.value="";for(const f of files){try{toast("Lade Foto hoch …");const a=await assets.upload(f);cur.fotos.push(a.id);rThumbs()}catch(err){toast(err&&err.message?err.message:"Hochladen fehlgeschlagen.")}}toast("Foto(s) hochgeladen – bitte Speichern.")}
+$("#dbody").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){cur.fotos.splice(+rm.dataset.rm,1);rThumbs();return}const lb=e.target.closest("[data-lb]");if(lb){$("#lbimg").src=PHC[lb.dataset.lb]&&PHC[lb.dataset.lb]!=="l"?PHC[lb.dataset.lb]:BL;$("#lb").showModal()}});
+$("#dsave").addEventListener("click",async()=>{if(!db){toast("Keine Verbindung zur Datenbank.");return}const spec=F[cur.col];const d={...cur.data};
+spec.f.forEach(([k,,t])=>{if(t==="ro")return;const el=$("#dbody").querySelector(`[data-k="${k}"]`);if(!el)return;d[k]=t==="num"?(el.value===""?"":+el.value):el.value.trim()});
+if(spec.fotos)d.fotos=cur.fotos;d.geaendert=new Date().toLocaleString("de-DE");
+const ref=cur.id?db.doc(cur.col+"/"+cur.id):db.collection(cur.col).doc();$("#dsave").disabled=true;
+try{await ref.set(d);$("#dlg").close();toast("Gespeichert.")}catch(err){wfail(err)}finally{$("#dsave").disabled=false}});
+$("#ddel").addEventListener("click",async()=>{if(!cur.id||!db)return;if($("#ddel").dataset.c!=="1"){$("#ddel").dataset.c="1";$("#ddel").textContent="Wirklich löschen?";return}
+try{await db.doc(cur.col+"/"+cur.id).delete();$("#dlg").close();toast("Gelöscht.")}catch(err){wfail(err)}});
+$("#dlg").addEventListener("close",()=>{$("#ddel").dataset.c="";$("#ddel").textContent="Löschen"});
+
+/* ---------- BPMN-Modeler ---------- */
+const BASE="https://cdn.jsdelivr.net/npm/bpmn-js@18.6.1/dist/";
+let M=null,mLoading=null,mCur=null,mDirty=false,mLoaded="",mWarn=0,mDelC=0;
+function setDirty(b){mDirty=b;$("#mState").innerHTML=M?(b?`<span class="dirty">nicht gespeichert</span>`:`<span class="clean">gespeichert</span>`):""}
+function loadModeler(){if(mLoading)return mLoading;
+mLoading=new Promise((res,rej)=>{["assets/diagram-js.css","assets/bpmn-js.css","assets/bpmn-font/css/bpmn-embedded.css"].forEach(p=>{const l=document.createElement("link");l.rel="stylesheet";l.href=BASE+p;document.head.appendChild(l)});
+const sc=document.createElement("script");sc.src=BASE+"bpmn-modeler.production.min.js";
+sc.onload=async()=>{try{M=new BpmnJS({container:"#canvas"});const m=$("#cmsg");if(m)m.remove();M.on("commandStack.changed",()=>setDirty(true));res(M);await openInitial()}catch(e){$("#canvas").textContent="Modeler konnte nicht gestartet werden.";rej(e)}};
+sc.onerror=()=>{const m=$("#cmsg");if(m)m.textContent="Der Modeler konnte nicht geladen werden. Bitte Seite neu öffnen.";rej()};
+document.body.appendChild(sc)});mLoading.catch(()=>{});return mLoading}
+async function importXml(xml){try{await M.importXML(xml);M.get("canvas").zoom("fit-viewport","auto");mLoaded=xml;setDirty(false);return true}catch(e){toast("Diagramm konnte nicht gelesen werden.");return false}}
+async function openInitial(){const L=S.bpmn.slice().sort((a,b)=>(b.ts||0)-(a.ts||0));if(L.length){await openDiagram(L[0].id)}else{await M.createDiagram();mCur=null;$("#mName").value="";setDirty(false)}}
+async function openDiagram(id){const d=S.bpmn.find(x=>x.id===id);if(!d||!M)return;mCur=id;$("#mName").value=d.name||"";$("#mSel").value=id;mDelC=0;$("#mDel").textContent="Löschen";await importXml(String(d.xml||""))}
+function rMList(){const sel=$("#mSel");const L=S.bpmn.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+sel.innerHTML=`<option value="">– Diagramm wählen (${L.length}) –</option>`+L.map(d=>`<option value="${esc(d.id)}">${esc(d.name||"Ohne Namen")}${d.geaendert?" · "+esc(d.geaendert):""}</option>`).join("");sel.value=mCur||"";
+if(M&&mCur&&!mDirty){const d=S.bpmn.find(x=>x.id===mCur);if(d&&d.xml&&d.xml!==mLoaded)importXml(String(d.xml))}}
+$("#mSel").addEventListener("change",async e=>{const id=e.target.value;if(!id||!M)return;
+if(mDirty&&Date.now()-mWarn>6000){mWarn=Date.now();e.target.value=mCur||"";toast("Ungespeicherte Änderungen. Nochmal wählen, um sie zu verwerfen.");return}await openDiagram(id)});
+$("#mSave").addEventListener("click",async()=>{if(!M)return;if(!db){toast("Keine Verbindung zur Datenbank.");return}
+try{const {xml}=await M.saveXML({format:true});if(xml.length>240000){toast("Diagramm ist zu groß zum Speichern. Bitte aufteilen.");return}
+const name=$("#mName").value.trim()||"Ohne Namen";const ref=mCur?db.doc("bpmn/"+mCur):db.collection("bpmn").doc();
+$("#mSave").disabled=true;await ref.set({name,xml,ts:Date.now(),geaendert:new Date().toLocaleString("de-DE")});mCur=ref.id;mLoaded=xml;setDirty(false);rMList();toast("Diagramm gespeichert.")}catch(e){wfail(e)}finally{$("#mSave").disabled=false}});
+function genXml(flow){const st=S.schritte.filter(s=>s.flow===flow).sort(byNr);if(!st.length)return null;
+const used=LANES.filter(([k])=>st.some(s=>s.lane===k)).map(([k])=>k);const LH=140,PX=100,PY=80,LW=30,SX=PX+LW+50,CW=170;
+const ly=k=>PY+used.indexOf(k)*LH;const n=st.length;const PW=SX+(n+2)*CW-PX,PH=used.length*LH;
+const nodes=[{id:"Start",type:"startEvent",lane:st[0].lane,name:"Bedarf entsteht"}].concat(st.map((s,i)=>({id:"T"+(i+1),type:"task",lane:s.lane,name:s.titel||"Schritt",doc:[s.wer&&"Wer: "+s.wer,s.system&&"System: "+s.system,s.status&&"Status: "+s.status,s.probleme&&"Probleme: "+s.probleme].filter(Boolean).join("\n")}))).concat([{id:"Ende",type:"endEvent",lane:st[n-1].lane,name:"An der Maschine / erledigt"}]);
+nodes.forEach((o,c)=>{const x=SX+c*CW,top=ly(o.lane);if(o.type==="task"){o.b={x,y:top+(LH-80)/2,w:120,h:80}}else{o.b={x:x+42,y:top+(LH-36)/2,w:36,h:36}}});
+const fl=[];for(let i=0;i<nodes.length-1;i++)fl.push({id:"F"+i,a:nodes[i],b:nodes[i+1]});
+const inc=id=>fl.filter(f=>f.b.id===id).map(f=>`<incoming>${f.id}</incoming>`).join(""),out=id=>fl.filter(f=>f.a.id===id).map(f=>`<outgoing>${f.id}</outgoing>`).join("");
+const title=(flow==="farbe"?"Farbe":"Klischee")+": Planung bis Maschine (Ist, zu prüfen)";
+let x=`<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs" targetNamespace="http://bpmn.io/schema/bpmn">
+<collaboration id="Col"><participant id="Pool" name="${esc(title)}" processRef="Proc"/></collaboration>
+<process id="Proc" isExecutable="false"><laneSet id="LS">`+used.map(k=>`<lane id="L_${k}" name="${esc(LN[k])}">`+nodes.filter(o=>o.lane===k).map(o=>`<flowNodeRef>${o.id}</flowNodeRef>`).join("")+`</lane>`).join("")+`</laneSet>`;
+x+=nodes.map(o=>`<${o.type} id="${o.id}" name="${esc(o.name)}">${o.doc?`<documentation>${esc(o.doc)}</documentation>`:""}${inc(o.id)}${out(o.id)}</${o.type}>`).join("");
+x+=fl.map(f=>`<sequenceFlow id="${f.id}" sourceRef="${f.a.id}" targetRef="${f.b.id}"/>`).join("")+`</process>
+<bpmndi:BPMNDiagram id="Dia"><bpmndi:BPMNPlane id="Plane" bpmnElement="Col">`;
+x+=`<bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true"><dc:Bounds x="${PX}" y="${PY}" width="${PW}" height="${PH}"/></bpmndi:BPMNShape>`;
+x+=used.map(k=>`<bpmndi:BPMNShape id="L_${k}_di" bpmnElement="L_${k}" isHorizontal="true"><dc:Bounds x="${PX+LW}" y="${ly(k)}" width="${PW-LW}" height="${LH}"/></bpmndi:BPMNShape>`).join("");
+x+=nodes.map(o=>`<bpmndi:BPMNShape id="${o.id}_di" bpmnElement="${o.id}"><dc:Bounds x="${o.b.x}" y="${o.b.y}" width="${o.b.w}" height="${o.b.h}"/></bpmndi:BPMNShape>`).join("");
+x+=fl.map(f=>{const A=f.a.b,B=f.b.b;const ya=A.y+A.h/2,yb=B.y+B.h/2,xa=A.x+A.w,xb=B.x;const pts=Math.abs(ya-yb)<1?[[xa,ya],[xb,yb]]:[[xa,ya],[(xa+xb)/2,ya],[(xa+xb)/2,yb],[xb,yb]];
+return `<bpmndi:BPMNEdge id="${f.id}_di" bpmnElement="${f.id}">`+pts.map(([a,b])=>`<di:waypoint x="${Math.round(a)}" y="${Math.round(b)}"/>`).join("")+`</bpmndi:BPMNEdge>`}).join("");
+return x+`</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></definitions>`}
+async function fromSwim(flow){await loadModeler();const x=genXml(flow);if(!x){toast("Für diesen Ablauf gibt es noch keine Schritte.");return}
+if(await importXml(x)){mCur=null;$("#mSel").value="";$("#mName").value=(flow==="farbe"?"Farbe":"Klischee")+" – Ist-Ablauf";setDirty(true);toast("Erzeugt. Bearbeiten und dann Speichern.")}}
+$("#mFromFa").addEventListener("click",()=>fromSwim("farbe"));
+$("#mFromKl").addEventListener("click",()=>fromSwim("klischee"));
+$("#mNew").addEventListener("click",async()=>{await loadModeler();await M.createDiagram();mCur=null;$("#mSel").value="";$("#mName").value="";setDirty(true)});
+$("#mImp").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;await loadModeler();const t=await f.text();if(await importXml(t)){mCur=null;$("#mSel").value="";$("#mName").value=f.name.replace(/\.(bpmn|xml)$/i,"");setDirty(true)}});
+$("#mDl").addEventListener("click",async()=>{if(!M)return;const {xml}=await M.saveXML({format:true});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([xml],{type:"application/xml"}));a.download=(($("#mName").value.trim()||"prozess").replace(/[^\w\- äöüÄÖÜß]/g,"_"))+".bpmn";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+$("#mFit").addEventListener("click",()=>{if(M)M.get("canvas").zoom("fit-viewport","auto")});
+$("#mCopy").addEventListener("click",async()=>{if(!M)return;try{const {xml}=await M.saveXML({format:true});await navigator.clipboard.writeText(xml);toast("BPMN-XML kopiert. In eine Datei mit Endung .bpmn einfügen.")}catch(e){$("#xta").value=(await M.saveXML({format:true})).xml;$("#xd").showModal()}});
+$("#mDel").addEventListener("click",async()=>{if(!mCur||!db){toast("Kein gespeichertes Diagramm ausgewählt.");return}if(!mDelC){mDelC=1;$("#mDel").textContent="Wirklich löschen?";return}
+try{await db.doc("bpmn/"+mCur).delete();mCur=null;mDelC=0;$("#mDel").textContent="Löschen";await M.createDiagram();$("#mName").value="";setDirty(false);toast("Diagramm gelöscht.")}catch(e){wfail(e)}});
+
+/* ---------- Daten ---------- */
+S.bpmn=[];
+const R={bpmn:()=>{rMList()},fragen:()=>{rFragen()},schritte:()=>{rProzess()},flaechen:()=>{rPlan()},personen:()=>{rPers()},raci:()=>{rRaci()},punkte:()=>{rPunkte()}};
+function setSync(t,ok){const s=$("#sync");s.textContent=t;s.style.background=ok?"rgba(80,200,130,.35)":"rgba(255,255,255,.18)"}
+route();kpis();rProzess();rPlan();rPers();rRaci();rPunkte();
+(async()=>{Object.keys(R).forEach(c=>db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({id:d.id,...d.data()}));R[c]();kpis()}));
+db.doc("cfg/plan").onSnapshot(s=>{S.cfg=s.exists?s.data():{};rPlan()});await poll();
+setInterval(()=>{if(document.visibilityState==="visible"&&!$("#dlg").open)poll()},15000);addEventListener("focus",()=>poll())})();
+ro=new ResizeObserver(()=>drawArrows());ro.observe($("#lanesbox"));
+}
+</script>
+</body></html>
