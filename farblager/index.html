@@ -2,226 +2,227 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Farblager & Klischee LEN</title>
 <link rel="icon" href="../bk-logo.jpg">
-<meta name="claude:search" content="Gemeinsame Arbeits-App zur Bestandsaufnahme von Farblager und Klischeevorbereitung in einem Werk für flexible Verpackung. Man beantwortet einen Fragenkatalog, pflegt Prozesse als Swimlane nach Rollen, zeichnet Flächen auf einem Hallenplan mit Fotos ein, erfasst Personen und eine RACI-Matrix und sammelt offene Punkte. Blaue Kopfleiste mit Reitern, Farbe in Magenta und Klischee in Grün, ähnlich einer Prozesslandkarte oder einem Swimlane-Diagramm.">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sachlich, für Werkleitung und Kollegen; IDEA: Swimlane wie an der Moderationswand; COLOUR: B+K-Blau, Farbe Magenta, Klischee Grün */
-:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0f1722);--card:light-dark(#fff,#18222f);--ink:light-dark(#14202e,#e8edf3);--mute:light-dark(#5b6878,#9aa8b8);--line:light-dark(#dde3ea,#2a3747);--soft:light-dark(#eef2f7,#141e2a);--bk:#0b5cab;--fa:#c2185b;--kl:#12805c;--bo:#6b4fbb;--ok:#1d8a4f;--wa:#d98a00;--no:#8a96a5}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: sachlich, für Werkleitung und Kollegen; IDEA: Prozess-Modeler wie an der Moderationswand; COLOUR: B+K-Blau, Farbe Magenta, Klischee Grün */
+:root{color-scheme:light;--bg:#f2f5f9;--card:#fff;--ink:#14202e;--mute:#5d6b7c;--line:#dfe5ed;--soft:#f6f8fb;--bk:#0b5cab;--bk2:#0a3f78;--fa:#c2185b;--kl:#12805c;--bo:#6b4fbb;--ok:#1d8a4f;--wa:#d98a00;--no:#8a96a5;--er:#c62828}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
-.btn{font-size:14px;min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
-.btn.pri{background:var(--bk);border-color:var(--bk);color:#fff}.btn.del{color:#c62828;border-color:#e8b4b4}.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.step:focus-visible,.z:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
-.scroll{overflow-x:auto}.mute{color:var(--mute)}.small{font-size:13px;color:var(--mute)}
-.band{padding:20px max(4vw,16px) 36px}.wrap{max-width:1400px;margin:0 auto}
+.btn{font-size:13.5px;min-height:40px;padding:6px 13px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
+.btn:hover{border-color:var(--bk)}.btn.pri{background:var(--bk);border-color:var(--bk);color:#fff}.btn.del{color:var(--er);border-color:#efc4c4}.btn.on{background:#e8f0fa;border-color:var(--bk);color:var(--bk2)}
+.btn.sm{min-height:34px;padding:3px 10px;font-size:13px}.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ffbf00;outline-offset:1px}
+.mute{color:var(--mute)}.small{font-size:12.5px;color:var(--mute)}
+.band{padding:16px max(2.5vw,14px) 32px}.wrap{max-width:1600px;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+</style></head><body>
 
 <style>
-header{background:var(--bk);color:#fff;padding:20px max(4vw,16px) 0}
-header h1{font-size:clamp(24px,3.4vw,36px);font-weight:600}
-header p{margin:6px 0 0;opacity:.88;font-size:14px;max-width:80ch}
-.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.kpi{background:rgba(255,255,255,.13);border-radius:12px;padding:8px 14px;min-width:120px}
-.kpi b{display:block;font-size:24px;line-height:1.1}.kpi span{font-size:12.5px;opacity:.9}
-.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:14px}
-.tabs a{flex:none;color:#dbe8f6;text-decoration:none;font-weight:500;padding:10px 14px 12px;border-bottom:4px solid transparent}
-.tabs a[aria-current=page]{color:#fff;border-color:#ffc400}
-.sync{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.18);margin-left:8px;vertical-align:middle}
-@media(min-width:900px){header{position:sticky;top:0;z-index:5}}
+header{background:#fff;border-bottom:4px solid var(--bk);padding:10px max(2.5vw,14px)}
+header .top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:1600px;margin:0 auto}
+header img{height:40px}
+header .ttl{flex:1 1 300px}header h1{font-size:clamp(18px,2vw,23px);font-weight:600;color:var(--bk2)}
+header .ttl p{margin:0;font-size:12.5px;color:var(--mute)}
+header a.back{font-size:13px;color:var(--bk);text-decoration:none;font-weight:500}
+.sync{font-size:12px;padding:4px 10px;border-radius:99px;background:#eef2f7;color:var(--mute);white-space:nowrap}.sync.ok{background:#e6f6ec;color:#166534}.sync.warn{background:#fdecec;color:#b91c1c}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;max-width:1600px;margin:8px auto 0}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px 12px;display:flex;align-items:baseline;gap:8px}
+.kpi b{font-size:18px;color:var(--bk2)}.kpi span{font-size:12.5px;color:var(--mute)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bk);display:flex;gap:2px;overflow-x:auto;padding:0 max(2.5vw,14px)}
+nav.tabs a{flex:none;color:#d6e4f5;text-decoration:none;font-weight:500;padding:11px 14px 10px;border-bottom:4px solid transparent;font-size:14px}
+nav.tabs a[aria-current=page]{color:#fff;border-color:#ffc400}
 </style>
-<header><div class="wrap">
-<a href="../" style="color:#cfe0f5;font-size:13px;text-decoration:none">← OPEX-Dashboard</a>
-<h1>Farblager &amp; Klischee: Wer, wo, wie?</h1>
-<p>Bestandsaufnahme für Tim im Werk Lengerich: Flächen, Prozesse von der Planung bis zur Maschine, Zuständigkeiten und Schnittstellen zu PrePress/Repro und Konzell. Farbe: Anna · Klischee/Flexo: Ahmed <span class="sync" id="sync">Verbinde …</span></p>
-<div class="kpis" id="kpis"></div>
-<nav class="tabs" id="tabs"><a href="#fragen">Tims 8 Fragen</a><a href="#prozess">Prozess (Swimlane)</a><a href="#modeler">BPMN-Modeler</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
-</div></header>
+<header><div class="top">
+<img src="../bk-logo.jpg" alt="Bischof+Klein">
+<div class="ttl"><a class="back" href="../">← OPEX-Dashboard</a><h1>Farblager &amp; Klischee: Wer, wo, wie?</h1><p>Bestandsaufnahme für Tim · Werk Lengerich · Farbe: Anna · Klischee/Flexo: Ahmed</p></div>
+<span class="sync" id="sync">Verbinde …</span>
+</div><div class="kpis" id="kpis"></div></header>
+<nav class="tabs" id="tabs"><a href="#fragen">Tims 8 Fragen</a><a href="#prozess">Swimlane-Modeler</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
 
 <style>
-.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}
-.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;border-top:6px solid var(--qc,var(--no))}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:14px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--qc,var(--no))}
 .q .hd{display:flex;gap:10px;align-items:flex-start}
-.q .nr{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bk);color:#fff;display:grid;place-items:center;font-weight:600}
-.q h3{font-size:16px;font-weight:600}
-.q .ans{white-space:pre-wrap;font-size:14px}
+.q .nr{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bk);color:#fff;display:grid;place-items:center;font-weight:600}
+.q h3{font-size:15px;font-weight:600}.q .ans{white-space:pre-wrap;font-size:14px}
 .q .ft{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;color:#fff;background:var(--pc,var(--no));white-space:nowrap}
-.intro{max-width:75ch}
+.intro{max-width:80ch;margin:4px 0 0}
 </style>
 <section class="band" data-view="fragen" id="fragen"><div class="wrap">
-<h2 style="font-size:26px">Tims 8 Fragen</h2>
-<p class="intro mute">Jede Frage bekommt eine Antwort, eine Quelle (wer hat es gesagt, wann) und einen Beleg in den anderen Reitern. Status „geklärt“ erst, wenn der Beleg da ist.</p>
+<h2 style="font-size:22px">Tims 8 Fragen</h2>
+<p class="intro mute">Jede Frage bekommt eine Antwort, eine Quelle (wer, wann) und einen Beleg in den anderen Reitern. „Geklärt“ erst, wenn der Beleg da ist.</p>
 <div class="qs" id="qs"><p class="mute">Lade …</p></div>
 </div></section>
 
 <style>
-.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;border-radius:0;min-height:42px;padding:6px 16px;background:var(--card);cursor:pointer;font-weight:500}
-.seg button[aria-pressed=true]{background:var(--fc,var(--bk));color:#fff}
-.lanesbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:auto}
-.lanes{position:relative;display:grid;gap:0;min-width:max-content}
-.lane-bg{grid-column:1/-1;border-bottom:1px solid var(--line)}
-.lane-bg:nth-child(4n+1){background:var(--soft)}
-.lane-lb{position:sticky;left:0;z-index:2;background:inherit;padding:12px;font-weight:600;font-size:13px;display:flex;align-items:center;border-right:2px solid var(--line);background:var(--card)}
-.step{position:relative;z-index:2;margin:12px 14px;align-self:center;background:var(--card);border:2px solid var(--sc);border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left;width:190px;min-height:0;box-shadow:0 2px 6px #0000000f}
-.step .sn{font-size:11.5px;font-weight:700;color:var(--sc)}
-.step .st{font-size:13.5px;font-weight:500;line-height:1.3;display:block}
-.step .sw{font-size:12px;color:var(--mute);display:block;margin-top:3px}
-.step .dot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--dc)}
-.step.dim{opacity:.25}
-.step.hi{box-shadow:0 0 0 4px color-mix(in srgb,var(--sc) 30%,transparent)}
-svg.arrows{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.mod{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:12px;align-items:start}
+.mod.fs{position:fixed;inset:0;z-index:60;background:var(--bg);padding:10px;grid-template-columns:minmax(0,1fr) 330px}.mod.fs .side{display:none}
+.side,.pan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;align-content:start}
+.side h3,.pan h3{font-size:14px;font-weight:600}
+.dl{display:grid;gap:6px;max-height:52vh;overflow:auto}
+.di{text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;cursor:pointer;display:grid;gap:1px}
+.di b{font-size:13.5px;font-weight:600;line-height:1.3}.di span{font-size:11.5px;color:var(--mute)}
+.di[aria-current=true]{border-color:var(--bk);background:#e8f0fa;box-shadow:inset 4px 0 0 var(--bk)}
+.cv{display:grid;gap:8px}
+.tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+.tb .sep{width:1px;height:26px;background:var(--line);margin:0 2px}
+.ms{font-size:12.5px;padding:4px 10px;border-radius:99px;white-space:nowrap;margin-left:auto}
+.ms.ok{background:#e6f6ec;color:#166534}.ms.sv{background:#fdf0d5;color:#8a5a00}.ms.err{background:#fdecec;color:#b91c1c}
+.canvas{height:max(540px,calc(100vh - 200px));background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;color:#14202e}
+.mod.fs .canvas{height:calc(100vh - 78px)}
+.mod.fs .side,.mod.fs .pan{max-height:calc(100vh - 20px);overflow:auto}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#fff;z-index:5}
+.empty[hidden]{display:none}
+.pan label{display:grid;gap:3px;font-size:12px;color:var(--mute)}
+.pan input,.pan textarea,.pan select{font-size:15px;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:#fff;width:100%}
+.pan textarea{min-height:58px;resize:vertical}
+.pan .tp{font-size:12px;font-weight:600;color:#fff;background:var(--bk);border-radius:6px;padding:2px 8px;width:max-content}
+.tips{display:grid;gap:8px;font-size:13px}.tips div{background:var(--soft);border-radius:10px;padding:8px 10px}.tips b{display:block;font-size:13px}
+.ov{font:600 11px/1 Poppins,sans-serif;background:#fff;border:1.5px solid var(--c);color:#14202e;border-radius:99px;padding:3px 7px;white-space:nowrap;display:flex;gap:4px;align-items:center;pointer-events:none}
+.ov i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block}
+@media(max-width:1180px){.mod,.mod.fs{grid-template-columns:200px minmax(0,1fr)}.pan{grid-column:1/-1}}
+@media(max-width:760px){.mod,.mod.fs{grid-template-columns:minmax(0,1fr)}.dl{max-height:none;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);overflow-x:auto}}
 </style>
 <section class="band" data-view="prozess" id="prozess" hidden><div class="wrap">
-<h2 style="font-size:26px">Prozess als Swimlane</h2>
-<p class="intro mute">Jede Bahn ist eine Rolle, jede Karte ein Schritt. Klick auf eine Karte zum Ansehen und Bearbeiten. Vorbefüllte Schritte sind Annahmen und stehen auf „zu prüfen“, bis sie im Gespräch bestätigt sind.</p>
-<div class="ptools">
-<div class="seg" id="flowseg"><button data-f="farbe" style="--fc:var(--fa)">Farbe</button><button data-f="klischee" style="--fc:var(--kl)">Klischee</button></div>
-<div class="seg" id="focseg"><button data-x="">Alle Schritte</button><button data-x="ko">Konzell</button><button data-x="we">Wareneingang &amp; QK</button><button data-x="pp">PrePress</button></div>
-<button class="btn pri" id="addStep">+ Schritt</button>
+<div class="mod" id="mod">
+<aside class="side">
+<h3>Diagramme</h3>
+<button class="btn pri" id="mNew">+ Neues Diagramm</button>
+<div class="dl" id="dl"><p class="small">Lade …</p></div>
+<label class="btn sm" style="justify-content:center">.bpmn importieren<input type="file" accept=".bpmn,.xml,text/xml" id="mImp" hidden></label>
+</aside>
+<div class="cv">
+<div class="tb">
+<button class="btn sm" id="tUndo" title="Rückgängig (Strg+Z)">↶ Rückgängig</button><button class="btn sm" id="tRedo" title="Wiederholen (Strg+Y)">↷</button><span class="sep"></span>
+<button class="btn sm" id="tOut" aria-label="Verkleinern">−</button><button class="btn sm" id="tIn" aria-label="Vergrößern">+</button><button class="btn sm" id="tFit">Alles zeigen</button><button class="btn sm" id="tFs">Vollbild</button><span class="sep"></span>
+<button class="btn sm" id="tPng">Bild (PNG)</button><button class="btn sm" id="tSvg">SVG</button><button class="btn sm" id="tBpmn">.bpmn</button>
+<span class="ms ok" id="mState">–</span>
 </div>
-<div class="lanesbox" id="lanesbox"><div class="lanes" id="lanes"></div><svg class="arrows" id="arrows"></svg></div>
-<div class="legend"><span><i style="background:var(--wa)"></i>zu prüfen</span><span><i style="background:var(--ok)"></i>bestätigt</span><span><i style="background:#c62828"></i>Problem gefunden</span><span>Kamera-Symbol = Fotos vorhanden</span></div>
-</div></section>
-
-<style>
-.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
-.mbar select,.mbar input[type=text]{font-size:16px;min-height:42px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);max-width:100%}
-.canvas{height:72vh;min-height:460px;background:#fff;color:#14202e;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
-.canvas .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#5b6878}
-.dirty{font-size:12.5px;padding:3px 10px;border-radius:99px;background:#fdf0d5;color:#8a5a00}
-.clean{font-size:12.5px;padding:3px 10px;border-radius:99px;background:#e3f4ea;color:#1d6b3f}
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px}
-.tips div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
-.tips b{display:block}
-</style>
-<section class="band" data-view="modeler" id="modeler" hidden><div class="wrap">
-<h2 style="font-size:26px">BPMN-Modeler: Prozesse frei zeichnen</h2>
-<p class="intro mute">Ein Werkzeug zur Prozessmodellierung nach BPMN 2.0: Pools, Bahnen (Rollen), Aufgaben, Entscheidungen und Ereignisse per Palette links und Kontextmenü am Element. Jedes Diagramm wird für alle gespeichert. Start am schnellsten mit „Aus Swimlane erzeugen“.</p>
-<div class="mbar">
-<select id="mSel" aria-label="Diagramm auswählen"><option value="">– Diagramm wählen –</option></select>
-<input type="text" id="mName" placeholder="Name des Diagramms" aria-label="Name des Diagramms">
-<button class="btn pri" id="mSave">Speichern</button><span id="mState"></span>
+<div class="canvas" id="canvasWrap"><div id="canvas" style="position:absolute;inset:0"></div>
+<div class="empty" id="mEmpty"><div><b style="font-size:17px">Modeler wird geladen …</b></div></div></div>
 </div>
-<div class="mbar">
-<button class="btn" id="mFromFa">Aus Swimlane erzeugen: Farbe</button>
-<button class="btn" id="mFromKl">Aus Swimlane erzeugen: Klischee</button>
-<button class="btn" id="mNew">Leeres Diagramm</button>
-<label class="btn" style="display:inline-flex;align-items:center">.bpmn importieren<input type="file" accept=".bpmn,.xml,text/xml" id="mImp" hidden></label>
-<button class="btn" id="mDl">.bpmn herunterladen</button><button class="btn" id="mCopy">BPMN-XML kopieren</button>
-<button class="btn" id="mFit">Ganz anzeigen</button>
-<button class="btn del" id="mDel">Löschen</button>
-</div>
-<div class="canvas" id="canvas"><div class="msg" id="cmsg">Modeler wird geladen, sobald du diesen Reiter öffnest …</div></div>
-<div class="tips">
-<div><b>Bahn hinzufügen</b>Pool anklicken, dann im Kontextmenü „Bahn oberhalb/unterhalb hinzufügen“.</div>
-<div><b>Schritt anlegen</b>In der Palette links „Aufgabe“ wählen und in eine Bahn ziehen. Doppelklick zum Beschriften.</div>
-<div><b>Verbinden</b>Element anklicken, Pfeil-Symbol im Kontextmenü ziehen bis zum nächsten Element.</div>
-<div><b>Austausch</b>„.bpmn herunterladen“: die Datei lässt sich in Signavio, Camunda oder bpmn.io öffnen.</div>
+<aside class="pan" id="pan"></aside>
 </div>
 </div></section>
 
 <style>
-.plan{position:relative;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:pan-y}
-.plan img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.plan{position:relative;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:pan-y;user-select:none}
+.plan img{display:block;width:100%;height:auto;-webkit-user-drag:none}
 .plan .ph{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
-.plan.drawing{cursor:crosshair;touch-action:none}
+.plan.edit{cursor:crosshair;touch-action:none}
 .z{position:absolute;border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);border-radius:4px;cursor:pointer;padding:0}
 .z:hover{background:color-mix(in srgb,var(--c) 40%,transparent)}
-.z .n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;white-space:nowrap}
+.plan.edit .z{cursor:move}
+.z .n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;white-space:nowrap;pointer-events:none}
+.z .rs{display:none;position:absolute;right:-8px;bottom:-8px;width:16px;height:16px;background:#fff;border:2px solid var(--c);border-radius:3px;cursor:nwse-resize}
+.plan.edit .z .rs{display:block}
 .draw{position:absolute;border:2.5px dashed var(--bk);background:rgba(11,92,171,.15);pointer-events:none}
-table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12.5px;color:var(--mute);font-weight:500;background:var(--card)}
-tbody tr.cl{cursor:pointer}tbody tr.cl:hover{background:color-mix(in srgb,var(--bk) 7%,transparent)}
-.tcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:14px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+th{font-size:12.5px;color:var(--mute);font-weight:500}
+tbody tr.cl{cursor:pointer}tbody tr.cl:hover{background:#eef4fb}
+.tcard{border:1px solid var(--line);border-radius:14px;overflow:auto;margin-top:12px}
+.hint{background:#e8f0fa;color:var(--bk2);border-radius:10px;padding:8px 12px;font-size:13px}
 </style>
 <section class="band" data-view="plan" id="plan" hidden><div class="wrap">
-<h2 style="font-size:26px">Hallenplan mit Flächen</h2>
-<p class="intro mute">Lade den Hallenplan als Foto oder Zeichnung hoch. Dann „Fläche einzeichnen“ wählen und auf dem Plan ein Rechteck aufziehen. Für jede Fläche: Funktion, Verantwortung, Organisation und Fotos.</p>
-<div class="ptools">
-<label class="btn" id="upLayoutL" style="display:inline-flex;align-items:center">Hallenplan hochladen<input type="file" accept="image/*" id="upLayout" hidden></label>
-<button class="btn" id="drawBtn" aria-pressed="false">Fläche einzeichnen</button>
-<span class="small" id="drawHint"></span>
+<h2 style="font-size:22px">Hallenplan mit Flächen</h2>
+<p class="intro mute">Hallenplan als Foto oder Zeichnung hochladen. Im Modus „Flächen bearbeiten“: Rechteck aufziehen = neue Fläche, Fläche ziehen = verschieben, Ecke ziehen = Größe ändern. Klick auf eine Fläche öffnet die Details.</p>
+<div class="row" style="margin:12px 0">
+<label class="btn">Hallenplan hochladen<input type="file" accept="image/*" id="upLayout" hidden></label>
+<button class="btn" id="editBtn" aria-pressed="false">Flächen bearbeiten</button>
+<span class="hint" id="editHint" hidden>Bearbeiten aktiv: Rechteck aufziehen, verschieben oder Ecke ziehen. Fertig? Nochmal auf „Flächen bearbeiten“.</span>
 </div>
 <div class="plan" id="planBox"></div>
-<div class="tcard scroll"><table class="stack"><thead><tr><th>Nr.</th><th>Fläche</th><th>Bereich</th><th>Funktion</th><th>Verantwortlich</th><th>Organisation / Betrieb</th><th>Fotos</th></tr></thead><tbody id="frows"></tbody></table></div>
+<div class="tcard"><table><thead><tr><th>Nr.</th><th>Fläche</th><th>Bereich</th><th>Funktion</th><th>Verantwortlich</th><th>Organisation / Betrieb</th><th>Fotos</th></tr></thead><tbody id="frows"></tbody></table></div>
 </div></section>
 
 <style>
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}
-.pp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;min-height:0}
-.pp b{display:block;font-size:15px}.pp span{display:block;font-size:13px;color:var(--mute)}
-.raci td,.raci th{text-align:center;padding:6px}.raci td:first-child,.raci th:first-child{text-align:left;min-width:220px}
-.raci select{font-size:14px;padding:4px;border-radius:6px;border:1px solid var(--line);background:var(--card);min-height:36px;width:56px;font-weight:600}
-.raci th{font-size:11.5px;line-height:1.25;min-width:84px}
-.ok{color:var(--ok);font-weight:600}.bad{color:#c62828;font-weight:600}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-top:10px}
+.pp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left}
+.pp b{display:block;font-size:14.5px}.pp span{display:block;font-size:12.5px;color:var(--mute)}
+.raci td,.raci th{text-align:center;padding:6px}.raci td:first-child,.raci th:first-child{text-align:left;min-width:230px}
+.raci select{font-size:14px;padding:4px;border-radius:6px;border:1px solid var(--line);background:#fff;min-height:36px;width:58px;font-weight:600}
+.raci th{font-size:11.5px;line-height:1.25;min-width:86px}
+.okc{color:var(--ok);font-weight:600}.bad{color:var(--er);font-weight:600}
 </style>
 <section class="band" data-view="rollen" id="rollen" hidden><div class="wrap">
-<h2 style="font-size:26px">Personen &amp; Rollen</h2>
+<h2 style="font-size:22px">Personen &amp; Rollen</h2>
 <p class="intro mute">Wer sitzt wo, in welcher Funktion und in welchem Team? Eine Karte pro Person.</p>
-<div class="ptools"><button class="btn pri" id="addPers">+ Person</button></div>
+<div class="row" style="margin-top:10px"><button class="btn pri" id="addPers">+ Person</button></div>
 <div class="people" id="people"></div>
-<h2 style="font-size:26px;margin-top:34px">RACI: Wer macht was?</h2>
-<p class="intro mute">R = macht es · A = verantwortlich (genau eine Rolle pro Zeile) · C = wird gefragt · I = wird informiert. Änderungen werden sofort gespeichert.</p>
-<div class="ptools"><button class="btn" id="addTask">+ Aufgabe</button></div>
-<div class="tcard scroll"><table class="raci" id="raci"></table></div>
+<h2 style="font-size:22px;margin-top:30px">RACI: Wer macht was?</h2>
+<p class="intro mute">R = macht es · A = verantwortlich (genau eine Rolle pro Zeile) · C = wird gefragt · I = wird informiert. Jede Auswahl wird sofort gespeichert.</p>
+<div class="row" style="margin-top:10px"><button class="btn" id="addTask">+ Aufgabe</button></div>
+<div class="tcard"><table class="raci" id="raci"></table></div>
 </div></section>
 
 <section class="band" data-view="punkte" id="punkte" hidden><div class="wrap">
-<h2 style="font-size:26px">Offene Punkte &amp; Auffälligkeiten</h2>
+<h2 style="font-size:22px">Offene Punkte &amp; Auffälligkeiten</h2>
 <p class="intro mute">Alles, was bei Begehungen und Gesprächen auffällt. Daraus entsteht die Zusammenfassung für Tim.</p>
-<div class="ptools"><button class="btn pri" id="addPkt">+ Punkt</button></div>
-<div class="tcard scroll"><table class="stack"><thead><tr><th>Thema</th><th>Beschreibung</th><th>Bereich</th><th>Wer</th><th>Bis wann</th><th>Status</th></tr></thead><tbody id="prows"></tbody></table></div>
+<div class="row" style="margin-top:10px"><button class="btn pri" id="addPkt">+ Punkt</button></div>
+<div class="tcard"><table><thead><tr><th>Thema</th><th>Beschreibung</th><th>Bereich</th><th>Wer</th><th>Bis wann</th><th>Status</th></tr></thead><tbody id="prows"></tbody></table></div>
 </div></section>
 
 <style>
-dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,94vw);background:#fff;color:var(--ink);box-shadow:0 20px 60px #0006}
 dialog::backdrop{background:#0a1422aa}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-.dh h3{font-size:18px;font-weight:600}
-.db{padding:14px 18px;display:grid;gap:10px;max-height:70vh;overflow:auto}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:17px;font-weight:600}
+.db{padding:12px 16px;display:grid;gap:10px;max-height:70vh;overflow:auto}
 .db label{display:grid;gap:3px;font-size:12.5px;color:var(--mute)}
-.db input,.db textarea,.db select{font-size:16px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);width:100%}
+.db input,.db textarea,.db select{font-size:16px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;width:100%}
 .db textarea{min-height:76px;resize:vertical}
-.df{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.df{display:flex;gap:8px;justify-content:flex-end;padding:10px 16px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
 .df .sp{flex:1}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
-.thumbs div{position:relative;width:96px;height:72px;border-radius:8px;overflow:hidden;background:var(--line)}
+.thumbs div{position:relative;width:92px;height:70px;border-radius:8px;overflow:hidden;background:var(--line)}
 .thumbs img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-.thumbs button{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;line-height:1}
-.up{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px dashed var(--bk);color:var(--bk);cursor:pointer;font-size:14px;width:max-content}
+.thumbs button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;line-height:1}
+.up{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px dashed var(--bk);color:var(--bk);cursor:pointer;font-size:13.5px;width:max-content}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.chk label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.chk input{width:18px;height:18px}
 #lb{width:min(1100px,96vw)}#lb img{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;background:#000}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99;max-width:92vw}
 .toast.show{opacity:1}
 </style>
-<dialog id="dlg"><form method="dialog" id="dform"><div class="dh"><h3 id="dtitle"></h3><button class="btn" value="x" aria-label="Schließen">✕</button></div><div class="db" id="dbody"></div><div class="df"><button type="button" class="btn del" id="ddel">Löschen</button><span class="sp"></span><button class="btn" value="x">Abbrechen</button><button type="button" class="btn pri" id="dsave">Speichern</button></div></form></dialog>
+<dialog id="dlg"><form id="dform"><div class="dh"><h3 id="dtitle"></h3><button type="button" class="btn sm" data-close aria-label="Schließen">✕</button></div><div class="db" id="dbody"></div><div class="df"><button type="button" class="btn del" id="ddel">Löschen</button><span class="sp"></span><button type="button" class="btn" data-close>Abbrechen</button><button type="submit" class="btn pri" id="dsave">Speichern</button></div></form></dialog>
+<dialog id="nd"><form id="ndform"><div class="dh"><h3>Neues Swimlane-Diagramm</h3><button type="button" class="btn sm" data-close aria-label="Schließen">✕</button></div><div class="db">
+<label for="ndName">Name<input id="ndName" required placeholder="z. B. Klischee – Ist-Ablauf"></label>
+<label for="ndTpl">Startpunkt<select id="ndTpl"><option value="leer">Leere Swimlanes (nur gewählte Rollen)</option><option value="farbe">Vorlage: Ablauf Farbe (10 Schritte, zu prüfen)</option><option value="klischee">Vorlage: Ablauf Klischee (11 Schritte, zu prüfen)</option></select></label>
+<div><div class="small" style="margin-bottom:6px">Bahnen (Rollen) – jede Rolle wird eine Swimlane</div><div class="chk" id="ndLanes"></div></div>
+<label for="ndExtra">Weitere Rollen (mit Komma trennen)<input id="ndExtra" placeholder="z. B. Schichtleitung, Instandhaltung"></label>
+</div><div class="df"><span class="sp"></span><button type="button" class="btn" data-close>Abbrechen</button><button type="submit" class="btn pri">Anlegen</button></div></form></dialog>
 <dialog id="lb"><form method="dialog"><img id="lbimg" alt="Foto"><div class="df"><button class="btn">Schließen</button></div></form></dialog>
-<dialog id="xd"><form method="dialog"><div class="dh"><h3>BPMN-XML</h3><button class="btn" aria-label="Schließen">✕</button></div><div class="db"><p class="small">Kopieren war nicht direkt möglich. Text markieren, kopieren und als Datei mit Endung .bpmn speichern.</p><textarea id="xta" style="min-height:300px;font:12px/1.4 monospace" readonly></textarea></div><div class="df"><button class="btn">Schließen</button></div></form></dialog>
 <div class="toast" id="toast"></div>
 
 <script>
 {
-const LANES=[["prepress","PrePress / Repro (COO)"],["planung","Produktions­planung"],["dispo","Disposition"],["einkauf","Einkauf"],["konzell","Konzell"],["we","Waren­eingang"],["qs","QS"],["farblager","Farblager"],["klischee","Klischee­vorbereitung"],["druck","Druckerei / Maschine"]];
-const LN=Object.fromEntries(LANES.map(([k,v])=>[k,v.replace(/­/g,'')]));
+/* ================= Grundlagen ================= */
+const LANES=[["prepress","PrePress / Repro (COO)"],["planung","Produktionsplanung"],["dispo","Disposition"],["einkauf","Einkauf"],["konzell","Konzell"],["we","Wareneingang"],["qs","QS"],["farblager","Farblager"],["klischee","Klischeevorbereitung"],["druck","Druckerei / Maschine"]];
+const LN=Object.fromEntries(LANES);
+const TPL={farbe:[["planung","Bedarfsplanung Farben (Mengen, Mindestbestände)"],["dispo","Auftragsbezogene Disposition je Druckauftrag"],["einkauf","Bestellung beim Farblieferanten"],["we","Anlieferung annehmen, Lieferschein prüfen, buchen"],["qs","Wareneingangsprüfung (Prüfzeugnis, Farbton, Viskosität)"],["farblager","Einlagern auf Lagerplatz"],["farblager","Abmischen von Sonderfarben"],["farblager","Bereitstellung an der Druckmaschine"],["druck","Druck; Restfarbe zurück ins Lager"],["farblager","Entsorgung Altfarben und Gebinde"]],
+klischee:[["prepress","Freigabe der Druckdaten"],["planung","Klischeeplanung: neu, Wiederholung oder Änderung"],["dispo","Bestellung der Klischees bei Konzell"],["konzell","Herstellung, Rückmeldung Liefertermin"],["we","Anlieferung annehmen, Lieferschein prüfen"],["qs","Wareneingangsprüfung (Maß, Relief, Motiv)"],["klischee","Montage auf Sleeve / Zylinder"],["druck","Druck an der Maschine (CF / IV)"],["klischee","Demontage und Reinigung"],["klischee","Einlagerung für Wiederholaufträge"],["klischee","Verschrottung alter Klischees"]]};
 const BER={Farbe:"var(--fa)",Klischee:"var(--kl)",Beide:"var(--bo)"};
-const STC={"offen":"var(--no)","in Klärung":"var(--wa)","geklärt":"var(--ok)","zu prüfen":"var(--wa)","bestätigt":"var(--ok)","Problem":"#c62828","erledigt":"var(--ok)"};
-const S={fragen:[],schritte:[],flaechen:[],personen:[],raci:[],punkte:[],cfg:{}};
-const ui={flow:"farbe",foc:"",drawing:false};
-let ro=null;
+const STC={"offen":"var(--no)","in Klärung":"var(--wa)","geklärt":"var(--ok)","zu prüfen":"var(--wa)","bestätigt":"var(--ok)","Problem":"var(--er)","erledigt":"var(--ok)"};
+const STH={"zu prüfen":"#d98a00","bestätigt":"#1d8a4f","Problem":"#c62828"};
+const S={fragen:[],flaechen:[],personen:[],raci:[],punkte:[],bpmn:[],elinfo:[],cfg:{}};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byNr=(a,b)=>(+a.nr||0)-(+b.nr||0);
+const nowStr=()=>new Date().toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(t,ms){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),ms||2800)}
+function pill(s){return `<span class="pill" style="--pc:${STC[s]||"var(--no)"}">${esc(s||"offen")}</span>`}
+function setSync(t,ok){const s=$("#sync");s.textContent=t;s.className="sync "+(ok?"ok":"warn")}
+function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+const fname=s=>(String(s||"prozess").trim()||"prozess").replace(/[^\w\- äöüÄÖÜß]/g,"_");
 
-
-/* ---------- Supabase (wie Flexo-Exit) ---------- */
+/* ================= Supabase (wie Flexo-Exit) ================= */
 const SB="https://ewcpsostumhcmhxbjffr.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3Y3Bzb3N0dW1oY21oeGJqZmZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM3OTMwNjksImV4cCI6MjEwOTM2OTA2OX0.ycr3OQrolT63E0w0IryZRBEHxQdg8Hag550cZFPGy5c";
 const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
 async function api(p,o={}){const r=await fetch(SB+p,{headers:{...H,...(o.h||{})},method:o.m||"GET",body:o.b?JSON.stringify(o.b):undefined});if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}throw new Error(m||"HTTP "+r.status)}const t=await r.text();return t?JSON.parse(t):null}
@@ -229,11 +230,12 @@ const PHC={},BL="data:image/gif;base64,R0lGODlhAQABAAAAACw=";
 function hydrate(root){(root||document).querySelectorAll("img[data-ph]").forEach(im=>{const id=im.dataset.ph;if(PHC[id]&&PHC[id]!=="l"){im.src=PHC[id];return}if(PHC[id]==="l")return;PHC[id]="l";
 api("/rest/v1/fk_photos?select=img&id=eq."+encodeURIComponent(id)).then(r=>{PHC[id]=r&&r[0]?r[0].img:"";document.querySelectorAll('img[data-ph="'+CSS.escape(id)+'"]').forEach(x=>{if(PHC[id])x.src=PHC[id]})}).catch(()=>{delete PHC[id]})})}
 async function toJpeg(f,max){const bmp=await createImageBitmap(f);let s=Math.min(1,max/Math.max(bmp.width,bmp.height)),q=.82,u="";
-for(let i=0;i<8;i++){const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);u=c.toDataURL("image/jpeg",q);if(u.length<1400000)return u;if(q>.6)q-=.1;else s*=.8}return u}
-const assets={async upload(f,max){const img=await toJpeg(f,max||1600);const r=await api("/rest/v1/fk_photos",{m:"POST",b:{img},h:{Prefer:"return=representation"}});const id=r[0].id;PHC[id]=img;return {id}}};
+for(let i=0;i<10;i++){const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);u=c.toDataURL("image/jpeg",q);if(u.length<1400000)return u;if(q>.6)q-=.1;else s*=.8}return u}
+async function uploadPhoto(f,max){const img=await toJpeg(f,max||1600);const r=await api("/rest/v1/fk_photos",{m:"POST",b:{img},h:{Prefer:"return=representation"}});const id=r[0].id;PHC[id]=img;return id}
 let ROWS=[];const SUBS=[];
 function deliver(){SUBS.forEach(s=>{const rows=ROWS.filter(s.m).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);const k=JSON.stringify(rows.map(x=>[x.id,x.data]));if(k===s.k)return;s.k=k;s.cb(rows)})}
-async function poll(){try{ROWS=await api("/rest/v1/fk_docs?select=col,id,data")||[];setSync("Gespeichert für alle",true);deliver()}catch(e){setSync("Verbindung unterbrochen",false)}}
+let polling=false;
+async function poll(){if(polling)return;polling=true;try{ROWS=await api("/rest/v1/fk_docs?select=col,id,data")||[];setSync("Gespeichert für alle · "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),true);deliver()}catch(e){setSync("Verbindung unterbrochen",false)}finally{polling=false}}
 const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
 function merge(a,b){const o={...a};for(const k in b)o[k]=isObj(b[k])&&isObj(a[k])?merge(a[k],b[k]):b[k];return o}
 function upLocal(c,id,d){const i=ROWS.findIndex(x=>x.col===c&&x.id===id);if(d===null){if(i>=0)ROWS.splice(i,1)}else if(i>=0)ROWS[i]={col:c,id,data:d};else ROWS.push({col:c,id,data:d});deliver()}
@@ -242,101 +244,238 @@ set:async d=>{await api("/rest/v1/fk_docs?on_conflict=col,id",{m:"POST",b:{col:c
 update:async p=>{const cur=(ROWS.find(x=>x.col===c&&x.id===id)||{}).data||{};await r.set(merge(cur,p))},
 delete:async()=>{await api("/rest/v1/fk_docs?col=eq."+encodeURIComponent(c)+"&id=eq."+encodeURIComponent(id),{m:"DELETE"});upLocal(c,id,null)},
 onSnapshot:cb=>{SUBS.push({m:x=>x.col===c&&x.id===id,k:null,cb:rows=>cb({exists:!!rows.length,data:()=>rows[0]&&rows[0].data})})}};return r}
-const db={collection:c=>({onSnapshot:cb=>{SUBS.push({m:x=>x.col===c,k:null,cb:rows=>cb({docs:rows.map(x=>({id:x.id,data:()=>x.data})),metadata:{fromCache:false}})})},doc:id=>ref(c,id||crypto.randomUUID())}),
+const db={collection:c=>({onSnapshot:cb=>{SUBS.push({m:x=>x.col===c,k:null,cb:rows=>cb({docs:rows.map(x=>({id:x.id,data:()=>x.data}))})})},doc:id=>ref(c,id||crypto.randomUUID())}),
 doc:p=>{const i=p.indexOf("/");return ref(p.slice(0,i),p.slice(i+1))}};
+function wfail(e){toast("Speichern fehlgeschlagen: "+(e&&e.message?e.message:"bitte nochmal versuchen")+". Die Eingabe bleibt offen.",4500)}
 
-const byNr=(a,b)=>(+a.nr||0)-(+b.nr||0);
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2600)}
-function wfail(e){toast(e&&e.code==="invalid_argument"?"Speichern nicht möglich: nur Leserechte.":"Speichern fehlgeschlagen, bitte nochmal versuchen.")}
-function pill(s){return `<span class="pill" style="--pc:${STC[s]||"var(--no)"}">${esc(s||"offen")}</span>`}
-
-/* ---------- routing ---------- */
-function route(){const v=(location.hash||"#fragen").slice(1);const ok=["fragen","prozess","modeler","plan","rollen","punkte"].includes(v)?v:"fragen";if(ok==="modeler")loadModeler();
+/* ================= Navigation ================= */
+const VIEWS=["fragen","prozess","plan","rollen","punkte"];
+function route(){let v=(location.hash||"#fragen").slice(1);if(v==="modeler")v="prozess";const ok=VIEWS.includes(v)?v:"fragen";
 document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==ok);
 document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-if(ok==="prozess")requestAnimationFrame(drawArrows)}
+if(ok==="prozess")loadModeler().then(()=>{M.get("canvas").resized()}).catch(()=>{})}
 addEventListener("hashchange",route);
 
-/* ---------- KPIs ---------- */
-function kpis(){const f=S.fragen,st=S.schritte;
-const k=[[`${f.filter(x=>x.status==="geklärt").length} / ${f.length||8}`,"Fragen geklärt"],[`${st.filter(x=>x.status==="bestätigt").length} / ${st.length}`,"Prozessschritte bestätigt"],[S.flaechen.length,"Flächen erfasst"],[S.personen.length,"Personen erfasst"],[S.punkte.filter(x=>x.status!=="erledigt").length,"offene Punkte"]];
+/* ================= Kennzahlen ================= */
+const TASKRE=/<(?:bpmn:)?(?:task|userTask|manualTask|serviceTask|sendTask|receiveTask|businessRuleTask|scriptTask|subProcess|callActivity)\b/g;
+function kpis(){const f=S.fragen;const tasks=S.bpmn.reduce((n,d)=>n+((String(d.xml||"").match(TASKRE)||[]).length),0);const ids=new Set(S.bpmn.map(d=>d.id));
+const conf=S.elinfo.filter(x=>x.status==="bestätigt"&&ids.has(x.diag)).length;
+const k=[[`${f.filter(x=>x.status==="geklärt").length}/${f.length||8}`,"Fragen geklärt"],[S.bpmn.length,"Diagramme"],[`${conf}/${tasks}`,"Schritte bestätigt"],[S.flaechen.length,"Flächen"],[S.personen.length,"Personen"],[S.punkte.filter(x=>x.status!=="erledigt").length,"offene Punkte"]];
 $("#kpis").innerHTML=k.map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}
 
-/* ---------- Fragen ---------- */
-const TABN={prozess:"Prozess",plan:"Hallenplan",rollen:"Rollen & RACI",punkte:"Offene Punkte"};
+/* ================= Fragen ================= */
+const TABN={prozess:"Swimlane-Modeler",plan:"Hallenplan",rollen:"Rollen & RACI",punkte:"Offene Punkte"};
 function rFragen(){const el=$("#qs");if(!S.fragen.length){el.innerHTML=`<p class="mute">Noch keine Fragen gespeichert.</p>`;return}
 el.innerHTML=S.fragen.slice().sort(byNr).map(q=>`<article class="q" style="--qc:${STC[q.status]||"var(--no)"}"><div class="hd"><span class="nr">${esc(q.nr)}</span><h3>${esc(q.frage)}</h3></div>
-<div class="ans ${q.antwort?"":"mute"}">${esc(q.antwort||"Noch keine Antwort.")}</div>
-${q.quelle?`<div class="small">Quelle: ${esc(q.quelle)}</div>`:""}
-<div class="ft">${pill(q.status)}<span class="small">${esc(q.wer||"")}</span><span style="flex:1"></span>${q.tab&&TABN[q.tab]?`<a class="btn" href="#${esc(q.tab)}" style="text-decoration:none;display:inline-flex;align-items:center">Beleg: ${esc(TABN[q.tab])}</a>`:""}<button class="btn" data-q="${esc(q.id)}">Antworten</button></div></article>`).join("")}
+<div class="ans ${q.antwort?"":"mute"}">${esc(q.antwort||"Noch keine Antwort.")}</div>${q.quelle?`<div class="small">Quelle: ${esc(q.quelle)}</div>`:""}
+<div class="ft">${pill(q.status)}<span class="small">${esc(q.wer||"")}</span><span style="flex:1"></span>${q.tab&&TABN[q.tab]?`<a class="btn sm" href="#${esc(q.tab)}" style="text-decoration:none">Beleg: ${esc(TABN[q.tab])}</a>`:""}<button class="btn sm pri" data-q="${esc(q.id)}">Antworten</button></div></article>`).join("")}
 $("#qs").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const q=S.fragen.find(x=>x.id===b.dataset.q);if(q)openForm("fragen",q)});
 
-/* ---------- Prozess ---------- */
-const FOC={ko:["konzell"],we:["we","qs"],pp:["prepress"]};
-function stepColor(s){return s.status==="Problem"?"#c62828":s.status==="bestätigt"?"var(--ok)":"var(--wa)"}
-function rProzess(){document.querySelectorAll("#flowseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===ui.flow));
-document.querySelectorAll("#focseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.x===ui.foc));
-const steps=S.schritte.filter(s=>s.flow===ui.flow).sort(byNr);const fc=ui.flow==="farbe"?"var(--fa)":"var(--kl)";
-const used=LANES.filter(([k])=>steps.some(s=>s.lane===k));const el=$("#lanes");
-if(!steps.length){el.style.gridTemplateColumns="1fr";el.innerHTML=`<p class="mute" style="padding:20px">Noch keine Schritte für diesen Ablauf. Mit „+ Schritt“ anlegen.</p>`;drawArrows();return}
-el.style.gridTemplateColumns=`170px repeat(${steps.length},auto)`;
-let h=used.map(([k,n],i)=>`<div class="lane-bg" style="grid-row:${i+1}"></div><div class="lane-lb" style="grid-row:${i+1};grid-column:1">${n}</div>`).join("");
-const hiL=FOC[ui.foc]||null;
-h+=steps.map((s,i)=>{const r=used.findIndex(([k])=>k===s.lane)+1;const dim=hiL&&!hiL.includes(s.lane);const hi=hiL&&!dim;const nf=(s.fotos||[]).length;
-return `<button class="step${dim?" dim":""}${hi?" hi":""}" data-s="${esc(s.id)}" style="grid-row:${r};grid-column:${i+2};--sc:${fc};--dc:${stepColor(s)}"><span class="dot" title="${esc(s.status||"zu prüfen")}"></span><span class="sn">Schritt ${esc(s.nr)}</span><span class="st">${esc(s.titel)}</span><span class="sw">${esc(s.wer||"Wer? offen")}${s.system?" · "+esc(s.system):""}${nf?" · 📷 "+nf:""}</span></button>`}).join("");
-el.innerHTML=h;requestAnimationFrame(drawArrows)}
-function drawArrows(){const box=$("#lanesbox"),svg=$("#arrows");if(!box||box.offsetParent===null){return}
-const steps=[...box.querySelectorAll(".step")];const W=box.scrollWidth,H=box.scrollHeight;svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
-const br=box.getBoundingClientRect();const p=e=>{const r=e.getBoundingClientRect();return{l:r.left-br.left+box.scrollLeft,r:r.right-br.left+box.scrollLeft,t:r.top-br.top+box.scrollTop,b:r.bottom-br.top+box.scrollTop}};
-let d="";for(let i=0;i<steps.length-1;i++){const a=p(steps[i]),c=p(steps[i+1]);const y1=(a.t+a.b)/2,y2=(c.t+c.b)/2,x1=a.r,x2=c.l-4,mx=(x1+x2)/2;d+=`<path d="M${x1} ${y1} H${mx} V${y2} H${x2}" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ah)"/>`}
-svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="var(--mute)"/></marker></defs>`+d}
-$("#flowseg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ui.flow=b.dataset.f;rProzess()}});
-$("#focseg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ui.foc=b.dataset.x;rProzess()}});
-$("#lanes").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const s=S.schritte.find(x=>x.id===b.dataset.s);if(s)openForm("schritte",s)});
-$("#addStep").addEventListener("click",()=>{const mx=Math.max(0,...S.schritte.filter(s=>s.flow===ui.flow).map(s=>+s.nr||0));openForm("schritte",{flow:ui.flow,nr:mx+1,status:"zu prüfen",lane:"planung"},true)});
+/* ================= Swimlane-Modeler (BPMN 2.0) ================= */
+const BASE="https://cdn.jsdelivr.net/npm/bpmn-js@18.6.1/dist/";
+let M=null,mLoading=null,firstLoad=null;
+const MS={cur:null,dirty:false,saving:false,again:false,loaded:"",timer:null,lastEdit:0,importing:false,sel:null,infoT:null,nameT:null,delC:0};
+function setMState(k){const e=$("#mState");const m={ok:["ok","✓ Gespeichert "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})],sv:["sv","Speichert …"],err:["err","Nicht gespeichert – neuer Versuch läuft"],none:["ok","–"]}[k];e.className="ms "+m[0];e.textContent=m[1]}
+function loadModeler(){if(mLoading)return mLoading;
+mLoading=new Promise((res,rej)=>{["assets/diagram-js.css","assets/bpmn-js.css","assets/bpmn-font/css/bpmn-embedded.css"].forEach(p=>{const l=document.createElement("link");l.rel="stylesheet";l.href=BASE+p;document.head.appendChild(l)});
+const sc=document.createElement("script");sc.src=BASE+"bpmn-modeler.production.min.js";
+sc.onload=async()=>{try{M=new BpmnJS({container:"#canvas"});
+M.on("commandStack.changed",()=>{if(MS.importing)return;markDirty();updUndo()});
+M.on("selection.changed",e=>{MS.sel=e.newSelection.length===1?e.newSelection[0]:null;rPanel(true)});
+M.on("element.changed",e=>{if(MS.sel&&e.element===MS.sel)rPanel(false)});
+M.on("import.done",()=>{paintOverlays();updUndo()});
+res(M);await firstLoad;await openInitial()}catch(e){$("#mEmpty").innerHTML="<div><b>Der Modeler konnte nicht gestartet werden.</b><br>Bitte die Seite neu laden.</div>";rej(e)}};
+sc.onerror=()=>{$("#mEmpty").innerHTML="<div><b>Der Modeler konnte nicht geladen werden.</b><br>Internetverbindung prüfen und Seite neu laden.</div>";rej()};
+document.body.appendChild(sc)});mLoading.catch(()=>{});return mLoading}
+function fitView(all){if(!M)return;const cv=M.get("canvas");const sz=cv.getSize();const els=M.get("elementRegistry").filter(e=>e.type!=="label"&&e.parent&&!e.waypoints||e.waypoints);
+if(!els.length)return;let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;els.forEach(e=>{if(e.waypoints){e.waypoints.forEach(p=>{x1=Math.min(x1,p.x);y1=Math.min(y1,p.y);x2=Math.max(x2,p.x);y2=Math.max(y2,p.y)})}else if(e.width!=null){x1=Math.min(x1,e.x);y1=Math.min(y1,e.y);x2=Math.max(x2,e.x+e.width);y2=Math.max(y2,e.y+e.height)}});
+if(x1>x2||sz.width<200||sz.height<120)return;const PL=140,PD=30;const zw=(sz.width-PL-PD)/Math.max(1,x2-x1),zh=(sz.height-2*PD)/Math.max(1,y2-y1);const z=all?Math.max(.15,Math.min(1,zw,zh)):Math.max(.5,Math.min(1,Math.max(zw,zh)));if(!isFinite(z))return;cv.viewbox({x:x1-PL/z,y:y1-PD/z,width:sz.width/z,height:sz.height/z})}
+function markDirty(){MS.dirty=true;MS.lastEdit=Date.now();setMState("sv");clearTimeout(MS.timer);MS.timer=setTimeout(saveNow,1000)}
+async function saveNow(){clearTimeout(MS.timer);if(!M||!MS.cur||!MS.dirty&&!MS.again)return;if(MS.saving){MS.again=true;return}
+MS.saving=true;setMState("sv");
+try{const {xml}=await M.saveXML({format:true});if(xml.length>240000){toast("Das Diagramm ist zu groß zum Speichern. Bitte in zwei Diagramme aufteilen.",6000);setMState("err");return}
+const d=S.bpmn.find(x=>x.id===MS.cur)||{};MS.dirty=false;await db.doc("bpmn/"+MS.cur).set({name:d.name||"Ohne Namen",xml,ts:Date.now(),geaendert:nowStr()});MS.loaded=xml;setMState(MS.dirty?"sv":"ok")}
+catch(e){MS.dirty=true;setMState("err");MS.timer=setTimeout(saveNow,5000)}
+finally{MS.saving=false;if(MS.again){MS.again=false;MS.dirty=true;saveNow()}}}
+addEventListener("beforeunload",e=>{if(MS.dirty||MS.saving){saveNow();e.preventDefault();e.returnValue=""}});
+async function importXml(xml,fit){const cv=M.get("canvas");const vb=fit?null:cv.viewbox();MS.importing=true;
+try{await M.importXML(xml);if(fit)fitView();else if(vb)cv.viewbox(vb);MS.loaded=xml;MS.dirty=false;setMState("ok");return true}
+catch(e){toast("Diagramm konnte nicht gelesen werden: "+(e.message||e),5000);return false}finally{MS.importing=false}}
+function showEmpty(on){const e=$("#mEmpty");e.hidden=!on;if(on)e.innerHTML=`<div><b style="font-size:17px">Noch kein Diagramm</b><p class="mute" style="max-width:44ch">Lege ein Swimlane-Diagramm an. Du wählst die Rollen, jede Rolle wird eine Bahn. Oder starte mit der Vorlage für Farbe oder Klischee.</p><button class="btn pri" id="emNew">+ Neues Diagramm</button></div>`}
+$("#mEmpty").addEventListener("click",e=>{if(e.target.id==="emNew")openNew()});
+async function openInitial(){const L=S.bpmn.slice().sort((a,b)=>(b.ts||0)-(a.ts||0));const last=LS.get("fk_lastDiag");
+const id=L.some(d=>d.id===last)?last:(L[0]&&L[0].id);if(id)await openDiagram(id);else{showEmpty(true);rPanel(true)}}
+async function openDiagram(id){const d=S.bpmn.find(x=>x.id===id);if(!d||!M)return;if(MS.dirty)await saveNow();
+MS.cur=id;LS.set("fk_lastDiag",id);MS.sel=null;MS.delC=0;showEmpty(false);await importXml(String(d.xml||""),true);rMList();rPanel(true)}
+function rMList(){const L=S.bpmn.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"de"));
+$("#dl").innerHTML=L.length?L.map(d=>`<button class="di" data-d="${esc(d.id)}" aria-current="${d.id===MS.cur}"><b>${esc(d.name||"Ohne Namen")}</b><span>${((String(d.xml||"").match(TASKRE)||[]).length)} Schritte · ${esc(d.geaendert||"")}</span></button>`).join(""):`<p class="small">Noch keine Diagramme.</p>`;
+if(!M)return;
+if(MS.cur&&!L.some(d=>d.id===MS.cur)){MS.cur=null;M.clear&&M.clear();showEmpty(!L.length);if(L.length)openDiagram(L[0].id);rPanel(true);return}
+if(!MS.cur&&L.length&&!$("#mEmpty").hidden){openDiagram(L[0].id);return}
+if(MS.cur&&!MS.dirty&&!MS.saving&&Date.now()-MS.lastEdit>8000){const d=L.find(x=>x.id===MS.cur);if(d&&d.xml&&d.xml!==MS.loaded)importXml(String(d.xml),false)}}
+$("#dl").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b&&b.dataset.d!==MS.cur)openDiagram(b.dataset.d)});
+function genXml(title,lanes,steps){const n=steps.length;const LH=n?120:140,PX=60,PY=40,LW=30,SX=PX+LW+60,CW=150;const keys=lanes.map(l=>l.id);
+const ly=k=>PY+Math.max(0,keys.indexOf(k))*LH;const PW=Math.max(n?900:1100,SX+(n+2)*CW-PX+60),PH=Math.max(1,lanes.length)*LH;
+const nodes=[{id:"Start",type:"startEvent",lane:(steps[0]||{}).lane||keys[0],name:"Start"}].concat(steps.map((s,i)=>({id:"T"+(i+1),type:"task",lane:s.lane,name:s.titel}))).concat(n?[{id:"Ende",type:"endEvent",lane:steps[n-1].lane,name:"Ende"}]:[]);
+nodes.forEach((o,c)=>{const x=SX+c*CW,top=ly(o.lane);o.b=o.type==="task"?{x,y:top+(LH-76)/2,w:110,h:76}:{x:x+42,y:top+(LH-36)/2,w:36,h:36}});
+const fl=[];for(let i=0;i<nodes.length-1;i++)fl.push({id:"F"+(i+1),a:nodes[i],b:nodes[i+1]});
+const inc=id=>fl.filter(f=>f.b.id===id).map(f=>`<bpmn:incoming>${f.id}</bpmn:incoming>`).join(""),out=id=>fl.filter(f=>f.a.id===id).map(f=>`<bpmn:outgoing>${f.id}</bpmn:outgoing>`).join("");
+let x=`<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs" targetNamespace="http://bpmn.io/schema/bpmn">
+<bpmn:collaboration id="Col"><bpmn:participant id="Pool" name="${esc(title)}" processRef="Proc"/></bpmn:collaboration>
+<bpmn:process id="Proc" isExecutable="false"><bpmn:laneSet id="LS">`+lanes.map(l=>`<bpmn:lane id="${l.id}" name="${esc(l.name)}">`+nodes.filter(o=>o.lane===l.id).map(o=>`<bpmn:flowNodeRef>${o.id}</bpmn:flowNodeRef>`).join("")+`</bpmn:lane>`).join("")+`</bpmn:laneSet>`;
+x+=nodes.map(o=>`<bpmn:${o.type} id="${o.id}" name="${esc(o.name)}">${inc(o.id)}${out(o.id)}</bpmn:${o.type}>`).join("");
+x+=fl.map(f=>`<bpmn:sequenceFlow id="${f.id}" sourceRef="${f.a.id}" targetRef="${f.b.id}"/>`).join("")+`</bpmn:process>
+<bpmndi:BPMNDiagram id="Dia"><bpmndi:BPMNPlane id="Plane" bpmnElement="Col">`;
+x+=`<bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true"><dc:Bounds x="${PX}" y="${PY}" width="${PW}" height="${PH}"/></bpmndi:BPMNShape>`;
+x+=lanes.map(l=>`<bpmndi:BPMNShape id="${l.id}_di" bpmnElement="${l.id}" isHorizontal="true"><dc:Bounds x="${PX+LW}" y="${ly(l.id)}" width="${PW-LW}" height="${LH}"/></bpmndi:BPMNShape>`).join("");
+x+=nodes.map(o=>`<bpmndi:BPMNShape id="${o.id}_di" bpmnElement="${o.id}"><dc:Bounds x="${o.b.x}" y="${o.b.y}" width="${o.b.w}" height="${o.b.h}"/></bpmndi:BPMNShape>`).join("");
+x+=fl.map(f=>{const A=f.a.b,B=f.b.b;const ya=A.y+A.h/2,yb=B.y+B.h/2,xa=A.x+A.w,xb=B.x;const pts=Math.abs(ya-yb)<1?[[xa,ya],[xb,yb]]:[[xa,ya],[(xa+xb)/2,ya],[(xa+xb)/2,yb],[xb,yb]];
+return `<bpmndi:BPMNEdge id="${f.id}_di" bpmnElement="${f.id}">`+pts.map(([a,b])=>`<di:waypoint x="${Math.round(a)}" y="${Math.round(b)}"/>`).join("")+`</bpmndi:BPMNEdge>`}).join("");
+return x+`</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>`}
+function openNew(){const tpl=$("#ndTpl");tpl.value="leer";$("#ndName").value="";$("#ndExtra").value="";fillLanes("leer");$("#nd").showModal();$("#ndName").focus()}
+function fillLanes(t){const used=t==="leer"?["planung","dispo","we","qs"]:TPL[t].map(s=>s[0]);
+$("#ndLanes").innerHTML=LANES.map(([k,n])=>`<label><input type="checkbox" value="${k}"${used.includes(k)?" checked":""}${t!=="leer"&&TPL[t].some(s=>s[0]===k)?" disabled":""}>${esc(n)}</label>`).join("")}
+$("#ndTpl").addEventListener("change",e=>{fillLanes(e.target.value);if(!$("#ndName").value)$("#ndName").value=e.target.value==="farbe"?"Farbe – Ist-Ablauf":e.target.value==="klischee"?"Klischee – Ist-Ablauf":""});
+$("#mNew").addEventListener("click",openNew);
+$("#ndform").addEventListener("submit",async e=>{e.preventDefault();const name=$("#ndName").value.trim();if(!name){$("#ndName").focus();return}
+const t=$("#ndTpl").value;const sel=[...$("#ndLanes").querySelectorAll("input:checked")].map(i=>i.value);
+const extra=$("#ndExtra").value.split(",").map(s=>s.trim()).filter(Boolean);
+const lanes=LANES.filter(([k])=>sel.includes(k)).map(([k,n])=>({id:"L_"+k,name:n})).concat(extra.map((n,i)=>({id:"L_x"+(i+1),name:n})));
+if(!lanes.length){toast("Bitte mindestens eine Rolle wählen.");return}
+const steps=t==="leer"?[]:TPL[t].map(([k,ti])=>({lane:"L_"+k,titel:ti}));
+const xml=genXml(name,lanes,steps);const id=crypto.randomUUID();
+try{await db.doc("bpmn/"+id).set({name,xml,ts:Date.now(),geaendert:nowStr()});$("#nd").close();await loadModeler();await openDiagram(id);
+toast(t==="leer"?"Angelegt. Startereignis anklicken und rechts „+ Nächster Schritt“ wählen.":"Angelegt. Klick auf einen Schritt, um Details und Fotos zu erfassen.",5000)}catch(err){wfail(err)}});
+$("#mImp").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const xml=await f.text();await loadModeler();
+const id=crypto.randomUUID();const name=f.name.replace(/\.(bpmn|xml)$/i,"");
+try{await M.importXML(xml);const r=await M.saveXML({format:true});await db.doc("bpmn/"+id).set({name,xml:r.xml,ts:Date.now(),geaendert:nowStr()});await openDiagram(id);toast("Importiert und gespeichert.")}catch(err){toast("Datei konnte nicht gelesen werden.");if(MS.cur){const d=S.bpmn.find(x=>x.id===MS.cur);if(d)importXml(String(d.xml),true)}}});
+/* Werkzeugleiste */
+function updUndo(){if(!M)return;const c=M.get("commandStack");$("#tUndo").disabled=!c.canUndo();$("#tRedo").disabled=!c.canRedo()}
+$("#tUndo").addEventListener("click",()=>{if(M)M.get("commandStack").undo()});
+$("#tRedo").addEventListener("click",()=>{if(M)M.get("commandStack").redo()});
+$("#tIn").addEventListener("click",()=>{if(M){const c=M.get("canvas");c.zoom(Math.min(4,c.zoom()*1.2))}});
+$("#tOut").addEventListener("click",()=>{if(M){const c=M.get("canvas");c.zoom(Math.max(.2,c.zoom()/1.2))}});
+$("#tFit").addEventListener("click",()=>{if(M)fitView(true)});
+function setFs(on){$("#mod").classList.toggle("fs",on);$("#tFs").textContent=on?"Vollbild beenden":"Vollbild";$("#tFs").classList.toggle("on",on);if(M)setTimeout(()=>{M.get("canvas").resized();fitView()},60)}
+$("#tFs").addEventListener("click",()=>setFs(!$("#mod").classList.contains("fs")));
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#mod").classList.contains("fs")&&!document.querySelector("dialog[open]")&&!document.querySelector(".djs-direct-editing-parent[style*='display: block'],.djs-direct-editing-content:focus"))setFs(false)});
+const curName=()=>(S.bpmn.find(x=>x.id===MS.cur)||{}).name||"prozess";
+$("#tBpmn").addEventListener("click",async()=>{if(!M||!MS.cur)return;const {xml}=await M.saveXML({format:true});download(fname(curName())+".bpmn",new Blob([xml],{type:"application/xml"}))});
+$("#tSvg").addEventListener("click",async()=>{if(!M||!MS.cur)return;const {svg}=await M.saveSVG();download(fname(curName())+".svg",new Blob([svg],{type:"image/svg+xml"}))});
+$("#tPng").addEventListener("click",async()=>{if(!M||!MS.cur)return;const {svg}=await M.saveSVG();const im=new Image();
+im.onload=()=>{const k=2,c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.scale(k,k);g.drawImage(im,0,0);c.toBlob(b=>download(fname(curName())+".png",b),"image/png")};
+im.onerror=()=>toast("Bild konnte nicht erzeugt werden – bitte SVG nutzen.");im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
+/* Statusmarken an den Schritten */
+const isAct=t=>/Task$|SubProcess$|CallActivity$/.test(t);
+const infoOf=elId=>S.elinfo.find(x=>x.diag===MS.cur&&x.el===elId)||null;
+function paintOverlays(){if(!M||!MS.cur)return;const ov=M.get("overlays");ov.remove({type:"fk"});
+M.get("elementRegistry").filter(e=>isAct(e.type)&&!e.labelTarget).forEach(e=>{const i=infoOf(e.id)||{};const st=i.status||"zu prüfen";const c=STH[st]||"#d98a00";const nf=(i.fotos||[]).length;
+ov.add(e,"fk",{position:{top:-12,left:6},html:`<div class="ov" style="--c:${c}"><i></i>${esc(i.wer?String(i.wer).slice(0,18):st)}${nf?" · 📷"+nf:""}</div>`})})}
+/* Eigenschaften-Panel */
+const TYPN={"bpmn:Task":"Schritt (Aufgabe)","bpmn:UserTask":"Schritt (Benutzer)","bpmn:ManualTask":"Schritt (manuell)","bpmn:ServiceTask":"Schritt (System)","bpmn:StartEvent":"Startereignis","bpmn:EndEvent":"Endereignis","bpmn:IntermediateThrowEvent":"Zwischenereignis","bpmn:IntermediateCatchEvent":"Zwischenereignis","bpmn:ExclusiveGateway":"Entscheidung (XOR)","bpmn:ParallelGateway":"Parallel (UND)","bpmn:InclusiveGateway":"Entscheidung (ODER)","bpmn:Participant":"Pool","bpmn:Lane":"Bahn (Rolle)","bpmn:SequenceFlow":"Verbindung","bpmn:DataObjectReference":"Dokument","bpmn:DataStoreReference":"Datenspeicher / System","bpmn:TextAnnotation":"Notiz","bpmn:SubProcess":"Teilprozess"};
+const INF=[["status","Status","sel",["zu prüfen","bestätigt","Problem"]],["wer","Wer (Name)","text"],["system","System / Dokument","text"],["dauer","Dauer / Häufigkeit","text"],["input","Auslöser / Input","text"],["output","Ergebnis / Output","text"],["probleme","Probleme / Auffälligkeiten","area"]];
+function rPanel(force){const p=$("#pan");const el=MS.sel;const key=el?el.id:"none";
+if(!force&&p.dataset.key===key){if(el){const n=$("#pName");if(n&&n!==document.activeElement)n.value=el.businessObject.name||""}return}
+p.dataset.key=key;
+if(!M||!MS.cur){p.innerHTML=`<h3>So funktioniert es</h3><div class="tips"><div><b>1. Diagramm anlegen</b>„+ Neues Diagramm“, Rollen wählen. Jede Rolle wird eine Bahn.</div><div><b>2. Schritte ergänzen</b>Element anklicken, dann rechts „+ Nächster Schritt“.</div><div><b>3. Details erfassen</b>Schritt anklicken: Wer, System, Probleme, Fotos.</div></div>`;return}
+if(!el){const d=S.bpmn.find(x=>x.id===MS.cur)||{};
+p.innerHTML=`<h3>Diagramm</h3><label for="pDName">Name<input id="pDName" value="${esc(d.name||"")}"></label>
+<div class="row"><button class="btn sm" id="pDup">Duplizieren</button><button class="btn sm del" id="pDDel">Diagramm löschen</button></div>
+<h3 style="margin-top:6px">Bedienung</h3><div class="tips">
+<div><b>Schritt hinzufügen</b>Element anklicken → „+ Nächster Schritt“. Oder Bahn anklicken → „+ Schritt in dieser Bahn“.</div>
+<div><b>Bahn (Rolle) hinzufügen</b>Pool oder Bahn anklicken → „Bahn oberhalb/unterhalb“.</div>
+<div><b>Verschieben</b>Elemente mit der Maus ziehen, auch in eine andere Bahn.</div>
+<div><b>Verbinden</b>Element anklicken, im Kontextmenü den Pfeil ziehen.</div>
+<div><b>Ansicht</b>Mausrad = scrollen, Strg + Mausrad = zoomen, „Alles zeigen“ holt alles ins Bild.</div>
+<div><b>Speichern</b>passiert automatisch nach jeder Änderung.</div></div>`;return}
+const T=el.type,bo=el.businessObject;const isFlow=/Task$|Event$|Gateway$|SubProcess$|CallActivity$/.test(T);
+let h=`<span class="tp">${esc(TYPN[T]||T.replace("bpmn:",""))}</span>`;
+if(T!=="bpmn:SequenceFlow"||true)h+=`<label for="pName">Bezeichnung<textarea id="pName" rows="2">${esc(bo.name||"")}</textarea></label>`;
+if(isFlow&&T!=="bpmn:EndEvent")h+=`<div class="row"><button class="btn sm pri" data-a="task">+ Nächster Schritt</button><button class="btn sm" data-a="gw">+ Entscheidung</button><button class="btn sm" data-a="end">+ Ende</button></div>`;
+if(T==="bpmn:Lane")h+=`<div class="row"><button class="btn sm pri" data-a="inlane">+ Schritt in dieser Bahn</button><button class="btn sm" data-a="top">Bahn oberhalb</button><button class="btn sm" data-a="bottom">Bahn unterhalb</button></div>`;
+if(T==="bpmn:Participant")h+=`<div class="row"><button class="btn sm" data-a="bottom">+ Bahn hinzufügen</button></div>`;
+if(isAct(T)){const i=infoOf(el.id)||{};h+=`<h3 style="margin-top:4px">Details zum Schritt</h3>`+INF.map(([k,l,t,o])=>t==="sel"?`<label for="i_${k}">${l}<select id="i_${k}" data-i="${k}">${o.map(x=>`<option${(i[k]||"zu prüfen")===x?" selected":""}>${x}</option>`).join("")}</select></label>`:t==="area"?`<label for="i_${k}">${l}<textarea id="i_${k}" data-i="${k}">${esc(i[k]||"")}</textarea></label>`:`<label for="i_${k}">${l}<input id="i_${k}" data-i="${k}" value="${esc(i[k]||"")}"></label>`).join("");
+h+=`<div><div class="small" style="margin-bottom:4px">Fotos</div><div class="thumbs" id="pThumbs"></div><label class="up" style="margin-top:6px">+ Fotos<input type="file" accept="image/*" multiple id="pUp" hidden></label></div><span class="small" id="pInfoSt"></span>`}
+if(T!=="bpmn:Process"&&T!=="bpmn:Collaboration")h+=`<div class="row" style="margin-top:4px"><button class="btn sm del" data-a="del">Element löschen</button></div>`;
+p.innerHTML=h;if(isAct(T))rPThumbs()}
+function rPThumbs(){const t=$("#pThumbs");if(!t||!MS.sel)return;const f=(infoOf(MS.sel.id)||{}).fotos||[];
+t.innerHTML=f.length?f.map((id,i)=>`<div><img src="${BL}" data-ph="${esc(id)}" data-lb="${esc(id)}" alt="Foto ${i+1}"><button type="button" data-prm="${i}" aria-label="Foto entfernen">✕</button></div>`).join(""):`<span class="small">Noch keine Fotos.</span>`;hydrate(t)}
+function curInfo(){const el=MS.sel;const base=infoOf(el.id)||{diag:MS.cur,el:el.id,fotos:[]};const d={...base,diag:MS.cur,el:el.id};
+document.querySelectorAll("#pan [data-i]").forEach(x=>{d[x.dataset.i]=x.value.trim()});return d}
+async function saveInfo(d){const st=$("#pInfoSt");if(st)st.textContent="Speichert …";try{await db.doc("elinfo/"+MS.cur+"__"+d.el).set(d);if(st&&MS.sel&&MS.sel.id===d.el)st.textContent="✓ Details gespeichert"}catch(e){if(st)st.textContent="Nicht gespeichert – bitte nochmal ändern";wfail(e)}}
+$("#pan").addEventListener("input",e=>{const t=e.target;if(t.id==="pName"&&MS.sel){clearTimeout(MS.nameT);const el=MS.sel,v=t.value;MS.nameT=setTimeout(()=>{if(M&&M.get("elementRegistry").get(el.id))M.get("modeling").updateLabel(el,v)},350)}
+if(t.dataset.i&&MS.sel){clearTimeout(MS.infoT);const d=curInfo();const s=$("#pInfoSt");if(s)s.textContent="…";MS.infoT=setTimeout(()=>saveInfo(d),700)}});
+$("#pan").addEventListener("change",async e=>{const t=e.target;
+if(t.id==="pDName"&&MS.cur){const v=t.value.trim()||"Ohne Namen";await saveNow();const d=S.bpmn.find(x=>x.id===MS.cur);if(d){try{await db.doc("bpmn/"+MS.cur).set({...d,name:v,id:undefined,geaendert:nowStr()});toast("Umbenannt.")}catch(err){wfail(err)}}}
+if(t.dataset.i==="status"&&MS.sel){clearTimeout(MS.infoT);saveInfo(curInfo())}
+if(t.id==="pUp"&&MS.sel){const files=[...t.files];t.value="";const elId=MS.sel.id;for(const f of files){try{toast("Lade Foto hoch …");const pid=await uploadPhoto(f);const sel=MS.sel&&MS.sel.id===elId;const d=sel?curInfo():{...(infoOf(elId)||{diag:MS.cur,el:elId})};d.fotos=[...((infoOf(elId)||{}).fotos||[]),pid];await saveInfo(d);if(sel)rPThumbs();toast("Foto gespeichert.")}catch(err){toast("Foto konnte nicht hochgeladen werden: "+err.message,4500)}}}});
+$("#pan").addEventListener("click",async e=>{const lb=e.target.closest("[data-lb]");if(lb){openLb(lb.dataset.lb);return}
+const rm=e.target.closest("[data-prm]");if(rm&&MS.sel){const d=curInfo();d.fotos=((infoOf(MS.sel.id)||{}).fotos||[]).filter((_,i)=>i!==+rm.dataset.prm);await saveInfo(d);rPThumbs();return}
+if(e.target.id==="pDup"&&MS.cur){await saveNow();const d=S.bpmn.find(x=>x.id===MS.cur);const id=crypto.randomUUID();try{await db.doc("bpmn/"+id).set({name:(d.name||"Diagramm")+" (Kopie)",xml:d.xml,ts:Date.now(),geaendert:nowStr()});await openDiagram(id);toast("Kopie angelegt.")}catch(err){wfail(err)}return}
+if(e.target.id==="pDDel"&&MS.cur){if(!MS.delC){MS.delC=1;e.target.textContent="Wirklich löschen? Nochmal klicken";return}const id=MS.cur;MS.dirty=false;clearTimeout(MS.timer);try{await db.doc("bpmn/"+id).delete();MS.cur=null;LS.set("fk_lastDiag","");const L=S.bpmn;if(L.length)await openDiagram(L[0].id);else{M.clear();showEmpty(true);rPanel(true)}rMList();toast("Diagramm gelöscht.")}catch(err){wfail(err)}return}
+const a=e.target.closest("[data-a]");if(!a||!M||!MS.sel)return;const el=MS.sel;const mod=M.get("modeling"),ef=M.get("elementFactory"),sel=M.get("selection"),de=M.get("directEditing");
+try{if(a.dataset.a==="task"||a.dataset.a==="gw"||a.dataset.a==="end"){const type={task:"bpmn:Task",gw:"bpmn:ExclusiveGateway",end:"bpmn:EndEvent"}[a.dataset.a];const n=M.get("autoPlace").append(el,ef.createShape({type}));sel.select(n);if(a.dataset.a==="task")de.activate(n);scrollTo(n)}
+else if(a.dataset.a==="top"||a.dataset.a==="bottom"){const n=mod.addLane(el,a.dataset.a);sel.select(n);de.activate(n);toast("Namen der neuen Rolle eintippen, dann Enter.")}
+else if(a.dataset.a==="inlane"){let part=el;while(part&&part.type!=="bpmn:Participant")part=part.parent;const inL=M.get("elementRegistry").filter(x=>x.type!=="label"&&!x.waypoints&&x.type!=="bpmn:Lane"&&x.type!=="bpmn:Participant"&&x.y+x.height/2>el.y&&x.y+x.height/2<el.y+el.height&&x.x>el.x);
+const xr=inL.length?Math.max(...inL.map(x=>x.x+x.width))+100:el.x+120;const n=mod.createShape(ef.createShape({type:"bpmn:Task"}),{x:xr,y:el.y+el.height/2},part);sel.select(n);de.activate(n);scrollTo(n)}
+else if(a.dataset.a==="del"){mod.removeElements([el]);MS.sel=null;rPanel(true)}}catch(err){toast("Das ging an dieser Stelle nicht: "+(err.message||err),4500)}});
+function scrollTo(n){const c=M.get("canvas"),vb=c.viewbox();if(n.x+n.width>vb.x+vb.width-40||n.x<vb.x||n.y<vb.y||n.y+n.height>vb.y+vb.height)c.scroll({dx:vb.x+vb.width/2-(n.x+n.width/2),dy:0})}
 
-/* ---------- Hallenplan ---------- */
+/* ================= Hallenplan ================= */
+let editMode=false;
 function rPlan(){const box=$("#planBox");const lay=S.cfg&&S.cfg.layout;
-let h=lay?`<img src="${BL}" data-ph="${esc(lay)}" alt="Hallenplan Farblager und Klischeebereiche" draggable="false">`:`<div class="ph"><div><b>Noch kein Hallenplan</b><br>Lade ein Foto oder eine Zeichnung des Hallenplans hoch. Flächen kannst du auch schon auf dem Raster einzeichnen.</div></div>`;
-h+=S.flaechen.slice().sort(byNr).map(f=>`<button class="z" data-z="${esc(f.id)}" style="left:${+f.x||0}%;top:${+f.y||0}%;width:${+f.w||5}%;height:${+f.h||5}%;--c:${BER[f.bereich]||"var(--bk)"}" title="${esc(f.name)}" aria-label="${esc(f.nr+" "+f.name)}"><span class="n">${esc(f.nr)}</span></button>`).join("");
-box.innerHTML=h;hydrate(box);box.classList.toggle("drawing",ui.drawing);
-$("#frows").innerHTML=S.flaechen.length?S.flaechen.slice().sort(byNr).map(f=>`<tr class="cl" data-z="${esc(f.id)}"><td><b>${esc(f.nr)}</b></td><td>${esc(f.name)}</td><td><span class="pill" style="--pc:${BER[f.bereich]||"var(--bk)"}">${esc(f.bereich||"–")}</span></td><td>${esc(f.funktion)}</td><td>${esc(f.verantwortlich)}</td><td>${esc(f.organisation)}</td><td>${(f.fotos||[]).length}</td></tr>`).join(""):`<tr><td colspan="7" class="mute">Noch keine Flächen. „Fläche einzeichnen“ wählen und auf dem Plan ziehen.</td></tr>`}
-$("#planBox").addEventListener("click",e=>{if(ui.drawing)return;const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)});
+let h=lay?`<img src="${BL}" data-ph="${esc(lay)}" alt="Hallenplan Farblager und Klischeebereiche" draggable="false">`:`<div class="ph"><div><b>Noch kein Hallenplan</b><br>Lade ein Foto oder eine Zeichnung hoch. Flächen kannst du auch schon auf dem Raster einzeichnen.</div></div>`;
+h+=S.flaechen.slice().sort(byNr).map(f=>`<div class="z" role="button" tabindex="0" data-z="${esc(f.id)}" style="left:${+f.x||0}%;top:${+f.y||0}%;width:${+f.w||5}%;height:${+f.h||5}%;--c:${BER[f.bereich]||"var(--bk)"}" title="${esc(f.name)}" aria-label="${esc(f.nr+" "+f.name)}"><span class="n">${esc(f.nr)}</span><span class="rs" data-rs="1"></span></div>`).join("");
+box.innerHTML=h;hydrate(box);box.classList.toggle("edit",editMode);
+$("#frows").innerHTML=S.flaechen.length?S.flaechen.slice().sort(byNr).map(f=>`<tr class="cl" data-z="${esc(f.id)}"><td><b>${esc(f.nr)}</b></td><td>${esc(f.name)}</td><td><span class="pill" style="--pc:${BER[f.bereich]||"var(--bk)"}">${esc(f.bereich||"–")}</span></td><td>${esc(f.funktion)}</td><td>${esc(f.verantwortlich)}</td><td>${esc(f.organisation)}</td><td>${(f.fotos||[]).length}</td></tr>`).join(""):`<tr><td colspan="7" class="mute">Noch keine Flächen. „Flächen bearbeiten“ wählen und auf dem Plan ein Rechteck aufziehen.</td></tr>`}
 $("#frows").addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)});
-$("#drawBtn").addEventListener("click",()=>{ui.drawing=!ui.drawing;$("#drawBtn").setAttribute("aria-pressed",ui.drawing);$("#drawBtn").classList.toggle("on",ui.drawing);$("#drawHint").textContent=ui.drawing?"Jetzt auf dem Plan ein Rechteck aufziehen.":"";$("#planBox").classList.toggle("drawing",ui.drawing)});
-{let st=null,rect=null;const box=$("#planBox");
-box.addEventListener("pointerdown",e=>{if(!ui.drawing)return;e.preventDefault();const r=box.getBoundingClientRect();st={x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100};rect=document.createElement("div");rect.className="draw";box.appendChild(rect);box.setPointerCapture(e.pointerId)});
-box.addEventListener("pointermove",e=>{if(!st)return;const r=box.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;Object.assign(rect.style,{left:Math.min(x,st.x)+"%",top:Math.min(y,st.y)+"%",width:Math.abs(x-st.x)+"%",height:Math.abs(y-st.y)+"%"})});
-box.addEventListener("pointerup",e=>{if(!st)return;const r=box.getBoundingClientRect();const x=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));
-const g={x:+Math.min(x,st.x).toFixed(2),y:+Math.min(y,st.y).toFixed(2),w:+Math.abs(x-st.x).toFixed(2),h:+Math.abs(y-st.y).toFixed(2)};st=null;rect.remove();
-if(g.w<1||g.h<1)return;const mx=Math.max(0,...S.flaechen.map(f=>+f.nr||0));openForm("flaechen",{...g,nr:mx+1,bereich:"Klischee"},true)})}
-$("#upLayout").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!assets||!db){toast("Hochladen hier nicht möglich (nur Leserechte?).");return}
-try{toast("Lade Hallenplan hoch …");const a=await assets.upload(f,2400);await db.doc("cfg/plan").set({...(S.cfg||{}),layout:a.id});toast("Hallenplan gespeichert.")}catch(err){toast(err&&err.message?err.message:"Hochladen fehlgeschlagen.")}});
+$("#planBox").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)});
+$("#editBtn").addEventListener("click",()=>{editMode=!editMode;$("#editBtn").classList.toggle("on",editMode);$("#editBtn").setAttribute("aria-pressed",editMode);$("#editHint").hidden=!editMode;$("#planBox").classList.toggle("edit",editMode)});
+{const box=$("#planBox");let g=null;
+const pt=e=>{const r=box.getBoundingClientRect();return{x:Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y:Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))}};
+box.addEventListener("pointerdown",e=>{const z=e.target.closest("[data-z]");const p=pt(e);
+if(!editMode){return}
+e.preventDefault();box.setPointerCapture(e.pointerId);
+if(z){const f=S.flaechen.find(x=>x.id===z.dataset.z);g={mode:e.target.dataset.rs?"rs":"mv",z,f,p0:p,o:{x:+f.x,y:+f.y,w:+f.w,h:+f.h},moved:false};return}
+const d=document.createElement("div");d.className="draw";box.appendChild(d);g={mode:"new",p0:p,d}});
+box.addEventListener("pointermove",e=>{if(!g)return;const p=pt(e),dx=p.x-g.p0.x,dy=p.y-g.p0.y;if(Math.abs(dx)+Math.abs(dy)>.4)g.moved=true;
+if(g.mode==="new")Object.assign(g.d.style,{left:Math.min(p.x,g.p0.x)+"%",top:Math.min(p.y,g.p0.y)+"%",width:Math.abs(dx)+"%",height:Math.abs(dy)+"%"});
+else if(g.mode==="mv"){g.n={...g.o,x:Math.max(0,Math.min(100-g.o.w,g.o.x+dx)),y:Math.max(0,Math.min(100-g.o.h,g.o.y+dy))};Object.assign(g.z.style,{left:g.n.x+"%",top:g.n.y+"%"})}
+else{g.n={...g.o,w:Math.max(1,Math.min(100-g.o.x,g.o.w+dx)),h:Math.max(1,Math.min(100-g.o.y,g.o.h+dy))};Object.assign(g.z.style,{width:g.n.w+"%",height:g.n.h+"%"})}});
+box.addEventListener("pointerup",async e=>{if(!g)return;const s=g;g=null;const p=pt(e);
+if(s.mode==="new"){s.d.remove();const r={x:+Math.min(p.x,s.p0.x).toFixed(2),y:+Math.min(p.y,s.p0.y).toFixed(2),w:+Math.abs(p.x-s.p0.x).toFixed(2),h:+Math.abs(p.y-s.p0.y).toFixed(2)};if(r.w<1||r.h<1)return;
+const nr=Math.max(0,...S.flaechen.map(f=>+f.nr||0))+1;const id=crypto.randomUUID();const d={...r,nr,name:"Neue Fläche "+nr,bereich:"Klischee",fotos:[],geaendert:nowStr()};
+try{await db.doc("flaechen/"+id).set(d);openForm("flaechen",{id,...d})}catch(err){wfail(err)}return}
+if(!s.moved){openForm("flaechen",s.f);return}
+const n={x:+s.n.x.toFixed(2),y:+s.n.y.toFixed(2),w:+s.n.w.toFixed(2),h:+s.n.h.toFixed(2)};try{await db.doc("flaechen/"+s.f.id).update(n)}catch(err){wfail(err);rPlan()}});
+box.addEventListener("click",e=>{if(editMode)return;const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)})}
+$("#upLayout").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+try{toast("Lade Hallenplan hoch …");const id=await uploadPhoto(f,2400);await db.doc("cfg/plan").set({...(S.cfg||{}),layout:id});toast("Hallenplan gespeichert.")}catch(err){toast("Hochladen fehlgeschlagen: "+err.message,4500)}});
 
-/* ---------- Rollen & RACI ---------- */
-function rPers(){$("#people").innerHTML=S.personen.length?S.personen.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(p=>`<button class="pp" data-p="${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc(p.funktion)}${p.team?" · "+esc(p.team):""}</span><span>${esc(p.ort||"")}</span>${p.zustaendig?`<span>Zuständig: ${esc(p.zustaendig)}</span>`:""}${p.interview?`<span>Gespräch: ${esc(p.interview)}</span>`:""}</button>`).join(""):`<p class="mute">Noch keine Personen erfasst.</p>`}
+/* ================= Rollen & RACI ================= */
+function rPers(){$("#people").innerHTML=S.personen.length?S.personen.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"de")).map(p=>`<button class="pp" data-p="${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc(p.funktion)}${p.team?" · "+esc(p.team):""}</span><span>${esc(p.ort||"")}</span>${p.zustaendig?`<span>Zuständig: ${esc(p.zustaendig)}</span>`:""}${p.interview?`<span>Gespräch: ${esc(p.interview)}</span>`:""}</button>`).join(""):`<p class="mute">Noch keine Personen erfasst.</p>`}
 $("#people").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=S.personen.find(x=>x.id===b.dataset.p);if(p)openForm("personen",p)});
 let raciKey="";
-function chk(t){const n=Object.values(t.roles||{}).filter(v=>v==="A").length;return n===1?`<span class="ok">OK</span>`:n===0?`<span class="bad">A fehlt</span>`:`<span class="bad">A doppelt</span>`}
-function rRaci(){const T=S.raci.slice().sort(byNr);const key=T.map(t=>t.id).join("|");const tb=$("#raci");
+function chk(t){const n=Object.values(t.roles||{}).filter(v=>v==="A").length;return n===1?`<span class="okc">OK</span>`:n===0?`<span class="bad">A fehlt</span>`:`<span class="bad">A doppelt</span>`}
+function rRaci(){const T=S.raci.slice().sort(byNr);const key=T.map(t=>t.id+":"+t.aufgabe+":"+t.bereich).join("|");const tb=$("#raci");
 if(key!==raciKey||!tb.rows.length){raciKey=key;
-tb.innerHTML=`<thead><tr><th>Aufgabe</th>${LANES.map(([,n])=>`<th>${n}</th>`).join("")}<th>Prüfung</th></tr></thead><tbody>`+T.map(t=>`<tr data-t="${esc(t.id)}"><td><button class="btn" style="min-height:34px;padding:2px 10px;text-align:left" data-te="${esc(t.id)}">${esc(t.aufgabe)}</button> <span class="pill" style="--pc:${BER[t.bereich]||"var(--bk)"}">${esc(t.bereich||"")}</span></td>${LANES.map(([k,n])=>`<td><select data-k="${k}" aria-label="${esc(t.aufgabe+" – "+n.replace(/­/g,""))}"><option value="">–</option><option>R</option><option>A</option><option>C</option><option>I</option></select></td>`).join("")}<td class="ck"></td></tr>`).join("")+`</tbody>`}
+tb.innerHTML=`<thead><tr><th>Aufgabe</th>${LANES.map(([,n])=>`<th>${esc(n)}</th>`).join("")}<th>Prüfung</th></tr></thead><tbody>`+T.map(t=>`<tr data-t="${esc(t.id)}"><td><button class="btn sm" style="text-align:left;white-space:normal" data-te="${esc(t.id)}">${esc(t.aufgabe)}</button> <span class="pill" style="--pc:${BER[t.bereich]||"var(--bk)"}">${esc(t.bereich||"")}</span></td>${LANES.map(([k,n])=>`<td><select data-k="${k}" aria-label="${esc(t.aufgabe+" – "+n)}"><option value="">–</option><option>R</option><option>A</option><option>C</option><option>I</option></select></td>`).join("")}<td class="ck"></td></tr>`).join("")+`</tbody>`}
 T.forEach(t=>{const tr=tb.querySelector(`tr[data-t="${CSS.escape(t.id)}"]`);if(!tr)return;tr.querySelectorAll("select").forEach(s=>{if(s!==document.activeElement)s.value=(t.roles||{})[s.dataset.k]||""});tr.querySelector(".ck").innerHTML=chk(t)})}
-$("#raci").addEventListener("change",async e=>{const s=e.target.closest("select");if(!s||!db)return;const id=s.closest("tr").dataset.t;try{await db.doc("raci/"+id).update({roles:{[s.dataset.k]:s.value}})}catch(err){wfail(err)}});
+$("#raci").addEventListener("change",async e=>{const s=e.target.closest("select");if(!s)return;const id=s.closest("tr").dataset.t;try{await db.doc("raci/"+id).update({roles:{[s.dataset.k]:s.value}})}catch(err){wfail(err)}});
 $("#raci").addEventListener("click",e=>{const b=e.target.closest("[data-te]");if(!b)return;const t=S.raci.find(x=>x.id===b.dataset.te);if(t)openForm("raci",t)});
 $("#addPers").addEventListener("click",()=>openForm("personen",{},true));
-$("#addTask").addEventListener("click",()=>{const mx=Math.max(0,...S.raci.map(t=>+t.nr||0));openForm("raci",{nr:mx+1,bereich:"Beide",roles:{}},true)});
+$("#addTask").addEventListener("click",()=>openForm("raci",{nr:Math.max(0,...S.raci.map(t=>+t.nr||0))+1,bereich:"Beide",roles:{}},true));
 
-/* ---------- Punkte ---------- */
+/* ================= Offene Punkte ================= */
 function rPunkte(){$("#prows").innerHTML=S.punkte.length?S.punkte.slice().sort((a,b)=>String(a.termin||"9").localeCompare(String(b.termin||"9"))).map(p=>`<tr class="cl" data-k="${esc(p.id)}"><td><b>${esc(p.thema)}</b></td><td>${esc(p.beschreibung)}</td><td>${esc(p.bereich)}</td><td>${esc(p.wer)}</td><td>${esc(p.termin)}</td><td>${pill(p.status||"offen")}</td></tr>`).join(""):`<tr><td colspan="6" class="mute">Noch keine Punkte.</td></tr>`}
 $("#prows").addEventListener("click",e=>{const r=e.target.closest("[data-k]");if(!r)return;const p=S.punkte.find(x=>x.id===r.dataset.k);if(p)openForm("punkte",p)});
 $("#addPkt").addEventListener("click",()=>openForm("punkte",{status:"offen"},true));
 
-/* ---------- Formulare ---------- */
+/* ================= Formulare ================= */
 const WER=["Anna","Ahmed","Anna + Ahmed"];
 const F={
 fragen:{t:"Frage beantworten",f:[["frage","Frage","ro"],["antwort","Antwort","area"],["status","Status","sel",["offen","in Klärung","geklärt"]],["quelle","Quelle (wer, wann)","text"],["wer","Zuständig","sel",WER]],nodel:true},
-schritte:{t:"Prozessschritt",f:[["titel","Tätigkeit","text"],["flow","Ablauf","sel",["farbe","klischee"]],["lane","Rolle (Bahn)","sel",LANES.map(([k])=>k),k=>LN[k]],["nr","Reihenfolge (Nr.)","num"],["wer","Wer (Name)","text"],["system","System / Dokument","text"],["input","Auslöser / Input","text"],["output","Ergebnis / Output","text"],["probleme","Probleme / Auffälligkeiten","area"],["status","Status","sel",["zu prüfen","bestätigt","Problem"]]],fotos:true},
 flaechen:{t:"Fläche",f:[["nr","Nr.","num"],["name","Bezeichnung","text"],["bereich","Bereich","sel",["Farbe","Klischee","Beide"]],["ort","Gebäude / Halle / Ort","text"],["funktion","Funktion","text"],["verantwortlich","Verantwortlich (Name, Team)","text"],["organisation","Organisation & Betrieb (Lagerplätze, FIFO, System, Schichten)","area"],["notiz","Bemerkung / Auffälligkeit","area"]],fotos:true},
 personen:{t:"Person",f:[["name","Name","text"],["funktion","Funktion / Rolle","text"],["team","Team / Abteilung","text"],["ort","Arbeitsplatz / Ort","text"],["vorgesetzt","Vorgesetzte(r)","text"],["zustaendig","Zuständig für","text"],["kontakt","Kontakt","text"],["interview","Gespräch","sel",["","geplant","geführt"]],["notiz","Notizen","area"]]},
 raci:{t:"RACI-Aufgabe",f:[["aufgabe","Aufgabe","text"],["bereich","Bereich","sel",["Farbe","Klischee","Beide"]],["nr","Reihenfolge","num"]]},
@@ -344,91 +483,39 @@ punkte:{t:"Offener Punkt",f:[["thema","Thema","text"],["beschreibung","Beschreib
 let cur=null;
 function openForm(col,obj,isNew){const spec=F[col];cur={col,id:obj.id||null,data:{...obj},fotos:[...(obj.fotos||[])],isNew};delete cur.data.id;
 $("#dtitle").textContent=(isNew?"Neu: ":"")+spec.t;
-let h=spec.f.map(([k,l,t,o,lab])=>{const v=cur.data[k]??"";const id="f_"+k;
+let h=spec.f.map(([k,l,t,o])=>{const v=cur.data[k]??"";const id="f_"+k;
 if(t==="ro")return `<div><b>${esc(v)}</b></div>`;
 if(t==="area")return `<label for="${id}">${esc(l)}<textarea id="${id}" data-k="${k}">${esc(v)}</textarea></label>`;
-if(t==="sel")return `<label for="${id}">${esc(l)}<select id="${id}" data-k="${k}">${o.map(x=>`<option value="${esc(x)}"${String(x)===String(v)?" selected":""}>${esc(lab?lab(x):(x||"–"))}</option>`).join("")}</select></label>`;
+if(t==="sel")return `<label for="${id}">${esc(l)}<select id="${id}" data-k="${k}">${o.map(x=>`<option value="${esc(x)}"${String(x)===String(v)?" selected":""}>${esc(x||"–")}</option>`).join("")}</select></label>`;
 return `<label for="${id}">${esc(l)}<input id="${id}" data-k="${k}" type="${t==="num"?"number":t==="date"?"date":"text"}" value="${esc(v)}"></label>`}).join("");
-if(spec.fotos){h+=`<div><div class="small" style="margin-bottom:6px">Fotos</div><div class="thumbs" id="thumbs"></div>${assets?`<label class="up" style="margin-top:8px">+ Fotos hochladen<input type="file" accept="image/*" multiple id="fup" hidden></label>`:`<p class="small">Fotos hochladen ist hier nicht möglich.</p>`}</div>`}
-$("#dbody").innerHTML=h;$("#ddel").hidden=!!(isNew||spec.nodel);
-if(spec.fotos){rThumbs();const up=$("#fup");if(up)up.addEventListener("change",upFotos)}
-$("#dlg").showModal()}
-function rThumbs(){const t=$("#thumbs");if(!t)return;t.innerHTML=cur.fotos.length?cur.fotos.map((id,i)=>`<div><img src="${BL}" data-ph="${esc(id)}" alt="Foto ${i+1}" data-lb="${esc(id)}"><button type="button" data-rm="${i}" aria-label="Foto entfernen">✕</button></div>`).join(""):`<span class="small">Noch keine Fotos.</span>`;hydrate(t)}
-async function upFotos(e){const files=[...e.target.files];e.target.value="";for(const f of files){try{toast("Lade Foto hoch …");const a=await assets.upload(f);cur.fotos.push(a.id);rThumbs()}catch(err){toast(err&&err.message?err.message:"Hochladen fehlgeschlagen.")}}toast("Foto(s) hochgeladen – bitte Speichern.")}
-$("#dbody").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){cur.fotos.splice(+rm.dataset.rm,1);rThumbs();return}const lb=e.target.closest("[data-lb]");if(lb){$("#lbimg").src=PHC[lb.dataset.lb]&&PHC[lb.dataset.lb]!=="l"?PHC[lb.dataset.lb]:BL;$("#lb").showModal()}});
-$("#dsave").addEventListener("click",async()=>{if(!db){toast("Keine Verbindung zur Datenbank.");return}const spec=F[cur.col];const d={...cur.data};
+if(spec.fotos)h+=`<div><div class="small" style="margin-bottom:6px">Fotos</div><div class="thumbs" id="thumbs"></div><label class="up" style="margin-top:8px">+ Fotos hochladen<input type="file" accept="image/*" multiple id="fup" hidden></label></div>`;
+$("#dbody").innerHTML=h;$("#ddel").hidden=!!(isNew||spec.nodel);$("#ddel").dataset.c="";$("#ddel").textContent="Löschen";
+if(spec.fotos){rThumbs();$("#fup").addEventListener("change",upFotos)}
+$("#dlg").showModal();const first=$("#dbody").querySelector("input,textarea");if(first&&isNew)first.focus()}
+function rThumbs(){const t=$("#thumbs");if(!t)return;t.innerHTML=cur.fotos.length?cur.fotos.map((id,i)=>`<div><img src="${BL}" data-ph="${esc(id)}" data-lb="${esc(id)}" alt="Foto ${i+1}"><button type="button" data-rm="${i}" aria-label="Foto entfernen">✕</button></div>`).join(""):`<span class="small">Noch keine Fotos.</span>`;hydrate(t)}
+async function upFotos(e){const files=[...e.target.files];e.target.value="";for(const f of files){try{toast("Lade Foto hoch …");cur.fotos.push(await uploadPhoto(f));rThumbs()}catch(err){toast("Hochladen fehlgeschlagen: "+err.message,4500)}}
+if(cur.id&&files.length){await saveForm(false)}else toast("Foto(s) bereit – mit „Speichern“ übernehmen.")}
+function openLb(id){$("#lbimg").src=PHC[id]&&PHC[id]!=="l"?PHC[id]:BL;$("#lb").showModal()}
+$("#dbody").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){cur.fotos.splice(+rm.dataset.rm,1);rThumbs();return}const lb=e.target.closest("[data-lb]");if(lb)openLb(lb.dataset.lb)});
+async function saveForm(close){const spec=F[cur.col];const d={...cur.data};
 spec.f.forEach(([k,,t])=>{if(t==="ro")return;const el=$("#dbody").querySelector(`[data-k="${k}"]`);if(!el)return;d[k]=t==="num"?(el.value===""?"":+el.value):el.value.trim()});
-if(spec.fotos)d.fotos=cur.fotos;d.geaendert=new Date().toLocaleString("de-DE");
-const ref=cur.id?db.doc(cur.col+"/"+cur.id):db.collection(cur.col).doc();$("#dsave").disabled=true;
-try{await ref.set(d);$("#dlg").close();toast("Gespeichert.")}catch(err){wfail(err)}finally{$("#dsave").disabled=false}});
-$("#ddel").addEventListener("click",async()=>{if(!cur.id||!db)return;if($("#ddel").dataset.c!=="1"){$("#ddel").dataset.c="1";$("#ddel").textContent="Wirklich löschen?";return}
+if(spec.fotos)d.fotos=cur.fotos;d.geaendert=nowStr();
+if(!cur.id)cur.id=crypto.randomUUID();$("#dsave").disabled=true;
+try{await db.doc(cur.col+"/"+cur.id).set(d);cur.data=d;cur.isNew=false;$("#ddel").hidden=!!spec.nodel;if(close)$("#dlg").close();toast("Gespeichert.")}catch(err){wfail(err)}finally{$("#dsave").disabled=false}}
+$("#dform").addEventListener("submit",e=>{e.preventDefault();saveForm(true)});
+$("#ddel").addEventListener("click",async()=>{if(!cur.id)return;if($("#ddel").dataset.c!=="1"){$("#ddel").dataset.c="1";$("#ddel").textContent="Wirklich löschen?";return}
 try{await db.doc(cur.col+"/"+cur.id).delete();$("#dlg").close();toast("Gelöscht.")}catch(err){wfail(err)}});
-$("#dlg").addEventListener("close",()=>{$("#ddel").dataset.c="";$("#ddel").textContent="Löschen"});
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
 
-/* ---------- BPMN-Modeler ---------- */
-const BASE="https://cdn.jsdelivr.net/npm/bpmn-js@18.6.1/dist/";
-let M=null,mLoading=null,mCur=null,mDirty=false,mLoaded="",mWarn=0,mDelC=0;
-function setDirty(b){mDirty=b;$("#mState").innerHTML=M?(b?`<span class="dirty">nicht gespeichert</span>`:`<span class="clean">gespeichert</span>`):""}
-function loadModeler(){if(mLoading)return mLoading;
-mLoading=new Promise((res,rej)=>{["assets/diagram-js.css","assets/bpmn-js.css","assets/bpmn-font/css/bpmn-embedded.css"].forEach(p=>{const l=document.createElement("link");l.rel="stylesheet";l.href=BASE+p;document.head.appendChild(l)});
-const sc=document.createElement("script");sc.src=BASE+"bpmn-modeler.production.min.js";
-sc.onload=async()=>{try{M=new BpmnJS({container:"#canvas"});const m=$("#cmsg");if(m)m.remove();M.on("commandStack.changed",()=>setDirty(true));res(M);await openInitial()}catch(e){$("#canvas").textContent="Modeler konnte nicht gestartet werden.";rej(e)}};
-sc.onerror=()=>{const m=$("#cmsg");if(m)m.textContent="Der Modeler konnte nicht geladen werden. Bitte Seite neu öffnen.";rej()};
-document.body.appendChild(sc)});mLoading.catch(()=>{});return mLoading}
-async function importXml(xml){try{await M.importXML(xml);M.get("canvas").zoom("fit-viewport","auto");mLoaded=xml;setDirty(false);return true}catch(e){toast("Diagramm konnte nicht gelesen werden.");return false}}
-async function openInitial(){const L=S.bpmn.slice().sort((a,b)=>(b.ts||0)-(a.ts||0));if(L.length){await openDiagram(L[0].id)}else{await M.createDiagram();mCur=null;$("#mName").value="";setDirty(false)}}
-async function openDiagram(id){const d=S.bpmn.find(x=>x.id===id);if(!d||!M)return;mCur=id;$("#mName").value=d.name||"";$("#mSel").value=id;mDelC=0;$("#mDel").textContent="Löschen";await importXml(String(d.xml||""))}
-function rMList(){const sel=$("#mSel");const L=S.bpmn.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-sel.innerHTML=`<option value="">– Diagramm wählen (${L.length}) –</option>`+L.map(d=>`<option value="${esc(d.id)}">${esc(d.name||"Ohne Namen")}${d.geaendert?" · "+esc(d.geaendert):""}</option>`).join("");sel.value=mCur||"";
-if(M&&mCur&&!mDirty){const d=S.bpmn.find(x=>x.id===mCur);if(d&&d.xml&&d.xml!==mLoaded)importXml(String(d.xml))}}
-$("#mSel").addEventListener("change",async e=>{const id=e.target.value;if(!id||!M)return;
-if(mDirty&&Date.now()-mWarn>6000){mWarn=Date.now();e.target.value=mCur||"";toast("Ungespeicherte Änderungen. Nochmal wählen, um sie zu verwerfen.");return}await openDiagram(id)});
-$("#mSave").addEventListener("click",async()=>{if(!M)return;if(!db){toast("Keine Verbindung zur Datenbank.");return}
-try{const {xml}=await M.saveXML({format:true});if(xml.length>240000){toast("Diagramm ist zu groß zum Speichern. Bitte aufteilen.");return}
-const name=$("#mName").value.trim()||"Ohne Namen";const ref=mCur?db.doc("bpmn/"+mCur):db.collection("bpmn").doc();
-$("#mSave").disabled=true;await ref.set({name,xml,ts:Date.now(),geaendert:new Date().toLocaleString("de-DE")});mCur=ref.id;mLoaded=xml;setDirty(false);rMList();toast("Diagramm gespeichert.")}catch(e){wfail(e)}finally{$("#mSave").disabled=false}});
-function genXml(flow){const st=S.schritte.filter(s=>s.flow===flow).sort(byNr);if(!st.length)return null;
-const used=LANES.filter(([k])=>st.some(s=>s.lane===k)).map(([k])=>k);const LH=140,PX=100,PY=80,LW=30,SX=PX+LW+50,CW=170;
-const ly=k=>PY+used.indexOf(k)*LH;const n=st.length;const PW=SX+(n+2)*CW-PX,PH=used.length*LH;
-const nodes=[{id:"Start",type:"startEvent",lane:st[0].lane,name:"Bedarf entsteht"}].concat(st.map((s,i)=>({id:"T"+(i+1),type:"task",lane:s.lane,name:s.titel||"Schritt",doc:[s.wer&&"Wer: "+s.wer,s.system&&"System: "+s.system,s.status&&"Status: "+s.status,s.probleme&&"Probleme: "+s.probleme].filter(Boolean).join("\n")}))).concat([{id:"Ende",type:"endEvent",lane:st[n-1].lane,name:"An der Maschine / erledigt"}]);
-nodes.forEach((o,c)=>{const x=SX+c*CW,top=ly(o.lane);if(o.type==="task"){o.b={x,y:top+(LH-80)/2,w:120,h:80}}else{o.b={x:x+42,y:top+(LH-36)/2,w:36,h:36}}});
-const fl=[];for(let i=0;i<nodes.length-1;i++)fl.push({id:"F"+i,a:nodes[i],b:nodes[i+1]});
-const inc=id=>fl.filter(f=>f.b.id===id).map(f=>`<incoming>${f.id}</incoming>`).join(""),out=id=>fl.filter(f=>f.a.id===id).map(f=>`<outgoing>${f.id}</outgoing>`).join("");
-const title=(flow==="farbe"?"Farbe":"Klischee")+": Planung bis Maschine (Ist, zu prüfen)";
-let x=`<?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs" targetNamespace="http://bpmn.io/schema/bpmn">
-<collaboration id="Col"><participant id="Pool" name="${esc(title)}" processRef="Proc"/></collaboration>
-<process id="Proc" isExecutable="false"><laneSet id="LS">`+used.map(k=>`<lane id="L_${k}" name="${esc(LN[k])}">`+nodes.filter(o=>o.lane===k).map(o=>`<flowNodeRef>${o.id}</flowNodeRef>`).join("")+`</lane>`).join("")+`</laneSet>`;
-x+=nodes.map(o=>`<${o.type} id="${o.id}" name="${esc(o.name)}">${o.doc?`<documentation>${esc(o.doc)}</documentation>`:""}${inc(o.id)}${out(o.id)}</${o.type}>`).join("");
-x+=fl.map(f=>`<sequenceFlow id="${f.id}" sourceRef="${f.a.id}" targetRef="${f.b.id}"/>`).join("")+`</process>
-<bpmndi:BPMNDiagram id="Dia"><bpmndi:BPMNPlane id="Plane" bpmnElement="Col">`;
-x+=`<bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true"><dc:Bounds x="${PX}" y="${PY}" width="${PW}" height="${PH}"/></bpmndi:BPMNShape>`;
-x+=used.map(k=>`<bpmndi:BPMNShape id="L_${k}_di" bpmnElement="L_${k}" isHorizontal="true"><dc:Bounds x="${PX+LW}" y="${ly(k)}" width="${PW-LW}" height="${LH}"/></bpmndi:BPMNShape>`).join("");
-x+=nodes.map(o=>`<bpmndi:BPMNShape id="${o.id}_di" bpmnElement="${o.id}"><dc:Bounds x="${o.b.x}" y="${o.b.y}" width="${o.b.w}" height="${o.b.h}"/></bpmndi:BPMNShape>`).join("");
-x+=fl.map(f=>{const A=f.a.b,B=f.b.b;const ya=A.y+A.h/2,yb=B.y+B.h/2,xa=A.x+A.w,xb=B.x;const pts=Math.abs(ya-yb)<1?[[xa,ya],[xb,yb]]:[[xa,ya],[(xa+xb)/2,ya],[(xa+xb)/2,yb],[xb,yb]];
-return `<bpmndi:BPMNEdge id="${f.id}_di" bpmnElement="${f.id}">`+pts.map(([a,b])=>`<di:waypoint x="${Math.round(a)}" y="${Math.round(b)}"/>`).join("")+`</bpmndi:BPMNEdge>`}).join("");
-return x+`</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></definitions>`}
-async function fromSwim(flow){await loadModeler();const x=genXml(flow);if(!x){toast("Für diesen Ablauf gibt es noch keine Schritte.");return}
-if(await importXml(x)){mCur=null;$("#mSel").value="";$("#mName").value=(flow==="farbe"?"Farbe":"Klischee")+" – Ist-Ablauf";setDirty(true);toast("Erzeugt. Bearbeiten und dann Speichern.")}}
-$("#mFromFa").addEventListener("click",()=>fromSwim("farbe"));
-$("#mFromKl").addEventListener("click",()=>fromSwim("klischee"));
-$("#mNew").addEventListener("click",async()=>{await loadModeler();await M.createDiagram();mCur=null;$("#mSel").value="";$("#mName").value="";setDirty(true)});
-$("#mImp").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;await loadModeler();const t=await f.text();if(await importXml(t)){mCur=null;$("#mSel").value="";$("#mName").value=f.name.replace(/\.(bpmn|xml)$/i,"");setDirty(true)}});
-$("#mDl").addEventListener("click",async()=>{if(!M)return;const {xml}=await M.saveXML({format:true});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([xml],{type:"application/xml"}));a.download=(($("#mName").value.trim()||"prozess").replace(/[^\w\- äöüÄÖÜß]/g,"_"))+".bpmn";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
-$("#mFit").addEventListener("click",()=>{if(M)M.get("canvas").zoom("fit-viewport","auto")});
-$("#mCopy").addEventListener("click",async()=>{if(!M)return;try{const {xml}=await M.saveXML({format:true});await navigator.clipboard.writeText(xml);toast("BPMN-XML kopiert. In eine Datei mit Endung .bpmn einfügen.")}catch(e){$("#xta").value=(await M.saveXML({format:true})).xml;$("#xd").showModal()}});
-$("#mDel").addEventListener("click",async()=>{if(!mCur||!db){toast("Kein gespeichertes Diagramm ausgewählt.");return}if(!mDelC){mDelC=1;$("#mDel").textContent="Wirklich löschen?";return}
-try{await db.doc("bpmn/"+mCur).delete();mCur=null;mDelC=0;$("#mDel").textContent="Löschen";await M.createDiagram();$("#mName").value="";setDirty(false);toast("Diagramm gelöscht.")}catch(e){wfail(e)}});
-
-/* ---------- Daten ---------- */
-S.bpmn=[];
-const R={bpmn:()=>{rMList()},fragen:()=>{rFragen()},schritte:()=>{rProzess()},flaechen:()=>{rPlan()},personen:()=>{rPers()},raci:()=>{rRaci()},punkte:()=>{rPunkte()}};
-function setSync(t,ok){const s=$("#sync");s.textContent=t;s.style.background=ok?"rgba(80,200,130,.35)":"rgba(255,255,255,.18)"}
-route();kpis();rProzess();rPlan();rPers();rRaci();rPunkte();
-(async()=>{Object.keys(R).forEach(c=>db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({id:d.id,...d.data()}));R[c]();kpis()}));
-db.doc("cfg/plan").onSnapshot(s=>{S.cfg=s.exists?s.data():{};rPlan()});await poll();
-setInterval(()=>{if(document.visibilityState==="visible"&&!$("#dlg").open)poll()},15000);addEventListener("focus",()=>poll())})();
-ro=new ResizeObserver(()=>drawArrows());ro.observe($("#lanesbox"));
+/* ================= Daten & Start ================= */
+const R={fragen:rFragen,flaechen:rPlan,personen:rPers,raci:rRaci,punkte:rPunkte,bpmn:rMList,elinfo:()=>{paintOverlays();if(MS.sel&&isAct(MS.sel.type)&&document.activeElement&&!$("#pan").contains(document.activeElement))rPThumbs()}};
+Object.keys(R).forEach(c=>db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({id:d.id,...d.data()}));R[c]();kpis()}));
+db.doc("cfg/plan").onSnapshot(s=>{S.cfg=s.exists?s.data():{};rPlan()});
+kpis();rFragen();rPlan();rPers();rRaci();rPunkte();rPanel(true);
+firstLoad=poll();
+route();
+setInterval(()=>{if(document.visibilityState==="visible"&&!document.querySelector("dialog[open]"))poll()},15000);
+addEventListener("focus",()=>{if(!document.querySelector("dialog[open]"))poll()});
 }
 </script>
 </body></html>
