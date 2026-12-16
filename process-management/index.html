@@ -396,7 +396,8 @@ function wfail(e){toast("Speichern fehlgeschlagen: "+(e&&e.message?e.message:"bi
 
 /* ================= Navigation ================= */
 const VIEWS=["start","fragen","prozess","vsm","plan","rollen","punkte"];
-function route(){let v=(location.hash||"#start").slice(1);if(v==="modeler")v="prozess";const ok=VIEWS.includes(v)?v:"start";ui.view=ok;rHero();
+if(!location.hash||location.hash==="#start")history.replaceState(null,"",location.pathname+location.search+"#prozess");
+function route(){let v=(location.hash||"#prozess").slice(1);if(v==="modeler")v="prozess";const ok=VIEWS.includes(v)?v:"prozess";ui.view=ok;rHero();
 document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==ok);
 document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 if(ok==="prozess"){const y=$("#tabs").offsetTop;if(scrollY<y)scrollTo(0,y)}if(ok==="vsm")rVsm(true);
