@@ -73,6 +73,8 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 <nav class="tabs" id="tabs"><a href="#start">Start &amp; Prozesslandkarte</a><span class="tsep"></span><label class="psel" for="projSel">Projekt<select id="projSel"></select></label><button type="button" class="pbtn" id="projAdd" title="Neues Projekt anlegen" aria-label="Neues Projekt anlegen">+</button><button type="button" class="pbtn" id="projEdit" title="Projekt umbenennen / bearbeiten" aria-label="Projekt umbenennen oder bearbeiten">✎</button><a href="#fragen">Fragen</a><a href="#prozess">Prozess-Modeler</a><a href="#vsm">Wertstrom</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
 
 <style>
+.savebar{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px -14px -14px;padding:10px 14px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 14px rgba(0,28,73,.06);border-radius:0 0 16px 16px}
+.savebar .btn{font-weight:800}.savebar .unsaved{color:#B87500;font-weight:700}.savebar .saved{color:#1d8a4f;font-weight:700}
 .cxs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.cxs .btn{padding:2px 4px;font-size:12.5px}.cxs .btn.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .djs-bendpoints.selected .djs-segment-dragger .djs-visual{display:block!important;fill:#009EE3!important;stroke:#fff!important;stroke-width:1.5px!important}
 .djs-bendpoint .djs-visual{fill:#009EE3!important;stroke:#fff!important;stroke-width:2px!important;r:6}
@@ -788,16 +790,18 @@ h+=`<div class="sub2 cxp"><h4>Pfeil verlegen</h4><div class="row"><button type="
 if(/Task$|SubProcess$|CallActivity$/.test(T)){const li=(infoOf(el.id)||{}).link;const ld=li&&S.bpmn.find(x=>x.id===li);
 h+=`<div class="sub2"><h4>Prozess in diesem Schritt</h4>${ld?`<button class="btn sm pri" data-lk="open">↗ Detail-Diagramm öffnen: ${esc(ld.name||"Diagramm")}</button><button class="btn sm" data-lk="unlink">Verknüpfung lösen</button>`:`<p class="small" style="margin:0">Zwei Möglichkeiten: kleine Teilschritte direkt im Schritt (⊞) oder ein eigenes, vollständiges Diagramm mit Swimlanes.</p><button class="btn sm" data-lk="new">＋ Eigenes Detail-Diagramm (mit Swimlanes)</button><label class="small" for="lkSel">… oder vorhandenes Diagramm verknüpfen<select id="lkSel" data-lk="sel"><option value="">– Diagramm wählen –</option>${BA().filter(x=>x.id!==MS.cur).map(x=>`<option value="${esc(x.id)}">${esc(x.name||"Ohne Namen")}</option>`).join("")}</select></label>`}</div>`}
 if(isAct(T)){const i=infoOf(el.id)||{};h+=`<h3 style="margin-top:4px">Details zum Schritt</h3>`+INF.map(([k,l,t,o])=>t==="sel"?`<label for="i_${k}">${l}<select id="i_${k}" data-i="${k}">${o.map(x=>`<option${(i[k]||"zu prüfen")===x?" selected":""}>${x}</option>`).join("")}</select></label>`:t==="area"?`<label for="i_${k}">${l}<textarea id="i_${k}" data-i="${k}">${esc(i[k]||"")}</textarea></label>`:`<label for="i_${k}">${l}<input id="i_${k}" data-i="${k}" value="${esc(i[k]||"")}"${k==="wer"?` list="pplList"`:""}></label>`).join("");
-h+=`<div><div class="small" style="margin-bottom:4px">Fotos</div><div class="thumbs" id="pThumbs"></div><label class="up" style="margin-top:6px">+ Fotos<input type="file" accept="image/*" multiple id="pUp" hidden></label></div><span class="small" id="pInfoSt"></span>`}
+h+=`<div><div class="small" style="margin-bottom:4px">Fotos</div><div class="thumbs" id="pThumbs"></div><label class="up" style="margin-top:6px">+ Fotos<input type="file" accept="image/*" multiple id="pUp" hidden></label></div>`}
 if(T!=="bpmn:Process"&&T!=="bpmn:Collaboration")h+=`<div class="row" style="margin-top:4px"><button class="btn sm del" data-a="del">Element löschen</button></div>`;
+h+=`<div class="savebar"><button type="button" class="btn pri" id="pSave">💾 Speichern</button><span class="small" id="pInfoSt">Wird auch automatisch gespeichert.</span></div>`;
 p.innerHTML=h;if(isAct(T))rPThumbs()}
 function rPThumbs(){const t=$("#pThumbs");if(!t||!MS.sel)return;const f=(infoOf(MS.sel.id)||{}).fotos||[];
 t.innerHTML=f.length?f.map((id,i)=>`<div><img src="${BL}" data-ph="${esc(id)}" data-lb="${esc(id)}" alt="Foto ${i+1}"><button type="button" data-prm="${i}" aria-label="Foto entfernen">✕</button></div>`).join(""):`<span class="small">Noch keine Fotos.</span>`;hydrate(t)}
 function curInfo(){const el=MS.sel;const base=infoOf(el.id)||{diag:MS.cur,el:el.id,fotos:[]};const d={...base,diag:MS.cur,el:el.id};
 document.querySelectorAll("#pan [data-i]").forEach(x=>{d[x.dataset.i]=x.value.trim()});return d}
-async function saveInfo(d){const st=$("#pInfoSt");if(st)st.textContent="Speichert …";try{await db.doc("elinfo/"+MS.cur+"__"+d.el).set(d);if(st&&MS.sel&&MS.sel.id===d.el)st.textContent="✓ Details gespeichert"}catch(e){if(st)st.textContent="Nicht gespeichert – bitte nochmal ändern";wfail(e)}}
+async function saveInfo(d){const st=$("#pInfoSt");if(st)st.textContent="Speichert …";try{await db.doc("elinfo/"+MS.cur+"__"+d.el).set(d);if(st&&MS.sel&&MS.sel.id===d.el){st.textContent="✓ Gespeichert "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});st.className="small saved"}}catch(e){if(st)st.textContent="Nicht gespeichert – bitte nochmal ändern";wfail(e)}}
 $("#pan").addEventListener("input",e=>{const t=e.target;if(t.id==="pName"&&MS.sel){clearTimeout(MS.nameT);const el=MS.sel,v=t.value;MS.nameT=setTimeout(()=>{if(M&&M.get("elementRegistry").get(el.id))M.get("modeling").updateLabel(el,v)},350)}
-if(t.dataset.i&&MS.sel){clearTimeout(MS.infoT);const d=curInfo();const s=$("#pInfoSt");if(s)s.textContent="…";MS.infoT=setTimeout(()=>saveInfo(d),700)}});
+if((t.dataset.i||t.id==="pName")&&MS.sel){const s0=$("#pInfoSt");if(s0){s0.textContent="Ungespeicherte Änderungen";s0.className="small unsaved"}}
+if(t.dataset.i&&MS.sel){clearTimeout(MS.infoT);const d=curInfo();const s=$("#pInfoSt");if(s)s.textContent="Ungespeicherte Änderungen …";MS.infoT=setTimeout(()=>saveInfo(d),700)}});
 $("#pan").addEventListener("change",async e=>{const t=e.target;
 if(t.id==="pDName"&&MS.cur){const v=t.value.trim()||"Ohne Namen";await saveNow();const d=S.bpmn.find(x=>x.id===MS.cur);if(d){try{await db.doc("bpmn/"+MS.cur).set({...d,name:v,id:undefined,geaendert:nowStr()});toast("Umbenannt.")}catch(err){wfail(err)}}}
 if(t.dataset.i==="status"&&MS.sel){clearTimeout(MS.infoT);saveInfo(curInfo())}
@@ -1294,6 +1298,15 @@ if(it){applyRoutes([it]);M.get("selection").select(c);rPanel(true)}});
 $("#tRoute").addEventListener("click",()=>{if(!M||!MS.cur)return;const root=M.get("canvas").getRootElement();const cs=M.get("elementRegistry").filter(x=>x.type==="bpmn:SequenceFlow"&&rootOf(x)===root);const it=cs.map(c=>routeConn(c)).filter(Boolean);applyRoutes(it);RT.man.clear();manSave();toast(it.length+" Pfeile neu verlegt. Rückgängig mit Strg+Z.",4000)});
 function setAutoR(on){RT.auto=on;LS.set("pm_autor",on?"1":"0");$("#tAutoR").classList.toggle("on",on);$("#tAutoR").setAttribute("aria-pressed",on)}
 $("#tAutoR").addEventListener("click",()=>{setAutoR(!RT.auto);toast(RT.auto?"Auto-Pfeile an: beim Verschieben werden Pfeile sauber verlegt.":"Auto-Pfeile aus: Pfeile bleiben, wie du sie gebogen hast.")});setAutoR(RT.auto);
+
+/* ---- Speichern-Knopf und Strg+S ---- */
+async function saveAll(){const st=$("#pInfoSt");if(st){st.textContent="Speichert …";st.className="small"}
+try{if(MS.nameT&&MS.sel){clearTimeout(MS.nameT);MS.nameT=null;const pn=$("#pName");if(pn&&M&&M.get("elementRegistry").get(MS.sel.id))M.get("modeling").updateLabel(MS.sel,pn.value)}
+if(MS.sel&&isAct(MS.sel.type)&&document.querySelector("#pan [data-i]")){clearTimeout(MS.infoT);await db.doc("elinfo/"+MS.cur+"__"+MS.sel.id).set(curInfo())}
+await saveNow();const t=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});const s=$("#pInfoSt");if(s){s.textContent="✓ Gespeichert "+t;s.className="small saved"}toast("Gespeichert ✓")}
+catch(e){const s=$("#pInfoSt");if(s){s.textContent="Nicht gespeichert – bitte nochmal versuchen";s.className="small unsaved"}wfail(e)}}
+$("#pan").addEventListener("click",e=>{if(e.target.id==="pSave")saveAll()});
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"&&ui.view==="prozess"){e.preventDefault();saveAll()}});
 
 route();
 setInterval(()=>{if(started&&TOK&&document.visibilityState==="visible"&&!document.querySelector("dialog[open]"))poll()},15000);
