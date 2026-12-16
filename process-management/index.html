@@ -60,14 +60,35 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 </style>
 <header class="top">
 <img src="../bk-logo.jpg" alt="Bischof+Klein"><span class="sepv"></span><b>Process Management</b><span class="sync" id="sync">Verbinde …</span>
-<span class="grow"></span><button class="btn sm" id="themeBtn" type="button">Hell / Dunkel</button><button class="btn sm" id="logoutBtn" type="button">Abmelden</button><a class="back" href="../">← Zurück zum KPI Cockpit</a>
+<span class="grow"></span><button class="btn sm bellb" id="bell" type="button" aria-label="Nachrichten und Freigaben" hidden>🔔 Nachrichten<span class="bdg" id="bellN" hidden>0</span></button><button class="btn sm" id="themeBtn" type="button">Hell / Dunkel</button><button class="btn sm" id="logoutBtn" type="button">Abmelden</button><a class="back" href="../">← Zurück zum KPI Cockpit</a>
 </header>
+<div class="inbox" id="inbox" hidden role="dialog" aria-label="Nachrichten und Freigaben"><div class="ibh"><b>Nachrichten &amp; Freigaben</b><button type="button" class="btn sm" id="ibClose" aria-label="Schließen">✕</button></div>
+<div class="ibt" role="tablist"><button type="button" role="tab" data-ibt="frg" aria-selected="true">Freigaben<span class="bdg" id="ibN1" hidden></span></button><button type="button" role="tab" data-ibt="chat" aria-selected="false">Chat<span class="bdg" id="ibN2" hidden></span></button></div>
+<div class="ibb" id="ibFrg"></div>
+<div class="ibb" id="ibChat" hidden><p class="small" id="chProj"></p><div class="chl" id="chList"></div><form class="chf" id="chForm"><textarea id="chText" rows="2" placeholder="Nachricht an alle im Projekt … (Enter = senden)" aria-label="Nachricht"></textarea><button class="btn pri" type="submit">Senden</button></form></div>
+<p class="small ibn" id="ibNote"></p></div>
 <section class="hero"><div class="in"><p class="eyebrow" id="heroE">Bischof+Klein · Werk Lengerich</p><h1 id="heroT">Process Management</h1>
 <p class="sub" id="heroS">Prozesslandkarte, Projekte, Prozessmodelle und Wertströme – an einem Ort, für alle gespeichert.</p>
 <div class="kpis" id="kpis"></div></div></section>
 <nav class="tabs" id="tabs"><a href="#start">Start &amp; Prozesslandkarte</a><span class="tsep"></span><label class="psel" for="projSel">Projekt<select id="projSel"></select></label><button type="button" class="pbtn" id="projAdd" title="Neues Projekt anlegen" aria-label="Neues Projekt anlegen">+</button><button type="button" class="pbtn" id="projEdit" title="Projekt umbenennen / bearbeiten" aria-label="Projekt umbenennen oder bearbeiten">✎</button><a href="#fragen">Fragen</a><a href="#prozess">Prozess-Modeler</a><a href="#vsm">Wertstrom</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
 
 <style>
+.inbox[hidden],.ibb[hidden],.bellb[hidden],.bdg[hidden]{display:none!important}
+.bellb{position:relative}.bdg{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--er);color:#fff;font-size:11.5px;font-weight:800}
+.inbox{position:fixed;top:72px;right:16px;bottom:16px;width:min(440px,94vw);z-index:60;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px #0005;display:flex;flex-direction:column;overflow:hidden}
+.ibh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ibt{display:flex;gap:4px;padding:8px 10px 0;border-bottom:1px solid var(--line)}.ibt button{border:0;background:none;padding:8px 12px;font:inherit;font-weight:700;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent}.ibt button[aria-selected=true]{color:var(--bk);border-color:var(--bk)}
+.ibb{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}.ibn{padding:0 14px 10px;margin:0}
+.ibb h4{margin:6px 0 0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.fr{border:1px solid var(--line);border-left:5px solid var(--fc,var(--no));border-radius:12px;padding:10px 12px;display:grid;gap:6px;background:var(--soft)}
+.fr .t{font-weight:700}.fr .m{font-size:12.5px;color:var(--mute)}.fr textarea{width:100%;font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.fr .row{gap:6px}
+.chl{flex:1;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.cm{max-width:85%;background:var(--soft);border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:7px 10px;align-self:flex-start}.cm.me{align-self:flex-end;background:var(--sky);border-radius:12px 12px 4px 12px}
+.cm .w{font-size:11.5px;color:var(--mute);font-weight:700}.cm p{margin:2px 0 0;white-space:pre-wrap;word-wrap:break-word}
+.chf{display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--line);padding-top:10px}.chf textarea{flex:1;font:inherit;font-size:15px;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.pfrg{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}.pfrg h4{margin:0;font-size:13px}
+.pfrg select,.pfrg textarea{width:100%;font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .pbtn{border:1px solid var(--line);background:var(--card);color:var(--bk);border-radius:9px;width:34px;height:34px;font-size:18px;font-weight:800;cursor:pointer;margin-left:4px;flex:none}.pbtn:hover{background:var(--sky);border-color:var(--bk)}
 .qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:14px}
 .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--qc,var(--no))}
@@ -876,13 +897,87 @@ if(SCOPED.includes(c))applyScope(c);else S[c]=docs;R[c]();kpis()}));
 rAll();
 let firstRes;firstLoad=new Promise(r=>firstRes=r);
 let started=false;
-function startApp(){if(started)return;started=true;$("#login").hidden=true;const un=(TOK&&TOK.user?TOK.user.split("@")[0]:LS.get("pm_user"))||"";$("#logoutBtn").textContent=un?"Abmelden ("+un+")":"Abmelden";poll().then(()=>firstRes())}
+function startApp(){if(started)return;started=true;$("#login").hidden=true;const un=(TOK&&TOK.user?TOK.user.split("@")[0]:LS.get("pm_user"))||"";$("#logoutBtn").textContent=un?"Abmelden ("+un+")":"Abmelden";poll().then(()=>firstRes());mxPoll()}
 $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();const pw=$("#loginPw").value,us=$("#loginUser").value.trim();if(!pw||!us)return;$("#loginBtn").disabled=true;$("#loginErr").textContent="";
 try{TOK=await authReq({email:toEmail(us),password:pw},"password");LS.set("pm_user",us);saveTok(TOK);$("#loginPw").value="";if(started){$("#login").hidden=true;poll()}else startApp()}
 catch(err){$("#loginErr").textContent=err.status===400?"E-Mail/Benutzername oder Passwort ist falsch.":"Anmeldung nicht möglich: "+err.message}finally{$("#loginBtn").disabled=false}});
 $("#logoutBtn").addEventListener("click",async()=>{try{if(TOK)await fetch(SB+"/auth/v1/logout",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+TOK.access}})}catch(e){}TOK=null;saveTok(null);location.reload()});
 $("#loginUser").value=LS.get("pm_user")||"";
 TOK=loadTok();ensureTok().then(ok=>{if(ok)startApp();else showLogin("")});
+/* ================= Nachrichten, Chat & Freigaben ================= */
+const MX={ok:false,msgs:[],users:[],me:"",first:true,known:new Set(),tab:"frg",timer:null};
+const FC={angefragt:"#B87500",freigegeben:"#1d8a4f",abgelehnt:"#D64545","zurückgezogen":"#8a96a5"};try{for(const k in FC)if(!STC[k])STC[k]=FC[k]}catch(e){}
+function jwtSub(t){try{let p=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");p+="=".repeat((4-p.length%4)%4);return JSON.parse(atob(p)).sub||""}catch(e){return ""}}
+const pretty=n=>/\s/.test(n)?n:String(n||"").split(/[._-]/).filter(Boolean).map(s=>s[0].toUpperCase()+s.slice(1)).join(" ");
+function uname(id){const u=MX.users.find(x=>x.user_id===id);return u?pretty(u.name):"Unbekannt"}
+const tfmt=s=>{try{return new Date(s).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+async function mxUsers(){try{MX.users=await api("/rest/v1/rpc/pm_users",{m:"POST",b:{}})||[];return true}catch(e){return false}}
+async function mxPoll(){if(!TOK)return;MX.me=jwtSub(TOK.access)||MX.me;
+try{if(!MX.users.length&&!(await mxUsers()))throw new Error("x");MX.msgs=await api("/rest/v1/pm_msgs?select=*&order=created_at.desc&limit=600")||[];
+if(!MX.ok){MX.ok=true;$("#bell").hidden=false}mxNotify();rInbox();rFrgBox()}catch(e){if(!MX.ok)$("#bell").hidden=true}}
+function seen(k){return LS.get("pm_seen_"+k+"_"+MX.me)||""}
+function setSeen(k){LS.set("pm_seen_"+k+"_"+MX.me,new Date().toISOString())}
+function mxCounts(){const me=MX.me,F=MX.msgs.filter(m=>m.kind==="freigabe");
+const inc=F.filter(m=>m.recipient===me&&m.status==="angefragt");const sr=seen("resp");
+const resp=F.filter(m=>m.sender===me&&m.status!=="angefragt"&&m.status!=="zurückgezogen"&&m.updated_at>sr);
+const sc=seen("chat");const chat=MX.msgs.filter(m=>m.kind==="chat"&&m.sender!==me&&m.created_at>sc);
+return{inc,resp,chat,n1:inc.length+resp.length,n2:chat.length}}
+function badge(el,n){el.hidden=!n;el.textContent=n>99?"99+":n}
+function mxNotify(){const c=mxCounts();const n=c.n1+c.n2;badge($("#bellN"),n);badge($("#ibN1"),c.n1);badge($("#ibN2"),c.n2);
+document.title=(n?"("+n+") ":"")+"Process Management LEN";
+const fresh=[];MX.msgs.forEach(m=>{const k=m.id+"|"+m.status;if(!MX.known.has(k)){MX.known.add(k);if(!MX.first&&m.sender!==MX.me&&(m.kind==="chat"||m.recipient===MX.me))fresh.push(m);if(!MX.first&&m.kind==="freigabe"&&m.sender===MX.me&&m.status!=="angefragt")fresh.push(m)}});
+MX.first=false;
+fresh.forEach(m=>{let t;if(m.kind==="chat")t="💬 "+uname(m.sender)+": "+String(m.text||"").slice(0,80);else if(m.recipient===MX.me&&m.status==="angefragt")t="🔔 Freigabe angefragt von "+uname(m.sender)+": "+(m.elname||"Prozessschritt");else t=(m.status==="freigegeben"?"✅ ":"❌ ")+uname(m.recipient)+" hat „"+(m.elname||"Prozessschritt")+"“ "+m.status;
+toast(t,5000);try{if("Notification" in window&&Notification.permission==="granted"&&document.visibilityState!=="visible")new Notification("Process Management",{body:t,icon:"../bk-logo.jpg"})}catch(e){}})}
+function frCard(m,mode){const st=m.status||"angefragt";return `<div class="fr" style="--fc:${FC[st]||"#8a96a5"}" data-fr="${esc(m.id)}"><div class="t">${esc(m.elname||"Prozessschritt")}</div>
+<div class="m">${esc(m.diagname||"")}${m.proj?" · "+esc(projName(m.proj)||""):""}</div>
+<div class="m">${mode==="in"?"Von "+esc(uname(m.sender)):"An "+esc(uname(m.recipient))} · ${tfmt(m.created_at)} · ${pill(st)}</div>
+${m.text?`<div>„${esc(m.text)}“</div>`:""}${m.antwort?`<div><b>Antwort ${esc(uname(m.recipient))}:</b> ${esc(m.antwort)}</div>`:""}
+<div class="row">${mode==="in"&&st==="angefragt"?`<textarea rows="2" data-fa placeholder="Kommentar (optional)"></textarea></div><div class="row"><button type="button" class="btn sm pri" data-fx="freigegeben">✓ Freigeben</button><button type="button" class="btn sm del" data-fx="abgelehnt">✕ Ablehnen</button>`:""}${mode==="out"&&st==="angefragt"?`<button type="button" class="btn sm" data-fx="zurückgezogen">Zurückziehen</button>`:""}${m.diag?`<button type="button" class="btn sm" data-fo>Schritt öffnen</button>`:""}</div></div>`}
+function rInbox(){if(!MX.ok||$("#inbox").hidden)return;const me=MX.me,F=MX.msgs.filter(m=>m.kind==="freigabe");
+const inc=F.filter(m=>m.recipient===me&&m.status==="angefragt"),out=F.filter(m=>m.sender===me&&m.status==="angefragt"),done=F.filter(m=>(m.sender===me||m.recipient===me)&&m.status!=="angefragt").slice(0,25);
+const fe=$("#ibFrg");if(!fe.contains(document.activeElement)||document.activeElement.tagName!=="TEXTAREA")fe.innerHTML=`<h4>An mich – offen (${inc.length})</h4>${inc.map(m=>frCard(m,"in")).join("")||`<p class="small">Keine offenen Freigaben für dich.</p>`}
+<h4>Von mir angefragt (${out.length})</h4>${out.map(m=>frCard(m,"out")).join("")||`<p class="small">Nichts offen. Im Prozess-Modeler einen Schritt anklicken → „Zur Freigabe senden“.</p>`}
+<h4>Erledigt</h4>${done.map(m=>frCard(m,m.recipient===me?"in":"out")).join("")||`<p class="small">Noch nichts erledigt.</p>`}`;
+const C=MX.msgs.filter(m=>m.kind==="chat"&&(m.proj||"")===ui.proj).slice().reverse();const cl=$("#chList");const atEnd=cl.scrollTop+cl.clientHeight>=cl.scrollHeight-30;
+$("#chProj").textContent="Chat im Projekt: "+(projName(ui.proj)||"–")+" · alle Projektbeteiligten sehen die Nachrichten.";
+cl.innerHTML=C.map(m=>`<div class="cm${m.sender===me?" me":""}"><div class="w">${esc(m.sender===me?"Du":uname(m.sender))} · ${tfmt(m.created_at)}</div><p>${esc(m.text)}</p></div>`).join("")||`<p class="small">Noch keine Nachrichten in diesem Projekt.</p>`;
+if(atEnd)cl.scrollTop=cl.scrollHeight;
+const nn=$("#ibNote");nn.innerHTML="Notification" in window&&Notification.permission==="default"?`<button type="button" class="btn sm" id="ibPerm">🔔 Desktop-Benachrichtigungen einschalten</button>`:""}
+function ibTab(t){MX.tab=t;document.querySelectorAll("[data-ibt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.ibt===t));$("#ibFrg").hidden=t!=="frg";$("#ibChat").hidden=t!=="chat";
+if(t==="chat"){setSeen("chat");const cl=$("#chList");setTimeout(()=>cl.scrollTop=cl.scrollHeight,30)}else setSeen("resp");mxNotify();rInbox()}
+$("#bell").addEventListener("click",()=>{const ib=$("#inbox");ib.hidden=!ib.hidden;if(!ib.hidden){rInbox();ibTab(MX.tab)}});
+$("#ibClose").addEventListener("click",()=>{$("#inbox").hidden=true});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#inbox").hidden&&!document.querySelector("dialog[open]"))$("#inbox").hidden=true});
+document.querySelectorAll("[data-ibt]").forEach(b=>b.addEventListener("click",()=>ibTab(b.dataset.ibt)));
+$("#ibNote").addEventListener("click",e=>{if(e.target.id==="ibPerm")Notification.requestPermission().then(()=>rInbox())});
+async function mxSend(b){const r=await api("/rest/v1/pm_msgs",{m:"POST",b,h:{Prefer:"return=representation"}});if(r&&r[0]){MX.msgs.unshift(r[0]);MX.known.add(r[0].id+"|"+r[0].status)}return r}
+$("#chForm").addEventListener("submit",async e=>{e.preventDefault();const t=$("#chText").value.trim();if(!t)return;$("#chText").value="";try{await mxSend({kind:"chat",proj:ui.proj,text:t});setSeen("chat");rInbox();const cl=$("#chList");cl.scrollTop=cl.scrollHeight}catch(err){$("#chText").value=t;toast("Nachricht nicht gesendet: "+err.message,4500)}});
+$("#chText").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#chForm").requestSubmit()}});
+async function frSet(id,status,antwort){const b={status};if(antwort!==undefined)b.antwort=antwort;
+const r=await api("/rest/v1/pm_msgs?id=eq."+encodeURIComponent(id),{m:"PATCH",b,h:{Prefer:"return=representation"}});const m=MX.msgs.find(x=>x.id===id);if(r&&r[0]&&m)Object.assign(m,r[0]);if(m)MX.known.add(m.id+"|"+m.status);
+if(status==="freigegeben"&&m&&m.diag&&m.el){const did=m.diag+"__"+m.el;const ex=(S.all.elinfo||[]).find(x=>x.id===did)||{diag:m.diag,el:m.el,fotos:[]};const d={...ex};delete d.id;d.status="bestätigt";d.freigabe=uname(MX.me)+" · "+nowStr();try{await db.doc("elinfo/"+did).set(d)}catch(e){}}
+mxNotify();rInbox();rFrgBox()}
+async function frOpen(m){if(m.proj&&m.proj!==ui.proj)switchProj(m.proj,"prozess");else location.hash="#prozess";$("#inbox").hidden=true;
+try{await loadModeler();if(firstLoad)await firstLoad;if(MS.cur!==m.diag)await openDiagram(m.diag);const el=M.get("elementRegistry").get(m.el);if(el){M.get("selection").select(el);try{M.get("canvas").scrollToElement(el)}catch(e){}}else toast("Der Schritt wurde im Diagramm nicht gefunden.")}catch(e){toast("Diagramm konnte nicht geöffnet werden.")}}
+$("#ibFrg").addEventListener("click",async e=>{const card=e.target.closest("[data-fr]");if(!card)return;const m=MX.msgs.find(x=>x.id===card.dataset.fr);if(!m)return;
+const x=e.target.closest("[data-fx]");if(x){x.disabled=true;const ta=card.querySelector("[data-fa]");try{await frSet(m.id,x.dataset.fx,x.dataset.fx==="zurückgezogen"?undefined:(ta?ta.value.trim():""));toast(x.dataset.fx==="freigegeben"?"Freigegeben – der Schritt ist jetzt bestätigt.":x.dataset.fx==="abgelehnt"?"Abgelehnt – der Absender wird benachrichtigt.":"Anfrage zurückgezogen.")}catch(err){x.disabled=false;toast("Nicht gespeichert: "+err.message,4500)}return}
+if(e.target.closest("[data-fo]"))frOpen(m)});
+function rFrgBox(){const p=$("#pan");if(!p||!MX.ok)return;const el=MS&&MS.sel;let box=$("#pFrg");
+if(!el||!MS.cur||/Process|Collaboration|Lane|SequenceFlow|Association/.test(el.type)){if(box)box.remove();return}
+if(!box||box.dataset.el!==el.id){if(box)box.remove();box=document.createElement("div");box.className="pfrg";box.id="pFrg";box.dataset.el=el.id;
+const opts=MX.users.filter(u=>u.user_id!==MX.me).map(u=>`<option value="${esc(u.user_id)}">${esc(pretty(u.name))}</option>`).join("");
+box.innerHTML=`<h4>Freigabe</h4><div id="pFrgList"></div><label for="pFrgTo" class="small">An (nur Personen mit Zugang zum Tool)<select id="pFrgTo"><option value="">– Person wählen –</option>${opts}</select></label><textarea id="pFrgTx" rows="2" placeholder="Nachricht (optional), z. B. „Bitte prüfen, ob der Ablauf so stimmt.“"></textarea><button type="button" class="btn pri sm" id="pFrgGo">Zur Freigabe senden</button>`;const ref=p.querySelector("h3");if(ref&&ref.nextSibling)p.insertBefore(box,ref.nextSibling.nextSibling||null);else p.prepend(box)}
+const L=MX.msgs.filter(m=>m.kind==="freigabe"&&m.diag===MS.cur&&m.el===el.id);
+$("#pFrgList").innerHTML=L.length?L.map(m=>`<div class="m small">${pill(m.status)} an <b>${esc(uname(m.recipient))}</b> · ${tfmt(m.created_at)}${m.antwort?`<br>„${esc(m.antwort)}“`:""}</div>`).join(""):`<p class="small" style="margin:0">Noch nicht zur Freigabe gesendet.</p>`}
+document.addEventListener("click",async e=>{if(!e.target||e.target.id!=="pFrgGo")return;const to=$("#pFrgTo").value;if(!to){toast("Bitte eine Person auswählen.");$("#pFrgTo").focus();return}
+if(!MX.users.some(u=>u.user_id===to)){toast("Nur Personen mit Zugang zum Tool können Freigaben erhalten.");return}
+const el=MS.sel;if(!el)return;const d=S.bpmn.find(x=>x.id===MS.cur)||{};const b=e.target;b.disabled=true;
+try{await mxSend({kind:"freigabe",proj:ui.proj,diag:MS.cur,el:el.id,elname:(el.businessObject&&el.businessObject.name)||"Prozessschritt",diagname:d.name||"",recipient:to,text:$("#pFrgTx").value.trim(),status:"angefragt"});
+$("#pFrgTx").value="";$("#pFrgTo").value="";toast("Freigabe an "+uname(to)+" gesendet. Du wirst benachrichtigt, wenn geantwortet wird.",4500);rFrgBox()}catch(err){toast("Nicht gesendet: "+err.message,4500)}finally{b.disabled=false}});
+{const _rp=rPanel;rPanel=function(f){_rp(f);rFrgBox()}}
+setInterval(()=>{if(started&&TOK)mxPoll()},10000);
+
 route();
 setInterval(()=>{if(started&&TOK&&document.visibilityState==="visible"&&!document.querySelector("dialog[open]"))poll()},15000);
 addEventListener("focus",()=>{if(started&&TOK&&!document.querySelector("dialog[open]"))poll()});
