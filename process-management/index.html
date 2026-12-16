@@ -65,9 +65,10 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 <section class="hero"><div class="in"><p class="eyebrow" id="heroE">Bischof+Klein · Werk Lengerich</p><h1 id="heroT">Process Management</h1>
 <p class="sub" id="heroS">Prozesslandkarte, Projekte, Prozessmodelle und Wertströme – an einem Ort, für alle gespeichert.</p>
 <div class="kpis" id="kpis"></div></div></section>
-<nav class="tabs" id="tabs"><a href="#start">Start &amp; Prozesslandkarte</a><span class="tsep"></span><label class="psel" for="projSel">Projekt<select id="projSel"></select></label><a href="#fragen">Fragen</a><a href="#prozess">Prozess-Modeler</a><a href="#vsm">Wertstrom</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
+<nav class="tabs" id="tabs"><a href="#start">Start &amp; Prozesslandkarte</a><span class="tsep"></span><label class="psel" for="projSel">Projekt<select id="projSel"></select></label><button type="button" class="pbtn" id="projAdd" title="Neues Projekt anlegen" aria-label="Neues Projekt anlegen">+</button><button type="button" class="pbtn" id="projEdit" title="Projekt umbenennen / bearbeiten" aria-label="Projekt umbenennen oder bearbeiten">✎</button><a href="#fragen">Fragen</a><a href="#prozess">Prozess-Modeler</a><a href="#vsm">Wertstrom</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
 
 <style>
+.pbtn{border:1px solid var(--line);background:var(--card);color:var(--bk);border-radius:9px;width:34px;height:34px;font-size:18px;font-weight:800;cursor:pointer;margin-left:4px;flex:none}.pbtn:hover{background:var(--sky);border-color:var(--bk)}
 .qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:14px}
 .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--qc,var(--no))}
 .q .hd{display:flex;gap:10px;align-items:flex-start}
@@ -693,6 +694,21 @@ const ed=e.target.closest("[data-lpe]");if(ed){const x=S.landkarte.find(y=>y.id=
 const b=e.target.closest("[data-lp]");if(!b)return;const x=S.landkarte.find(y=>y.id===b.dataset.lp);if(!x)return;if(x.projekt&&S.projekte.some(p=>p.id===x.projekt)){switchProj(x.projekt,"prozess");if(x.diagramm)setTimeout(()=>{const d=S.bpmn.find(y=>y.name===x.diagramm||y.id===x.diagramm);if(d)loadModeler().then(()=>openDiagram(d.id))},300)}else openForm("landkarte",x)});
 $("#house").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.lp)e.target.click()});
 
+const STDQ=["Bereiche: Wo befinden sich die Flächen, wer ist verantwortlich und welche Funktion haben sie?",
+"Schnittstellen: Welche Schnittstellen gibt es zu anderen Funktionen und Rollen im Werk?",
+"Organisation: Wer sitzt wo, in welchen Funktionen und Teams?",
+"Planung: Wer plant Material und Ressourcen für diesen Bereich?",
+"Steuerung: Wer macht die tägliche auftragsbezogene Steuerung und die Bestellungen?",
+"Lager und Bestände: Wer ist verantwortlich, und wie sind die Lager organisiert und geführt?",
+"Zusammenarbeit: Wie funktioniert die Zusammenarbeit mit anderen Standorten oder externen Partnern?",
+"Wareneingang: Wie läuft der Wareneingang ab, inklusive Qualitätskontrolle?"];
+async function seedQuestions(pid,v){let list=[];if(!v||v==="leer")return 0;
+if(v==="standard")list=STDQ.map((f,i)=>({nr:i+1,frage:f}));
+else if(v.startsWith("copy:")){const src=v.slice(5);list=(S.all.fragen||[]).filter(q=>(q.proj||"p-farblager")===src).sort(byNr).map((q,i)=>({nr:q.nr||i+1,frage:q.frage||""}))}
+let n=0;for(const q of list){try{await db.doc("fragen/"+crypto.randomUUID()).set({...q,proj:pid,antwort:"",status:"offen",quelle:"",wer:[],tab:""});n++}catch(e){wfail(e);break}}return n}
+$("#projAdd").addEventListener("click",()=>openForm("projekte",{status:"aktiv",rollen:[],vorlage:"standard"},true));
+$("#projEdit").addEventListener("click",()=>{const p=curProj();if(p)openForm("projekte",p)});
+
 /* ================= Wertstrom (VSM) ================= */
 let vTimer=null,vKey="";
 const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:0};
@@ -803,7 +819,7 @@ fragen:{t:"Frage",f:[["nr","Nr.","num"],["frage","Frage","area"],["antwort","Ant
 flaechen:{t:"Fläche",f:[["nr","Nr.","num"],["name","Bezeichnung","text"],["bereich","Bereich","sel",["Farbe","Klischee","Beide"]],["ort","Gebäude / Halle / Ort","text"],["funktion","Funktion","text"],["verantwortlich","Verantwortlich (Name, Team)","text"],["organisation","Organisation & Betrieb (Lagerplätze, FIFO, System, Schichten)","area"],["notiz","Bemerkung / Auffälligkeit","area"]],fotos:true},
 personen:{t:"Person",f:[["name","Name","text"],["funktion","Funktion / Rolle","text"],["team","Team / Abteilung","text"],["ort","Arbeitsplatz / Ort","text"],["vorgesetzt","Vorgesetzte(r)","text"],["zustaendig","Zuständig für","text"],["kontakt","Kontakt","text"],["interview","Gespräch","sel",["","geplant","geführt"]],["notiz","Notizen","area"]]},
 raci:{t:"RACI-Aufgabe",f:[["aufgabe","Aufgabe","text"],["bereich","Bereich","sel",["Farbe","Klischee","Beide"]],["nr","Reihenfolge","num"]]},
-projekte:{t:"Projekt",f:[["name","Projektname","text"],["beschreibung","Worum geht es? (Ziel, Auftrag)","area"],["wer","Verantwortlich (eine oder mehrere Personen)","ppl"],["status","Status","sel",["aktiv","pausiert","abgeschlossen"]],["farbe","Farbe","sel",()=>[["","automatisch"],...PCOLS.map((c,i)=>[c,["Blau","Magenta","Grün","Lila","Ocker","Petrol","Rot","Navy"][i]])]],["rollen","Rollen für Swimlanes und RACI (eine pro Zeile)","lines"]]},
+projekte:{t:"Projekt",f:[["name","Projektname","text"],["beschreibung","Worum geht es? (Ziel, Auftrag)","area"],["wer","Verantwortlich (eine oder mehrere Personen)","ppl"],["status","Status","sel",["aktiv","pausiert","abgeschlossen"]],["farbe","Farbe","sel",()=>[["","automatisch"],...PCOLS.map((c,i)=>[c,["Blau","Magenta","Grün","Lila","Ocker","Petrol","Rot","Navy"][i]])]],["rollen","Rollen für Swimlanes und RACI (eine pro Zeile)","lines"],["vorlage","Fragen zum Start","sel",()=>[["standard","8 Standardfragen (wie bei Farblager & Klischee, allgemein formuliert)"],["leer","Ohne Fragen – ich lege sie selbst an"],...S.projekte.map(p=>["copy:"+p.id,"Fragen kopieren aus: "+p.name])],"neu"]]},
 landkarte:{t:"Prozess in der Landkarte",f:[["name","Prozessname","text"],["band","Bereich","sel",()=>BANDS],["nr","Reihenfolge","num"],["status","Status","sel",["Entwurf","in Bearbeitung","freigegeben"]],["wer","Prozessverantwortlich","ppl"],["projekt","Verknüpftes Projekt","sel",()=>[["","– keins –"],...S.projekte.map(p=>[p.id,p.name])]],["diagramm","Diagramm (Name, optional)","text"],["beschreibung","Beschreibung / Zweck","area"]]},
 punkte:{t:"Offener Punkt",f:[["thema","Thema","text"],["beschreibung","Beschreibung","area"],["vorschlag","Vorschlag","area"],["bereich","Bereich","sel",["Farbe","Klischee","Beide"]],["wer","Wer (eine oder mehrere Personen)","ppl"],["termin","Bis wann","date"],["status","Status","sel",["offen","in Klärung","erledigt"]]]}};
 let cur=null;
@@ -813,7 +829,7 @@ const sg=$("#dbody").querySelector(`[data-sugg="${k}"]`);const rest=allPeople().
 function addPerson(k,n){n=String(n||"").trim();if(!n)return;if(!cur.ppl[k].some(x=>x.toLowerCase()===n.toLowerCase()))cur.ppl[k].push(n);rPick(k)}
 function openForm(col,obj,isNew){const spec=F[col];cur={ppl:{},col,id:obj.id||null,data:{...obj},fotos:[...(obj.fotos||[])],isNew};delete cur.data.id;
 $("#dtitle").textContent=(isNew?"Neu: ":"")+spec.t;
-let h=spec.f.map(([k,l,t,o])=>{const v=cur.data[k]??"";const id="f_"+k;
+let h=spec.f.filter(x=>!(x[4]==="neu"&&!isNew)).map(([k,l,t,o])=>{const v=cur.data[k]??"";const id="f_"+k;
 if(t==="ro")return `<div><b>${esc(v)}</b></div>`;
 if(t==="ppl"){cur.ppl=cur.ppl||{};cur.ppl[k]=plist(v);return `<div class="pick" data-pk="${k}"><div class="small" style="margin-bottom:6px">${esc(l)}</div><div class="chips" data-chips="${k}"></div><div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="${id}" data-pin="${k}" list="pplList" placeholder="Name eingeben oder auswählen …" autocomplete="off" style="flex:1"><button type="button" class="btn sm" data-padd="${k}">Hinzufügen</button></div><div class="chips" data-sugg="${k}" style="margin-top:8px"></div></div>`}
 if(t==="area")return `<label for="${id}">${esc(l)}<textarea id="${id}" data-k="${k}">${esc(v)}</textarea></label>`;
@@ -834,10 +850,10 @@ const pq=e.target.closest("[data-pq]");if(pq){addPerson(pq.dataset.pq,pq.dataset
 const pr=e.target.closest("[data-prm2]");if(pr){const [k,i]=pr.dataset.prm2.split(":");cur.ppl[k].splice(+i,1);rPick(k);return}
 const rm=e.target.closest("[data-rm]");if(rm){cur.fotos.splice(+rm.dataset.rm,1);rThumbs();return}const lb=e.target.closest("[data-lb]");if(lb)openLb(lb.dataset.lb)});
 async function saveForm(close){const spec=F[cur.col];const d={...cur.data};
-spec.f.forEach(([k,,t])=>{if(t==="ro")return;if(t==="lines"){const el=$("#dbody").querySelector(`[data-k="${k}"]`);const old=cur.data[k]||[];d[k]=el.value.split("\n").map(s=>s.trim()).filter(Boolean).map((n,i)=>{const o=old.find(r=>r.name===n);return o?{id:o.id,name:n}:{id:"r"+Date.now().toString(36)+i,name:n}});return}if(t==="ppl"){const inp=$("#dbody").querySelector(`[data-pin="${k}"]`);if(inp&&inp.value.trim()){addPerson(k,inp.value);inp.value=""}d[k]=[...cur.ppl[k]];return}const el=$("#dbody").querySelector(`[data-k="${k}"]`);if(!el)return;d[k]=t==="num"?(el.value===""?"":+el.value):el.value.trim()});
+spec.f.forEach(([k,,t,,nn])=>{if(t==="ro"||(nn==="neu"&&!cur.isNew))return;if(t==="lines"){const el=$("#dbody").querySelector(`[data-k="${k}"]`);const old=cur.data[k]||[];d[k]=el.value.split("\n").map(s=>s.trim()).filter(Boolean).map((n,i)=>{const o=old.find(r=>r.name===n);return o?{id:o.id,name:n}:{id:"r"+Date.now().toString(36)+i,name:n}});return}if(t==="ppl"){const inp=$("#dbody").querySelector(`[data-pin="${k}"]`);if(inp&&inp.value.trim()){addPerson(k,inp.value);inp.value=""}d[k]=[...cur.ppl[k]];return}const el=$("#dbody").querySelector(`[data-k="${k}"]`);if(!el)return;d[k]=t==="num"?(el.value===""?"":+el.value):el.value.trim()});
 if(spec.fotos)d.fotos=cur.fotos;d.geaendert=nowStr();if(SCOPED.includes(cur.col)&&!d.proj)d.proj=ui.proj;
 if(!cur.id)cur.id=crypto.randomUUID();$("#dsave").disabled=true;
-try{const wasNew=cur.isNew;await db.doc(cur.col+"/"+cur.id).set(d);cur.data=d;cur.isNew=false;if(cur.col==="projekte"&&wasNew&&close){$("#dlg").close();switchProj(cur.id,"fragen");toast("Projekt angelegt.");return}$("#ddel").hidden=!!spec.nodel;if(close)$("#dlg").close();toast("Gespeichert.")}catch(err){wfail(err)}finally{$("#dsave").disabled=false}}
+try{const wasNew=cur.isNew;const vorl=d.vorlage;delete d.vorlage;d.vorlage=undefined;await db.doc(cur.col+"/"+cur.id).set(d);cur.data=d;cur.isNew=false;if(cur.col==="projekte"&&wasNew&&close){$("#dlg").close();const n=await seedQuestions(cur.id,vorl);switchProj(cur.id,"fragen");toast("Projekt angelegt"+(n?" – "+n+" Fragen übernommen.":"."));return}$("#ddel").hidden=!!spec.nodel;if(close)$("#dlg").close();toast("Gespeichert.")}catch(err){wfail(err)}finally{$("#dsave").disabled=false}}
 $("#dform").addEventListener("submit",e=>{e.preventDefault();saveForm(true)});
 $("#ddel").addEventListener("click",async()=>{if(!cur.id)return;if($("#ddel").dataset.c!=="1"){$("#ddel").dataset.c="1";$("#ddel").textContent="Wirklich löschen?";return}
 try{await db.doc(cur.col+"/"+cur.id).delete();$("#dlg").close();toast("Gelöscht.")}catch(err){wfail(err)}});
