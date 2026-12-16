@@ -84,7 +84,8 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 .q{box-shadow:var(--sh)}
 </style>
 <style>
-.house{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;margin-top:14px}
+.house{display:flex!important;flex-direction:column;gap:10px;margin-top:14px}
+.flowline{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--bk)}.flowline span{background:var(--sky);border-radius:99px;padding:5px 12px;white-space:nowrap}.flowline i{flex:1;height:2px;background:var(--bk);position:relative}.flowline i:after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid var(--bk)}
 .house .cust{grid-row:1/4;background:var(--navy);color:#fff;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding:10px 0}
 .house .cust.r{transform:none}
 .house .cust{grid-column:1}.house .cust.r{grid-column:3}.house .band2{grid-column:2;min-width:0}.house{grid-auto-flow:row dense}
@@ -674,7 +675,7 @@ const PCOLS=["#009EE3","#c2185b","#12805c","#6b4fbb","#B87500","#0e7c86","#D6454
 function projName(id){const p=S.projekte.find(x=>x.id===id);return p?p.name:""}
 function rStart(){const L=S.landkarte;$("#lkLeg").innerHTML=Object.entries(LST).map(([k,c])=>`<span class="chip" style="cursor:default"><i style="--dc:${c}"></i>${k} (${L.filter(x=>(x.status||"Entwurf")===k).length})</span>`).join("");
 const box=b=>`<div class="band2 ${b[0]}"><h3>${esc(b[1])}<button class="btn sm" data-lknew="${b[0]}">+ Prozess</button></h3><div class="lps">${L.filter(x=>x.band===b[0]).sort(byNr).map(x=>`<div class="lp" role="button" tabindex="0" data-lp="${esc(x.id)}" style="--sc:${LST[x.status||"Entwurf"]}"><button class="ed" data-lpe="${esc(x.id)}" aria-label="${esc(x.name)} bearbeiten" title="Bearbeiten">✎</button><b>${esc(x.name)}</b><span class="meta"><i style="width:8px;height:8px;border-radius:50%;background:${LST[x.status||"Entwurf"]};display:inline-block"></i>${esc(x.status||"Entwurf")}${plist(x.wer).length?avatars(x.wer,false):""}${x.projekt&&projName(x.projekt)?`<span class="pj">▤ ${esc(projName(x.projekt))}</span>`:""}</span></div>`).join("")||`<span class="small">Noch keine Prozesse – „+ Prozess“.</span>`}</div></div>`;
-$("#house").innerHTML=`<div class="cust">Kundenanforderung</div>${box(BANDS[0])}<div class="cust r">Kundenzufriedenheit</div>${box(BANDS[1])}${box(BANDS[2])}`;
+$("#house").innerHTML=`<div class="flowline"><span>Kundenanforderung</span><i></i><span>Kundenzufriedenheit</span></div>${box(BANDS[0])}${box(BANDS[1])}${box(BANDS[2])}`;
 const A=c=>(S.all[c]||[]).filter(d=>(d.proj||"p-farblager")===c2);let c2="";
 $("#projs").innerHTML=S.projekte.length?S.projekte.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"de")).map((pr,ix)=>{c2=pr.id;const fq=A("fragen"),gk=fq.filter(q=>q.status==="geklärt").length,op=A("punkte").filter(x=>x.status!=="erledigt").length;
 return `<article class="pc2" style="--pc:${pr.farbe||PCOLS[ix%PCOLS.length]}" aria-current="${pr.id===ui.proj}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1"><h3>${esc(pr.name)}</h3><p>${esc(pr.beschreibung||"")}</p></div>${ring(fq.length?gk/fq.length:0,"var(--blue)")}</div>
