@@ -73,6 +73,16 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 <nav class="tabs" id="tabs"><a href="#start">Start &amp; Prozesslandkarte</a><span class="tsep"></span><label class="psel" for="projSel">Projekt<select id="projSel"></select></label><button type="button" class="pbtn" id="projAdd" title="Neues Projekt anlegen" aria-label="Neues Projekt anlegen">+</button><button type="button" class="pbtn" id="projEdit" title="Projekt umbenennen / bearbeiten" aria-label="Projekt umbenennen oder bearbeiten">✎</button><a href="#fragen">Fragen</a><a href="#prozess">Prozess-Modeler</a><a href="#vsm">Wertstrom</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
 
 <style>
+.dsec{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}.dsec summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:4px 2px;color:var(--mute)}.dsec summary i{font-style:normal;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-left:4px;font-size:12px}
+.dsec .di{opacity:.85}.dirow{display:grid;gap:4px;margin-top:6px}.dact{gap:4px}.dact .btn{flex:1;font-size:12px;padding:2px 6px}
+.hist{display:grid;gap:2px;max-height:52vh;overflow:auto;margin:0 -4px;padding:0 4px}
+.hday{font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--mute);padding:8px 2px 2px}
+.hi{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:6px 6px;font:inherit;color:var(--ink);cursor:pointer}
+.hi:hover,.hi:focus-visible{background:var(--sky)}.hi[disabled]{cursor:default;opacity:.6}.hi[disabled]:hover{background:none}
+.hi .hic{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;background:var(--hc,#0077B6)}
+.hi .ht{font-size:13.5px;line-height:1.3}.hi .ht s{color:var(--mute)}.hi .hm{font-size:11.5px;color:var(--mute)}
+.tipsd summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0}.tipsd .tips{margin-top:6px}
+.flash .djs-visual>*{animation:fl 1.4s ease 2}@keyframes fl{50%{stroke:#ffbf00;stroke-width:5px}}
 #canvas.grid{--g1:rgba(0,90,170,.07);--g2:rgba(0,90,170,.16);background-image:linear-gradient(var(--g2) 1px,transparent 1px),linear-gradient(90deg,var(--g2) 1px,transparent 1px),linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px)}
 #canvas.grid .djs-visual>rect[rx="0"]{fill-opacity:0!important}
 [data-theme=dark] #canvas.grid{--g1:rgba(140,190,255,.07);--g2:rgba(140,190,255,.15)}
@@ -365,6 +375,7 @@ dialog::backdrop{background:#0a1422aa}
 .toast.show{opacity:1}
 </style>
 <dialog id="dlg"><form id="dform"><div class="dh"><h3 id="dtitle"></h3><button type="button" class="btn sm" data-close aria-label="Schließen">✕</button></div><div class="db" id="dbody"></div><div class="df"><button type="button" class="btn del" id="ddel">Löschen</button><span class="sp"></span><button type="button" class="btn" data-close>Abbrechen</button><button type="submit" class="btn pri" id="dsave">Speichern</button></div></form></dialog>
+<dialog id="cfd"><div class="dh"><h3 id="cfdT"></h3></div><div class="db"><p id="cfdX" style="margin:0"></p></div><div class="df"><span class="sp"></span><button type="button" class="btn" id="cfdNo">Abbrechen</button><button type="button" class="btn del" id="cfdOk" style="background:var(--er);color:#fff;border-color:var(--er)">OK</button></div></dialog>
 <dialog id="nd"><form id="ndform"><div class="dh"><h3>Neues Diagramm</h3><button type="button" class="btn sm" data-close aria-label="Schließen">✕</button></div><div class="db">
 <label for="ndName">Name<input id="ndName" required placeholder="z. B. Klischee – Ist-Ablauf"></label>
 <label for="ndTpl">Art des Diagramms<select id="ndTpl"><option value="flow">Normales Prozessdiagramm (ohne Swimlanes)</option><option value="leer">Leere Swimlanes (nur gewählte Rollen)</option><option value="farbe">Vorlage: Ablauf Farbe (10 Schritte, zu prüfen)</option><option value="klischee">Vorlage: Ablauf Klischee (11 Schritte, zu prüfen)</option></select></label>
@@ -461,19 +472,19 @@ addEventListener("hashchange",route);
 const TASKRE=/<(?:bpmn:)?(?:task|userTask|manualTask|serviceTask|sendTask|receiveTask|businessRuleTask|scriptTask|subProcess|callActivity)\b/g;
 function ring(p,c){const r=22,C=2*Math.PI*r,v=Math.max(0,Math.min(1,p));return `<div class="ring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="27" cy="27" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*v).toFixed(1)} ${C.toFixed(1)}"/></svg><em>${Math.round(v*100)}%</em></div>`}
 function kpis(){if(ui.view==="start"){kpisGlobal();return}
-const f=S.fragen;const tasks=S.bpmn.reduce((n,d)=>n+((String(d.xml||"").match(TASKRE)||[]).length),0);const ids=new Set(S.bpmn.map(d=>d.id));
+const f=S.fragen;const BAL=BA();const tasks=BAL.reduce((n,d)=>n+((String(d.xml||"").match(TASKRE)||[]).length),0);const ids=new Set(BAL.map(d=>d.id));
 const conf=S.elinfo.filter(x=>x.status==="bestätigt"&&ids.has(x.diag)).length;const gk=f.filter(x=>x.status==="geklärt").length,nf=f.length;
 const op=S.punkte.filter(x=>x.status!=="erledigt").length;
 $("#kpis").innerHTML=`<div class="kpi">${ring(nf?gk/nf:0,"var(--blue)")}<div><b>${gk}/${nf}</b><span>Fragen geklärt</span></div></div>
 <div class="kpi">${ring(tasks?conf/tasks:0,"var(--ok)")}<div><b>${conf}/${tasks}</b><span>Prozessschritte bestätigt</span></div></div>
-<div class="kpi"><span class="kic" style="--kc:var(--navy)">⇄</span><div><b>${S.bpmn.length}</b><span>Prozessdiagramme</span></div></div>
+<div class="kpi"><span class="kic" style="--kc:var(--navy)">⇄</span><div><b>${BAL.length}</b><span>Prozessdiagramme</span></div></div>
 <div class="kpi"><span class="kic" style="--kc:#0e7c86">≋</span><div><b>${S.vsm.length}</b><span>Wertströme</span></div></div>
 <div class="kpi"><span class="kic" style="--kc:var(--kl)">▦</span><div><b>${S.flaechen.length}</b><span>Flächen erfasst</span></div></div>
 <div class="kpi"><span class="kic" style="--kc:${op?"var(--er)":"var(--ok)"}">${op?"!":"✓"}</span><div><b>${op}</b><span>offene Punkte</span></div></div>`}
 function kpisGlobal(){const L=S.landkarte,fr=L.filter(x=>x.status==="freigegeben").length;const all=c=>(S.all[c]||[]);const op=all("punkte").filter(x=>x.status!=="erledigt").length;
 $("#kpis").innerHTML=`<div class="kpi">${ring(L.length?fr/L.length:0,"var(--ok)")}<div><b>${fr}/${L.length}</b><span>Prozesse freigegeben</span></div></div>
 <div class="kpi"><span class="kic" style="--kc:var(--blue)">▤</span><div><b>${S.projekte.length}</b><span>Projekte</span></div></div>
-<div class="kpi"><span class="kic" style="--kc:var(--navy)">⇄</span><div><b>${all("bpmn").length}</b><span>Prozessdiagramme</span></div></div>
+<div class="kpi"><span class="kic" style="--kc:var(--navy)">⇄</span><div><b>${all("bpmn").filter(d=>!d.stat).length}</b><span>Prozessdiagramme</span></div></div>
 <div class="kpi"><span class="kic" style="--kc:#0e7c86">≋</span><div><b>${all("vsm").length}</b><span>Wertströme</span></div></div>
 <div class="kpi"><span class="kic" style="--kc:${op?"var(--er)":"var(--ok)"}">${op?"!":"✓"}</span><div><b>${op}</b><span>offene Punkte gesamt</span></div></div>`}
 function rHero(){const st=ui.view==="start"||!ui.view;const p=curProj();
@@ -508,7 +519,7 @@ sc.onload=async()=>{try{M=new BpmnJS({container:"#canvas",keyboard:{bind:true}})
 M.on("commandStack.changed",()=>{if(MS.importing)return;markDirty();updUndo()});
 M.on("selection.changed",e=>{MS.sel=e.newSelection.length===1?e.newSelection[0]:null;rPanel(true)});
 M.on("element.changed",e=>{if(MS.sel&&e.element===MS.sel)rPanel(false)});
-M.on("import.done",()=>{paintOverlays();updUndo();MS.main=M.get("canvas").getRootElement();setSub();miniSoon()});
+hookHist();M.on("import.done",()=>{paintOverlays();updUndo();MS.main=M.get("canvas").getRootElement();setSub();miniSoon()});
 M.on("root.set",()=>{setSub();miniSoon()});
 M.on("element.click",1500,e=>{const s=M.get("selection");const oe=e.originalEvent||{};if(e.element&&e.element!==M.get("canvas").getRootElement()&&s.isSelected(e.element)&&s.get().length===1&&!oe.shiftKey&&!oe.ctrlKey&&!oe.metaKey)return false});
 M.on("canvas.viewbox.changed",()=>{gridBg();drawVp();const z=$("#zl");if(z)z.textContent=Math.round(M.get("canvas").zoom()*100)+"%"});
@@ -532,17 +543,28 @@ const prevRoot=!fit&&cv.getRootElement()?cv.getRootElement().id:null;try{await M
 catch(e){toast("Diagramm konnte nicht gelesen werden: "+(e.message||e),5000);return false}finally{MS.importing=false}}
 function showEmpty(on){const e=$("#mEmpty");e.hidden=!on;if(on)e.innerHTML=`<div><b style="font-size:17px">Noch kein Diagramm</b><p class="mute" style="max-width:44ch">Lege ein Swimlane-Diagramm an. Du wählst die Rollen, jede Rolle wird eine Bahn. Oder starte mit der Vorlage für Farbe oder Klischee.</p><button class="btn pri" id="emNew">+ Neues Diagramm</button></div>`}
 $("#mEmpty").addEventListener("click",e=>{if(e.target.id==="emNew")openNew()});
-async function openInitial(){const L=S.bpmn.slice().sort((a,b)=>(b.ts||0)-(a.ts||0));const last=LS.get("pm_diag_"+ui.proj);
+async function openInitial(){const L=(BA().length?BA():S.bpmn).slice().sort((a,b)=>(b.ts||0)-(a.ts||0));const last=LS.get("pm_diag_"+ui.proj);
 const id=L.some(d=>d.id===last)?last:(L[0]&&L[0].id);if(id)await openDiagram(id);else{showEmpty(true);rPanel(true)}}
 async function openDiagram(id){const d=S.bpmn.find(x=>x.id===id);if(!d||!M)return;if(MS.dirty)await saveNow();
 MS.cur=id;LS.set("pm_diag_"+ui.proj,id);MS.sel=null;MS.delC=0;showEmpty(false);await importXml(String(d.xml||""),true);rMList();rPanel(true)}
-function rMList(){const L=S.bpmn.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"de"));
-$("#dl").innerHTML=L.length?L.map(d=>`<button class="di" data-d="${esc(d.id)}" aria-current="${d.id===MS.cur}"><b>${esc(d.name||"Ohne Namen")}</b><span>${((String(d.xml||"").match(TASKRE)||[]).length)} Schritte · ${esc(d.geaendert||"")}</span></button>`).join(""):`<p class="small">Noch keine Diagramme.</p>`;
+function rMList(){const srt=(a,b)=>String(a.name).localeCompare(String(b.name),"de");const L=BA().sort(srt),AR=S.bpmn.filter(d=>d.stat==="archiv").sort(srt),TR=S.bpmn.filter(d=>d.stat==="papierkorb").sort((a,b)=>(b.stat_ts||0)-(a.stat_ts||0));
+const it=(d,x)=>`<div class="dirow"><button class="di" data-d="${esc(d.id)}" aria-current="${d.id===MS.cur}"><b>${esc(d.name||"Ohne Namen")}</b><span>${x||(((String(d.xml||"").match(TASKRE)||[]).length)+" Schritte · "+esc(d.geaendert||""))}</span></button>${d.stat?`<div class="row dact"><button type="button" class="btn sm" data-dr="${esc(d.id)}">↩ ${d.stat==="archiv"?"Zurückholen":"Wiederherstellen"}</button>${d.stat==="papierkorb"?`<button type="button" class="btn sm del" data-dx="${esc(d.id)}">Endgültig löschen</button>`:""}</div>`:""}</div>`;
+$("#dl").innerHTML=(L.length?L.map(d=>it(d)).join(""):`<p class="small">Keine aktiven Diagramme.</p>`)+
+`<details class="dsec" data-sec="archiv"${ui.secA?" open":""}><summary>🗄 Archiv <i>${AR.length}</i></summary>${AR.map(d=>it(d,"archiviert "+esc(d.stat_am||"")+(d.stat_von?" · "+esc(d.stat_von):""))).join("")||`<p class="small">Leer. „Archivieren“ legt fertige Diagramme hier ab.</p>`}</details>`+
+`<details class="dsec" data-sec="papierkorb"${ui.secT?" open":""}><summary>🗑 Papierkorb <i>${TR.length}</i></summary>${TR.map(d=>it(d,"gelöscht "+esc(d.stat_am||"")+(d.stat_von?" · "+esc(d.stat_von):""))).join("")||`<p class="small">Leer.</p>`}</details>`;
 if(!M)return;
-if(MS.cur&&!L.some(d=>d.id===MS.cur)){MS.cur=null;M.clear&&M.clear();showEmpty(!L.length);if(L.length)openDiagram(L[0].id);rPanel(true);return}
+if(MS.cur&&!S.bpmn.some(d=>d.id===MS.cur)){MS.cur=null;M.clear&&M.clear();showEmpty(!L.length);if(L.length)openDiagram(L[0].id);rPanel(true);return}
 if(!MS.cur&&L.length&&!$("#mEmpty").hidden){openDiagram(L[0].id);return}
 if(MS.cur&&!MS.dirty&&!MS.saving&&Date.now()-MS.lastEdit>8000){const d=L.find(x=>x.id===MS.cur);if(d&&d.xml&&d.xml!==MS.loaded)importXml(String(d.xml),false)}}
-$("#dl").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b&&b.dataset.d!==MS.cur)openDiagram(b.dataset.d)});
+$("#dl").addEventListener("toggle",e=>{const s=e.target.dataset&&e.target.dataset.sec;if(s==="archiv")ui.secA=e.target.open;if(s==="papierkorb")ui.secT=e.target.open},true);
+$("#dl").addEventListener("click",async e=>{const r=e.target.closest("[data-dr]");if(r){try{await setStat(r.dataset.dr,null);toast("Wiederhergestellt – das Diagramm ist wieder aktiv.");openDiagram(r.dataset.dr)}catch(err){wfail(err)}return}
+const x=e.target.closest("[data-dx]");if(x){if(x.dataset.c!=="1"){x.dataset.c="1";x.textContent="Wirklich endgültig?";return}const d=S.bpmn.find(y=>y.id===x.dataset.dx);
+if(!(await askConfirm("Endgültig löschen?",`„${d&&d.name||"Diagramm"}“ wird für alle gelöscht. Das kann nicht rückgängig gemacht werden.`,"Endgültig löschen")))return;
+try{await db.doc("bpmn/"+x.dataset.dx).delete();try{await db.doc("verlauf/"+x.dataset.dx).delete()}catch(e){}if(MS.cur===x.dataset.dx){MS.cur=null;const L=BA();if(L.length)await openDiagram(L[0].id);else{M.clear();showEmpty(true);rPanel(true)}}rMList();toast("Endgültig gelöscht.")}catch(err){wfail(err)}return}
+const b=e.target.closest("[data-d]");if(b&&b.dataset.d!==MS.cur)openDiagram(b.dataset.d)});
+function askConfirm(t,txt,ok){return new Promise(res=>{const d=$("#cfd");$("#cfdT").textContent=t;$("#cfdX").textContent=txt;$("#cfdOk").textContent=ok||"OK";const done=v=>{d.close();res(v)};$("#cfdOk").onclick=()=>done(true);$("#cfdNo").onclick=()=>done(false);d.onclose=()=>res(false);d.showModal();$("#cfdNo").focus()})}
+async function setStat(id,stat){if(id===MS.cur&&MS.dirty)await saveNow();const d=S.bpmn.find(x=>x.id===id);if(!d)return;const o={...d};delete o.id;if(stat){o.stat=stat;o.stat_am=nowStr();o.stat_ts=Date.now();o.stat_von=hWho()}else{delete o.stat;delete o.stat_am;delete o.stat_ts;delete o.stat_von}await db.doc("bpmn/"+id).set(o)}
+async function leaveCur(){MS.cur=null;LS.set("pm_diag_"+ui.proj,"");const L=BA();if(L.length)await openDiagram(L[0].id);else{M.clear();showEmpty(true);rPanel(true)}rMList()}
 function genXml(title,lanes,steps){const n=steps.length;const LH=n?120:140,PX=60,PY=40,LW=30,SX=PX+LW+60,CW=150;const keys=lanes.map(l=>l.id);
 const ly=k=>PY+Math.max(0,keys.indexOf(k))*LH;const PW=Math.max(n?900:1100,SX+(n+2)*CW-PX+60),PH=Math.max(1,lanes.length)*LH;
 const nodes=[{id:"Start",type:"startEvent",lane:(steps[0]||{}).lane||keys[0],name:"Start"}].concat(steps.map((s,i)=>({id:"T"+(i+1),type:"task",lane:s.lane,name:s.titel}))).concat(n?[{id:"Ende",type:"endEvent",lane:steps[n-1].lane,name:"Ende"}]:[]);
@@ -612,6 +634,7 @@ wrap.addEventListener("contextmenu",e=>e.preventDefault());wrap.addEventListener
 addEventListener("keydown",e=>{if(!M||$("#prozess").hidden||document.querySelector("dialog[open]"))return;const t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;
 const k={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!k||e.ctrlKey||e.metaKey)return;if(M.get("selection").get().length)return;e.preventDefault();const st=e.shiftKey?400:120;pan(k[0]*st,k[1]*st)});
 const NEXT=[["task","bpmn:Task","bpmn-icon-task","Schritt",1],["manual","bpmn:ManualTask","bpmn-icon-manual-task","Manuelle Tätigkeit"],["user","bpmn:UserTask","bpmn-icon-user-task","Tätigkeit am PC / System"],["service","bpmn:ServiceTask","bpmn-icon-service-task","Automatisch (System)"],["send","bpmn:SendTask","bpmn-icon-send-task","Senden / Informieren"],["receive","bpmn:ReceiveTask","bpmn-icon-receive-task","Empfangen"],["sub","bpmn:SubProcess","bpmn-icon-subprocess-collapsed","Teilprozess"],["xor","bpmn:ExclusiveGateway","bpmn-icon-gateway-xor","Entscheidung (ja / nein)"],["and","bpmn:ParallelGateway","bpmn-icon-gateway-parallel","Parallel (gleichzeitig)"],["or","bpmn:InclusiveGateway","bpmn-icon-gateway-or","Oder (eins oder mehrere)"],["timer","bpmn:IntermediateCatchEvent","bpmn-icon-intermediate-event-catch-timer","Warten / Zeit","bpmn:TimerEventDefinition"],["msg","bpmn:IntermediateCatchEvent","bpmn-icon-intermediate-event-catch-message","Warten auf Nachricht","bpmn:MessageEventDefinition"],["evt","bpmn:IntermediateThrowEvent","bpmn-icon-intermediate-event-none","Meilenstein / Ereignis"],["doc","bpmn:DataObjectReference","bpmn-icon-data-object","Dokument"],["store","bpmn:DataStoreReference","bpmn-icon-data-store","System / Datenbank"],["note","bpmn:TextAnnotation","bpmn-icon-text-annotation","Notiz"],["end","bpmn:EndEvent","bpmn-icon-end-event-none","Ende"]];
+const BA=()=>S.bpmn.filter(d=>!d.stat);
 const MINI={bb:null,t:null};
 function miniSoon(){clearTimeout(MINI.t);MINI.t=setTimeout(renderMini,500)}
 async function renderMini(){if(!M||$("#mini").hidden)return;try{const {svg}=await M.saveSVG();const m=/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/.exec(svg);if(!m)return;MINI.bb={x:+m[1],y:+m[2],w:+m[3],h:+m[4]};$("#miniImg").src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);drawVp()}catch(e){}}
@@ -684,14 +707,15 @@ if(!M||!MS.cur){p.innerHTML=`<h3>So funktioniert es</h3><div class="tips"><div><
 if(!el){const d=S.bpmn.find(x=>x.id===MS.cur)||{};const noPool=M.get("canvas").getRootElement().type==="bpmn:Process";
 if(inSub()){p.innerHTML=`<h3>${esc($("#subName").textContent)}</h3><p class="small">Du bist innerhalb eines Schritts. Hier zeichnest du die Teilschritte: Element anklicken → „+ Nächster Schritt“.</p><button class="btn pri" id="pBack">← Zurück zum Hauptprozess</button>`;return}
 p.innerHTML=(noPool?`<div class="hint" style="display:grid;gap:8px"><b>Dieses Diagramm hat noch keine Swimlanes.</b><button class="btn pri" id="pPool">Swimlanes hinzufügen</button></div>`:"")+`<h3>Diagramm</h3><label for="pDName">Name<input id="pDName" value="${esc(d.name||"")}"></label>
-<div class="row"><button class="btn sm" id="pDup">Duplizieren</button><button class="btn sm del" id="pDDel">Diagramm löschen</button></div>
-<h3 style="margin-top:6px">Bedienung</h3><div class="tips">
+${d.stat?`<div class="hint" style="display:grid;gap:8px"><b>Dieses Diagramm liegt im ${d.stat==="archiv"?"Archiv":"Papierkorb"}.</b><button class="btn sm pri" data-dr2="${esc(d.id)}">↩ ${d.stat==="archiv"?"Zurückholen":"Wiederherstellen"}</button></div>`:""}<div class="row"><button class="btn sm" id="pDup">Duplizieren</button>${d.stat!=="archiv"?`<button class="btn sm" id="pDArc">🗄 Archivieren</button>`:""}${d.stat!=="papierkorb"?`<button class="btn sm del" id="pDDel">Löschen</button>`:""}</div>
+<h3 style="margin-top:6px">Verlauf</h3><p class="small" style="margin:-4px 0 0">Klick auf einen Eintrag springt zum Schritt.</p><div class="hist" id="pHist"></div>
+<details class="tipsd"><summary>Bedienung (Hilfe)</summary><div class="tips">
 <div><b>Schritt hinzufügen</b>Element anklicken → „+ Nächster Schritt“. Oder Bahn anklicken → „+ Schritt in dieser Bahn“.</div>
 <div><b>Bahn (Rolle) hinzufügen</b>Pool oder Bahn anklicken → „Bahn oberhalb/unterhalb“.</div>
 <div><b>Teilschritte</b>Schritt anklicken → „In Teilschritte aufteilen“. Ein Klick auf das ⊞-Symbol am Schritt öffnet sie wieder.</div><div><b>Elemente verschieben</b>Mit der Maus ziehen, auch in eine andere Bahn. Der Schritt gehört dann zu dieser Rolle.</div>
 <div><b>Verbinden</b>Element anklicken, im Kontextmenü den Pfeil ziehen.</div>
 <div><b>Im Bild bewegen</b>Rechte Maustaste gedrückt halten und ziehen · oder Leertaste halten und ziehen · Pfeiltasten · Pfeilknöpfe unten links · in der Übersicht unten rechts klicken. Mausrad = hoch/runter, Umschalt + Mausrad = links/rechts, Strg + Mausrad = Zoom.</div>
-<div><b>Speichern</b>passiert automatisch nach jeder Änderung.</div></div>`;return}
+<div><b>Speichern</b>passiert automatisch nach jeder Änderung.</div></div></details>`;rHist();return}
 const T=el.type,bo=el.businessObject;const isFlow=/Task$|Event$|Gateway$|SubProcess$|CallActivity$/.test(T);
 let h=`<span class="tp">${esc(TYPN[T]||T.replace("bpmn:",""))}</span>`;
 if(T!=="bpmn:SequenceFlow"||true)h+=`<label for="pName">Bezeichnung<textarea id="pName" rows="2">${esc(bo.name||"")}</textarea></label>`;
@@ -718,7 +742,11 @@ if(t.id==="pUp"&&MS.sel){const files=[...t.files];t.value="";const elId=MS.sel.i
 $("#pan").addEventListener("click",async e=>{if(e.target.id==="pPool"){addPool();return}if(e.target.id==="pBack"){backMain();return}const lb=e.target.closest("[data-lb]");if(lb){openLb(lb.dataset.lb);return}
 const rm=e.target.closest("[data-prm]");if(rm&&MS.sel){const d=curInfo();d.fotos=((infoOf(MS.sel.id)||{}).fotos||[]).filter((_,i)=>i!==+rm.dataset.prm);await saveInfo(d);rPThumbs();return}
 if(e.target.id==="pDup"&&MS.cur){await saveNow();const d=S.bpmn.find(x=>x.id===MS.cur);const id=crypto.randomUUID();try{await db.doc("bpmn/"+id).set({name:(d.name||"Diagramm")+" (Kopie)",proj:d.proj||ui.proj,xml:d.xml,ts:Date.now(),geaendert:nowStr()});await openDiagram(id);toast("Kopie angelegt.")}catch(err){wfail(err)}return}
-if(e.target.id==="pDDel"&&MS.cur){if(!MS.delC){MS.delC=1;e.target.textContent="Wirklich löschen? Nochmal klicken";return}const id=MS.cur;MS.dirty=false;clearTimeout(MS.timer);try{await db.doc("bpmn/"+id).delete();MS.cur=null;LS.set("pm_diag_"+ui.proj,"");const L=S.bpmn;if(L.length)await openDiagram(L[0].id);else{M.clear();showEmpty(true);rPanel(true)}rMList();toast("Diagramm gelöscht.")}catch(err){wfail(err)}return}
+if(e.target.id==="pDDel"&&MS.cur){if(!MS.delC){MS.delC=1;e.target.textContent="Wirklich löschen?";return}const d=S.bpmn.find(x=>x.id===MS.cur)||{};
+if(!(await askConfirm("In den Papierkorb verschieben?",`„${d.name||"Diagramm"}“ kommt in den Papierkorb (links unten). Dort kannst du es jederzeit wiederherstellen.`,"In den Papierkorb")))return;
+try{await setStat(MS.cur,"papierkorb");ui.secT=true;toast("In den Papierkorb verschoben.");await leaveCur()}catch(err){wfail(err)}return}
+if(e.target.id==="pDArc"&&MS.cur){try{await setStat(MS.cur,"archiv");ui.secA=true;toast("Archiviert.");await leaveCur()}catch(err){wfail(err)}return}
+{const r2=e.target.closest("[data-dr2]");if(r2){try{await setStat(r2.dataset.dr2,null);toast("Wiederhergestellt.");rMList();rPanel(true)}catch(err){wfail(err)}return}}
 const a=e.target.closest("[data-a]");if(!a||!M||!MS.sel)return;const el=MS.sel;const mod=M.get("modeling"),ef=M.get("elementFactory"),sel=M.get("selection"),de=M.get("directEditing");
 try{if(a.dataset.a==="nx"){const n=NEXT.find(x=>x[0]===a.dataset.nx);if(!n)return;const attrs={type:n[1]};if(n[1]==="bpmn:SubProcess")attrs.isExpanded=false;if(typeof n[4]==="string")attrs.eventDefinitionType=n[4];
 let s;try{s=M.get("autoPlace").append(el,ef.createShape(attrs))}catch(err){toast("Das passt hier nicht direkt dahinter – bitte einen Schritt anklicken.",4000);return}sel.select(s);if(/Task$|SubProcess$|TextAnnotation$|Reference$/.test(n[1]))de.activate(s);scrollToEl(s)}
@@ -742,7 +770,7 @@ $("#house").innerHTML=`<div class="flowline"><span>Kundenanforderung</span><i></
 const A=c=>(S.all[c]||[]).filter(d=>(d.proj||"p-farblager")===c2);let c2="";
 $("#projs").innerHTML=S.projekte.length?S.projekte.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"de")).map((pr,ix)=>{c2=pr.id;const fq=A("fragen"),gk=fq.filter(q=>q.status==="geklärt").length,op=A("punkte").filter(x=>x.status!=="erledigt").length;
 return `<article class="pc2" style="--pc:${pr.farbe||PCOLS[ix%PCOLS.length]}" aria-current="${pr.id===ui.proj}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1"><h3>${esc(pr.name)}</h3><p>${esc(pr.beschreibung||"")}</p></div>${ring(fq.length?gk/fq.length:0,"var(--blue)")}</div>
-<div class="nums"><span><b>${gk}/${fq.length}</b>Fragen</span><span><b>${A("bpmn").length}</b>Diagramme</span><span><b>${A("vsm").length}</b>Wertströme</span><span><b>${op}</b>offen</span>${pill(pr.status||"aktiv")}</div>
+<div class="nums"><span><b>${gk}/${fq.length}</b>Fragen</span><span><b>${A("bpmn").filter(d=>!d.stat).length}</b>Diagramme</span><span><b>${A("vsm").length}</b>Wertströme</span><span><b>${op}</b>offen</span>${pill(pr.status||"aktiv")}</div>
 <div class="row">${avatars(pr.wer)}<span style="flex:1"></span><button class="btn sm" data-pe="${esc(pr.id)}">✎ Bearbeiten</button><button class="btn sm pri" data-po="${esc(pr.id)}">Öffnen</button></div></article>`}).join(""):`<p class="mute">Noch keine Projekte.</p>`;rProjSel()}
 function rProjSel(){const s=$("#projSel");s.innerHTML=S.projekte.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"de")).map(p=>`<option value="${esc(p.id)}"${p.id===ui.proj?" selected":""}>${esc(p.name)}</option>`).join("")||`<option value="">–</option>`}
 function switchProj(id,view){if(!id)return;const ch=id!==ui.proj;ui.proj=id;LS.set("pm_proj",id);SCOPED.forEach(applyScope);S.cfg=cfgFor();
@@ -929,7 +957,7 @@ $("#themeBtn").addEventListener("click",()=>{const n=document.documentElement.da
 function applyScope(c){S[c]=(S.all[c]||[]).filter(d=>(d.proj||"p-farblager")===ui.proj)}
 function cfgFor(){return S.cfgs["plan_"+ui.proj]||(ui.proj==="p-farblager"?S.cfgs.plan:null)||{}}
 function rAll(){rHero();rStart();rFragen();rPlan();rPers();rRaci();rPunkte();rMList();if(ui.view==="vsm")rVsm(true);else rVsmList();rPanel(true);fillPplList()}
-const R={mitteilungen:()=>{if(!MX.me)return;pmNotifs();mxFresh();mxBadges();if(!$("#ntP").hidden)rNotif()},freigaben:()=>{rFrgBox();if(!$("#ntP").hidden)rNotif()},vsm:()=>{if(ui.view==="vsm")rVsm(false);rStart()},projekte:()=>{if(S.projekte.length&&!S.projekte.some(p=>p.id===ui.proj))switchProj(S.projekte[0].id);rStart();rHero();rRaci()},landkarte:rStart,cfg:()=>{},fragen:()=>{rFragen();rStart()},flaechen:rPlan,personen:()=>{rPers();rFragen();fillPplList()},raci:rRaci,punkte:()=>{rPunkte();rStart()},bpmn:()=>{rMList();rStart()},elinfo:()=>{paintOverlays();if(MS.sel&&isAct(MS.sel.type)&&document.activeElement&&!$("#pan").contains(document.activeElement))rPThumbs()}};
+const R={verlauf:()=>rHist(),mitteilungen:()=>{if(!MX.me)return;pmNotifs();mxFresh();mxBadges();if(!$("#ntP").hidden)rNotif()},freigaben:()=>{rFrgBox();if(!$("#ntP").hidden)rNotif()},vsm:()=>{if(ui.view==="vsm")rVsm(false);rStart()},projekte:()=>{if(S.projekte.length&&!S.projekte.some(p=>p.id===ui.proj))switchProj(S.projekte[0].id);rStart();rHero();rRaci()},landkarte:rStart,cfg:()=>{},fragen:()=>{rFragen();rStart()},flaechen:rPlan,personen:()=>{rPers();rFragen();fillPplList()},raci:rRaci,punkte:()=>{rPunkte();rStart()},bpmn:()=>{rMList();rStart()},elinfo:()=>{paintOverlays();if(MS.sel&&isAct(MS.sel.type)&&document.activeElement&&!$("#pan").contains(document.activeElement))rPThumbs()}};
 ui.proj=LS.get("pm_proj")||"p-farblager";ui.vsm=LS.get("pm_vsm_"+ui.proj)||"";
 Object.keys(R).forEach(c=>db.collection(c).onSnapshot(s=>{const docs=s.docs.map(d=>({id:d.id,...d.data()}));S.all[c]=docs;
 if(c==="cfg"){S.cfgs=Object.fromEntries(docs.map(d=>[d.id,d]));S.cfg=cfgFor();rPlan();return}
@@ -1051,6 +1079,36 @@ $("#pFrgTx").value="";$("#pFrgTo").value="";toast("Freigabe an "+uname(to)+" ges
 {const _rp=rPanel;rPanel=function(f){_rp(f);rFrgBox()}}
 try{const FC={angefragt:"#B87500",freigegeben:"#1d8a4f",abgelehnt:"#D64545"};for(const k in FC)if(!STC[k])STC[k]=FC[k]}catch(e){}
 setInterval(()=>{if(started&&TOK)mxPoll()},10000);setInterval(()=>{if(started&&TOK&&document.visibilityState==="visible")heartbeat()},60000);
+
+/* ---- Verlauf der Änderungen ---- */
+const HI={t:null,buf:{},tick:new Set()};
+const HA={"hinzugefügt":["+","#12805c"],"gelöscht":["−","#D64545"],"umbenannt":["✎","#0077B6"],"verschoben":["↔","#6b4fbb"],"verbunden":["→","#0e7c86"],"Art geändert":["⟳","#B87500"],"Bahn hinzugefügt":["≡","#12805c"]};
+function histOf(d){if(HI.buf[d])return HI.buf[d];const v=(S.all.verlauf||[]).find(x=>x.id===d);return v&&Array.isArray(v.e)?v.e:[]}
+function hName(el){const bo=el&&el.businessObject;return (bo&&bo.name)||TYPN[el.type]||String(el.type||"").replace("bpmn:","")}
+function hWho(){try{return MX.me?uname(MX.me):(LS.get("pm_user")||"")}catch(e){return LS.get("pm_user")||""}}
+function hAdd(a,el,x){if(!MS.cur||MS.importing||!el||el.type==="label")return;const k=a+"|"+el.id;if(HI.tick.has(k))return;HI.tick.add(k);setTimeout(()=>HI.tick.clear(),0);
+const d=MS.cur;const list=HI.buf[d]||(HI.buf[d]=histOf(d).slice());const e={t:Date.now(),w:hWho(),a,el:el.id,n:hName(el),ty:TYPN[el.type]||"",x:x||""};const L=list[0];
+if(L&&L.el===e.el&&L.a===a&&(a==="verschoben"||a==="umbenannt")&&e.t-L.t<120000){L.t=e.t;L.n=e.n;L.x=e.x}else list.unshift(e);if(list.length>300)list.length=300;
+clearTimeout(HI.t);HI.t=setTimeout(()=>hSave(d),1500);rHist()}
+async function hSave(d){const e=HI.buf[d];if(!e)return;try{await db.doc("verlauf/"+d).set({diag:d,proj:ui.proj,e});delete HI.buf[d]}catch(err){}}
+function hookHist(){M.on("commandStack.postExecuted",ev=>{const c=ev.command,x=ev.context||{};try{
+if(c==="shape.append"||c==="shape.create"){if(x.shape&&!x.shape.labelTarget)hAdd(x.shape.type==="bpmn:Lane"?"Bahn hinzugefügt":"hinzugefügt",x.shape)}
+else if(c==="elements.create"){(x.elements||[]).forEach(s=>{if(!s.waypoints&&!s.labelTarget)hAdd("hinzugefügt",s)})}
+else if(c==="lane.add"){if(x.newLane)hAdd("Bahn hinzugefügt",x.newLane)}
+else if(c==="elements.delete"){(x.elements||[]).forEach(s=>{if(!s.waypoints&&!s.labelTarget)hAdd("gelöscht",s)})}
+else if(c==="element.updateLabel"){if(x.element)hAdd("umbenannt",x.element,x.newLabel||"")}
+else if(c==="elements.move"){(x.shapes||[]).forEach(s=>{if(!s.labelTarget&&s.type!=="bpmn:Participant")hAdd("verschoben",s)})}
+else if(c==="shape.replace"){if(x.newShape)hAdd("Art geändert",x.newShape,TYPN[x.newShape.type]||"")}
+else if(c==="connection.create"){const s=x.source,t=x.target;if(s&&t&&!HI.tick.has("hinzugefügt|"+t.id)&&!/Lane|Participant/.test(t.type))setTimeout(()=>{if(!HI.tick.has("hinzugefügt|"+t.id))hAdd("verbunden",t,hName(s)+" → "+hName(t))},0)}
+}catch(e){}})}
+function rHist(){const box=$("#pHist");if(!box||!M)return;const L=histOf(MS.cur);const reg=M.get("elementRegistry");let last="";
+box.innerHTML=L.slice(0,150).map((e,i)=>{const d=dayLbl(e.t);const sep=d!==last?`<div class="hday">${d}</div>`:"";last=d;const [ic,col]=HA[e.a]||["•","#0077B6"];const ok=e.a!=="gelöscht"&&reg.get(e.el);if(ok&&e.a!=="umbenannt"){const cn=ok.businessObject&&ok.businessObject.name;if(cn)e={...e,n:cn}}
+const what=e.a==="umbenannt"?`<b>${esc(e.x||e.n)}</b> umbenannt`:e.a==="verbunden"?`Verbunden: ${esc(e.x)}`:e.a==="Art geändert"?`<b>${esc(e.n)}</b> geändert zu ${esc(e.x)}`:e.a==="gelöscht"?`<s>${esc(e.n)}</s> gelöscht`:`<b>${esc(e.n)}</b> ${esc(e.a)}`;
+return sep+`<button type="button" class="hi" data-hel="${esc(e.el)}" ${ok?"":"disabled"} style="--hc:${col}"><span class="hic">${ic}</span><span><span class="ht">${what}</span><div class="hm">${esc(e.ty&&e.a!=="umbenannt"?e.ty+" · ":"")}${esc(e.w||"")}${e.w?" · ":""}${hhmm(e.t)}</div></span></button>`}).join("")||`<p class="small">Noch keine Änderungen aufgezeichnet. Ab jetzt erscheint hier jede Änderung – mit Person und Uhrzeit.</p>`}
+function goEl(id){const reg=M.get("elementRegistry"),cv=M.get("canvas");const el=reg.get(id);if(!el){toast("Dieser Schritt existiert nicht mehr.");return}
+let r=el;while(r.parent)r=r.parent;if(r!==cv.getRootElement())cv.setRootElement(r);
+setTimeout(()=>{try{cv.scrollToElement(el,{top:160,bottom:160,left:260,right:260})}catch(e){}M.get("selection").select(el);const g=cv.getGraphics(el);if(g){g.classList.remove("flash");void g.getBBox();g.classList.add("flash");setTimeout(()=>g.classList.remove("flash"),3000)}},60)}
+$("#pan").addEventListener("click",e=>{const b=e.target.closest("[data-hel]");if(b&&!b.disabled)goEl(b.dataset.hel)});
 
 route();
 setInterval(()=>{if(started&&TOK&&document.visibilityState==="visible"&&!document.querySelector("dialog[open]"))poll()},15000);
