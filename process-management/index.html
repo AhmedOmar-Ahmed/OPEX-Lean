@@ -73,6 +73,10 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 <nav class="tabs" id="tabs"><a href="#start">Start &amp; Prozesslandkarte</a><span class="tsep"></span><label class="psel" for="projSel">Projekt<select id="projSel"></select></label><button type="button" class="pbtn" id="projAdd" title="Neues Projekt anlegen" aria-label="Neues Projekt anlegen">+</button><button type="button" class="pbtn" id="projEdit" title="Projekt umbenennen / bearbeiten" aria-label="Projekt umbenennen oder bearbeiten">✎</button><a href="#fragen">Fragen</a><a href="#prozess">Prozess-Modeler</a><a href="#vsm">Wertstrom</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
 
 <style>
+.cxs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.cxs .btn{padding:2px 4px;font-size:12.5px}.cxs .btn.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.djs-bendpoints.selected .djs-segment-dragger .djs-visual{display:block!important;fill:#009EE3!important;stroke:#fff!important;stroke-width:1.5px!important}
+.djs-bendpoint .djs-visual{fill:#009EE3!important;stroke:#fff!important;stroke-width:2px!important;r:6}
+.djs-bendpoints.selected .djs-bendpoint,.djs-bendpoints.selected .djs-segment-dragger{display:block}
 .gwx .gxr{display:grid;gap:4px;padding:6px 0;border-top:1px solid var(--line)}.gxt{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gxb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.gxb select{flex:1;min-width:140px;margin:0}.gxh{display:flex;gap:8px;align-items:center}.gxv{font-weight:800;font-size:12.5px;border-radius:6px;padding:2px 8px;background:var(--soft);border:1px solid var(--line)}.gxv.ja{background:#E3F4EA;color:#1d8a4f;border-color:#b9e2c7}.gxv.nein{background:#fde8e8;color:#c23a3a;border-color:#f3c2c2}.gxt.mute{color:var(--mute);font-style:italic;font-weight:500}.gxb .btn{min-width:54px}.gxb .btn.on{background:var(--pri);border-color:var(--pri);color:#fff}.gxb input{flex:1;min-width:0;font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .guideb{background:#f5c518;border-color:#e0b000;color:#1a1a1a;font-weight:800}.guideb:hover{filter:brightness(1.05)}
@@ -256,7 +260,7 @@ dialog.guide{width:min(1000px,96vw);max-height:92vh}.guide .gtabs{display:flex;g
 <div class="cv">
 <div class="tb">
 <button class="btn sm guideb" id="tGuide" type="button">📘 Anleitung</button><span class="sep"></span><button class="btn sm" id="tUndo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button><button class="btn sm" id="tRedo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen">↷</button><span class="sep"></span>
-<button class="btn sm" id="tFit" title="Ganzes Diagramm zeigen">Alles zeigen</button><button class="btn sm" id="tFs">Vollbild</button><button class="btn sm on" id="tMini" aria-pressed="true">Übersicht</button><button class="btn sm" id="tGrid" aria-pressed="false" title="Raster ein- oder ausblenden">▦ Raster</button><span class="sep"></span>
+<button class="btn sm" id="tFit" title="Ganzes Diagramm zeigen">Alles zeigen</button><button class="btn sm" id="tFs">Vollbild</button><button class="btn sm on" id="tMini" aria-pressed="true">Übersicht</button><button class="btn sm" id="tGrid" aria-pressed="false" title="Raster ein- oder ausblenden">▦ Raster</button><button class="btn sm" id="tRoute" title="Alle Pfeile im Bild sauber neu verlegen (rückgängig mit Strg+Z)">⤳ Pfeile ordnen</button><button class="btn sm on" id="tAutoR" aria-pressed="true" title="Beim Verschieben von Schritten die Pfeile automatisch sauber verlegen">Auto-Pfeile</button><span class="sep"></span>
 <button class="btn sm" id="tPng" title="Als Bild herunterladen">PNG</button><button class="btn sm" id="tSvg">SVG</button><button class="btn sm" id="tBpmn">.bpmn</button><button class="btn sm" id="tXls" title="Alle Schritte als Excel-Tabelle">Excel</button>
 <span class="ms ok" id="mState">–</span>
 </div>
@@ -418,7 +422,7 @@ dialog::backdrop{background:#0a1422aa}
 <div class="gb" data-gp="nav" hidden><ul class="gtips">
 <li><b>Bewegen:</b> rechte Maustaste gedrückt halten und ziehen · Leertaste halten und ziehen · Pfeiltasten · Pfeilknöpfe · Klick in die Übersicht.</li>
 <li><b>Zoomen:</b> Strg + Mausrad · Knöpfe − / + · „Alles zeigen“.</li>
-<li><b>Verbinden:</b> Element anklicken → im kleinen Menü daneben den Pfeil ziehen.</li>
+<li><b>Verbinden:</b> Element anklicken → im kleinen Menü daneben den Pfeil ziehen.</li><li><b>Pfeile:</b> Pfeil anklicken → rechts „Sauber neu verlegen“, „Andere Variante“, „Gerade Linie“ oder wählen, an welcher Seite (links/rechts/oben/unten) er beginnt und endet. <b>Biegen:</b> an den blauen Punkten auf der Linie ziehen. „⤳ Pfeile ordnen“ oben verlegt alle Pfeile neu. „Auto-Pfeile“ verlegt Pfeile beim Verschieben automatisch – ausschalten, wenn du alles von Hand biegen willst.</li>
 <li><b>Bahn hinzufügen:</b> Pool oder Bahn anklicken → „Bahn oberhalb/unterhalb“.</li>
 <li><b>Rückgängig:</b> Strg + Z · Wiederholen: Strg + Y.</li>
 <li><b>Verlauf:</b> nichts anklicken → rechts steht jede Änderung; Klick springt zum Schritt.</li>
@@ -569,7 +573,7 @@ sc.onload=async()=>{try{M=new BpmnJS({container:"#canvas",keyboard:{bind:true}})
 M.on("commandStack.changed",()=>{if(MS.importing)return;markDirty();updUndo()});
 M.on("selection.changed",e=>{MS.sel=e.newSelection.length===1?e.newSelection[0]:null;rPanel(true)});
 M.on("element.changed",e=>{if(MS.sel&&e.element===MS.sel)rPanel(false)});
-hookHist();hookGw();M.on("import.done",()=>{paintOverlays();updUndo();MS.main=M.get("canvas").getRootElement();setSub();miniSoon()});
+hookHist();hookGw();hookRoute();M.on("import.done",()=>{paintOverlays();updUndo();MS.main=M.get("canvas").getRootElement();setSub();miniSoon()});
 M.on("root.set",()=>{setSub();miniSoon()});
 M.on("element.click",1500,e=>{const s=M.get("selection");const oe=e.originalEvent||{};if(e.element&&e.element!==M.get("canvas").getRootElement()&&s.isSelected(e.element)&&s.get().length===1&&!oe.shiftKey&&!oe.ctrlKey&&!oe.metaKey)return false});
 M.on("canvas.viewbox.changed",()=>{gridBg();drawVp();const z=$("#zl");if(z)z.textContent=Math.round(M.get("canvas").zoom()*100)+"%"});
@@ -777,6 +781,10 @@ if(T==="bpmn:Participant")h+=`<div class="row"><button class="btn sm" data-a="bo
 if(/Task$/.test(T))h+=`<button class="btn sm" data-a="split">⊞ In Teilschritte aufteilen</button>`;
 if(T==="bpmn:SubProcess"&&!(el.di&&el.di.isExpanded)){const pl=M.get("elementRegistry").get(el.id+"_plane");const nk=pl?pl.children.filter(c=>isAct(c.type)).length:0;h+=`<button class="btn sm pri" data-a="open">⊞ Teilschritte öffnen (${nk})</button>`}
 if(T==="bpmn:ExclusiveGateway"){h+=gwPanel(el)}
+if(T==="bpmn:SequenceFlow"||T==="bpmn:MessageFlow"){const sd=curSides(el);const sb=(k,cur)=>[["l","← links"],["r","→ rechts"],["t","↑ oben"],["b","↓ unten"]].map(([v,l])=>`<button type="button" class="btn sm${cur===v?" on":""}" data-${k}="${v}">${l}</button>`).join("");
+h+=`<div class="sub2 cxp"><h4>Pfeil verlegen</h4><div class="row"><button type="button" class="btn sm pri" data-cx="auto">⤳ Sauber neu verlegen</button><button type="button" class="btn sm" data-cx="next">⟲ Andere Variante</button><button type="button" class="btn sm" data-cx="straight">╱ Gerade Linie</button></div>
+<div class="small">Pfeil beginnt an „${esc(elLabel(el.source))}“:</div><div class="cxs">${sb("cs",sd.s)}</div><div class="small">Pfeil endet an „${esc(elLabel(el.target))}“:</div><div class="cxs">${sb("ce",sd.e)}</div>
+<p class="small" style="margin:0"><b>Selbst biegen:</b> an den blauen Punkten auf der Linie ziehen. <b>Anderes Ziel:</b> die Pfeilspitze auf einen anderen Schritt ziehen.</p></div>`}
 if(/Task$|SubProcess$|CallActivity$/.test(T)){const li=(infoOf(el.id)||{}).link;const ld=li&&S.bpmn.find(x=>x.id===li);
 h+=`<div class="sub2"><h4>Prozess in diesem Schritt</h4>${ld?`<button class="btn sm pri" data-lk="open">↗ Detail-Diagramm öffnen: ${esc(ld.name||"Diagramm")}</button><button class="btn sm" data-lk="unlink">Verknüpfung lösen</button>`:`<p class="small" style="margin:0">Zwei Möglichkeiten: kleine Teilschritte direkt im Schritt (⊞) oder ein eigenes, vollständiges Diagramm mit Swimlanes.</p><button class="btn sm" data-lk="new">＋ Eigenes Detail-Diagramm (mit Swimlanes)</button><label class="small" for="lkSel">… oder vorhandenes Diagramm verknüpfen<select id="lkSel" data-lk="sel"><option value="">– Diagramm wählen –</option>${BA().filter(x=>x.id!==MS.cur).map(x=>`<option value="${esc(x.id)}">${esc(x.name||"Ohne Namen")}</option>`).join("")}</select></label>`}</div>`}
 if(isAct(T)){const i=infoOf(el.id)||{};h+=`<h3 style="margin-top:4px">Details zum Schritt</h3>`+INF.map(([k,l,t,o])=>t==="sel"?`<label for="i_${k}">${l}<select id="i_${k}" data-i="${k}">${o.map(x=>`<option${(i[k]||"zu prüfen")===x?" selected":""}>${x}</option>`).join("")}</select></label>`:t==="area"?`<label for="i_${k}">${l}<textarea id="i_${k}" data-i="${k}">${esc(i[k]||"")}</textarea></label>`:`<label for="i_${k}">${l}<input id="i_${k}" data-i="${k}" value="${esc(i[k]||"")}"${k==="wer"?` list="pplList"`:""}></label>`).join("");
@@ -1227,11 +1235,11 @@ return `<div class="sub2 gwx"><h4>Wege dieser Entscheidung</h4><p class="small" 
 ${slot("Ja")}${slot("Nein")}${other.map(c=>`<div class="gxr"><div class="gxh"><span class="gxv">${esc(fnm(c)||"ohne Antwort")}</span><span class="gxt">→ ${esc(elLabel(c.target))}</span></div><div class="gxb"><button type="button" class="btn sm" data-gxs="${esc(c.id)}" data-v="Ja">= Ja</button><button type="button" class="btn sm" data-gxs="${esc(c.id)}" data-v="Nein">= Nein</button><input data-gxi="${esc(c.id)}" value="${esc(fnm(c))}" placeholder="eigene Antwort"><button type="button" class="btn sm del" data-gxdel="${esc(c.id)}">Lösen</button></div></div>`).join("")}
 <div class="row">${out.some(c=>/^ja$/i.test(fnm(c)))&&out.some(c=>/^nein$/i.test(fnm(c)))?`<button type="button" class="btn sm" data-gx="swap">⇅ Ja und Nein tauschen</button>`:""}<button type="button" class="btn sm" data-gx="more">＋ Weiterer Weg (eigene Antwort)</button></div></div>`}
 function addBranches(gw){M.get("selection").select(gw);scrollToEl(gw);rPanel(true);try{M.get("directEditing").activate(gw)}catch(e){}toast("Frage eintippen (z. B. „Farbe auf Lager?“). Dann rechts für Ja und Nein den nächsten Schritt wählen oder verbinden.",6000)}
-function gwConnect(gw,target,v){const mod=M.get("modeling");const c=mod.connect(gw,target);if(c&&v!==undefined)mod.updateLabel(c,v);return c}
+function gwConnect(gw,target,v){const mod=M.get("modeling");const c=mod.connect(gw,target);if(c&&v!==undefined)mod.updateLabel(c,v);if(c){const it=routeConn(c);if(it)applyRoutes([it])}return c}
 function hookGw(){M.on("commandStack.connection.create.postExecuted",ev=>{const c=ev.context&&ev.context.connection;if(!c||c.type!=="bpmn:SequenceFlow")return;const s=c.source;if(!s||s.type!=="bpmn:ExclusiveGateway"||fnm(c))return;
-const have=gwOut(s).filter(x=>x!==c).map(x=>fnm(x).toLowerCase());const v=!have.includes("ja")?"Ja":!have.includes("nein")?"Nein":"";if(v)setTimeout(()=>{try{if(!fnm(c)&&M.get("elementRegistry").get(c.id)){M.get("modeling").updateLabel(c,v);if(MS.sel===s)rPanel(true)}}catch(e){}},0)})}
+const have=gwOut(s).filter(x=>x!==c).map(x=>fnm(x).toLowerCase());const v=!have.includes("ja")?"Ja":!have.includes("nein")?"Nein":"";if(v){try{M.get("modeling").updateLabel(c,v)}catch(e){}}})}
 $("#pan").addEventListener("click",e=>{const g=e.target.closest("[data-gx],[data-gxs],[data-gxnew],[data-gxdel]");if(!g||!MS.sel||!M)return;const gw=MS.sel,mod=M.get("modeling"),reg=M.get("elementRegistry");
-if(g.dataset.gxnew){const v=g.dataset.gxnew;const t=M.get("autoPlace").append(gw,M.get("elementFactory").createShape({type:"bpmn:Task"}));const c=gwOut(gw).find(x=>x.target===t);if(c)mod.updateLabel(c,v);M.get("selection").select(t);try{M.get("directEditing").activate(t)}catch(err){}scrollToEl(t);toast(`${v}-Weg angelegt – Namen für den Schritt eintippen.`);return}
+if(g.dataset.gxnew){const v=g.dataset.gxnew;const t=M.get("autoPlace").append(gw,M.get("elementFactory").createShape({type:"bpmn:Task"}));const c=gwOut(gw).find(x=>x.target===t);if(c){mod.updateLabel(c,v);const it=routeConn(c);if(it)applyRoutes([it])}M.get("selection").select(t);try{M.get("directEditing").activate(t)}catch(err){}scrollToEl(t);toast(`${v}-Weg angelegt – Namen für den Schritt eintippen.`);return}
 if(g.dataset.gxdel){const c=reg.get(g.dataset.gxdel);if(c)mod.removeConnection(c);M.get("selection").select(gw);rPanel(true);return}
 if(g.dataset.gxs){const c=reg.get(g.dataset.gxs);if(!c)return;const v=g.dataset.v;const prev=gwOut(gw).find(x=>x!==c&&fnm(x).toLowerCase()===v.toLowerCase());if(prev)mod.updateLabel(prev,"");mod.updateLabel(c,v);rPanel(true);return}
 const a=g.dataset.gx,out=gwOut(gw);
@@ -1241,6 +1249,51 @@ $("#pan").addEventListener("change",e=>{if(!M||!MS.sel)return;const gw=MS.sel,mo
 if(t.dataset.gxi){const c=reg.get(t.dataset.gxi);if(c){mod.updateLabel(c,t.value.trim());rPanel(true)}return}
 if(t.dataset.gxcon&&t.value){const tg=reg.get(t.value);if(tg){try{gwConnect(gw,tg,t.dataset.gxcon);toast(`${t.dataset.gxcon} → ${elLabel(tg)} verbunden.`)}catch(err){toast("Diese Verbindung ist nicht möglich.")}}M.get("selection").select(gw);rPanel(true);return}
 if(t.dataset.gxto&&t.value){const c=reg.get(t.dataset.gxto),tg=reg.get(t.value);if(c&&tg){const v=fnm(c);mod.removeConnection(c);try{gwConnect(gw,tg,v)}catch(err){toast("Diese Verbindung ist nicht möglich.")}}M.get("selection").select(gw);rPanel(true)}});
+
+/* ---- Pfeile: sauber verlegen, Seiten wählen, biegen ---- */
+const RT={man:new Set(),alt:{},fix:{},auto:LS.get("pm_autor")!=="0"};
+function manKey(){return "pm_man_"+(MS.cur||"")}
+function manLoad(){try{RT.man=new Set(JSON.parse(LS.get(manKey())||"[]"))}catch(e){RT.man=new Set()}}
+function manSave(){LS.set(manKey(),JSON.stringify([...RT.man]))}
+const SIDES=["r","l","t","b"],DV={r:[1,0],l:[-1,0],t:[0,-1],b:[0,1]};
+function dockP(s,sd){const x=s.x,y=s.y,w=s.width,hh=s.height;return sd==="r"?{x:x+w,y:y+hh/2}:sd==="l"?{x,y:y+hh/2}:sd==="t"?{x:x+w/2,y}:{x:x+w/2,y:y+hh}}
+function rootOf(e){let r=e;while(r.parent)r=r.parent;return r}
+function obsFor(c){const r=rootOf(c.source);return M.get("elementRegistry").filter(x=>!x.waypoints&&!x.labelTarget&&x.width&&!["bpmn:Lane","bpmn:Participant","bpmn:Process","bpmn:Collaboration","bpmn:Group","bpmn:TextAnnotation"].includes(x.type)&&x.parent&&rootOf(x)===r&&!(x.type==="bpmn:SubProcess"&&x.di&&x.di.isExpanded)).map(x=>{const own=x===c.source||x===c.target;const m=own?0:10;return{x:x.x-m,y:x.y-m,w:x.width+2*m,h:x.height+2*m}})}
+function hitSeg(a,b,R){if(Math.abs(a.x-b.x)<.5){const x=a.x,y1=Math.min(a.y,b.y),y2=Math.max(a.y,b.y);return x>R.x+.5&&x<R.x+R.w-.5&&y2>R.y+.5&&y1<R.y+R.h-.5}if(Math.abs(a.y-b.y)<.5){const y=a.y,x1=Math.min(a.x,b.x),x2=Math.max(a.x,b.x);return y>R.y+.5&&y<R.y+R.h-.5&&x2>R.x+.5&&x1<R.x+R.w-.5}
+const n=8;for(let i=1;i<n;i++){const px=a.x+(b.x-a.x)*i/n,py=a.y+(b.y-a.y)*i/n;if(px>R.x&&px<R.x+R.w&&py>R.y&&py<R.y+R.h)return true}return false}
+function simp(P){const o=[];P.forEach(p=>{p={x:Math.round(p.x),y:Math.round(p.y)};const l=o[o.length-1];if(l&&l.x===p.x&&l.y===p.y)return;o.push(p)});for(let i=1;i<o.length-1;){const a=o[i-1],b=o[i],c=o[i+1];if((a.x===b.x&&b.x===c.x)||(a.y===b.y&&b.y===c.y)){o.splice(i,1)}else i++}return o}
+function score(P,O,S2){let L=0,hits=0,ov=0;if(S2)for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];for(const [c,d] of S2){if(Math.abs(a.y-b.y)<1&&Math.abs(c.y-d.y)<1&&Math.abs(a.y-c.y)<14){const o=Math.min(Math.max(a.x,b.x),Math.max(c.x,d.x))-Math.max(Math.min(a.x,b.x),Math.min(c.x,d.x));if(o>8)ov+=300+o}else if(Math.abs(a.x-b.x)<1&&Math.abs(c.x-d.x)<1&&Math.abs(a.x-c.x)<14){const o=Math.min(Math.max(a.y,b.y),Math.max(c.y,d.y))-Math.max(Math.min(a.y,b.y),Math.min(c.y,d.y));if(o>8)ov+=300+o}}}for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];L+=Math.abs(a.x-b.x)+Math.abs(a.y-b.y);for(const R of O)if(hitSeg(a,b,R))hits++;}
+let back=0;for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1];const d1x=Math.sign(b.x-a.x),d1y=Math.sign(b.y-a.y),d2x=Math.sign(c.x-b.x),d2y=Math.sign(c.y-b.y);if(d1x&&d1x===-d2x||d1y&&d1y===-d2y)back++}
+return L+(P.length-2)*28+hits*100000+back*400+ov}
+function routes(c,fs,fe){const s=c.source,t=c.target,O=obsFor(c);const ST=24;let xs=new Set(),ys=new Set();O.forEach(R=>{[14,34].forEach(m=>{xs.add(R.x-m);xs.add(R.x+R.w+m);ys.add(R.y-m);ys.add(R.y+R.h+m)})});const all=[];
+const rt=rootOf(c.source);const S2=[];M.get("elementRegistry").filter(x=>x.waypoints&&x!==c&&x.type==="bpmn:SequenceFlow"&&rootOf(x)===rt).forEach(x=>{for(let i=0;i<x.waypoints.length-1;i++)S2.push([x.waypoints[i],x.waypoints[i+1]])});
+(fs?[fs]:SIDES).forEach(ss=>(fe?[fe]:SIDES).forEach(es=>{const P0=dockP(s,ss),P1=dockP(t,es);const Q0={x:P0.x+DV[ss][0]*ST,y:P0.y+DV[ss][1]*ST},Q1={x:P1.x+DV[es][0]*ST,y:P1.y+DV[es][1]*ST};
+const X=new Set([...xs,(Q0.x+Q1.x)/2,Q0.x,Q1.x]),Y=new Set([...ys,(Q0.y+Q1.y)/2,Q0.y,Q1.y]);const mids=[[{x:Q1.x,y:Q0.y}],[{x:Q0.x,y:Q1.y}]];
+X.forEach(x=>mids.push([{x,y:Q0.y},{x,y:Q1.y}]));Y.forEach(y=>mids.push([{x:Q0.x,y},{x:Q1.x,y}]));
+mids.forEach(m=>{const P=simp([P0,Q0,...m,Q1,P1]);let sc=score(P,O,S2);if(ss==="r"&&es==="l"&&t.x>s.x+s.width)sc-=20;all.push({P,sc,ss,es})})}));
+all.sort((a,b)=>a.sc-b.sc);const seen=new Set(),out=[];for(const r of all){const k=JSON.stringify(r.P);if(seen.has(k))continue;seen.add(k);out.push(r);if(out.length>=8)break}return out}
+function labelFix(c,P){const lb=c.label;if(!lb)return null;let i=0;let a=P[0],b=P[1];for(let k=0;k<P.length-1;k++){const d=Math.abs(P[k].x-P[k+1].x)+Math.abs(P[k].y-P[k+1].y);if(d>40){a=P[k];b=P[k+1];i=k;break}}
+const horiz=Math.abs(a.y-b.y)<1;const tx=horiz?a.x+(b.x>a.x?18:-18-lb.width):a.x+8,ty=horiz?a.y-lb.height-4:a.y+(b.y>a.y?14:-14-lb.height);return{x:tx-lb.x,y:ty-lb.y}}
+function applyRoutes(items){if(!items.length)return;M.get("commandStack").execute("pm.route",{items})}
+function routeConn(c,fs,fe,pick){const R=routes(c,fs,fe);if(!R.length)return null;const r=R[Math.min(pick||0,R.length-1)];return [c,r.P,labelFix(c,r.P)]}
+function curSides(c){const w=c.waypoints||[];if(w.length<2)return{};const sd=(s,p)=>{if(!s)return"";const d=[["l",Math.abs(p.x-s.x)],["r",Math.abs(p.x-(s.x+s.width))],["t",Math.abs(p.y-s.y)],["b",Math.abs(p.y-(s.y+s.height))]].sort((a,b)=>a[1]-b[1]);return d[0][0]};return{s:sd(c.source,w[0]),e:sd(c.target,w[w.length-1])}}
+function hookRoute(){class H{preExecute(ctx){const mod=M.get("modeling");ctx.items.forEach(([c,P,lf])=>{if(!M.get("elementRegistry").get(c.id))return;mod.updateWaypoints(c,P,{pmRoute:true});if(lf&&c.label&&(Math.abs(lf.x)>1||Math.abs(lf.y)>1))mod.moveShape(c.label,lf)})}}
+M.get("commandStack").registerHandler("pm.route",H);
+M.on("commandStack.connection.updateWaypoints.postExecuted",e=>{const x=e.context||{};const hi=x.hints||{};if(hi.pmRoute)return;if(hi.bendpointMove||hi.segmentMove||hi.connectionStart||hi.connectionEnd){RT.man.add(x.connection.id);manSave()}});
+M.on("commandStack.connection.reconnect.postExecuted",e=>{const c=e.context&&e.context.connection;if(c){RT.man.add(c.id);manSave()}});
+M.on("commandStack.elements.move.postExecuted",e=>{if(!RT.auto||MS.importing)return;const sh=(e.context&&e.context.shapes)||[];const cs=new Set();sh.forEach(s=>[...(s.incoming||[]),...(s.outgoing||[])].forEach(c=>{if(c.type==="bpmn:SequenceFlow"&&!RT.man.has(c.id))cs.add(c)}));const it=[...cs].map(c=>routeConn(c)).filter(Boolean);if(it.length)applyRoutes(it)});
+M.on("commandStack.connection.create.postExecuted",200,e=>{if(!RT.auto||MS.importing)return;const c=e.context&&e.context.connection;if(!c||c.type!=="bpmn:SequenceFlow")return;try{const it=routeConn(c);if(it)M.get("modeling").updateWaypoints(c,it[1],{pmRoute:true})}catch(err){}});
+M.on("import.done",manLoad)}
+$("#pan").addEventListener("click",e=>{const b=e.target.closest("[data-cx],[data-cs],[data-ce]");if(!b||!MS.sel||!MS.sel.waypoints)return;const c=MS.sel;const sd=curSides(c);
+if(b.dataset.cx==="straight"){const s=c.source,t=c.target;const cs={x:s.x+s.width/2,y:s.y+s.height/2},ct={x:t.x+t.width/2,y:t.y+t.height/2};M.get("commandStack").execute("pm.route",{items:[[c,[cs,ct],null]]});RT.man.add(c.id);manSave();rPanel(true);return}
+let it;const fx=RT.fix[c.id]||(RT.fix[c.id]={});if(b.dataset.cx==="auto"){RT.alt[c.id]=0;delete RT.fix[c.id];it=routeConn(c);RT.man.delete(c.id);manSave()}
+else if(b.dataset.cx==="next"){RT.alt[c.id]=((RT.alt[c.id]||0)+1)%8;it=routeConn(c,fx.s,fx.e,RT.alt[c.id]);RT.man.add(c.id);manSave()}
+else if(b.dataset.cs){fx.s=b.dataset.cs;RT.alt[c.id]=0;it=routeConn(c,fx.s,fx.e);RT.man.add(c.id);manSave()}
+else if(b.dataset.ce){fx.e=b.dataset.ce;RT.alt[c.id]=0;it=routeConn(c,fx.s,fx.e);RT.man.add(c.id);manSave()}
+if(it){applyRoutes([it]);M.get("selection").select(c);rPanel(true)}});
+$("#tRoute").addEventListener("click",()=>{if(!M||!MS.cur)return;const root=M.get("canvas").getRootElement();const cs=M.get("elementRegistry").filter(x=>x.type==="bpmn:SequenceFlow"&&rootOf(x)===root);const it=cs.map(c=>routeConn(c)).filter(Boolean);applyRoutes(it);RT.man.clear();manSave();toast(it.length+" Pfeile neu verlegt. Rückgängig mit Strg+Z.",4000)});
+function setAutoR(on){RT.auto=on;LS.set("pm_autor",on?"1":"0");$("#tAutoR").classList.toggle("on",on);$("#tAutoR").setAttribute("aria-pressed",on)}
+$("#tAutoR").addEventListener("click",()=>{setAutoR(!RT.auto);toast(RT.auto?"Auto-Pfeile an: beim Verschieben werden Pfeile sauber verlegt.":"Auto-Pfeile aus: Pfeile bleiben, wie du sie gebogen hast.")});setAutoR(RT.auto);
 
 route();
 setInterval(()=>{if(started&&TOK&&document.visibilityState==="visible"&&!document.querySelector("dialog[open]"))poll()},15000);
