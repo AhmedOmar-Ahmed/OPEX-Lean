@@ -26,11 +26,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 #login input{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);width:100%}
 #login .err{color:var(--er);font-size:13px;min-height:18px;font-weight:600}
 </style></head><body>
-<div id="login" hidden><form id="loginForm" autocomplete="on"><img src="../bk-logo.jpg" alt="Bischof+Klein"><h2>Process Management</h2><p class="small" style="margin:0">Mit deinem Benutzernamen und Passwort aus dem KPI Cockpit anmelden.</p>
+<div id="login" hidden><form id="loginForm" autocomplete="on"><img src="../bk-logo.jpg" alt="Bischof+Klein"><h2>Process Management</h2><p class="small" style="margin:0">Mit deinem Benutzernamen oder deiner E-Mail und deinem Passwort anmelden.</p>
 <label for="loginUser" class="small" style="display:grid;gap:4px;font-weight:600">E-Mail oder Benutzername<input id="loginUser" name="username" autocomplete="username" required autocapitalize="off" spellcheck="false"></label>
 <label for="loginPw" class="small" style="display:grid;gap:4px;font-weight:600">Passwort<input id="loginPw" type="password" autocomplete="current-password" required></label>
-<button class="btn pri" type="submit" id="loginBtn" style="justify-content:center">Anmelden</button><div class="err" id="loginErr" role="alert"></div>
-<a class="small" href="../" style="justify-self:start">← Zurück zum KPI Cockpit</a></form></div>
+<button class="btn pri" type="submit" id="loginBtn" style="justify-content:center">Anmelden</button><div class="err" id="loginErr" role="alert"></div></form></div>
 
 <style>
 .top{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px max(2.5vw,14px);min-height:64px;flex-wrap:wrap}
@@ -60,7 +59,7 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 </style>
 <header class="top">
 <img src="../bk-logo.jpg" alt="Bischof+Klein"><span class="sepv"></span><b>Process Management</b><span class="sync" id="sync">Verbinde …</span>
-<span class="grow"></span><button type="button" class="tbb chatb" id="tbChat" hidden aria-label="Chat" title="Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.6-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg><span>Chat</span><i class="bdg" hidden>0</i></button><button type="button" class="tbb belb" id="tbBell" hidden aria-label="Mitteilungen" title="Mitteilungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Mitteilungen</span><i class="bdg" hidden>0</i></button><span class="meav" id="tbMe" hidden></span><button class="btn sm" id="themeBtn" type="button">Hell / Dunkel</button><button class="btn sm" id="logoutBtn" type="button">Abmelden</button><a class="back" href="../">← Zurück zum KPI Cockpit</a>
+<span class="grow"></span><button type="button" class="tbb chatb" id="tbChat" hidden aria-label="Chat" title="Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.6-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg><span>Chat</span><i class="bdg" hidden>0</i></button><button type="button" class="tbb belb" id="tbBell" hidden aria-label="Mitteilungen" title="Mitteilungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Mitteilungen</span><i class="bdg" hidden>0</i></button><span class="meav" id="tbMe" hidden></span><button class="btn sm" id="themeBtn" type="button">Hell / Dunkel</button><button class="btn sm" id="logoutBtn" type="button">Abmelden</button>
 </header>
 <aside class="pnl" id="chatP" hidden role="dialog" aria-label="Chat"><div class="pnh"><div><b>Chat</b> <span class="onl"><i></i><span id="chOnl">0 online</span></span></div><button type="button" class="pnx" data-px aria-label="Schließen">✕</button></div>
 <div id="chHome"><div class="pns"><input id="chSearch" placeholder="Person suchen …" aria-label="Person suchen" autocomplete="off"></div><div class="chlist" id="chRooms"></div></div>
@@ -930,7 +929,7 @@ catch(err){$("#loginErr").textContent=err.status===400?"E-Mail/Benutzername oder
 $("#logoutBtn").addEventListener("click",async()=>{try{if(TOK)await fetch(SB+"/auth/v1/logout",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+TOK.access}})}catch(e){}TOK=null;saveTok(null);location.reload()});
 $("#loginUser").value=LS.get("pm_user")||"";
 TOK=loadTok();ensureTok().then(ok=>{if(ok)startApp();else showLogin("")});
-/* ================= Chat & Mitteilungen (wie im KPI Cockpit) ================= */
+/* ================= Chat & Mitteilungen ================= */
 const LOC="LEN";
 const MX={ok:false,me:"",people:[],msgs:[],reads:{},seen:{},notifs:[],room:"",nf:"alle",known:null,firstN:true};
 function jwtSub(t){try{let p=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");p+="=".repeat((4-p.length%4)%4);return JSON.parse(atob(p)).sub||""}catch(e){return ""}}
@@ -1024,12 +1023,12 @@ function rFrgBox(){const p=$("#pan");if(!p||!MX.ok)return;const el=MS&&MS.sel;le
 if(!el||!MS.cur||/Process|Collaboration|Lane|SequenceFlow|Association/.test(el.type)){if(box)box.remove();return}
 if(!box||box.dataset.el!==el.id){if(box)box.remove();box=document.createElement("div");box.className="pfrg";box.id="pFrg";box.dataset.el=el.id;
 const opts=MX.people.filter(u=>u.user_id!==MX.me).map(u=>`<option value="${esc(u.user_id)}">${esc(pName(u))}</option>`).join("");
-box.innerHTML=`<h4>Freigabe</h4><div id="pFrgList"></div><label for="pFrgTo" class="small">An (nur Personen mit Zugang zum KPI Cockpit)<select id="pFrgTo"><option value="">– Person wählen –</option>${opts}</select></label><textarea id="pFrgTx" rows="2" placeholder="Nachricht (optional), z. B. „Bitte prüfen, ob der Ablauf so stimmt.“"></textarea><button type="button" class="btn pri sm" id="pFrgGo">Zur Freigabe senden</button>`;
+box.innerHTML=`<h4>Freigabe</h4><div id="pFrgList"></div><label for="pFrgTo" class="small">An (nur Personen mit Zugang zum Tool)<select id="pFrgTo"><option value="">– Person wählen –</option>${opts}</select></label><textarea id="pFrgTx" rows="2" placeholder="Nachricht (optional), z. B. „Bitte prüfen, ob der Ablauf so stimmt.“"></textarea><button type="button" class="btn pri sm" id="pFrgGo">Zur Freigabe senden</button>`;
 const ref=p.querySelector("h3");if(ref&&ref.nextSibling)p.insertBefore(box,ref.nextSibling.nextSibling||null);else p.prepend(box)}
 const L=(S.all.freigaben||[]).filter(m=>m.diag===MS.cur&&m.el===el.id).sort((a,b)=>(b.ts||0)-(a.ts||0));
 $("#pFrgList").innerHTML=L.length?L.map(m=>`<div class="small">${pill(m.status)} an <b>${esc(uname(m.recipient))}</b> · ${esc(m.geaendert||"")}${m.antwort?`<br>„${esc(m.antwort)}“`:""}</div>`).join(""):`<p class="small" style="margin:0">Noch nicht zur Freigabe gesendet.</p>`}
 document.addEventListener("click",async e=>{if(!e.target||e.target.id!=="pFrgGo")return;const to=$("#pFrgTo").value;if(!to){toast("Bitte eine Person auswählen.");$("#pFrgTo").focus();return}
-if(!person(to)){toast("Nur Personen mit Zugang zum KPI Cockpit können Freigaben erhalten.");return}
+if(!person(to)){toast("Nur Personen mit Zugang zum Tool können Freigaben erhalten.");return}
 const el=MS.sel;if(!el)return;const d=S.bpmn.find(x=>x.id===MS.cur)||{};const b=e.target;b.disabled=true;const id=crypto.randomUUID();const elname=(el.businessObject&&el.businessObject.name)||"Prozessschritt";const tx=$("#pFrgTx").value.trim();
 try{await db.doc("freigaben/"+id).set({proj:ui.proj,diag:MS.cur,el:el.id,elname,diagname:d.name||"",sender:MX.me,recipient:to,text:tx,status:"angefragt",ts:Date.now(),geaendert:nowStr()});
 await notify(to,uname(MX.me)+" bittet um Freigabe: "+elname,(d.name?d.name+(tx?" – ":""):"")+tx,{proj:ui.proj,diag:MS.cur,el:el.id,fr:id});
