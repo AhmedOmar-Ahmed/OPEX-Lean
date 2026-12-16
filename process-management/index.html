@@ -73,6 +73,12 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 <nav class="tabs" id="tabs"><a href="#start">Start &amp; Prozesslandkarte</a><span class="tsep"></span><label class="psel" for="projSel">Projekt<select id="projSel"></select></label><button type="button" class="pbtn" id="projAdd" title="Neues Projekt anlegen" aria-label="Neues Projekt anlegen">+</button><button type="button" class="pbtn" id="projEdit" title="Projekt umbenennen / bearbeiten" aria-label="Projekt umbenennen oder bearbeiten">✎</button><a href="#fragen">Fragen</a><a href="#prozess">Prozess-Modeler</a><a href="#vsm">Wertstrom</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
 
 <style>
+.subbtn{display:grid;gap:2px;text-align:left;width:100%;background:#EFE7FF;border:2px solid #6b4fbb;color:#3b2a7a;font-weight:800;border-radius:12px;padding:10px 12px}.subbtn span{font-weight:500;font-size:12.5px;color:#5b4a99}.subbtn:hover{background:#e4d8ff}
+#canvasWrap.insub{box-shadow:inset 0 0 0 4px #6b4fbb;background:#f7f3ff}#canvasWrap.insub #canvas.grid{--g1:rgba(107,79,187,.08);--g2:rgba(107,79,187,.18)}
+.subbar{flex-wrap:wrap;gap:4px 12px;padding:6px 12px!important;max-width:70%;align-items:center;background:#6b4fbb!important;color:#fff!important;border-color:#6b4fbb!important}.subbar .small{color:#e6dcff}.subbar .crumb b{font-size:15px}.subbar #tBack{background:#fff;color:#3b2a7a;border-color:#fff;font-weight:800}
+.sibs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex-basis:100%}.chipb{border:1px solid #d9ccff;background:#ffffff22;color:#fff;border-radius:99px;padding:3px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.chipb.on{background:#fff;color:#3b2a7a}
+.subempty[hidden]{display:none!important}.subempty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}.subempty>div{pointer-events:auto;background:#fff;border:2px dashed #6b4fbb;border-radius:18px;padding:22px 28px;text-align:center;max-width:380px;box-shadow:0 10px 30px rgba(59,42,122,.15)}.subempty b{font-size:18px;color:#3b2a7a}.subempty .btn.pri{background:#6b4fbb;border-color:#6b4fbb}
+.pm-sub .djs-visual>rect{fill:#EFE7FF!important;stroke:#6b4fbb!important}
 .savebar{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px -14px -14px;padding:10px 14px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 14px rgba(0,28,73,.06);border-radius:0 0 16px 16px}
 .savebar .btn{font-weight:800}.savebar .unsaved{color:#B87500;font-weight:700}.savebar .saved{color:#1d8a4f;font-weight:700}
 .cxs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.cxs .btn{padding:2px 4px;font-size:12.5px}.cxs .btn.on{background:var(--pri);border-color:var(--pri);color:#fff}
@@ -267,7 +273,7 @@ dialog.guide{width:min(1000px,96vw);max-height:92vh}.guide .gtabs{display:flex;g
 <span class="ms ok" id="mState">–</span>
 </div>
 <div class="canvas" id="canvasWrap"><div id="canvas" style="position:absolute;inset:0"></div>
-<div class="subbar" id="subbar" hidden><span id="subName">Teilschritte</span><button class="btn sm pri" id="tBack">← Zurück zum Hauptprozess</button></div>
+<div class="subbar" id="subbar" hidden><button class="btn sm" id="tBack">← Gesamtprozess</button><div class="crumb"><span class="small">Du bist in:</span> <b id="subName">Schritt</b><span id="subLane" class="small"></span></div><div class="sibs" id="subSibs"></div></div><div class="subempty" id="subEmpty" hidden><div><b>Leere Seite</b><p id="subEmptyT">Hier zeichnest du die Schritte, die in diesem Schritt passieren.</p><button type="button" class="btn pri" id="subFirst">＋ Ersten Schritt anlegen</button><p class="small">oder ein Symbol links aus der Palette hineinziehen</p></div></div>
 <div class="navpad" aria-label="Ansicht verschieben"><span></span><button data-pan="0,-1" aria-label="Nach oben" title="Nach oben (Pfeiltaste)">▲</button><span></span><button data-pan="-1,0" aria-label="Nach links" title="Nach links">◀</button><button data-pan="fit" aria-label="Alles zeigen" title="Alles zeigen">⤢</button><button data-pan="1,0" aria-label="Nach rechts" title="Nach rechts">▶</button><span></span><button data-pan="0,1" aria-label="Nach unten" title="Nach unten">▼</button><span></span></div>
 <div class="zoompad" aria-label="Zoom"><button data-zm="out" title="Verkleinern" aria-label="Verkleinern">−</button><span id="zl">100%</span><button data-zm="in" title="Vergrößern" aria-label="Vergrößern">+</button><button data-zm="1" title="Originalgröße 100 %" style="font-size:11px">1:1</button></div>
 <div class="mini" id="mini" title="Übersicht: klicken oder ziehen, um dorthin zu springen"><img id="miniImg" alt=""><div class="vp" id="miniVp"></div><span class="lbl">Übersicht</span></div>
@@ -406,7 +412,7 @@ dialog::backdrop{background:#0a1422aa}
 <li><b>In die richtige Bahn ziehen.</b> Den Schritt mit der Maus in die Bahn der Rolle ziehen, die ihn ausführt.</li>
 <li><b>Entscheidungen einbauen.</b> „Entscheidung (ja / nein)“ wählen und die Raute als <b>Frage</b> benennen („Farbe auf Lager?“). Rechts unter „Wege dieser Entscheidung“ legst du für <b>Ja</b> und <b>Nein</b> fest, wohin es geht: „＋ Neuer Schritt“ oder mit einem <b>vorhandenen</b> Schritt verbinden. Ein Pfeil, den du selbst ziehst, bekommt automatisch Ja bzw. Nein. Tauschen und eigene Antworten sind ebenfalls möglich.</li>
 <li><b>Details erfassen.</b> Schritt anklicken → rechts: Status, wer, System/Dokument, Dauer, Probleme, Fotos.</li>
-<li><b>Tiefer gehen, wenn nötig.</b> Ein Schritt ist zu grob? „⊞ In Teilschritte aufteilen“ (kleiner Ablauf im Schritt) oder „＋ Eigenes Detail-Diagramm“ (ganzer Prozess mit Swimlanes). Das ↗ am Schritt öffnet ihn.</li>
+<li><b>Tiefer gehen, wenn nötig.</b> Ein Schritt ist zu grob? Schritt anklicken → „⊞ Schritte in diesem Schritt anlegen“. Es öffnet sich eine <b>leere, lila Seite</b> für die Unterschritte. Schritte mit Unterschritten sind im Gesamtprozess <b>lila</b> und tragen ein ⊞ – ein Klick darauf öffnet sie. Oben in der lila Leiste: „← Gesamtprozess“ und die anderen Schritte mit Unterschritten <b>aus derselben Bahn</b> zum schnellen Wechseln.</li>
 <li><b>Mit „Ende“ abschließen.</b> Jeder Weg endet in einem Endereignis (dicker Kreis), benannt mit dem Ergebnis.</li>
 <li><b>Prüfen lassen.</b> Schritt anklicken → „Zur Freigabe senden“. Die Person bekommt eine Mitteilung und kann freigeben. Freigegebene Schritte werden „bestätigt“.</li>
 <li><b>Teilen.</b> Oben PNG (Bild), Excel (Tabelle aller Schritte) oder .bpmn (für andere BPMN-Programme).</li></ol></div>
@@ -576,7 +582,7 @@ M.on("commandStack.changed",()=>{if(MS.importing)return;markDirty();updUndo()});
 M.on("selection.changed",e=>{MS.sel=e.newSelection.length===1?e.newSelection[0]:null;rPanel(true)});
 M.on("element.changed",e=>{if(MS.sel&&e.element===MS.sel)rPanel(false)});
 hookHist();hookGw();hookRoute();M.on("import.done",()=>{paintOverlays();updUndo();MS.main=M.get("canvas").getRootElement();setSub();miniSoon()});
-M.on("root.set",()=>{setSub();miniSoon()});
+M.on("root.set",()=>{setSub();miniSoon()});M.on("elements.changed",()=>{if(inSub())subEmpty();markSubs()});
 M.on("element.click",1500,e=>{const s=M.get("selection");const oe=e.originalEvent||{};if(e.element&&e.element!==M.get("canvas").getRootElement()&&s.isSelected(e.element)&&s.get().length===1&&!oe.shiftKey&&!oe.ctrlKey&&!oe.metaKey)return false});
 M.on("canvas.viewbox.changed",()=>{gridBg();drawVp();const z=$("#zl");if(z)z.textContent=Math.round(M.get("canvas").zoom()*100)+"%"});
 M.on("commandStack.changed",()=>miniSoon());
@@ -707,11 +713,18 @@ setGrid(LS.get("pm_grid")!=="0");
 $("#tMini").addEventListener("click",()=>{const m=$("#mini");m.hidden=!m.hidden;$("#tMini").classList.toggle("on",!m.hidden);$("#tMini").setAttribute("aria-pressed",!m.hidden);if(!m.hidden)renderMini()});
 /* Teilschritte (Unterprozess) */
 function inSub(){return M&&MS.main&&M.get("canvas").getRootElement()!==MS.main}
-function setSub(){const on=inSub();$("#subbar").hidden=!on;if(on){const r=M.get("canvas").getRootElement();const sp=M.get("elementRegistry").get(String(r.id).replace(/_plane$/,""));$("#subName").textContent="Teilschritte von: "+((sp&&sp.businessObject.name)||"Schritt")}if(!MS.sel)rPanel(true)}
+function laneOf(sp){if(!sp)return null;const reg=M.get("elementRegistry");return reg.filter(x=>x.type==="bpmn:Lane"&&(x.businessObject.flowNodeRef||[]).includes(sp.businessObject)).sort((a,b)=>(a.width*a.height)-(b.width*b.height))[0]||null}
+function subOf(){const r=M.get("canvas").getRootElement();return M.get("elementRegistry").get(String(r.id).replace(/_plane$/,""))}
+function sibSubs(sp){const reg=M.get("elementRegistry");const ln=laneOf(sp);return reg.filter(x=>x.type==="bpmn:SubProcess"&&!(x.di&&x.di.isExpanded)&&rootOf(x)===MS.main&&(ln?laneOf(x)===ln:true)).sort((a,b)=>a.x-b.x)}
+function setSub(){const on=inSub();$("#subbar").hidden=!on;$("#canvasWrap").classList.toggle("insub",!!on);if(on){const sp=subOf();const nm=(sp&&sp.businessObject.name)||"Schritt";$("#subName").textContent=nm;const ln=laneOf(sp);$("#subLane").textContent=ln?" · Bahn: "+((ln.businessObject.name)||""):"";
+const sb=sibSubs(sp);$("#subSibs").innerHTML=sb.length>1?`<span class="small">${ln?"Weitere in dieser Bahn:":"Weitere Schritte mit Unterschritten:"}</span>`+sb.map(x=>`<button type="button" class="chipb${x===sp?" on":""}" data-sib="${esc(x.id)}">${esc((x.businessObject.name)||"Schritt")}</button>`).join(""):"";$("#subEmptyT").textContent=`Hier zeichnest du die Schritte, die in „${nm}“ passieren.`}subEmpty();markSubs();if(!MS.sel)rPanel(true)}
+function subEmpty(){let on=false;if(inSub()){const r=M.get("canvas").getRootElement();on=!M.get("elementRegistry").filter(x=>x!==r&&!x.labelTarget&&rootOf(x)===r).length}$("#subEmpty").hidden=!on}
+function markSubs(){if(!M)return;const cv=M.get("canvas");M.get("elementRegistry").filter(x=>x.type==="bpmn:SubProcess"&&x.parent&&!/_plane$/.test(x.id)&&!(x.di&&x.di.isExpanded)).forEach(x=>{try{cv.addMarker(x,"pm-sub")}catch(e){}})}
+$("#subSibs").addEventListener("click",e=>{const b=e.target.closest("[data-sib]");if(!b)return;const x=M.get("elementRegistry").get(b.dataset.sib);if(x)openSub(x)});
+$("#subFirst").addEventListener("click",()=>{const cv=M.get("canvas"),root=cv.getRootElement(),mod=M.get("modeling"),ef=M.get("elementFactory");const s=mod.createShape(ef.createShape({type:"bpmn:StartEvent"}),{x:160,y:220},root);const t=M.get("autoPlace").append(s,ef.createShape({type:"bpmn:Task"}));subEmpty();M.get("selection").select(t);try{M.get("directEditing").activate(t)}catch(e){}});
 function openSub(el){const cv=M.get("canvas"),reg=M.get("elementRegistry");const plane=reg.get(el.id+"_plane");if(!plane){toast("Teilschritte konnten nicht geöffnet werden.");return}
-cv.setRootElement(plane);const kids=plane.children.filter(c=>!c.labelTarget);
-let s=null;if(!kids.length){const mod=M.get("modeling"),ef=M.get("elementFactory");s=mod.createShape(ef.createShape({type:"bpmn:StartEvent"}),{x:220,y:200},plane)}
-setTimeout(()=>{fitView(false);if(s)M.get("selection").select(s)},80);toast("Teilschritte: Element anklicken → „+ Nächster Schritt“. Zurück mit „← Zurück zum Hauptprozess“.",5000)}
+cv.setRootElement(plane);const kids=M.get("elementRegistry").filter(x=>x!==plane&&!x.labelTarget&&rootOf(x)===plane);
+M.get("selection").select([]);MS.sel=null;setTimeout(()=>{if(kids.length)fitView(false);else{const c=M.get("canvas");c.zoom(1);c.viewbox({x:0,y:0,width:c.viewbox().width,height:c.viewbox().height})}subEmpty()},80)}
 function backMain(){if(!M||!MS.main)return;const cv=M.get("canvas");const r=cv.getRootElement();cv.setRootElement(MS.main);const sp=M.get("elementRegistry").get(String(r.id).replace(/_plane$/,""));setTimeout(()=>{if(sp){try{cv.scrollToElement(sp,{top:120,bottom:120,left:200,right:200})}catch(e){fitView(false)}M.get("selection").select(sp)}else fitView(false)},60)}
 $("#tBack").addEventListener("click",backMain);
 /* Swimlanes zu einem Diagramm ohne Pool hinzufügen */
@@ -780,14 +793,14 @@ if(T!=="bpmn:SequenceFlow"||true)h+=`<label for="pName">Bezeichnung<textarea id=
 if(isFlow&&T!=="bpmn:EndEvent"&&T!=="bpmn:ExclusiveGateway"){const act=/Task$|SubProcess$|CallActivity$|Event$/.test(T);h+=`<div class="nxt"><h4>Was kommt danach?</h4><div class="nxg">${NEXT.filter(n=>act||!/^(doc|store)$/.test(n[0])).map(n=>`<button type="button" class="nxb${n[4]===1?" pri":""}" ${n[0]==="task"?'data-a="task"':n[0]==="end"?'data-a="end"':`data-a="nx" data-nx="${n[0]}"`} title="${esc(n[3])}"><i class="${n[2]}" aria-hidden="true"></i>${esc(n[3])}</button>`).join("")}</div></div>`}
 if(T==="bpmn:Lane")h+=`<div class="row"><button class="btn sm pri" data-a="inlane">+ Schritt in dieser Bahn</button><button class="btn sm" data-a="top">Bahn oberhalb</button><button class="btn sm" data-a="bottom">Bahn unterhalb</button></div>`;
 if(T==="bpmn:Participant")h+=`<div class="row"><button class="btn sm" data-a="bottom">+ Bahn hinzufügen</button></div>`;
-if(/Task$/.test(T))h+=`<button class="btn sm" data-a="split">⊞ In Teilschritte aufteilen</button>`;
-if(T==="bpmn:SubProcess"&&!(el.di&&el.di.isExpanded)){const pl=M.get("elementRegistry").get(el.id+"_plane");const nk=pl?pl.children.filter(c=>isAct(c.type)).length:0;h+=`<button class="btn sm pri" data-a="open">⊞ Teilschritte öffnen (${nk})</button>`}
+if(/Task$/.test(T)&&!inSub())h+=`<button class="btn subbtn" data-a="split">⊞ Schritte in diesem Schritt anlegen<span>öffnet eine leere Seite</span></button>`;
+if(T==="bpmn:SubProcess"&&!(el.di&&el.di.isExpanded)){const pl=M.get("elementRegistry").get(el.id+"_plane");const nk=pl?pl.children.filter(c=>isAct(c.type)).length:0;h+=`<button class="btn subbtn" data-a="open">⊞ Schritte in diesem Schritt öffnen<span>${nk} Schritt${nk===1?"":"e"} darin</span></button>`}
 if(T==="bpmn:ExclusiveGateway"){h+=gwPanel(el)}
 if(T==="bpmn:SequenceFlow"||T==="bpmn:MessageFlow"){const sd=curSides(el);const sb=(k,cur)=>[["l","← links"],["r","→ rechts"],["t","↑ oben"],["b","↓ unten"]].map(([v,l])=>`<button type="button" class="btn sm${cur===v?" on":""}" data-${k}="${v}">${l}</button>`).join("");
 h+=`<div class="sub2 cxp"><h4>Pfeil verlegen</h4><div class="row"><button type="button" class="btn sm pri" data-cx="auto">⤳ Sauber neu verlegen</button><button type="button" class="btn sm" data-cx="next">⟲ Andere Variante</button><button type="button" class="btn sm" data-cx="straight">╱ Gerade Linie</button></div>
 <div class="small">Pfeil beginnt an „${esc(elLabel(el.source))}“:</div><div class="cxs">${sb("cs",sd.s)}</div><div class="small">Pfeil endet an „${esc(elLabel(el.target))}“:</div><div class="cxs">${sb("ce",sd.e)}</div>
 <p class="small" style="margin:0"><b>Selbst biegen:</b> an den blauen Punkten auf der Linie ziehen. <b>Anderes Ziel:</b> die Pfeilspitze auf einen anderen Schritt ziehen.</p></div>`}
-if(/Task$|SubProcess$|CallActivity$/.test(T)){const li=(infoOf(el.id)||{}).link;const ld=li&&S.bpmn.find(x=>x.id===li);
+if(false&&/Task$|SubProcess$|CallActivity$/.test(T)){const li=(infoOf(el.id)||{}).link;const ld=li&&S.bpmn.find(x=>x.id===li);
 h+=`<div class="sub2"><h4>Prozess in diesem Schritt</h4>${ld?`<button class="btn sm pri" data-lk="open">↗ Detail-Diagramm öffnen: ${esc(ld.name||"Diagramm")}</button><button class="btn sm" data-lk="unlink">Verknüpfung lösen</button>`:`<p class="small" style="margin:0">Zwei Möglichkeiten: kleine Teilschritte direkt im Schritt (⊞) oder ein eigenes, vollständiges Diagramm mit Swimlanes.</p><button class="btn sm" data-lk="new">＋ Eigenes Detail-Diagramm (mit Swimlanes)</button><label class="small" for="lkSel">… oder vorhandenes Diagramm verknüpfen<select id="lkSel" data-lk="sel"><option value="">– Diagramm wählen –</option>${BA().filter(x=>x.id!==MS.cur).map(x=>`<option value="${esc(x.id)}">${esc(x.name||"Ohne Namen")}</option>`).join("")}</select></label>`}</div>`}
 if(isAct(T)){const i=infoOf(el.id)||{};h+=`<h3 style="margin-top:4px">Details zum Schritt</h3>`+INF.map(([k,l,t,o])=>t==="sel"?`<label for="i_${k}">${l}<select id="i_${k}" data-i="${k}">${o.map(x=>`<option${(i[k]||"zu prüfen")===x?" selected":""}>${x}</option>`).join("")}</select></label>`:t==="area"?`<label for="i_${k}">${l}<textarea id="i_${k}" data-i="${k}">${esc(i[k]||"")}</textarea></label>`:`<label for="i_${k}">${l}<input id="i_${k}" data-i="${k}" value="${esc(i[k]||"")}"${k==="wer"?` list="pplList"`:""}></label>`).join("");
 h+=`<div><div class="small" style="margin-bottom:4px">Fotos</div><div class="thumbs" id="pThumbs"></div><label class="up" style="margin-top:6px">+ Fotos<input type="file" accept="image/*" multiple id="pUp" hidden></label></div>`}
@@ -821,7 +834,9 @@ else if(a.dataset.a==="task"||a.dataset.a==="gw"||a.dataset.a==="end"){const typ
 else if(a.dataset.a==="top"||a.dataset.a==="bottom"){const n=mod.addLane(el,a.dataset.a);sel.select(n);de.activate(n);toast("Namen der neuen Rolle eintippen, dann Enter.")}
 else if(a.dataset.a==="inlane"){let part=el;while(part&&part.type!=="bpmn:Participant")part=part.parent;const inL=M.get("elementRegistry").filter(x=>x.type!=="label"&&!x.waypoints&&x.type!=="bpmn:Lane"&&x.type!=="bpmn:Participant"&&x.y+x.height/2>el.y&&x.y+x.height/2<el.y+el.height&&x.x>el.x);
 const xr=inL.length?Math.max(...inL.map(x=>x.x+x.width))+100:el.x+120;const n=mod.createShape(ef.createShape({type:"bpmn:Task"}),{x:xr,y:el.y+el.height/2},part);sel.select(n);de.activate(n);scrollToEl(n)}
-else if(a.dataset.a==="split"){const n=M.get("bpmnReplace").replaceElement(el,{type:"bpmn:SubProcess",isExpanded:false});openSub(n)}
+else if(a.dataset.a==="split"){const oldId=el.id,oi=infoOf(oldId);const n=M.get("bpmnReplace").replaceElement(el,{type:"bpmn:SubProcess",isExpanded:false});
+if(oi&&n.id!==oldId){const d={...oi};delete d.id;d.el=n.id;d.diag=MS.cur;db.doc("elinfo/"+MS.cur+"__"+n.id).set(d).then(()=>db.doc("elinfo/"+MS.cur+"__"+oldId).delete()).catch(()=>{})}
+markSubs();openSub(n)}
 else if(a.dataset.a==="open"){openSub(el)}
 else if(a.dataset.a==="del"){mod.removeElements([el]);MS.sel=null;rPanel(true)}}catch(err){toast("Das ging an dieser Stelle nicht: "+(err.message||err),4500)}});
 function scrollToEl(n){const c=M.get("canvas"),vb=c.viewbox();if(n.x+n.width>vb.x+vb.width-40||n.x<vb.x||n.y<vb.y||n.y+n.height>vb.y+vb.height)c.scroll({dx:vb.x+vb.width/2-(n.x+n.width/2),dy:0})}
@@ -1276,8 +1291,7 @@ const X=new Set([...xs,(Q0.x+Q1.x)/2,Q0.x,Q1.x]),Y=new Set([...ys,(Q0.y+Q1.y)/2,
 X.forEach(x=>mids.push([{x,y:Q0.y},{x,y:Q1.y}]));Y.forEach(y=>mids.push([{x:Q0.x,y},{x:Q1.x,y}]));
 mids.forEach(m=>{const P=simp([P0,Q0,...m,Q1,P1]);let sc=score(P,O,S2);if(ss==="r"&&es==="l"&&t.x>s.x+s.width)sc-=20;all.push({P,sc,ss,es})})}));
 all.sort((a,b)=>a.sc-b.sc);const seen=new Set(),out=[];for(const r of all){const k=JSON.stringify(r.P);if(seen.has(k))continue;seen.add(k);out.push(r);if(out.length>=8)break}return out}
-function labelFix(c,P){const lb=c.label;if(!lb)return null;let i=0;let a=P[0],b=P[1];for(let k=0;k<P.length-1;k++){const d=Math.abs(P[k].x-P[k+1].x)+Math.abs(P[k].y-P[k+1].y);if(d>40){a=P[k];b=P[k+1];i=k;break}}
-const horiz=Math.abs(a.y-b.y)<1;const tx=horiz?a.x+(b.x>a.x?18:-18-lb.width):a.x+8,ty=horiz?a.y-lb.height-4:a.y+(b.y>a.y?14:-14-lb.height);return{x:tx-lb.x,y:ty-lb.y}}
+function labelFix(c,P){const lb=c.label;if(!lb)return null;const a=P[0],b=P[1]||P[0];const horiz=Math.abs(a.y-b.y)<1;const tx=horiz?(b.x>=a.x?a.x+6:a.x-6-lb.width):a.x+6,ty=horiz?a.y-lb.height-3:(b.y>=a.y?a.y+4:a.y-4-lb.height);return{x:tx-lb.x,y:ty-lb.y}}
 function applyRoutes(items){if(!items.length)return;M.get("commandStack").execute("pm.route",{items})}
 function routeConn(c,fs,fe,pick){const R=routes(c,fs,fe);if(!R.length)return null;const r=R[Math.min(pick||0,R.length-1)];return [c,r.P,labelFix(c,r.P)]}
 function curSides(c){const w=c.waypoints||[];if(w.length<2)return{};const sd=(s,p)=>{if(!s)return"";const d=[["l",Math.abs(p.x-s.x)],["r",Math.abs(p.x-(s.x+s.width))],["t",Math.abs(p.y-s.y)],["b",Math.abs(p.y-(s.y+s.height))]].sort((a,b)=>a[1]-b[1]);return d[0][0]};return{s:sd(c.source,w[0]),e:sd(c.target,w[w.length-1])}}
