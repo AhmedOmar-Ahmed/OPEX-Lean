@@ -59,7 +59,7 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 </style>
 <header class="top">
 <img src="../bk-logo.jpg" alt="Bischof+Klein"><span class="sepv"></span><b>Process Management</b><span class="sync" id="sync">Verbinde …</span>
-<span class="grow"></span><button type="button" class="tbb chatb" id="tbChat" hidden aria-label="Chat" title="Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.6-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg><span>Chat</span><i class="bdg" hidden>0</i></button><button type="button" class="tbb belb" id="tbBell" hidden aria-label="Mitteilungen" title="Mitteilungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Mitteilungen</span><i class="bdg" hidden>0</i></button><span class="meav" id="tbMe" hidden></span><button class="btn sm" id="themeBtn" type="button">Hell / Dunkel</button><button class="btn sm" id="logoutBtn" type="button">Abmelden</button>
+<span class="grow"></span><button type="button" class="tbb chatb" id="tbChat" hidden aria-label="Chat" title="Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.6-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg><span>Chat</span><i class="bdg" hidden>0</i></button><button type="button" class="tbb taskb" id="tbTask" hidden aria-label="Meine Aufgaben" title="Meine Aufgaben: prüfen und freigeben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Aufgaben</span><i class="bdg" hidden>0</i></button><button type="button" class="tbb belb" id="tbBell" hidden aria-label="Mitteilungen" title="Mitteilungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Mitteilungen</span><i class="bdg" hidden>0</i></button><span class="meav" id="tbMe" hidden></span><button class="btn sm" id="themeBtn" type="button">Hell / Dunkel</button><button class="btn sm" id="logoutBtn" type="button">Abmelden</button>
 </header>
 <aside class="pnl" id="chatP" hidden role="dialog" aria-label="Chat"><div class="pnh"><div><b>Chat</b> <span class="onl"><i></i><span id="chOnl">0 online</span></span></div><button type="button" class="pnx" data-px aria-label="Schließen">✕</button></div>
 <div id="chHome"><div class="pns"><input id="chSearch" placeholder="Person suchen …" aria-label="Person suchen" autocomplete="off"></div><div class="chlist" id="chRooms"></div></div>
@@ -70,7 +70,7 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 <section class="hero"><div class="in"><p class="eyebrow" id="heroE">Bischof+Klein · Werk Lengerich</p><h1 id="heroT">Process Management</h1>
 <p class="sub" id="heroS">Prozesslandkarte, Projekte, Prozessmodelle und Wertströme – an einem Ort, für alle gespeichert.</p>
 <div class="kpis" id="kpis"></div></div></section>
-<nav class="tabs" id="tabs"><a href="#start">Start &amp; Prozesslandkarte</a><span class="tsep"></span><label class="psel" for="projSel">Projekt<select id="projSel"></select></label><button type="button" class="pbtn" id="projAdd" title="Neues Projekt anlegen" aria-label="Neues Projekt anlegen">+</button><button type="button" class="pbtn" id="projEdit" title="Projekt umbenennen / bearbeiten" aria-label="Projekt umbenennen oder bearbeiten">✎</button><a href="#fragen">Fragen</a><a href="#prozess">Prozess-Modeler</a><a href="#vsm">Wertstrom</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
+<nav class="tabs" id="tabs"><a href="#start">Start &amp; Prozesslandkarte</a><a href="#aufgaben">📥 Meine Aufgaben<i class="bdg" id="tabAufN" hidden>0</i></a><span class="tsep"></span><label class="psel" for="projSel">Projekt<select id="projSel"></select></label><button type="button" class="pbtn" id="projAdd" title="Neues Projekt anlegen" aria-label="Neues Projekt anlegen">+</button><button type="button" class="pbtn" id="projEdit" title="Projekt umbenennen / bearbeiten" aria-label="Projekt umbenennen oder bearbeiten">✎</button><a href="#fragen">Fragen</a><a href="#prozess">Prozess-Modeler</a><a href="#vsm">Wertstrom</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
 
 <style>
 .subbtn{display:grid;gap:2px;text-align:left;width:100%;background:#EFE7FF;border:2px solid #6b4fbb;color:#3b2a7a;font-weight:800;border-radius:12px;padding:10px 12px}.subbtn span{font-weight:500;font-size:12.5px;color:#5b4a99}.subbtn:hover{background:#e4d8ff}
@@ -155,6 +155,23 @@ dialog.guide{width:min(1000px,96vw);max-height:92vh}.guide .gtabs{display:flex;g
 .nti .dot{position:absolute;top:14px;right:12px;width:9px;height:9px;border-radius:50%;background:#5b5bd6}
 .nti .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.nti textarea{width:100%;font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:6px}
 .ntft{border-top:1px solid var(--line);padding:10px 16px;font-size:13px;color:var(--mute)}.ntft button{font:inherit;font-size:13px}
+.taskb{background:#6b4fbb}
+.prev .rvhd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prev .mine{border:2px solid #6b4fbb;border-radius:10px;padding:8px;display:grid;gap:6px;background:color-mix(in srgb,#6b4fbb 7%,var(--card))}
+.rjb{border-left:4px solid #c62828;background:color-mix(in srgb,#c62828 7%,var(--card));padding:8px 10px;border-radius:8px;font-size:13px}
+.lfp{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lfs{border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:8px;padding:6px 8px;display:grid;gap:4px}.lfs.cur{box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 35%,transparent)}
+.lfh{font-size:13px}.lfr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}.lfr .av{width:22px;height:22px;font-size:10px}.lfr q{flex-basis:100%;font-size:12.5px;color:var(--mute);margin-left:28px}
+.lfold summary{cursor:pointer;font-size:13px;font-weight:700}
+.ansb{display:grid;gap:6px}.ansb textarea{width:100%;font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.ansb textarea.need{border:2px solid #c62828;background:color-mix(in srgb,#c62828 6%,var(--card))}.ansb .acts{display:flex;flex-wrap:wrap;gap:6px}
+.psize{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:6px}.psize .szh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.psize .szr{display:flex;gap:6px;flex-wrap:wrap}.psize .btn{white-space:normal;text-align:left}.psize label{flex:1;font-size:12.5px}.psize input{width:100%}
+#rvD{width:min(720px,95vw)}.rvf{padding:18px 20px;display:grid;gap:10px;max-height:88vh;overflow:auto}.rvf h2{margin:0;font-size:19px}.rvf h3{margin:0 0 6px;font-size:14px}.rvf h3 small{font-weight:500;color:var(--mute)}
+.rvm{border:0;padding:0;margin:0;display:grid;gap:6px}.rvm legend{font-weight:800;margin-bottom:4px}.rvo{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}.rvo:has(input:checked){border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--card))}.rvo span{display:grid;gap:2px}.rvo small{color:var(--mute)}
+.rvst{border:1px dashed var(--line);border-radius:10px;padding:8px 10px}.ppick{display:flex;flex-wrap:wrap;gap:6px}.ppi{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:3px 10px 3px 4px;font-size:13px;cursor:pointer}.ppi:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card));font-weight:700}.ppi .av{width:22px;height:22px;font-size:10px}
+.rvtg{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}.rvmsg textarea{width:100%}.rvsum{margin:0;font-size:13.5px;background:var(--sky);border-radius:8px;padding:8px 10px}.rverr{margin:0;color:#c62828;font-weight:700;min-height:1em}
+.afh{margin:22px 0 8px;font-size:17px;display:flex;align-items:center;gap:6px}.afg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px}
+.auf{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--ac);border-radius:14px;padding:12px 14px;display:grid;gap:8px;align-content:start}.auf h3{margin:0;font-size:16px}.aufh{display:flex;gap:8px;align-items:center}.aufh .grow{flex:1}.aart{font-weight:800;font-size:13px;color:var(--ac)}
+.aufw{display:flex;align-items:center;gap:8px;font-size:13.5px}.aufq{margin:0;font-style:italic;font-size:13.5px}.afempty{color:var(--mute);margin:4px 0}
+.pubc{display:inline-block;margin-top:3px;font-size:11px;font-weight:800;color:#fff;background:var(--pc);border-radius:99px;padding:1px 8px;width:max-content}
+.lnk{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;text-align:left}
 .pfrg{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}.pfrg h4{margin:0;font-size:13px}
 .pfrg select,.pfrg textarea{width:100%;font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .pbtn{border:1px solid var(--line);background:var(--card);color:var(--bk);border-radius:9px;width:34px;height:34px;font-size:18px;font-weight:800;cursor:pointer;margin-left:4px;flex:none}.pbtn:hover{background:var(--sky);border-color:var(--bk)}
@@ -277,7 +294,7 @@ dialog.guide{width:min(1000px,96vw);max-height:92vh}.guide .gtabs{display:flex;g
 <div class="navpad" aria-label="Ansicht verschieben"><span></span><button data-pan="0,-1" aria-label="Nach oben" title="Nach oben (Pfeiltaste)">▲</button><span></span><button data-pan="-1,0" aria-label="Nach links" title="Nach links">◀</button><button data-pan="fit" aria-label="Alles zeigen" title="Alles zeigen">⤢</button><button data-pan="1,0" aria-label="Nach rechts" title="Nach rechts">▶</button><span></span><button data-pan="0,1" aria-label="Nach unten" title="Nach unten">▼</button><span></span></div>
 <div class="zoompad" aria-label="Zoom"><button data-zm="out" title="Verkleinern" aria-label="Verkleinern">−</button><span id="zl">100%</span><button data-zm="in" title="Vergrößern" aria-label="Vergrößern">+</button><button data-zm="1" title="Originalgröße 100 %" style="font-size:11px">1:1</button></div>
 <div class="mini" id="mini" title="Übersicht: klicken oder ziehen, um dorthin zu springen"><img id="miniImg" alt=""><div class="vp" id="miniVp"></div><span class="lbl">Übersicht</span></div>
-<div class="empty" id="mEmpty"><div><b style="font-size:17px">Modeler wird geladen …</b></div></div></div>
+<div class="afempty" id="mEmpty"><div><b style="font-size:17px">Modeler wird geladen …</b></div></div></div>
 </div>
 <aside class="pan" id="pan"></aside>
 </div>
@@ -368,6 +385,15 @@ tbody tr.cl{cursor:pointer}tbody tr.cl:hover{background:var(--sky)}
 <p class="intro mute">R = macht es · A = verantwortlich (genau eine Rolle pro Zeile) · C = wird gefragt · I = wird informiert. Jede Auswahl wird sofort gespeichert.</p>
 <div class="row" style="margin-top:10px"><button class="btn" id="addTask">+ Aufgabe</button></div>
 <div class="tcard"><table class="raci" id="raci"></table></div>
+</div></section>
+
+<section class="band" data-view="aufgaben" id="aufgaben" hidden><div class="wrap">
+<h2 style="font-size:22px">📥 Meine Aufgaben</h2>
+<p class="intro mute">Alles, was du prüfen, zweitprüfen oder freigeben sollst – aus allen Projekten. Du kannst nur zustimmen oder ablehnen, und zu jeder Entscheidung gehört ein Kommentar.</p>
+<div class="chips" id="afFilt" style="margin-top:10px"><button type="button" class="chip" data-af="alle">Alle</button><button type="button" class="chip" data-af="pruefung">🔍 Prüfung</button><button type="button" class="chip" data-af="zweit">🔎 Zweitprüfung</button><button type="button" class="chip" data-af="freigabe">✅ Freigabe</button></div>
+<h3 class="afh">Wartet auf dich <span class="bdg" id="afMineN">0</span></h3><div class="afg" id="afMine"></div>
+<h3 class="afh">Von dir gesendet</h3><div class="afg" id="afSent"></div>
+<h3 class="afh">Von dir erledigt</h3><div class="tcard" id="afDone"></div>
 </div></section>
 
 <section class="band" data-view="punkte" id="punkte" hidden><div class="wrap">
@@ -521,7 +547,7 @@ doc:p=>{const i=p.indexOf("/");return ref(p.slice(0,i),p.slice(i+1))}};
 function wfail(e){toast("Speichern fehlgeschlagen: "+(e&&e.message?e.message:"bitte nochmal versuchen")+". Die Eingabe bleibt offen.",4500)}
 
 /* ================= Navigation ================= */
-const VIEWS=["start","fragen","prozess","vsm","plan","rollen","punkte"];
+const VIEWS=["start","aufgaben","fragen","prozess","vsm","plan","rollen","punkte"];
 if(!location.hash||location.hash==="#start")history.replaceState(null,"",location.pathname+location.search+"#prozess");
 function route(){let v=(location.hash||"#prozess").slice(1);if(v==="modeler")v="prozess";const ok=VIEWS.includes(v)?v:"prozess";ui.view=ok;rHero();
 document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==ok);
@@ -581,7 +607,7 @@ sc.onload=async()=>{try{M=new BpmnJS({container:"#canvas",keyboard:{bind:true}})
 M.on("commandStack.changed",()=>{if(MS.importing)return;markDirty();updUndo()});
 M.on("selection.changed",e=>{MS.sel=e.newSelection.length===1?e.newSelection[0]:null;rPanel(true)});
 M.on("element.changed",e=>{if(MS.sel&&e.element===MS.sel)rPanel(false)});
-hookHist();hookGw();hookRoute();M.on("import.done",()=>{paintOverlays();updUndo();MS.main=M.get("canvas").getRootElement();setSub();miniSoon()});
+hookHist();hookGw();hookRoute();hookSize();M.on("import.done",()=>{paintOverlays();updUndo();MS.main=M.get("canvas").getRootElement();setSub();miniSoon()});
 M.on("root.set",()=>{setSub();miniSoon()});M.on("elements.changed",()=>{if(inSub())subEmpty();markSubs()});
 M.on("element.click",1500,e=>{const s=M.get("selection");const oe=e.originalEvent||{};if(e.element&&e.element!==M.get("canvas").getRootElement()&&s.isSelected(e.element)&&s.get().length===1&&!oe.shiftKey&&!oe.ctrlKey&&!oe.metaKey)return false});
 M.on("canvas.viewbox.changed",()=>{gridBg();drawVp();const z=$("#zl");if(z)z.textContent=Math.round(M.get("canvas").zoom()*100)+"%"});
@@ -768,7 +794,7 @@ M.get("elementRegistry").filter(e=>isAct(e.type)&&!e.labelTarget).forEach(e=>{co
 ov.add(e,"fk",{position:{top:-12,left:6},html:`<div class="ov" style="--c:${c}"><i></i>${esc(i.wer?String(i.wer).slice(0,18):st)}${nf?" · 📷"+nf:""}</div>`});if(i.link&&S.bpmn.some(x=>x.id===i.link))ov.add(e,"fk",{position:{bottom:4,right:6},html:`<button type="button" class="ovlk" data-golk="${esc(i.link)}" data-from="${esc(e.id)}" title="Detail-Diagramm öffnen">↗</button>`})})}
 /* Eigenschaften-Panel */
 const TYPN={"bpmn:Task":"Schritt (Aufgabe)","bpmn:UserTask":"Schritt (Benutzer)","bpmn:ManualTask":"Schritt (manuell)","bpmn:ServiceTask":"Schritt (System)","bpmn:StartEvent":"Startereignis","bpmn:EndEvent":"Endereignis","bpmn:IntermediateThrowEvent":"Zwischenereignis","bpmn:IntermediateCatchEvent":"Zwischenereignis","bpmn:ExclusiveGateway":"Entscheidung (XOR)","bpmn:ParallelGateway":"Parallel (UND)","bpmn:InclusiveGateway":"Entscheidung (ODER)","bpmn:Participant":"Pool","bpmn:Lane":"Bahn (Rolle)","bpmn:SequenceFlow":"Verbindung","bpmn:DataObjectReference":"Dokument","bpmn:DataStoreReference":"Datenspeicher / System","bpmn:TextAnnotation":"Notiz","bpmn:SubProcess":"Teilprozess"};
-const INF=[["status","Status","sel",["zu prüfen","bestätigt","Problem"]],["wer","Wer (Name)","text"],["system","System / Dokument","text"],["dauer","Dauer / Häufigkeit","text"],["input","Auslöser / Input","text"],["output","Ergebnis / Output","text"],["probleme","Probleme / Auffälligkeiten","area"]];
+const INF=[["status","Status","sel",["zu prüfen","in Prüfung","in Zweitprüfung","in Freigabe","geprüft","freigegeben","abgelehnt","bestätigt","Problem"]],["wer","Wer (Name)","text"],["system","System / Dokument","text"],["dauer","Dauer / Häufigkeit","text"],["input","Auslöser / Input","text"],["output","Ergebnis / Output","text"],["probleme","Probleme / Auffälligkeiten","area"]];
 function rPanel(force){const p=$("#pan");const el=MS.sel;const key=el?el.id:"none";
 if(!force&&p.dataset.key===key){if(el){const n=$("#pName");if(n&&n!==document.activeElement)n.value=el.businessObject.name||""}return}
 p.dataset.key=key;
@@ -1118,14 +1144,14 @@ function rNotif(){const f=MX.nf;let L=MX.notifs;if(f==="ungelesen")L=L.filter(n=
 document.querySelectorAll("[data-nf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.nf===f));
 const ta=document.activeElement;if(ta&&ta.tagName==="TEXTAREA"&&$("#ntList").contains(ta))return;let last="";
 $("#ntList").innerHTML=L.map(n=>{const d=dayLbl(n.created_at);const sep=d!==last?`<div class="ntday">${d}</div>`:"";last=d;const [kl,ic,kc]=KIND[n.kind]||["Mitteilung","🔔","#5b5bd6"];
-const fr=n.link&&n.link.fr?frDoc(n.link.fr):null;const act=fr&&fr.recipient===MX.me&&fr.status==="angefragt";
-return sep+`<div class="nti${n.read_at?"":" un"}" data-n="${esc(n.id)}" style="--kc:${kc}" role="button" tabindex="0"><span class="ic">${ic}${n.created_by?avHtml(n.created_by):""}</span><div style="flex:1;min-width:0"><div class="k">${kl}${fr?" · "+esc(fr.status):""}</div><div class="t">${esc(n.title)}</div>${n.body?`<div class="b">${esc(n.body)}</div>`:""}<div class="tm">${rel(n.created_at)}</div>
-${act?`<textarea rows="2" data-fa placeholder="Kommentar (optional)"></textarea><div class="acts"><button type="button" class="btn sm pri" data-fx="freigegeben">✓ Freigeben</button><button type="button" class="btn sm del" data-fx="abgelehnt">✕ Ablehnen</button><button type="button" class="btn sm" data-fo>Schritt öffnen</button></div>`:(n.link&&n.link.page==="process"?`<div class="acts"><button type="button" class="btn sm" data-fo>Schritt öffnen</button></div>`:"")}</div>${n.read_at?"":`<i class="dot"></i>`}</div>`}).join("")||`<p class="small" style="padding:14px">Keine Mitteilungen.</p>`;
+const fr=n.link&&n.link.fr?frDoc(n.link.fr):null;const tkx=n.link&&n.link.task?tkOf(n.link.task):null;const act=fr&&fr.recipient===MX.me&&fr.status==="angefragt";const tk=n.link&&n.link.task?tkOf(n.link.task):null;const tact=tk&&tk.recipient===MX.me&&tk.status==="offen"&&(lfOf(tk.lauf)||{}).status==="laufend";
+return sep+`<div class="nti${n.read_at?"":" un"}" data-n="${esc(n.id)}" style="--kc:${kc}" role="button" tabindex="0"><span class="ic">${ic}${n.created_by?avHtml(n.created_by):""}</span><div style="flex:1;min-width:0"><div class="k">${kl}${fr?" · "+esc(fr.status):tkx?" · "+esc(tkx.status==="erledigt"?(ART[tkx.art]||ART.freigabe).done:tkx.status):""}</div><div class="t">${esc(n.title)}</div>${n.body?`<div class="b">${esc(n.body)}</div>`:""}<div class="tm">${rel(n.created_at)}</div>
+${tact?ansHtml(tk):act?`<textarea rows="2" data-fa placeholder="Kommentar (Pflicht)"></textarea><div class="acts"><button type="button" class="btn sm pri" data-fx="freigegeben">✓ Freigeben</button><button type="button" class="btn sm del" data-fx="abgelehnt">✕ Ablehnen</button><button type="button" class="btn sm" data-fo>Schritt öffnen</button></div>`:(n.link&&n.link.page==="process"?`<div class="acts"><button type="button" class="btn sm" data-fo>Schritt öffnen</button></div>`:"")}</div>${n.read_at?"":`<i class="dot"></i>`}</div>`}).join("")||`<p class="small" style="padding:14px">Keine Mitteilungen.</p>`;
 const ft=$("#ntFoot");ft.innerHTML=!("Notification" in window)?"Desktop-Hinweise werden von diesem Browser nicht unterstützt":Notification.permission==="granted"?"Desktop-Hinweise sind eingeschaltet":Notification.permission==="denied"?"Desktop-Hinweise sind im Browser blockiert":`<button type="button" class="btn sm" id="ntPerm">🔔 Desktop-Hinweise einschalten</button>`}
 async function nRead(ids){const now=new Date().toISOString();for(const id of ids){const n=MX.notifs.find(x=>x.id===id);if(!n)continue;n.read_at=now;const d={...n};delete d.id;try{await db.doc("mitteilungen/"+id).set(d)}catch(e){}}mxBadges()}
 async function notify(uid,title,body,link){const me=person(MX.me);try{await db.doc("mitteilungen/"+crypto.randomUUID()).set({user_id:uid,kind:"freigabe",title,body:body||"",link:{page:"process",...link},created_by:MX.me,created_by_name:pName(me),created_at:new Date().toISOString(),read_at:null})}catch(e){toast("Mitteilung konnte nicht zugestellt werden: "+e.message,4500)}}
 $("#ntList").addEventListener("click",async e=>{const it=e.target.closest("[data-n]");if(!it)return;const n=MX.notifs.find(x=>x.id===it.dataset.n);if(!n)return;
-const x=e.target.closest("[data-fx]");if(x){x.disabled=true;const ta=it.querySelector("[data-fa]");try{await frAnswer(n.link.fr,x.dataset.fx,ta?ta.value.trim():"");if(!n.read_at)nRead([n.id]);rNotif()}catch(err){x.disabled=false;toast("Nicht gespeichert: "+err.message,4500)}return}
+const x=e.target.closest("[data-fx]");if(x){const ta=it.querySelector("[data-fa]");if(!ta||ta.value.trim().length<3){toast("Bitte zuerst einen Kommentar schreiben – das ist Pflicht.");if(ta)ta.focus();return}x.disabled=true;try{await frAnswer(n.link.fr,x.dataset.fx,ta?ta.value.trim():"");if(!n.read_at)nRead([n.id]);rNotif()}catch(err){x.disabled=false;toast("Nicht gespeichert: "+err.message,4500)}return}
 if(e.target.tagName==="TEXTAREA")return;if(!n.read_at){nRead([n.id]);rNotif()}
 if(n.link&&n.link.page==="process"){closePanels();goStep(n.link)}});
 $("#ntAll").addEventListener("click",()=>{const ids=MX.notifs.filter(n=>!n.read_at).map(n=>n.id);if(ids.length)nRead(ids);rNotif()});
@@ -1144,7 +1170,7 @@ const d={...fr};delete d.id;d.status=status;d.antwort=antwort||"";d.ts_done=Date
 if(status==="freigegeben"&&fr.diag&&fr.el){const did=fr.diag+"__"+fr.el;const ex=(S.all.elinfo||[]).find(x=>x.id===did)||{diag:fr.diag,el:fr.el,fotos:[]};const e={...ex};delete e.id;e.status="bestätigt";e.freigabe=uname(MX.me)+" · "+nowStr();try{await db.doc("elinfo/"+did).set(e)}catch(err){}}
 await notify(fr.sender,uname(MX.me)+(status==="freigegeben"?" hat freigegeben: ":" hat abgelehnt: ")+(fr.elname||"Prozessschritt"),antwort||"",{proj:fr.proj,diag:fr.diag,el:fr.el,fr:id});
 toast(status==="freigegeben"?"Freigegeben – der Schritt ist jetzt bestätigt.":"Abgelehnt – "+uname(fr.sender)+" wird benachrichtigt.",4000);rFrgBox()}
-function rFrgBox(){const p=$("#pan");if(!p||!MX.ok)return;const el=MS&&MS.sel;let box=$("#pFrg");
+function rFrgBoxOld(){const p=$("#pan");if(!p||!MX.ok)return;const el=MS&&MS.sel;let box=$("#pFrg");
 if(!el||!MS.cur||!/Task$|SubProcess$|CallActivity$/.test(el.type)){if(box)box.remove();return}
 if(!box||box.dataset.el!==el.id){if(box)box.remove();box=document.createElement("div");box.className="pfrg";box.id="pFrg";box.dataset.el=el.id;
 const opts=MX.people.filter(u=>u.user_id!==MX.me).map(u=>`<option value="${esc(u.user_id)}">${esc(pName(u))}</option>`).join("");
@@ -1161,6 +1187,198 @@ $("#pFrgTx").value="";$("#pFrgTo").value="";toast("Freigabe an "+uname(to)+" ges
 {const _rp=rPanel;rPanel=function(f){_rp(f);rFrgBox()}}
 try{const FC={angefragt:"#B87500",freigegeben:"#1d8a4f",abgelehnt:"#D64545"};for(const k in FC)if(!STC[k])STC[k]=FC[k]}catch(e){}
 setInterval(()=>{if(started&&TOK)mxPoll()},10000);setInterval(()=>{if(started&&TOK&&document.visibilityState==="visible")heartbeat()},60000);
+
+/* ---- Prüfung, Zweitprüfung & Freigabe ---- */
+const ART={pruefung:{n:"Prüfung",wer:"Prüfer",v:"Bitte prüfen",ok:"✓ Geprüft",st:"in Prüfung",done:"geprüft",c:"#0077B6",ic:"🔍"},
+zweit:{n:"Zweitprüfung",wer:"Zweitprüfer",v:"Bitte zweitprüfen",ok:"✓ Zweitprüfung OK",st:"in Zweitprüfung",done:"zweitgeprüft",c:"#0e7c86",ic:"🔎"},
+freigabe:{n:"Freigabe",wer:"Freigeber",v:"Bitte freigeben",ok:"✓ Freigeben",st:"in Freigabe",done:"freigegeben",c:"#6b4fbb",ic:"✅"}};
+const PUBC={"Entwurf":"#8a96a5","in Prüfung":"#0077B6","in Zweitprüfung":"#0e7c86","in Freigabe":"#6b4fbb","veröffentlicht":"#1d8a4f","geprüft":"#0e7c86","freigegeben":"#1d8a4f","abgelehnt":"#c62828"};
+Object.assign(STH,PUBC);
+Object.assign(STC,{"in Prüfung":"#0077B6","in Zweitprüfung":"#0e7c86","in Freigabe":"#6b4fbb","geprüft":"#0e7c86","zweitgeprüft":"#0e7c86","freigegeben":"#1d8a4f","veröffentlicht":"#1d8a4f","abgelehnt":"#c62828","entfallen":"var(--no)","laufend":"#0077B6","abgeschlossen":"#1d8a4f","zurückgezogen":"var(--no)","Entwurf":"#8a96a5"});
+KIND.freigabe=["Prüfung & Freigabe","✅","#6b4fbb"];
+const RV={af:"alle",send:null};
+const LFS=()=>S.all.laeufe||[],TKS=()=>S.all.freigaben||[];
+const lfOf=id=>LFS().find(x=>x.id===id),tkOf=id=>TKS().find(x=>x.id===id);
+const pubKey=(diag,el)=>el?diag+"__"+el:diag;
+const pubOf=(diag,el)=>(S.all.pub||[]).find(x=>x.id===pubKey(diag,el))||{};
+const lfFor=(diag,el)=>LFS().filter(l=>l.diag===diag&&(l.el||"")===(el||"")).sort((a,b)=>(b.ts||0)-(a.ts||0));
+const lfActive=(diag,el)=>lfFor(diag,el).find(l=>l.status==="laufend");
+const myOpen=()=>TKS().filter(t=>t.lauf&&t.recipient===MX.me&&t.status==="offen"&&(lfOf(t.lauf)||{}).status==="laufend");
+const bpOf=id=>(S.all.bpmn||[]).find(x=>x.id===id)||{};
+const lfName=l=>l.el?(l.elname||"Prozessschritt"):(l.diagname||"Diagramm");
+const stChip=s=>`<span class="pill" style="--pc:${STC[s]||PUBC[s]||"var(--no)"}">${esc(s)}</span>`;
+async function put(c,id,d){const o={...d};delete o.id;await db.doc(c+"/"+id).set(o)}
+async function setPub(lid,l,st,extra){const ex=pubOf(l.diag,l.el);await put("pub",pubKey(l.diag,l.el),{...ex,diag:l.diag,el:l.el||"",proj:l.proj,status:st,lauf:lid,stand:nowStr(),...(extra||{})});
+if(l.el){const did=l.diag+"__"+l.el;const ei=(S.all.elinfo||[]).find(x=>x.id===did)||{diag:l.diag,el:l.el,fotos:[]};try{await put("elinfo",did,{...ei,status:st})}catch(e){}}
+else{const lp=(S.all.landkarte||[]).filter(x=>x.diagramm&&(x.diagramm===l.diag||x.diagramm===l.diagname));const ls=st==="veröffentlicht"?"freigegeben":st==="Entwurf"||st==="abgelehnt"?"Entwurf":"in Bearbeitung";for(const x of lp){try{await put("landkarte",x.id,{...x,status:ls})}catch(e){}}}}
+const lfLink=(lid,l,tid)=>({proj:l.proj,diag:l.diag,el:l.el||undefined,lauf:lid,task:tid||undefined});
+async function laufStart(o){const d=bpOf(o.diag);if(o.diag===MS.cur&&MS.dirty)await saveNow();const id=crypto.randomUUID();
+const l={proj:d.proj||ui.proj,diag:o.diag,el:o.el||"",elname:o.elname||"",diagname:d.name||"",sender:MX.me,text:o.text||"",stufen:o.stufen,aktiv:0,status:"laufend",ts:Date.now(),geaendert:nowStr(),xml:o.el?"":String(bpOf(o.diag).xml||""),verlauf:[{t:nowStr(),wer:MX.me,was:"gesendet: "+o.stufen.map(s=>ART[s.art].n).join(" → ")}]};
+await put("laeufe",id,l);await openStage(id,l,0);return id}
+async function openStage(lid,l,i){const s=l.stufen[i],a=ART[s.art];
+for(const uid of s.personen){const tid=crypto.randomUUID();await put("freigaben",tid,{lauf:lid,art:s.art,stufe:i,proj:l.proj,diag:l.diag,el:l.el||"",elname:l.elname,diagname:l.diagname,sender:l.sender,recipient:uid,text:l.text,status:"offen",ts:Date.now(),geaendert:nowStr()});
+await notify(uid,a.ic+" "+a.v+": „"+lfName(l)+"“",(l.el?"Schritt in „"+l.diagname+"“":"Ganzes Diagramm")+" · von "+uname(l.sender)+(l.stufen.length>1?" · Stufe "+(i+1)+" von "+l.stufen.length:"")+(l.text?" – "+l.text:""),lfLink(lid,l,tid))}
+await setPub(lid,l,a.st)}
+async function freshTasks(lid){try{const r=await api("/rest/v1/fk_docs?col=eq.freigaben&data->>lauf=eq."+encodeURIComponent(lid)+"&select=id,data");return (r||[]).map(x=>({id:x.id,...x.data}))}catch(e){return TKS().filter(x=>x.lauf===lid)}}
+async function freshLauf(lid){try{const r=await api("/rest/v1/fk_docs?col=eq.laeufe&id=eq."+encodeURIComponent(lid)+"&select=id,data");if(r&&r[0])return {id:r[0].id,...r[0].data}}catch(e){}return lfOf(lid)}
+async function publish(lid,l,ohne){const ex=pubOf(l.diag,l.el);
+if(l.el){const last=l.stufen&&l.stufen.length?l.stufen[l.stufen.length-1].art:"pruefung";await setPub(lid,l,last==="freigabe"?"freigegeben":"geprüft",{am:nowStr()});return}
+const v=(ex.version||0)+1;const ft=ohne?[]:TKS().filter(t=>t.lauf===lid&&t.stufe===l.stufen.length-1&&t.status==="erledigt").map(t=>uname(t.recipient));
+const von=ohne?uname(MX.me)+" (ohne Freigabe)":ft.join(", ");const xml=(!ohne&&l.xml)||String(bpOf(l.diag).xml||"");
+await setPub(lid,l,"veröffentlicht",{version:v,xml,am:nowStr(),von,ohne:!!ohne,hist:[...(ex.hist||[]),{v,am:nowStr(),von,ohne:!!ohne,lauf:lid||""}]})}
+async function laufAnswer(tid,ok,kom){kom=String(kom||"").trim();if(kom.length<3)throw new Error("Bitte einen Kommentar schreiben – das ist Pflicht.");
+const t=tkOf(tid);if(!t)throw new Error("Aufgabe nicht gefunden.");if(t.recipient!==MX.me)throw new Error("Nur die angefragte Person kann antworten.");if(t.status!=="offen")throw new Error("Diese Aufgabe ist schon erledigt.");
+const lid=t.lauf;const l=await freshLauf(lid);if(!l||l.status!=="laufend")throw new Error("Dieser Ablauf ist nicht mehr aktiv (zurückgezogen oder abgeschlossen).");const a=ART[t.art];
+await put("freigaben",tid,{...t,status:ok?"erledigt":"abgelehnt",antwort:kom,erledigt:nowStr(),ts_done:Date.now()});
+const L={...l};delete L.id;L.verlauf=[...(l.verlauf||[]),{t:nowStr(),wer:MX.me,was:(ok?a.done:"abgelehnt")+" ("+a.n+")",kom}];L.geaendert=nowStr();
+const others=(await freshTasks(lid)).filter(x=>x.stufe===t.stufe&&x.id!==tid);const lnk=lfLink(lid,l);
+if(!ok){L.status="abgelehnt";L.ende=nowStr();await put("laeufe",lid,L);for(const x of others.filter(x=>x.status==="offen")){await put("freigaben",x.id,{...x,status:"entfallen"});await notify(x.recipient,"Nicht mehr nötig: „"+lfName(l)+"“",uname(MX.me)+" hat abgelehnt. Die Aufgabe ist entfallen.",lnk)}
+await setPub(lid,l,"abgelehnt");await notify(l.sender,"✕ "+uname(MX.me)+" hat abgelehnt ("+a.n+"): „"+lfName(l)+"“","Kommentar: "+kom,lnk);return "Abgelehnt – "+uname(l.sender)+" bekommt deinen Kommentar."}
+const open=others.filter(x=>x.status==="offen");
+if(open.length){await put("laeufe",lid,L);await notify(l.sender,"✓ "+uname(MX.me)+" hat "+a.done+": „"+lfName(l)+"“","Kommentar: "+kom+" · Noch offen: "+open.map(x=>uname(x.recipient)).join(", "),lnk);return "Gespeichert – es warten noch "+open.length+" weitere Person(en)."}
+if(t.stufe<l.stufen.length-1){const cur=await freshLauf(lid);if(cur&&cur.aktiv>t.stufe)return "Gespeichert.";L.aktiv=t.stufe+1;await put("laeufe",lid,L);
+await notify(l.sender,"✓ "+a.n+" abgeschlossen: „"+lfName(l)+"“","Letzter Kommentar ("+uname(MX.me)+"): "+kom+" · Weiter mit: "+ART[l.stufen[L.aktiv].art].n,lnk);await openStage(lid,L,L.aktiv);return a.n+" abgeschlossen – weiter mit "+ART[l.stufen[L.aktiv].art].n+"."}
+L.status="abgeschlossen";L.ende=nowStr();await put("laeufe",lid,L);await publish(lid,L,false);
+await notify(l.sender,(l.el?"✓ Schritt "+(ART[l.stufen[l.stufen.length-1].art].done)+": „":"🎉 Veröffentlicht: „")+lfName(l)+"“","Alle haben zugestimmt. Letzter Kommentar ("+uname(MX.me)+"): "+kom,lnk);
+return l.el?"Fertig – der Schritt ist jetzt "+ART[l.stufen[l.stufen.length-1].art].done+".":"Fertig – das Diagramm ist jetzt veröffentlicht."}
+async function laufWithdraw(lid){const l=lfOf(lid);if(!l||l.sender!==MX.me||l.status!=="laufend")return;
+if(!(await askConfirm("Zurückziehen?","Die offenen Aufgaben für „"+lfName(l)+"“ werden gelöscht. Du kannst danach neu senden.","Zurückziehen")))return;
+const L={...l};delete L.id;L.status="zurückgezogen";L.ende=nowStr();L.verlauf=[...(l.verlauf||[]),{t:nowStr(),wer:MX.me,was:"zurückgezogen"}];await put("laeufe",lid,L);
+for(const x of (await freshTasks(lid)).filter(x=>x.status==="offen")){await put("freigaben",x.id,{...x,status:"entfallen"});await notify(x.recipient,"Zurückgezogen: „"+lfName(l)+"“",uname(MX.me)+" hat die Anfrage zurückgezogen. Du musst nichts mehr tun.",lfLink(lid,l))}
+const p=pubOf(l.diag,l.el);await setPub(lid,l,!l.el&&p.version?"veröffentlicht":"Entwurf");toast("Zurückgezogen.")}
+async function publishDirect(diag){const d=bpOf(diag);if(lfActive(diag,"")){toast("Es läuft gerade eine Prüfung oder Freigabe. Bitte erst zurückziehen.",4500);return}
+if(!(await askConfirm("Ohne Freigabe veröffentlichen?","„"+(d.name||"Diagramm")+"“ wird sofort als gültige Version veröffentlicht – ohne Prüfung und ohne Freigabe. Das wird im Verlauf mit deinem Namen vermerkt.","Veröffentlichen")))return;
+if(diag===MS.cur&&MS.dirty)await saveNow();const l={proj:d.proj||ui.proj,diag,el:"",diagname:d.name||""};await publish("",l,true);toast("Veröffentlicht (ohne Freigabe).")}
+/* ---- Senden-Dialog ---- */
+function rvDlg(){let d=$("#rvD");if(d)return d;d=document.createElement("dialog");d.id="rvD";d.setAttribute("aria-labelledby","rvDT");document.body.appendChild(d);
+d.addEventListener("change",e=>{if(e.target.name==="rvMode"||e.target.dataset.tog!==undefined||e.target.dataset.pp!==undefined)rvSync()});
+d.addEventListener("input",e=>{if(e.target.id==="rvQ")rvSync()});
+d.addEventListener("click",async e=>{if(e.target.id==="rvNo"){d.close();return}if(e.target.id!=="rvGo")return;await rvSubmit(e.target)});return d}
+function ppPick(k){return `<div class="ppick" data-ppk="${k}">`+MX.people.filter(u=>u.user_id!==MX.me).sort((a,b)=>pName(a).localeCompare(pName(b),"de")).map(u=>`<label class="ppi"><input type="checkbox" data-pp="${k}" value="${esc(u.user_id)}">${avHtml(u.user_id)}<span>${esc(pName(u))}</span></label>`).join("")+`</div>`}
+function openSend(diag,el,elname){if(!MX.ok||!MX.people.length){toast("Personenliste wird noch geladen – bitte gleich nochmal versuchen.");return}
+if(lfActive(diag,el)){toast("Hier läuft schon eine Prüfung oder Freigabe. Bitte erst abwarten oder zurückziehen.",4500);return}
+RV.send={diag,el:el||"",elname:elname||""};const d=rvDlg();const nm=el?(elname||"Prozessschritt"):(bpOf(diag).name||"Diagramm");
+d.innerHTML=`<form method="dialog" class="rvf" onsubmit="return false"><h2 id="rvDT">${el?"Schritt":"Diagramm"} senden: „${esc(nm)}“</h2>
+<fieldset class="rvm"><legend>Was soll passieren?</legend>
+<label class="rvo"><input type="radio" name="rvMode" value="pruefung" checked><span><b>🔍 Prüfen lassen</b><small>Prüfer schauen es sich an. ${el?"Der Schritt":"Das Diagramm"} gilt erst als ${el?"geprüft":"veröffentlicht"}, wenn alle zugestimmt haben. Optional mit Zweitprüfung und anschließender Freigabe.</small></span></label>
+<label class="rvo"><input type="radio" name="rvMode" value="freigabe"><span><b>✅ Direkt zur Freigabe</b><small>Ohne Prüfung. Erst ${el?"freigegeben":"veröffentlicht"}, wenn alle Freigeber zugestimmt haben.</small></span></label>
+${el?"":`<label class="rvo"><input type="radio" name="rvMode" value="direkt"><span><b>📢 Ohne Freigabe veröffentlichen</b><small>Sofort gültig. Wird mit deinem Namen im Verlauf vermerkt.</small></span></label>`}</fieldset>
+<div class="rvst" data-st="pruefung"><h3>🔍 Prüfer <small>(mind. 1 Person · alle müssen zustimmen)</small></h3>${ppPick("pruefung")}</div>
+<label class="rvtg" data-tgw="zweit"><input type="checkbox" data-tog="zweit"> 🔎 Zusätzlich Zweitprüfung (Doppelprüfung) danach</label>
+<div class="rvst" data-st="zweit"><h3>🔎 Zweitprüfer</h3>${ppPick("zweit")}</div>
+<label class="rvtg" data-tgw="freigabe"><input type="checkbox" data-tog="freigabe"> ✅ Danach zur Freigabe</label>
+<div class="rvst" data-st="freigabe"><h3>✅ Freigeber <small>(alle müssen freigeben)</small></h3>${ppPick("freigabe")}</div>
+<label class="rvmsg" for="rvQ">Nachricht an alle (optional)<textarea id="rvQ" rows="2" placeholder="z. B. „Bitte vor allem die Schritte bei Konzell prüfen.“"></textarea></label>
+<p class="rvsum" id="rvSum"></p><p class="rverr" id="rvErr" role="alert"></p>
+<div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="rvNo">Abbrechen</button><button type="button" class="btn pri" id="rvGo">Senden</button></div></form>`;
+d.showModal();rvSync()}
+function rvPlan(){const d=$("#rvD");const m=(d.querySelector("[name=rvMode]:checked")||{}).value;const pp=k=>[...d.querySelectorAll(`[data-pp="${k}"]:checked`)].map(x=>x.value);const tg=k=>!!(d.querySelector(`[data-tog="${k}"]`)||{}).checked;
+if(m==="direkt")return {m,st:[]};if(m==="freigabe")return {m,st:[{art:"freigabe",personen:pp("freigabe")}]};
+const st=[{art:"pruefung",personen:pp("pruefung")}];if(tg("zweit"))st.push({art:"zweit",personen:pp("zweit")});if(tg("freigabe"))st.push({art:"freigabe",personen:pp("freigabe")});return {m,st}}
+function rvSync(){const d=$("#rvD");if(!d)return;const {m,st}=rvPlan();const on=new Set(st.map(s=>s.art));
+d.querySelectorAll(".rvst").forEach(x=>x.hidden=!on.has(x.dataset.st));d.querySelectorAll("[data-tgw]").forEach(x=>x.hidden=m!=="pruefung");d.querySelector(".rvmsg").hidden=m==="direkt";
+const el=RV.send&&RV.send.el;const end=el?(st.length&&st[st.length-1].art==="freigabe"?"freigegeben":"geprüft"):"veröffentlicht";
+$("#rvSum").innerHTML=m==="direkt"?"Ablauf: <b>sofort veröffentlicht</b> (ohne Prüfung)":"Ablauf: "+st.map(s=>`<b>${ART[s.art].n}</b> (${s.personen.length?s.personen.map(uname).map(esc).join(", "):"<i>noch niemand gewählt</i>"})`).join(" → ")+" → <b>"+end+"</b>";
+$("#rvGo").textContent=m==="direkt"?"Jetzt veröffentlichen":"Senden"}
+async function rvSubmit(b){const d=$("#rvD");const {m,st}=rvPlan();const s=RV.send;if(!s)return;
+if(m==="direkt"){d.close();await publishDirect(s.diag);return}
+const miss=st.find(x=>!x.personen.length);if(miss){$("#rvErr").textContent="Bitte mindestens eine Person für „"+ART[miss.art].n+"“ auswählen.";return}$("#rvErr").textContent="";
+b.disabled=true;try{await laufStart({...s,stufen:st,text:$("#rvQ").value.trim()});d.close();toast("Gesendet an "+st[0].personen.map(uname).join(", ")+". Du bekommst eine Mitteilung bei jeder Antwort.",5000);rvRefresh()}catch(err){$("#rvErr").textContent="Nicht gesendet: "+err.message}finally{b.disabled=false}}
+/* ---- Antworten (Pflichtkommentar) ---- */
+function ansHtml(t){const a=ART[t.art]||ART.freigabe;return `<div class="ansb" data-tk="${esc(t.id)}"><textarea rows="2" data-kom aria-label="Kommentar (Pflicht)" placeholder="Kommentar (Pflicht): was hast du geprüft, was muss geändert werden?"></textarea><div class="acts"><button type="button" class="btn sm pri" data-ans="ok">${a.ok}</button><button type="button" class="btn sm del" data-ans="no">✕ Ablehnen</button><button type="button" class="btn sm" data-ans="open">${t.el?"Schritt":"Diagramm"} öffnen</button></div></div>`}
+async function ansClick(b){const box=b.closest("[data-tk]");const t=tkOf(box.dataset.tk);if(!t)return;
+if(b.dataset.ans==="open"){closePanels();goStep({proj:t.proj,diag:t.diag,el:t.el});return}
+const ta=box.querySelector("[data-kom]");const kom=ta.value.trim();if(kom.length<3){ta.classList.add("need");ta.focus();toast("Bitte zuerst einen Kommentar schreiben – das ist Pflicht.");return}
+if(b.dataset.ans==="no"&&!(await askConfirm("Wirklich ablehnen?","„"+(t.elname||t.diagname)+"“ geht zurück an "+uname(t.sender)+" zur Überarbeitung. Dein Kommentar wird mitgeschickt.","Ablehnen")))return;
+box.querySelectorAll("button,textarea").forEach(x=>x.disabled=true);
+try{const r=await laufAnswer(t.id,b.dataset.ans==="ok",kom);toast(r,4500);const n=MX.notifs.find(x=>x.link&&x.link.task===t.id&&!x.read_at);if(n)nRead([n.id]);rvRefresh();if(!$("#ntP").hidden)rNotif()}
+catch(err){toast(err.message,4500);box.querySelectorAll("button,textarea").forEach(x=>x.disabled=false)}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ans]");if(b){e.stopPropagation();ansClick(b);return}
+const r=e.target.closest&&e.target.closest("[data-rv]");if(!r)return;const k=r.dataset.rv;
+if(k==="send")openSend(r.dataset.diag,r.dataset.el,r.dataset.eln);else if(k==="direct")publishDirect(r.dataset.diag);else if(k==="back")laufWithdraw(r.dataset.lauf);
+else if(k==="go"){closePanels();goStep({proj:r.dataset.proj,diag:r.dataset.diag,el:r.dataset.el})}else if(k==="tasks")location.hash="#aufgaben"},true);
+document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("[data-kom]"))e.target.classList.remove("need")});
+/* ---- Fortschritt eines Ablaufs ---- */
+function lfProg(lid,l){const T=TKS().filter(t=>t.lauf===lid);return `<ol class="lfp">`+l.stufen.map((s,i)=>{const a=ART[s.art];const tt=T.filter(t=>t.stufe===i);
+const state=l.status==="laufend"?(i<l.aktiv?"fertig":i===l.aktiv?"läuft":"wartet"):(tt.length&&tt.every(t=>t.status==="erledigt")?"fertig":tt.some(t=>t.status==="abgelehnt")?"abgelehnt":"–");
+return `<li class="lfs ${state==="läuft"?"cur":""}" style="--ac:${a.c}"><div class="lfh">${a.ic} <b>${a.n}</b> <span class="small">${esc(state)}</span></div>`+s.personen.map(u=>{const t=tt.find(x=>x.recipient===u);const ts=t?t.status:"wartet";
+return `<div class="lfr">${avHtml(u)}<span>${esc(uname(u))}</span>${stChip(ts==="erledigt"?a.done:ts)}${t&&t.antwort?`<q>${esc(t.antwort)}</q>`:""}</div>`}).join("")+`</li>`}).join("")+`</ol>`}
+function revBoxHtml(diag,el,elname){const p=pubOf(diag,el);const act=lfActive(diag,el);const last=lfFor(diag,el)[0];
+let st=p.status||"Entwurf";if(!el&&!p.status&&!act)st="Entwurf";
+let h=`<h4>Prüfung &amp; Freigabe</h4><div class="rvhd">${stChip(st)}${!el&&p.version?`<span class="small">Version ${p.version}</span>`:""}</div>`;
+if(!el&&p.version){const chg=String(bpOf(diag).xml||"")!==String(p.xml||"");h+=`<p class="small" style="margin:0">Zuletzt veröffentlicht ${esc(p.am||"")} · ${esc(p.von||"")}${chg&&!act?`<br><b style="color:var(--wa)">Seitdem geändert – die Änderungen sind noch nicht veröffentlicht.</b>`:""}</p>`}
+if(act){const mine=TKS().find(t=>t.lauf===act.id&&t.recipient===MX.me&&t.status==="offen");
+h+=`<p class="small" style="margin:0">Gesendet von <b>${esc(uname(act.sender))}</b> · ${esc(act.geaendert||"")}${act.text?`<br>„${esc(act.text)}“`:""}</p>`+lfProg(act.id,act);
+if(!el&&act.xml&&String(bpOf(diag).xml||"")!==act.xml)h+=`<p class="small" style="margin:0;color:var(--wa)"><b>Hinweis:</b> Nach dem Senden geändert. Veröffentlicht wird der Stand vom Senden.</p>`;
+if(mine)h+=`<div class="mine"><b>Du bist dran: ${ART[mine.art].n}</b>${ansHtml(mine)}</div>`;
+if(act.sender===MX.me)h+=`<button type="button" class="btn sm" data-rv="back" data-lauf="${esc(act.id)}">↩ Zurückziehen</button>`}
+else{if(last&&last.status==="abgelehnt"){const rj=TKS().find(t=>t.lauf===last.id&&t.status==="abgelehnt");h+=`<div class="rjb"><b>Abgelehnt</b>${rj?` von ${esc(uname(rj.recipient))} (${ART[rj.art].n}) · ${esc(rj.erledigt||"")}<br>„${esc(rj.antwort||"")}“`:""}<br><span class="small">Bitte überarbeiten und neu senden.</span></div>`}
+h+=`<div class="row"><button type="button" class="btn sm pri" data-rv="send" data-diag="${esc(diag)}" data-el="${esc(el||"")}" data-eln="${esc(elname||"")}">📤 ${el?"Schritt zur Prüfung / Freigabe senden":"Fertig? Prüfen / Freigeben / Veröffentlichen …"}</button></div>`}
+const old=lfFor(diag,el).filter(l=>l.status!=="laufend");if(old.length)h+=`<details class="lfold"><summary>Frühere Durchläufe (${old.length})</summary>${old.map(l=>`<div class="small" style="margin-top:6px">${stChip(l.status)} ${esc(l.geaendert||"")} · von ${esc(uname(l.sender))}</div>`+lfProg(l.id,l)).join("")}</details>`;
+return h}
+function rRevBox(){const p=$("#pan");if(!p||!MX.ok||!MS||!MS.cur)return;let box=$("#pRev");const el=MS.sel;
+const isStep=el&&/Task$|SubProcess$|CallActivity$/.test(el.type);const isDiag=!el&&!(typeof inSub==="function"&&inSub());
+if(!isStep&&!isDiag){if(box)box.remove();return}const key=MS.cur+"|"+(isStep?el.id:"");
+if(box&&box.dataset.key===key&&box.contains(document.activeElement))return;
+const html=revBoxHtml(MS.cur,isStep?el.id:"",isStep?((el.businessObject&&el.businessObject.name)||"Prozessschritt"):"");if(box&&box.dataset.key===key&&box.dataset.h===html)return;
+if(!box||box.dataset.key!==key){if(box)box.remove();box=document.createElement("div");box.className="pfrg prev";box.id="pRev";box.dataset.key=key;
+if(isStep){const sz=$("#pSize");const n=$("#pName");const anc=sz||(n&&n.closest("label"));if(anc&&anc.parentNode===p)p.insertBefore(box,anc.nextSibling);else p.appendChild(box)}
+else{const r=$("#pDup");const row=r&&r.closest(".row");if(row&&row.parentNode===p)p.insertBefore(box,row.nextSibling);else p.prepend(box)}}
+box.dataset.h=html;box.innerHTML=html}
+/* ---- Größe der Schritte ---- */
+const RSZ=/^bpmn:(Task|UserTask|ManualTask|ServiceTask|SendTask|ReceiveTask|BusinessRuleTask|ScriptTask|CallActivity|SubProcess)$/;
+const canSz=s=>s&&RSZ.test(s.type)&&!s.labelTarget&&!(s.type==="bpmn:SubProcess"&&s.businessObject&&s.businessObject.di&&s.businessObject.di.isExpanded);
+function hookSize(){const eb=M.get("eventBus");
+eb.on("commandStack.shape.resize.canExecute",2000,e=>{const s=e.context&&e.context.shape;if(canSz(s))return true});
+eb.on("resize.start",2000,e=>{if(canSz(e.context&&e.context.shape))e.context.minDimensions={width:60,height:40}});
+eb.on("commandStack.shape.resize.preExecute",2000,e=>{const c=e.context;if(!canSz(c.shape)||!c.newBounds)return;const b=c.newBounds;if(b.width<60)b.width=60;if(b.height<40)b.height=40;b.width=Math.round(b.width);b.height=Math.round(b.height)})}
+function szTo(el,w,h){const cx=el.x+el.width/2,cy=el.y+el.height/2;M.get("modeling").resizeShape(el,{x:Math.round(cx-w/2),y:Math.round(cy-h/2),width:w,height:h})}
+function rSizeBox(){const p=$("#pan");if(!p)return;let box=$("#pSize");const el=MS&&MS.sel;
+if(!M||!el||!canSz(el)){if(box)box.remove();return}
+if(!box||box.dataset.el!==el.id){if(box)box.remove();box=document.createElement("div");box.className="psize";box.id="pSize";box.dataset.el=el.id;
+box.innerHTML=`<div class="szh"><b>Größe</b><span class="small">auch an den Ecken ziehen</span></div><div class="szr"><label for="szW">Breite<input type="number" id="szW" min="60" max="600" step="10"></label><label for="szH">Höhe<input type="number" id="szH" min="40" max="400" step="10"></label></div>
+<div class="szr"><button type="button" class="btn sm" data-sz="-">− Kleiner</button><button type="button" class="btn sm" data-sz="+">＋ Größer</button><button type="button" class="btn sm" data-sz="std">Standard</button></div>
+<button type="button" class="btn sm" data-sz="all">Alle Schritte in diesem Diagramm auf diese Größe</button>`;
+const n=$("#pName");const anc=n&&n.closest("label");if(anc&&anc.parentNode===p)p.insertBefore(box,anc.nextSibling);else p.prepend(box)}
+const w=$("#szW"),h=$("#szH");if(document.activeElement!==w)w.value=Math.round(el.width);if(document.activeElement!==h)h.value=Math.round(el.height)}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-sz]");if(!b||!M)return;const el=MS.sel;if(!el||!canSz(el))return;const k=b.dataset.sz;
+const isSub=el.type==="bpmn:SubProcess"||el.type==="bpmn:CallActivity";
+if(k==="+")szTo(el,Math.min(600,el.width+20),Math.min(400,el.height+16));else if(k==="-")szTo(el,Math.max(60,el.width-20),Math.max(40,el.height-16));else if(k==="std")szTo(el,isSub?100:100,80);
+else if(k==="all"){const L=M.get("elementRegistry").filter(x=>canSz(x)&&x!==el);
+if(!(await askConfirm("Alle Schritte anpassen?",L.length+" Schritte bekommen die Größe "+Math.round(el.width)+" × "+Math.round(el.height)+". Mit „Rückgängig“ kannst du das zurücknehmen.","Anpassen")))return;
+const W=Math.round(el.width),H=Math.round(el.height);M.get("elementRegistry").filter(x=>canSz(x)&&x!==el).forEach(x=>szTo(x,W,H));toast(L.length+" Schritte angepasst.")}
+rSizeBox()});
+document.addEventListener("change",e=>{if(!e.target||(e.target.id!=="szW"&&e.target.id!=="szH"))return;const el=MS.sel;if(!el||!canSz(el))return;
+const w=Math.max(60,Math.min(600,+$("#szW").value||el.width)),h=Math.max(40,Math.min(400,+$("#szH").value||el.height));szTo(el,w,h);rSizeBox()});
+/* ---- Meine Aufgaben ---- */
+function aufCard(t){const a=ART[t.art]||ART.freigabe;const l=lfOf(t.lauf)||{};const chg=!t.el&&l.xml&&String(bpOf(t.diag).xml||"")!==l.xml;
+return `<article class="auf" style="--ac:${a.c}"><div class="aufh"><span class="aart">${a.ic} ${a.n}</span>${l.stufen&&l.stufen.length>1?`<span class="small">Stufe ${t.stufe+1} von ${l.stufen.length}</span>`:""}<span class="grow"></span><span class="small">${esc(t.geaendert||"")}</span></div>
+<h3>${esc(t.el?t.elname||"Prozessschritt":t.diagname||"Diagramm")}</h3><p class="small" style="margin:0">${t.el?"Schritt in „"+esc(t.diagname||"")+"“":"Ganzes Diagramm"} · Projekt ${esc(projName(t.proj)||t.proj||"")}</p>
+<div class="aufw">${avHtml(t.sender)}<span>von <b>${esc(uname(t.sender))}</b></span></div>${t.text?`<p class="aufq">„${esc(t.text)}“</p>`:""}
+${chg?`<p class="small" style="color:var(--wa);margin:0">Hinweis: Das Diagramm wurde nach dem Senden geändert.</p>`:""}
+${l.stufen?lfProg(t.lauf,l):""}${ansHtml(t)}</article>`}
+function sentCard(l){return `<article class="auf sent" style="--ac:${STC[l.status]||"#8a96a5"}"><div class="aufh">${stChip(l.status)}<span class="grow"></span><span class="small">${esc(l.geaendert||"")}</span></div><h3>${esc(lfName(l))}</h3>
+<p class="small" style="margin:0">${l.el?"Schritt in „"+esc(l.diagname||"")+"“":"Ganzes Diagramm"} · Projekt ${esc(projName(l.proj)||l.proj||"")}</p>${lfProg(l.id,l)}
+<div class="row"><button type="button" class="btn sm" data-rv="go" data-proj="${esc(l.proj)}" data-diag="${esc(l.diag)}" data-el="${esc(l.el||"")}">Öffnen</button>${l.status==="laufend"?`<button type="button" class="btn sm" data-rv="back" data-lauf="${esc(l.id)}">↩ Zurückziehen</button>`:""}</div></article>`}
+function rAufg(){const v=$("#aufgaben");if(!v||!MX.ok)return;const f=RV.af;const flt=t=>f==="alle"||t.art===f;
+const mine=myOpen().filter(flt).sort((a,b)=>(a.ts||0)-(b.ts||0));
+const sent=LFS().filter(l=>l.sender===MX.me).sort((a,b)=>(b.status==="laufend")-(a.status==="laufend")||(b.ts||0)-(a.ts||0)).slice(0,30);
+const done=TKS().filter(t=>t.lauf&&t.recipient===MX.me&&t.status!=="offen").filter(flt).sort((a,b)=>(b.ts_done||b.ts||0)-(a.ts_done||a.ts||0)).slice(0,30);
+document.querySelectorAll("[data-af]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.af===f));
+const ae=document.activeElement;if(ae&&ae.matches&&ae.matches("[data-kom]")&&v.contains(ae)&&ae.value)return;
+$("#afMine").innerHTML=mine.length?mine.map(aufCard).join(""):`<p class="afempty">🎉 Nichts offen – du hast gerade nichts zu prüfen oder freizugeben.</p>`;
+$("#afMineN").textContent=mine.length;
+$("#afSent").innerHTML=sent.length?sent.map(sentCard).join(""):`<p class="afempty">Du hast noch nichts zur Prüfung oder Freigabe gesendet. Im Prozess-Modeler: Diagramm oder Schritt öffnen → „📤 … senden“.</p>`;
+$("#afDone").innerHTML=done.length?`<table><thead><tr><th>Art</th><th>Was</th><th>Von</th><th>Deine Entscheidung</th><th>Dein Kommentar</th><th>Wann</th></tr></thead><tbody>`+done.map(t=>{const a=ART[t.art]||ART.freigabe;return `<tr><td>${a.ic} ${a.n}</td><td><button type="button" class="lnk" data-rv="go" data-proj="${esc(t.proj)}" data-diag="${esc(t.diag)}" data-el="${esc(t.el||"")}">${esc(t.el?t.elname:t.diagname)}</button></td><td>${esc(uname(t.sender))}</td><td>${stChip(t.status==="erledigt"?a.done:t.status)}</td><td>${esc(t.antwort||"")}</td><td>${esc(t.erledigt||"")}</td></tr>`}).join("")+`</tbody></table>`:`<p class="afempty">Noch nichts erledigt.</p>`}
+function rvBadges(){if(!MX.ok)return;const n=myOpen().length;const b=$("#tbTask");if(b){b.hidden=false;const i=b.querySelector(".bdg");i.hidden=!n;i.textContent=n}const t=$("#tabAufN");if(t){t.hidden=!n;t.textContent=n}}
+function paintPubList(){document.querySelectorAll("#dl [data-d]").forEach(b=>{const p=pubOf(b.dataset.d,"");const a=lfActive(b.dataset.d,"");const st=a?(PUBC[p.status]?p.status:"in Prüfung"):(p.status||"Entwurf");let c=b.querySelector(".pubc");if(!c){c=document.createElement("span");c.className="pubc";b.appendChild(c)}c.style.setProperty("--pc",PUBC[st]||"#8a96a5");c.textContent=st+(p.version&&st==="veröffentlicht"?" · V"+p.version:"")})}
+function rvRefresh(){try{rRevBox();rAufg();rvBadges();paintPubList();if(typeof paintOverlays==="function")paintOverlays()}catch(e){console.error(e)}}
+function rFrgBox(){rSizeBox();rRevBox();rvBadges();if(ui.view==="aufgaben")rAufg()}
+["laeufe","pub"].forEach(c=>db.collection(c).onSnapshot(s=>{S.all[c]=s.docs.map(d=>({id:d.id,...d.data()}));rvRefresh()}));deliver();
+{const _ml=rMList;rMList=function(){_ml();paintPubList()}}
+$("#afFilt").addEventListener("click",e=>{const b=e.target.closest("[data-af]");if(b){RV.af=b.dataset.af;rAufg()}});
+$("#tbTask").addEventListener("click",()=>{closePanels();location.hash="#aufgaben"});
+addEventListener("hashchange",()=>{if(location.hash==="#aufgaben")rAufg()});
 
 /* ---- Verlauf der Änderungen ---- */
 const HI={t:null,buf:{},tick:new Set()};
