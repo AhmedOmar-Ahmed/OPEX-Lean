@@ -19,7 +19,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .band{padding:16px max(2.5vw,14px) 32px}.wrap{max-width:1600px;margin:0 auto}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#login{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:20px}
+#login[hidden]{display:none}
+#login form{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:26px 28px;width:min(420px,100%);display:grid;gap:12px;box-shadow:var(--sh)}
+#login img{height:30px;width:auto;justify-self:start}#login h2{font-size:20px;font-weight:800}
+#login input{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);width:100%}
+#login .err{color:var(--er);font-size:13px;min-height:18px;font-weight:600}
 </style></head><body>
+<div id="login" hidden><form id="loginForm" autocomplete="on"><img src="../bk-logo.jpg" alt="Bischof+Klein"><h2>Farblager &amp; Klischee</h2><p class="small" style="margin:0">Bitte das Passwort für diese Seite eingeben.</p>
+<input type="email" name="username" autocomplete="username" value="farblager@kpi-cockpit.de" hidden aria-hidden="true">
+<label for="loginPw" class="small" style="display:grid;gap:4px;font-weight:600">Passwort<input id="loginPw" type="password" autocomplete="current-password" required></label>
+<button class="btn pri" type="submit" id="loginBtn" style="justify-content:center">Anmelden</button><div class="err" id="loginErr" role="alert"></div>
+<a class="small" href="../" style="justify-self:start">← Zurück zum KPI Cockpit</a></form></div>
 
 <style>
 .top{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px max(2.5vw,14px);min-height:64px;flex-wrap:wrap}
@@ -46,7 +57,7 @@ nav.tabs a:hover{color:var(--ink)}nav.tabs a[aria-current=page]{color:var(--ink)
 </style>
 <header class="top">
 <img src="../bk-logo.jpg" alt="Bischof+Klein"><span class="sepv"></span><b>Farblager &amp; Klischee</b><span class="sync" id="sync">Verbinde …</span>
-<span class="grow"></span><button class="btn sm" id="themeBtn" type="button">Hell / Dunkel</button><a class="back" href="../">← Zurück zum KPI Cockpit</a>
+<span class="grow"></span><button class="btn sm" id="themeBtn" type="button">Hell / Dunkel</button><button class="btn sm" id="logoutBtn" type="button">Abmelden</button><a class="back" href="../">← Zurück zum KPI Cockpit</a>
 </header>
 <section class="hero"><div class="in"><p class="eyebrow">Werk Lengerich · Auftrag von Tim</p><h1>Farblager &amp; Klischee: Wer, wo, wie?</h1>
 <p class="sub">Flächen, Abläufe von der Planung bis zur Maschine, Zuständigkeiten und Schnittstellen zu PrePress/Repro und Konzell – an einem Ort, für alle gespeichert.</p>
@@ -264,8 +275,20 @@ const fname=s=>(String(s||"prozess").trim()||"prozess").replace(/[^\w\- äöüÄ
 
 /* ================= Supabase (wie Flexo-Exit) ================= */
 const SB="https://ewcpsostumhcmhxbjffr.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3Y3Bzb3N0dW1oY21oeGJqZmZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM3OTMwNjksImV4cCI6MjEwOTM2OTA2OX0.ycr3OQrolT63E0w0IryZRBEHxQdg8Hag550cZFPGy5c";
-const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
-async function api(p,o={}){const r=await fetch(SB+p,{headers:{...H,...(o.h||{})},method:o.m||"GET",body:o.b?JSON.stringify(o.b):undefined});if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}throw new Error(m||"HTTP "+r.status)}const t=await r.text();return t?JSON.parse(t):null}
+const AUTH_EMAIL="farblager@kpi-cockpit.de";
+let TOK=null;
+const loadTok=()=>{try{return JSON.parse(localStorage.getItem("fk_auth")||"null")}catch(e){return null}};
+const saveTok=t=>{try{if(t)localStorage.setItem("fk_auth",JSON.stringify(t));else localStorage.removeItem("fk_auth")}catch(e){}};
+async function authReq(body,grant){const r=await fetch(SB+"/auth/v1/token?grant_type="+grant,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+if(!r.ok){const e=new Error(j.error_description||j.msg||j.message||"Anmeldung fehlgeschlagen");e.status=r.status;throw e}return {access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000}}
+let refreshing=null;
+async function ensureTok(){if(!TOK)return false;if(Date.now()<TOK.exp-60000)return true;if(!refreshing)refreshing=authReq({refresh_token:TOK.refresh},"refresh_token").then(t=>{TOK=t;saveTok(t);return true}).catch(()=>{TOK=null;saveTok(null);return false}).finally(()=>{refreshing=null});return refreshing}
+function showLogin(msg){$("#login").hidden=false;$("#loginErr").textContent=msg||"";setTimeout(()=>{const i=$("#loginPw");if(i)i.focus()},50)}
+async function api(p,o={}){if(!(await ensureTok())){showLogin("Bitte anmelden.");throw new Error("Nicht angemeldet")}
+const H={apikey:KEY,Authorization:"Bearer "+TOK.access,"Content-Type":"application/json"};
+const r=await fetch(SB+p,{headers:{...H,...(o.h||{})},method:o.m||"GET",body:o.b?JSON.stringify(o.b):undefined});
+if(r.status===401){TOK=null;saveTok(null);showLogin("Sitzung abgelaufen – bitte neu anmelden.");throw new Error("Nicht angemeldet")}
+if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}throw new Error(m||"HTTP "+r.status)}const t=await r.text();return t?JSON.parse(t):null}
 const PHC={},BL="data:image/gif;base64,R0lGODlhAQABAAAAACw=";
 function hydrate(root){(root||document).querySelectorAll("img[data-ph]").forEach(im=>{const id=im.dataset.ph;if(PHC[id]&&PHC[id]!=="l"){im.src=PHC[id];return}if(PHC[id]==="l")return;PHC[id]="l";
 api("/rest/v1/fk_photos?select=img&id=eq."+encodeURIComponent(id)).then(r=>{PHC[id]=r&&r[0]?r[0].img:"";document.querySelectorAll('img[data-ph="'+CSS.escape(id)+'"]').forEach(x=>{if(PHC[id])x.src=PHC[id]})}).catch(()=>{delete PHC[id]})})}
@@ -625,10 +648,17 @@ const R={fragen:rFragen,flaechen:rPlan,personen:()=>{rPers();rFragen();fillPplLi
 Object.keys(R).forEach(c=>db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({id:d.id,...d.data()}));R[c]();kpis()}));
 db.doc("cfg/plan").onSnapshot(s=>{S.cfg=s.exists?s.data():{};rPlan()});
 kpis();rFragen();rPlan();rPers();rRaci();rPunkte();rPanel(true);fillPplList();
-firstLoad=poll();
+let firstRes;firstLoad=new Promise(r=>firstRes=r);
+let started=false;
+function startApp(){if(started)return;started=true;$("#login").hidden=true;poll().then(()=>firstRes())}
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();const pw=$("#loginPw").value;if(!pw)return;$("#loginBtn").disabled=true;$("#loginErr").textContent="";
+try{TOK=await authReq({email:AUTH_EMAIL,password:pw},"password");saveTok(TOK);$("#loginPw").value="";if(started){$("#login").hidden=true;poll()}else startApp()}
+catch(err){$("#loginErr").textContent=err.status===400?"Passwort ist falsch.":"Anmeldung nicht möglich: "+err.message}finally{$("#loginBtn").disabled=false}});
+$("#logoutBtn").addEventListener("click",async()=>{try{if(TOK)await fetch(SB+"/auth/v1/logout",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+TOK.access}})}catch(e){}TOK=null;saveTok(null);location.reload()});
+TOK=loadTok();ensureTok().then(ok=>{if(ok)startApp();else showLogin("")});
 route();
-setInterval(()=>{if(document.visibilityState==="visible"&&!document.querySelector("dialog[open]"))poll()},15000);
-addEventListener("focus",()=>{if(!document.querySelector("dialog[open]"))poll()});
+setInterval(()=>{if(started&&TOK&&document.visibilityState==="visible"&&!document.querySelector("dialog[open]"))poll()},15000);
+addEventListener("focus",()=>{if(started&&TOK&&!document.querySelector("dialog[open]"))poll()});
 }
 </script>
 </body></html>
