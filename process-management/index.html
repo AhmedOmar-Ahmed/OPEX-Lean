@@ -73,6 +73,18 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 <nav class="tabs" id="tabs"><a href="#start">Start &amp; Prozesslandkarte</a><span class="tsep"></span><label class="psel" for="projSel">Projekt<select id="projSel"></select></label><button type="button" class="pbtn" id="projAdd" title="Neues Projekt anlegen" aria-label="Neues Projekt anlegen">+</button><button type="button" class="pbtn" id="projEdit" title="Projekt umbenennen / bearbeiten" aria-label="Projekt umbenennen oder bearbeiten">✎</button><a href="#fragen">Fragen</a><a href="#prozess">Prozess-Modeler</a><a href="#vsm">Wertstrom</a><a href="#plan">Hallenplan</a><a href="#rollen">Rollen &amp; RACI</a><a href="#punkte">Offene Punkte</a></nav>
 
 <style>
+.guideb{background:#f5c518;border-color:#e0b000;color:#1a1a1a;font-weight:800}.guideb:hover{filter:brightness(1.05)}
+dialog.guide{width:min(1000px,96vw);max-height:92vh}.guide .gtabs{display:flex;gap:4px;padding:8px 14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.gtabs button{border:0;background:none;padding:9px 14px;font:inherit;font-weight:700;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent}.gtabs button[aria-selected=true]{color:var(--bk);border-color:var(--bk)}
+.gb{padding:14px 18px 18px;overflow:auto;max-height:calc(92vh - 130px)}.gwhy{background:var(--sky);border-radius:12px;padding:12px 14px;margin:0 0 12px;line-height:1.5}
+.gsteps{margin:0;padding-left:22px;display:grid;gap:10px;line-height:1.5}.gsteps span{display:block;color:var(--mute);font-size:14px}.gtips{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.5}
+.gsg h4{margin:14px 0 6px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
+.gsy{display:grid;grid-template-columns:64px minmax(140px,190px) 1fr;gap:12px;align-items:start;padding:10px 4px;border-bottom:1px solid var(--line)}
+.gsy .ic{font-size:40px;line-height:1;color:var(--ink);text-align:center}.gsy .ic.tx{font-size:26px;font-weight:800}.gsy b{display:block}.gsy .when{color:var(--mute);font-size:14px;margin-top:3px}.gsy .ex{display:inline-block;margin-top:4px;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+@media(max-width:700px){.gsy{grid-template-columns:48px 1fr}.gsy>div:last-child{grid-column:2}}
+.sub2{border:1px dashed var(--line);border-radius:12px;padding:10px;display:grid;gap:6px}.sub2 h4{margin:0;font-size:13px}.sub2 select{width:100%;font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:3px}
+.ovlk{border:0;background:#0077B6;color:#fff;border-radius:7px;width:24px;height:24px;font-weight:800;cursor:pointer;box-shadow:0 1px 4px #0004}
+.backlk{background:var(--sky);border:1px solid var(--bk);border-radius:12px;padding:8px 10px;display:grid;gap:6px}
 .dsec{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}.dsec summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:4px 2px;color:var(--mute)}.dsec summary i{font-style:normal;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-left:4px;font-size:12px}
 .dsec .di{opacity:.85}.dirow{display:grid;gap:4px;margin-top:6px}.dact{gap:4px}.dact .btn{flex:1;font-size:12px;padding:2px 6px}
 .hist{display:grid;gap:2px;max-height:52vh;overflow:auto;margin:0 -4px;padding:0 4px}
@@ -241,7 +253,7 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 </aside>
 <div class="cv">
 <div class="tb">
-<button class="btn sm" id="tUndo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button><button class="btn sm" id="tRedo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen">↷</button><span class="sep"></span>
+<button class="btn sm guideb" id="tGuide" type="button">📘 Anleitung</button><span class="sep"></span><button class="btn sm" id="tUndo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button><button class="btn sm" id="tRedo" title="Wiederholen (Strg+Y)" aria-label="Wiederholen">↷</button><span class="sep"></span>
 <button class="btn sm" id="tFit" title="Ganzes Diagramm zeigen">Alles zeigen</button><button class="btn sm" id="tFs">Vollbild</button><button class="btn sm on" id="tMini" aria-pressed="true">Übersicht</button><button class="btn sm" id="tGrid" aria-pressed="false" title="Raster ein- oder ausblenden">▦ Raster</button><span class="sep"></span>
 <button class="btn sm" id="tPng" title="Als Bild herunterladen">PNG</button><button class="btn sm" id="tSvg">SVG</button><button class="btn sm" id="tBpmn">.bpmn</button><button class="btn sm" id="tXls" title="Alle Schritte als Excel-Tabelle">Excel</button>
 <span class="ms ok" id="mState">–</span>
@@ -375,6 +387,42 @@ dialog::backdrop{background:#0a1422aa}
 .toast.show{opacity:1}
 </style>
 <dialog id="dlg"><form id="dform"><div class="dh"><h3 id="dtitle"></h3><button type="button" class="btn sm" data-close aria-label="Schließen">✕</button></div><div class="db" id="dbody"></div><div class="df"><button type="button" class="btn del" id="ddel">Löschen</button><span class="sp"></span><button type="button" class="btn" data-close>Abbrechen</button><button type="submit" class="btn pri" id="dsave">Speichern</button></div></form></dialog>
+<dialog id="guide" class="guide" aria-labelledby="gTitle"><div class="dh"><h3 id="gTitle">📘 Anleitung: Prozesse zeichnen mit BPMN</h3><button type="button" class="btn sm" data-close aria-label="Schließen">✕</button></div>
+<div class="gtabs" role="tablist"><button type="button" role="tab" data-gt="start" aria-selected="true">1. So geht's</button><button type="button" role="tab" data-gt="sym" aria-selected="false">2. Alle Symbole</button><button type="button" role="tab" data-gt="tips" aria-selected="false">3. Gute Diagramme</button><button type="button" role="tab" data-gt="nav" aria-selected="false">4. Bedienung</button></div>
+<div class="gb" data-gp="start"><p class="gwhy"><b>Worum geht es?</b> Ein Prozessdiagramm zeigt, <b>wer</b> <b>was</b> in <b>welcher Reihenfolge</b> macht – vom Auslöser bis zum Ergebnis. Jede Bahn (Swimlane) ist eine Rolle oder Abteilung. Die Schritte laufen von links nach rechts.</p>
+<ol class="gsteps">
+<li><b>Prozess abgrenzen.</b> Kläre zuerst: Was löst den Prozess aus? Was ist das Ergebnis? Welche Rollen sind beteiligt? <span>Beispiel: Auslöser „Druckauftrag liegt vor“ → Ergebnis „Farbe steht an der Maschine“.</span></li>
+<li><b>Diagramm anlegen.</b> Links „+ Neues Diagramm“ → Name eingeben → „Leere Swimlanes“ und die beteiligten Rollen wählen. Für einen einfachen Ablauf ohne Rollen: „Normales Prozessdiagramm“.</li>
+<li><b>Mit dem Start beginnen.</b> Den Kreis „Start“ anklicken. Rechts erscheint „Was kommt danach?“.</li>
+<li><b>Schritt für Schritt ergänzen.</b> Kachel wählen (meist „Schritt“) und sofort den Namen tippen: <b>Verb + Objekt</b>, z. B. „Farbe anmischen“, „Lieferschein prüfen“. Dann den neuen Schritt anklicken und weitermachen.</li>
+<li><b>In die richtige Bahn ziehen.</b> Den Schritt mit der Maus in die Bahn der Rolle ziehen, die ihn ausführt.</li>
+<li><b>Entscheidungen einbauen.</b> „Entscheidung (ja / nein)“ wählen, als <b>Frage</b> benennen („Farbe auf Lager?“). Von der Raute zwei Wege anlegen und die Pfeile mit „ja“ / „nein“ beschriften (Pfeil anklicken → Bezeichnung).</li>
+<li><b>Details erfassen.</b> Schritt anklicken → rechts: Status, wer, System/Dokument, Dauer, Probleme, Fotos.</li>
+<li><b>Tiefer gehen, wenn nötig.</b> Ein Schritt ist zu grob? „⊞ In Teilschritte aufteilen“ (kleiner Ablauf im Schritt) oder „＋ Eigenes Detail-Diagramm“ (ganzer Prozess mit Swimlanes). Das ↗ am Schritt öffnet ihn.</li>
+<li><b>Mit „Ende“ abschließen.</b> Jeder Weg endet in einem Endereignis (dicker Kreis), benannt mit dem Ergebnis.</li>
+<li><b>Prüfen lassen.</b> Schritt anklicken → „Zur Freigabe senden“. Die Person bekommt eine Mitteilung und kann freigeben. Freigegebene Schritte werden „bestätigt“.</li>
+<li><b>Teilen.</b> Oben PNG (Bild), Excel (Tabelle aller Schritte) oder .bpmn (für andere BPMN-Programme).</li></ol></div>
+<div class="gb" data-gp="sym" hidden><p class="gwhy"><b>Worum geht es?</b> BPMN ist ein internationaler Standard. Jedes Symbol hat eine feste Bedeutung – so versteht jeder das Diagramm gleich. Für die meisten Prozesse reichen <b>Start, Schritt, Entscheidung und Ende</b>.</p><div id="gSym"></div></div>
+<div class="gb" data-gp="tips" hidden><p class="gwhy"><b>Worum geht es?</b> Ein gutes Diagramm ist auf einen Blick verständlich – und trotzdem genau genug, um daran zu arbeiten.</p><ul class="gtips">
+<li><b>Ein Start, mindestens ein Ende.</b> Jeder Weg muss irgendwo ankommen.</li>
+<li><b>Namen: Verb + Objekt.</b> „Bestellung anlegen“ statt „Bestellung“. Entscheidungen immer als Frage.</li>
+<li><b>Bahnen sind Rollen, keine Personen.</b> „Disposition“ statt „Herr Müller“. Namen stehen in den Details („Wer“).</li>
+<li><b>7 bis 15 Schritte pro Ebene.</b> Mehr? Dann Teilschritte oder ein Detail-Diagramm bilden.</li>
+<li><b>Von links nach rechts.</b> Möglichst wenige Kreuzungen; Raster einschalten (▦) und Schritte ausrichten.</li>
+<li><b>Jede Verzweigung wieder zusammenführen</b> – mit demselben Symbol (z. B. Parallel öffnen → Parallel schließen).</li>
+<li><b>Ist und Soll trennen.</b> Erst den Ist-Ablauf zeichnen, dann „Duplizieren“ und daraus den Soll-Ablauf machen.</li>
+<li><b>Probleme sichtbar machen.</b> Status „Problem“ setzen und unter „Probleme / Auffälligkeiten“ beschreiben – mit Foto.</li>
+<li><b>Mit den Beteiligten prüfen.</b> Freigabe an die jeweilige Rolle senden, erst dann ist ein Schritt „bestätigt“.</li></ul></div>
+<div class="gb" data-gp="nav" hidden><ul class="gtips">
+<li><b>Bewegen:</b> rechte Maustaste gedrückt halten und ziehen · Leertaste halten und ziehen · Pfeiltasten · Pfeilknöpfe · Klick in die Übersicht.</li>
+<li><b>Zoomen:</b> Strg + Mausrad · Knöpfe − / + · „Alles zeigen“.</li>
+<li><b>Verbinden:</b> Element anklicken → im kleinen Menü daneben den Pfeil ziehen.</li>
+<li><b>Bahn hinzufügen:</b> Pool oder Bahn anklicken → „Bahn oberhalb/unterhalb“.</li>
+<li><b>Rückgängig:</b> Strg + Z · Wiederholen: Strg + Y.</li>
+<li><b>Verlauf:</b> nichts anklicken → rechts steht jede Änderung; Klick springt zum Schritt.</li>
+<li><b>Löschen:</b> Diagramme landen erst im Papierkorb (links unten) und lassen sich wiederherstellen. Fertige Diagramme ins Archiv.</li>
+<li><b>Speichern:</b> passiert automatisch – für alle sichtbar.</li></ul></div>
+</dialog>
 <dialog id="cfd"><div class="dh"><h3 id="cfdT"></h3></div><div class="db"><p id="cfdX" style="margin:0"></p></div><div class="df"><span class="sp"></span><button type="button" class="btn" id="cfdNo">Abbrechen</button><button type="button" class="btn del" id="cfdOk" style="background:var(--er);color:#fff;border-color:var(--er)">OK</button></div></dialog>
 <dialog id="nd"><form id="ndform"><div class="dh"><h3>Neues Diagramm</h3><button type="button" class="btn sm" data-close aria-label="Schließen">✕</button></div><div class="db">
 <label for="ndName">Name<input id="ndName" required placeholder="z. B. Klischee – Ist-Ablauf"></label>
@@ -696,7 +744,7 @@ const isAct=t=>/Task$|SubProcess$|CallActivity$/.test(t);
 const infoOf=elId=>S.elinfo.find(x=>x.diag===MS.cur&&x.el===elId)||null;
 function paintOverlays(){if(!M||!MS.cur)return;const ov=M.get("overlays");ov.remove({type:"fk"});
 M.get("elementRegistry").filter(e=>isAct(e.type)&&!e.labelTarget).forEach(e=>{const i=infoOf(e.id)||{};const st=i.status||"zu prüfen";const c=STH[st]||"#d98a00";const nf=(i.fotos||[]).length;
-ov.add(e,"fk",{position:{top:-12,left:6},html:`<div class="ov" style="--c:${c}"><i></i>${esc(i.wer?String(i.wer).slice(0,18):st)}${nf?" · 📷"+nf:""}</div>`})})}
+ov.add(e,"fk",{position:{top:-12,left:6},html:`<div class="ov" style="--c:${c}"><i></i>${esc(i.wer?String(i.wer).slice(0,18):st)}${nf?" · 📷"+nf:""}</div>`});if(i.link&&S.bpmn.some(x=>x.id===i.link))ov.add(e,"fk",{position:{bottom:4,right:6},html:`<button type="button" class="ovlk" data-golk="${esc(i.link)}" data-from="${esc(e.id)}" title="Detail-Diagramm öffnen">↗</button>`})})}
 /* Eigenschaften-Panel */
 const TYPN={"bpmn:Task":"Schritt (Aufgabe)","bpmn:UserTask":"Schritt (Benutzer)","bpmn:ManualTask":"Schritt (manuell)","bpmn:ServiceTask":"Schritt (System)","bpmn:StartEvent":"Startereignis","bpmn:EndEvent":"Endereignis","bpmn:IntermediateThrowEvent":"Zwischenereignis","bpmn:IntermediateCatchEvent":"Zwischenereignis","bpmn:ExclusiveGateway":"Entscheidung (XOR)","bpmn:ParallelGateway":"Parallel (UND)","bpmn:InclusiveGateway":"Entscheidung (ODER)","bpmn:Participant":"Pool","bpmn:Lane":"Bahn (Rolle)","bpmn:SequenceFlow":"Verbindung","bpmn:DataObjectReference":"Dokument","bpmn:DataStoreReference":"Datenspeicher / System","bpmn:TextAnnotation":"Notiz","bpmn:SubProcess":"Teilprozess"};
 const INF=[["status","Status","sel",["zu prüfen","bestätigt","Problem"]],["wer","Wer (Name)","text"],["system","System / Dokument","text"],["dauer","Dauer / Häufigkeit","text"],["input","Auslöser / Input","text"],["output","Ergebnis / Output","text"],["probleme","Probleme / Auffälligkeiten","area"]];
@@ -706,7 +754,9 @@ p.dataset.key=key;
 if(!M||!MS.cur){p.innerHTML=`<h3>So funktioniert es</h3><div class="tips"><div><b>1. Diagramm anlegen</b>„+ Neues Diagramm“, Rollen wählen. Jede Rolle wird eine Bahn.</div><div><b>2. Schritte ergänzen</b>Element anklicken, dann rechts „+ Nächster Schritt“.</div><div><b>3. Details erfassen</b>Schritt anklicken: Wer, System, Probleme, Fotos.</div></div>`;return}
 if(!el){const d=S.bpmn.find(x=>x.id===MS.cur)||{};const noPool=M.get("canvas").getRootElement().type==="bpmn:Process";
 if(inSub()){p.innerHTML=`<h3>${esc($("#subName").textContent)}</h3><p class="small">Du bist innerhalb eines Schritts. Hier zeichnest du die Teilschritte: Element anklicken → „+ Nächster Schritt“.</p><button class="btn pri" id="pBack">← Zurück zum Hauptprozess</button>`;return}
-p.innerHTML=(noPool?`<div class="hint" style="display:grid;gap:8px"><b>Dieses Diagramm hat noch keine Swimlanes.</b><button class="btn pri" id="pPool">Swimlanes hinzufügen</button></div>`:"")+`<h3>Diagramm</h3><label for="pDName">Name<input id="pDName" value="${esc(d.name||"")}"></label>
+const bk=ui.back&&ui.back.length?ui.back[ui.back.length-1]:null;const bkd=bk&&S.bpmn.find(x=>x.id===bk.diag);const par=!bk&&d.parent&&S.bpmn.find(x=>x.id===d.parent);
+if(par)ui.back=[{diag:par.id,el:d.parentEl}];
+p.innerHTML=((bkd||par)?`<div class="backlk"><span class="small">Detail-Diagramm von</span><button class="btn sm pri" id="pBackLk">← Zurück zu „${esc((bkd||par).name||"Diagramm")}“</button></div>`:"")+(noPool?`<div class="hint" style="display:grid;gap:8px"><b>Dieses Diagramm hat noch keine Swimlanes.</b><button class="btn pri" id="pPool">Swimlanes hinzufügen</button></div>`:"")+`<h3>Diagramm</h3><label for="pDName">Name<input id="pDName" value="${esc(d.name||"")}"></label>
 ${d.stat?`<div class="hint" style="display:grid;gap:8px"><b>Dieses Diagramm liegt im ${d.stat==="archiv"?"Archiv":"Papierkorb"}.</b><button class="btn sm pri" data-dr2="${esc(d.id)}">↩ ${d.stat==="archiv"?"Zurückholen":"Wiederherstellen"}</button></div>`:""}<div class="row"><button class="btn sm" id="pDup">Duplizieren</button>${d.stat!=="archiv"?`<button class="btn sm" id="pDArc">🗄 Archivieren</button>`:""}${d.stat!=="papierkorb"?`<button class="btn sm del" id="pDDel">Löschen</button>`:""}</div>
 <h3 style="margin-top:6px">Verlauf</h3><p class="small" style="margin:-4px 0 0">Klick auf einen Eintrag springt zum Schritt.</p><div class="hist" id="pHist"></div>
 <details class="tipsd"><summary>Bedienung (Hilfe)</summary><div class="tips">
@@ -724,6 +774,8 @@ if(T==="bpmn:Lane")h+=`<div class="row"><button class="btn sm pri" data-a="inlan
 if(T==="bpmn:Participant")h+=`<div class="row"><button class="btn sm" data-a="bottom">+ Bahn hinzufügen</button></div>`;
 if(/Task$/.test(T))h+=`<button class="btn sm" data-a="split">⊞ In Teilschritte aufteilen</button>`;
 if(T==="bpmn:SubProcess"&&!(el.di&&el.di.isExpanded)){const pl=M.get("elementRegistry").get(el.id+"_plane");const nk=pl?pl.children.filter(c=>isAct(c.type)).length:0;h+=`<button class="btn sm pri" data-a="open">⊞ Teilschritte öffnen (${nk})</button>`}
+if(/Task$|SubProcess$|CallActivity$/.test(T)){const li=(infoOf(el.id)||{}).link;const ld=li&&S.bpmn.find(x=>x.id===li);
+h+=`<div class="sub2"><h4>Prozess in diesem Schritt</h4>${ld?`<button class="btn sm pri" data-lk="open">↗ Detail-Diagramm öffnen: ${esc(ld.name||"Diagramm")}</button><button class="btn sm" data-lk="unlink">Verknüpfung lösen</button>`:`<p class="small" style="margin:0">Zwei Möglichkeiten: kleine Teilschritte direkt im Schritt (⊞) oder ein eigenes, vollständiges Diagramm mit Swimlanes.</p><button class="btn sm" data-lk="new">＋ Eigenes Detail-Diagramm (mit Swimlanes)</button><label class="small" for="lkSel">… oder vorhandenes Diagramm verknüpfen<select id="lkSel" data-lk="sel"><option value="">– Diagramm wählen –</option>${BA().filter(x=>x.id!==MS.cur).map(x=>`<option value="${esc(x.id)}">${esc(x.name||"Ohne Namen")}</option>`).join("")}</select></label>`}</div>`}
 if(isAct(T)){const i=infoOf(el.id)||{};h+=`<h3 style="margin-top:4px">Details zum Schritt</h3>`+INF.map(([k,l,t,o])=>t==="sel"?`<label for="i_${k}">${l}<select id="i_${k}" data-i="${k}">${o.map(x=>`<option${(i[k]||"zu prüfen")===x?" selected":""}>${x}</option>`).join("")}</select></label>`:t==="area"?`<label for="i_${k}">${l}<textarea id="i_${k}" data-i="${k}">${esc(i[k]||"")}</textarea></label>`:`<label for="i_${k}">${l}<input id="i_${k}" data-i="${k}" value="${esc(i[k]||"")}"${k==="wer"?` list="pplList"`:""}></label>`).join("");
 h+=`<div><div class="small" style="margin-bottom:4px">Fotos</div><div class="thumbs" id="pThumbs"></div><label class="up" style="margin-top:6px">+ Fotos<input type="file" accept="image/*" multiple id="pUp" hidden></label></div><span class="small" id="pInfoSt"></span>`}
 if(T!=="bpmn:Process"&&T!=="bpmn:Collaboration")h+=`<div class="row" style="margin-top:4px"><button class="btn sm del" data-a="del">Element löschen</button></div>`;
@@ -1109,6 +1161,55 @@ function goEl(id){const reg=M.get("elementRegistry"),cv=M.get("canvas");const el
 let r=el;while(r.parent)r=r.parent;if(r!==cv.getRootElement())cv.setRootElement(r);
 setTimeout(()=>{try{cv.scrollToElement(el,{top:160,bottom:160,left:260,right:260})}catch(e){}M.get("selection").select(el);const g=cv.getGraphics(el);if(g){g.classList.remove("flash");void g.getBBox();g.classList.add("flash");setTimeout(()=>g.classList.remove("flash"),3000)}},60)}
 $("#pan").addEventListener("click",e=>{const b=e.target.closest("[data-hel]");if(b&&!b.disabled)goEl(b.dataset.hel)});
+
+/* ---- Anleitung ---- */
+const SYM=[["Ereignisse – wann etwas beginnt, passiert oder endet",[
+["bpmn-icon-start-event-none","Startereignis","Hier beginnt der Prozess. Genau ein Start pro Diagramm.","Druckauftrag liegt vor"],
+["bpmn-icon-start-event-message","Start durch Nachricht","Der Prozess startet, weil eine Information eintrifft (E-Mail, Anruf, Auftrag).","Bestellung vom Kunden geht ein"],
+["bpmn-icon-start-event-timer","Start durch Zeit","Der Prozess startet zu einer festen Zeit oder regelmäßig.","Jeden Montag 6:00 Bestand prüfen"],
+["bpmn-icon-intermediate-event-none","Meilenstein / Zwischenereignis","Ein wichtiger Zustand ist erreicht – ohne eigene Tätigkeit.","Ware ist eingelagert"],
+["bpmn-icon-intermediate-event-catch-timer","Warten / Zeit","Der Ablauf wartet auf eine Dauer oder einen Termin.","24 h Trocknung abwarten"],
+["bpmn-icon-intermediate-event-catch-message","Warten auf Nachricht","Der Ablauf wartet, bis eine Information von außen kommt.","Lieferavis von Konzell"],
+["bpmn-icon-end-event-none","Endereignis","Hier endet ein Weg. Benenne es mit dem Ergebnis. Mehrere Enden sind erlaubt.","Farbe steht an der Maschine"]]],
+["Tätigkeiten – was getan wird",[
+["bpmn-icon-task","Schritt (Aufgabe)","Eine Tätigkeit. Name immer Verb + Objekt. Das wichtigste Symbol.","Lieferschein prüfen"],
+["bpmn-icon-manual-task","Manuelle Tätigkeit","Wird von Hand erledigt, ohne IT-System.","Farbe anmischen"],
+["bpmn-icon-user-task","Tätigkeit am PC / System","Ein Mensch arbeitet in einem System (SAP, Excel …).","Bestellung in SAP anlegen"],
+["bpmn-icon-service-task","Automatisch (System)","Das System erledigt es ohne Zutun eines Menschen.","Bestandsmeldung wird erzeugt"],
+["bpmn-icon-send-task","Senden / Informieren","Eine Information wird an jemanden geschickt.","Disposition per Mail informieren"],
+["bpmn-icon-receive-task","Empfangen","Eine Information oder Lieferung wird entgegengenommen.","Klischees von Konzell annehmen"],
+["bpmn-icon-subprocess-collapsed","Teilprozess (⊞)","Ein Schritt, der aus mehreren Teilschritten besteht. Hält das Hauptdiagramm übersichtlich; Klick auf ⊞ öffnet ihn.","Klischee vorbereiten"]]],
+["Verzweigungen – wo sich der Weg teilt",[
+["bpmn-icon-gateway-xor","Entscheidung (ja / nein)","Genau EIN Weg wird genommen. Als Frage benennen, Pfeile mit den Antworten beschriften.","Farbe auf Lager? → ja / nein"],
+["bpmn-icon-gateway-parallel","Parallel (gleichzeitig)","ALLE Wege laufen gleichzeitig. Danach mit einem zweiten Parallel-Symbol wieder zusammenführen.","Farbe und Klischee parallel vorbereiten"],
+["bpmn-icon-gateway-or","Oder (eins oder mehrere)","Ein oder mehrere Wege, je nach Situation.","Je nach Auftrag: Farbe und/oder Klischee bestellen"]]],
+["Daten, Hinweise und Struktur",[
+["bpmn-icon-data-object","Dokument","Ein Papier oder eine Datei, die erzeugt oder genutzt wird.","Lieferschein, Druckauftrag"],
+["bpmn-icon-data-store","System / Datenbank","Ein dauerhafter Speicher, aus dem gelesen oder in den geschrieben wird.","SAP, Farbrezeptur-Datenbank"],
+["bpmn-icon-text-annotation","Notiz","Eine Erklärung oder ein Hinweis direkt im Diagramm.","Gilt nur für Sonderfarben"],
+["bpmn-icon-participant","Pool","Der Rahmen um einen ganzen Prozess oder eine Organisation.","Werk Lengerich"],
+["bpmn-icon-lane-insert-below","Bahn (Swimlane)","Eine Rolle oder Abteilung. Alle Schritte in der Bahn macht diese Rolle.","Disposition, Farblager, QS"],
+["","→","Pfeil (Reihenfolge)","Verbindet die Schritte in der Reihenfolge, in der sie passieren.","Lieferschein prüfen → Ware einlagern"],
+["bpmn-icon-group","Gruppe","Rahmen um zusammengehörige Schritte, nur zur Orientierung.","Alles rund um Wareneingang"]]]];
+function rSym(){$("#gSym").innerHTML=SYM.map(([g,L])=>`<div class="gsg"><h4>${esc(g)}</h4>${L.map(r=>{const tx=r.length===5;const [ic,glyph,n,w,ex]=tx?r:[r[0],"",r[1],r[2],r[3]];return `<div class="gsy"><div class="ic${tx?" tx":""}">${tx?esc(glyph):`<i class="${ic}" aria-hidden="true"></i>`}</div><div><b>${esc(n)}</b></div><div><div>${esc(w)}</div><span class="ex">Beispiel: ${esc(ex)}</span></div></div>`}).join("")}</div>`).join("")}
+function openGuide(tab){loadModeler().catch(()=>{});rSym();gTab(tab||"start");$("#guide").showModal();LS.set("pm_guide_seen","1")}
+function gTab(t){document.querySelectorAll("[data-gt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.gt===t));document.querySelectorAll("[data-gp]").forEach(p=>p.hidden=p.dataset.gp!==t)}
+document.querySelectorAll("[data-gt]").forEach(b=>b.addEventListener("click",()=>gTab(b.dataset.gt)));
+$("#tGuide").addEventListener("click",()=>openGuide());
+$("#guide").addEventListener("click",e=>{if(e.target.closest("[data-close]"))$("#guide").close()});
+/* ---- Detail-Diagramm in einem Schritt ---- */
+ui.back=[];
+async function setLink(elId,diagId){const ex=infoOf(elId)||{diag:MS.cur,el:elId,fotos:[]};const d={...ex};delete d.id;d.diag=MS.cur;d.el=elId;if(diagId)d.link=diagId;else delete d.link;await db.doc("elinfo/"+MS.cur+"__"+elId).set(d);paintOverlays()}
+async function goLinked(diagId,fromEl){const from=MS.cur;await saveNow();ui.back.push({diag:from,el:fromEl});await openDiagram(diagId)}
+$("#pan").addEventListener("click",async e=>{const b=e.target.closest("[data-lk]");if(!b||b.tagName==="SELECT"||!MS.sel)return;const el=MS.sel;const li=(infoOf(el.id)||{}).link;
+if(b.dataset.lk==="open"&&li){goLinked(li,el.id);return}
+if(b.dataset.lk==="unlink"){try{await setLink(el.id,null);rPanel(true);toast("Verknüpfung gelöst. Das Detail-Diagramm bleibt erhalten.")}catch(err){wfail(err)}return}
+if(b.dataset.lk==="new"){const nm=((el.businessObject&&el.businessObject.name)||"Schritt").replace(/\s+/g," ")+" – Detail";const R=ROLES();const xml=R.length?genXml(nm,R.map(([k,n])=>({id:"L_"+k,name:n})),[]):flowXml();const id=crypto.randomUUID();
+try{await db.doc("bpmn/"+id).set({name:nm,proj:ui.proj,xml,ts:Date.now(),geaendert:nowStr(),parent:MS.cur,parentEl:el.id});await setLink(el.id,id);toast("Detail-Diagramm angelegt. Nicht benötigte Bahnen kannst du anklicken und löschen.",5000);goLinked(id,el.id)}catch(err){wfail(err)}}});
+$("#pan").addEventListener("change",async e=>{if(e.target.id!=="lkSel"||!e.target.value||!MS.sel)return;try{await setLink(MS.sel.id,e.target.value);rPanel(true);toast("Verknüpft. Am Schritt erscheint ↗ zum Öffnen.")}catch(err){wfail(err)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-golk]");if(!b)return;e.stopPropagation();e.preventDefault();goLinked(b.dataset.golk,b.dataset.from)},true);
+$("#pan").addEventListener("click",async e=>{if(e.target.id!=="pBackLk")return;const t=ui.back.pop();if(!t)return;await saveNow();await openDiagram(t.diag);setTimeout(()=>{try{goEl(t.el)}catch(err){}},150)});
+if(LS.get("pm_guide_seen")!=="1")setTimeout(()=>{if(started&&ui.view==="prozess"&&!document.querySelector("dialog[open]"))openGuide()},3500);
 
 route();
 setInterval(()=>{if(started&&TOK&&document.visibilityState==="visible"&&!document.querySelector("dialog[open]"))poll()},15000);
