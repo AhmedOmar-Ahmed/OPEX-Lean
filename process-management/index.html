@@ -87,6 +87,7 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 .house{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;margin-top:14px}
 .house .cust{grid-row:1/4;background:var(--navy);color:#fff;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding:10px 0}
 .house .cust.r{transform:none}
+.house .cust{grid-column:1}.house .cust.r{grid-column:3}.house .band2{grid-column:2;min-width:0}.house{grid-auto-flow:row dense}
 .band2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
 .band2 h3{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .band2 h3 button{margin-left:auto}
@@ -94,7 +95,7 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 .band2.kern .lps{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
 .lp{position:relative;min-width:150px;max-width:220px;flex:1 1 150px;text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px 10px 14px;cursor:pointer;display:grid;gap:4px;border-left:5px solid var(--sc)}
 .lp:hover{border-color:var(--bk)}
-.lp b{font-size:13.5px;line-height:1.25}.lp .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);font-weight:600}
+.lp b{font-size:13.5px;line-height:1.25;padding-right:18px}.lp .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);font-weight:600}
 .band2.kern .lp{flex:1 0 170px;max-width:none;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);border:0;border-radius:0;padding:12px 24px 12px 28px;background:color-mix(in srgb,var(--blue) 14%,var(--card));border-left:0}
 .band2.kern .lp:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}
 .band2.kern .lp:hover{background:color-mix(in srgb,var(--blue) 26%,var(--card))}
