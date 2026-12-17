@@ -794,7 +794,7 @@ M.get("elementRegistry").filter(e=>isAct(e.type)&&!e.labelTarget).forEach(e=>{co
 ov.add(e,"fk",{position:{top:-12,left:6},html:`<div class="ov" style="--c:${c}"><i></i>${esc(i.wer?String(i.wer).slice(0,18):st)}${nf?" · 📷"+nf:""}</div>`});if(i.link&&S.bpmn.some(x=>x.id===i.link))ov.add(e,"fk",{position:{bottom:4,right:6},html:`<button type="button" class="ovlk" data-golk="${esc(i.link)}" data-from="${esc(e.id)}" title="Detail-Diagramm öffnen">↗</button>`})})}
 /* Eigenschaften-Panel */
 const TYPN={"bpmn:Task":"Schritt (Aufgabe)","bpmn:UserTask":"Schritt (Benutzer)","bpmn:ManualTask":"Schritt (manuell)","bpmn:ServiceTask":"Schritt (System)","bpmn:StartEvent":"Startereignis","bpmn:EndEvent":"Endereignis","bpmn:IntermediateThrowEvent":"Zwischenereignis","bpmn:IntermediateCatchEvent":"Zwischenereignis","bpmn:ExclusiveGateway":"Entscheidung (XOR)","bpmn:ParallelGateway":"Parallel (UND)","bpmn:InclusiveGateway":"Entscheidung (ODER)","bpmn:Participant":"Pool","bpmn:Lane":"Bahn (Rolle)","bpmn:SequenceFlow":"Verbindung","bpmn:DataObjectReference":"Dokument","bpmn:DataStoreReference":"Datenspeicher / System","bpmn:TextAnnotation":"Notiz","bpmn:SubProcess":"Teilprozess"};
-const INF=[["status","Status","sel",["zu prüfen","in Prüfung","in Zweitprüfung","in Freigabe","geprüft","freigegeben","abgelehnt","bestätigt","Problem"]],["wer","Wer (Name)","text"],["system","System / Dokument","text"],["dauer","Dauer / Häufigkeit","text"],["input","Auslöser / Input","text"],["output","Ergebnis / Output","text"],["probleme","Probleme / Auffälligkeiten","area"]];
+const INF=[["status","Status","sel",["zu prüfen","in Prüfung","in Zweitprüfung","geprüft","abgelehnt","bestätigt","Problem"]],["wer","Wer (Name)","text"],["system","System / Dokument","text"],["dauer","Dauer / Häufigkeit","text"],["input","Auslöser / Input","text"],["output","Ergebnis / Output","text"],["probleme","Probleme / Auffälligkeiten","area"]];
 function rPanel(force){const p=$("#pan");const el=MS.sel;const key=el?el.id:"none";
 if(!force&&p.dataset.key===key){if(el){const n=$("#pName");if(n&&n!==document.activeElement)n.value=el.businessObject.name||""}return}
 p.dataset.key=key;
@@ -1170,14 +1170,6 @@ const d={...fr};delete d.id;d.status=status;d.antwort=antwort||"";d.ts_done=Date
 if(status==="freigegeben"&&fr.diag&&fr.el){const did=fr.diag+"__"+fr.el;const ex=(S.all.elinfo||[]).find(x=>x.id===did)||{diag:fr.diag,el:fr.el,fotos:[]};const e={...ex};delete e.id;e.status="bestätigt";e.freigabe=uname(MX.me)+" · "+nowStr();try{await db.doc("elinfo/"+did).set(e)}catch(err){}}
 await notify(fr.sender,uname(MX.me)+(status==="freigegeben"?" hat freigegeben: ":" hat abgelehnt: ")+(fr.elname||"Prozessschritt"),antwort||"",{proj:fr.proj,diag:fr.diag,el:fr.el,fr:id});
 toast(status==="freigegeben"?"Freigegeben – der Schritt ist jetzt bestätigt.":"Abgelehnt – "+uname(fr.sender)+" wird benachrichtigt.",4000);rFrgBox()}
-function rFrgBoxOld(){const p=$("#pan");if(!p||!MX.ok)return;const el=MS&&MS.sel;let box=$("#pFrg");
-if(!el||!MS.cur||!/Task$|SubProcess$|CallActivity$/.test(el.type)){if(box)box.remove();return}
-if(!box||box.dataset.el!==el.id){if(box)box.remove();box=document.createElement("div");box.className="pfrg";box.id="pFrg";box.dataset.el=el.id;
-const opts=MX.people.filter(u=>u.user_id!==MX.me).map(u=>`<option value="${esc(u.user_id)}">${esc(pName(u))}</option>`).join("");
-box.innerHTML=`<h4>Freigabe</h4><div id="pFrgList"></div><label for="pFrgTo" class="small">An (nur Personen mit Zugang zum Tool)<select id="pFrgTo"><option value="">– Person wählen –</option>${opts}</select></label><textarea id="pFrgTx" rows="2" placeholder="Nachricht (optional), z. B. „Bitte prüfen, ob der Ablauf so stimmt.“"></textarea><button type="button" class="btn pri sm" id="pFrgGo">Zur Freigabe senden</button>`;
-const ref=p.querySelector("h3");if(ref&&ref.nextSibling)p.insertBefore(box,ref.nextSibling.nextSibling||null);else p.prepend(box)}
-const L=(S.all.freigaben||[]).filter(m=>m.diag===MS.cur&&m.el===el.id).sort((a,b)=>(b.ts||0)-(a.ts||0));
-$("#pFrgList").innerHTML=L.length?L.map(m=>`<div class="small">${pill(m.status)} an <b>${esc(uname(m.recipient))}</b> · ${esc(m.geaendert||"")}${m.antwort?`<br>„${esc(m.antwort)}“`:""}</div>`).join(""):`<p class="small" style="margin:0">Noch nicht zur Freigabe gesendet.</p>`}
 document.addEventListener("click",async e=>{if(!e.target||e.target.id!=="pFrgGo")return;const to=$("#pFrgTo").value;if(!to){toast("Bitte eine Person auswählen.");$("#pFrgTo").focus();return}
 if(!person(to)){toast("Nur Personen mit Zugang zum Tool können Freigaben erhalten.");return}
 const el=MS.sel;if(!el)return;const d=S.bpmn.find(x=>x.id===MS.cur)||{};const b=e.target;b.disabled=true;const id=crypto.randomUUID();const elname=(el.businessObject&&el.businessObject.name)||"Prozessschritt";const tx=$("#pFrgTx").value.trim();
@@ -1257,24 +1249,24 @@ d.addEventListener("click",async e=>{if(e.target.id==="rvNo"){d.close();return}i
 function ppPick(k){return `<div class="ppick" data-ppk="${k}">`+MX.people.filter(u=>u.user_id!==MX.me).sort((a,b)=>pName(a).localeCompare(pName(b),"de")).map(u=>`<label class="ppi"><input type="checkbox" data-pp="${k}" value="${esc(u.user_id)}">${avHtml(u.user_id)}<span>${esc(pName(u))}</span></label>`).join("")+`</div>`}
 function openSend(diag,el,elname){if(!MX.ok||!MX.people.length){toast("Personenliste wird noch geladen – bitte gleich nochmal versuchen.");return}
 if(lfActive(diag,el)){toast("Hier läuft schon eine Prüfung oder Freigabe. Bitte erst abwarten oder zurückziehen.",4500);return}
-RV.send={diag,el:el||"",elname:elname||""};const d=rvDlg();const nm=el?(elname||"Prozessschritt"):(bpOf(diag).name||"Diagramm");
+RV.send={diag,el:el||"",elname:elname||""};if(el&&!$("#rvD"))rvDlg();const d=rvDlg();const nm=el?(elname||"Prozessschritt"):(bpOf(diag).name||"Diagramm");
 d.innerHTML=`<form method="dialog" class="rvf" onsubmit="return false"><h2 id="rvDT">${el?"Schritt":"Diagramm"} senden: „${esc(nm)}“</h2>
 <fieldset class="rvm"><legend>Was soll passieren?</legend>
-<label class="rvo"><input type="radio" name="rvMode" value="pruefung" checked><span><b>🔍 Prüfen lassen</b><small>Prüfer schauen es sich an. ${el?"Der Schritt":"Das Diagramm"} gilt erst als ${el?"geprüft":"veröffentlicht"}, wenn alle zugestimmt haben. Optional mit Zweitprüfung und anschließender Freigabe.</small></span></label>
-<label class="rvo"><input type="radio" name="rvMode" value="freigabe"><span><b>✅ Direkt zur Freigabe</b><small>Ohne Prüfung. Erst ${el?"freigegeben":"veröffentlicht"}, wenn alle Freigeber zugestimmt haben.</small></span></label>
+<label class="rvo"><input type="radio" name="rvMode" value="pruefung" checked><span><b>🔍 Prüfen lassen</b><small>${el?"Prüfer schauen sich diesen Schritt an. Er gilt als geprüft, wenn alle zugestimmt haben. Optional mit Zweitprüfung. Eine Freigabe gibt es nur für das ganze Diagramm.":"Prüfer schauen es sich an. Das Diagramm wird erst veröffentlicht, wenn alle zugestimmt haben. Optional mit Zweitprüfung und anschließender Freigabe."}</small></span></label>
+${el?"":`<label class="rvo"><input type="radio" name="rvMode" value="freigabe"><span><b>✅ Direkt zur Freigabe</b><small>Ohne Prüfung. Erst veröffentlicht, wenn alle Freigeber zugestimmt haben.</small></span></label>`}
 ${el?"":`<label class="rvo"><input type="radio" name="rvMode" value="direkt"><span><b>📢 Ohne Freigabe veröffentlichen</b><small>Sofort gültig. Wird mit deinem Namen im Verlauf vermerkt.</small></span></label>`}</fieldset>
 <div class="rvst" data-st="pruefung"><h3>🔍 Prüfer <small>(mind. 1 Person · alle müssen zustimmen)</small></h3>${ppPick("pruefung")}</div>
 <label class="rvtg" data-tgw="zweit"><input type="checkbox" data-tog="zweit"> 🔎 Zusätzlich Zweitprüfung (Doppelprüfung) danach</label>
 <div class="rvst" data-st="zweit"><h3>🔎 Zweitprüfer</h3>${ppPick("zweit")}</div>
-<label class="rvtg" data-tgw="freigabe"><input type="checkbox" data-tog="freigabe"> ✅ Danach zur Freigabe</label>
-<div class="rvst" data-st="freigabe"><h3>✅ Freigeber <small>(alle müssen freigeben)</small></h3>${ppPick("freigabe")}</div>
+${el?"":`<label class="rvtg" data-tgw="freigabe"><input type="checkbox" data-tog="freigabe"> ✅ Danach zur Freigabe</label>
+<div class="rvst" data-st="freigabe"><h3>✅ Freigeber <small>(alle müssen freigeben)</small></h3>${ppPick("freigabe")}</div>`}
 <label class="rvmsg" for="rvQ">Nachricht an alle (optional)<textarea id="rvQ" rows="2" placeholder="z. B. „Bitte vor allem die Schritte bei Konzell prüfen.“"></textarea></label>
 <p class="rvsum" id="rvSum"></p><p class="rverr" id="rvErr" role="alert"></p>
 <div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="rvNo">Abbrechen</button><button type="button" class="btn pri" id="rvGo">Senden</button></div></form>`;
 d.showModal();rvSync()}
 function rvPlan(){const d=$("#rvD");const m=(d.querySelector("[name=rvMode]:checked")||{}).value;const pp=k=>[...d.querySelectorAll(`[data-pp="${k}"]:checked`)].map(x=>x.value);const tg=k=>!!(d.querySelector(`[data-tog="${k}"]`)||{}).checked;
-if(m==="direkt")return {m,st:[]};if(m==="freigabe")return {m,st:[{art:"freigabe",personen:pp("freigabe")}]};
-const st=[{art:"pruefung",personen:pp("pruefung")}];if(tg("zweit"))st.push({art:"zweit",personen:pp("zweit")});if(tg("freigabe"))st.push({art:"freigabe",personen:pp("freigabe")});return {m,st}}
+if(m==="direkt")return {m,st:[]};if(m==="freigabe"&&!(RV.send&&RV.send.el))return {m,st:[{art:"freigabe",personen:pp("freigabe")}]};
+const st=[{art:"pruefung",personen:pp("pruefung")}];if(tg("zweit"))st.push({art:"zweit",personen:pp("zweit")});if(tg("freigabe")&&!(RV.send&&RV.send.el))st.push({art:"freigabe",personen:pp("freigabe")});return {m,st}}
 function rvSync(){const d=$("#rvD");if(!d)return;const {m,st}=rvPlan();const on=new Set(st.map(s=>s.art));
 d.querySelectorAll(".rvst").forEach(x=>x.hidden=!on.has(x.dataset.st));d.querySelectorAll("[data-tgw]").forEach(x=>x.hidden=m!=="pruefung");d.querySelector(".rvmsg").hidden=m==="direkt";
 const el=RV.send&&RV.send.el;const end=el?(st.length&&st[st.length-1].art==="freigabe"?"freigegeben":"geprüft"):"veröffentlicht";
@@ -1305,7 +1297,7 @@ return `<li class="lfs ${state==="läuft"?"cur":""}" style="--ac:${a.c}"><div cl
 return `<div class="lfr">${avHtml(u)}<span>${esc(uname(u))}</span>${stChip(ts==="erledigt"?a.done:ts)}${t&&t.antwort?`<q>${esc(t.antwort)}</q>`:""}</div>`}).join("")+`</li>`}).join("")+`</ol>`}
 function revBoxHtml(diag,el,elname){const p=pubOf(diag,el);const act=lfActive(diag,el);const last=lfFor(diag,el)[0];
 let st=p.status||"Entwurf";if(!el&&!p.status&&!act)st="Entwurf";
-let h=`<h4>Prüfung &amp; Freigabe</h4><div class="rvhd">${stChip(st)}${!el&&p.version?`<span class="small">Version ${p.version}</span>`:""}</div>`;
+let h=`<h4>${el?"Prüfung":"Prüfung &amp; Freigabe"}</h4><div class="rvhd">${stChip(st)}${!el&&p.version?`<span class="small">Version ${p.version}</span>`:""}</div>`;
 if(!el&&p.version){const chg=String(bpOf(diag).xml||"")!==String(p.xml||"");h+=`<p class="small" style="margin:0">Zuletzt veröffentlicht ${esc(p.am||"")} · ${esc(p.von||"")}${chg&&!act?`<br><b style="color:var(--wa)">Seitdem geändert – die Änderungen sind noch nicht veröffentlicht.</b>`:""}</p>`}
 if(act){const mine=TKS().find(t=>t.lauf===act.id&&t.recipient===MX.me&&t.status==="offen");
 h+=`<p class="small" style="margin:0">Gesendet von <b>${esc(uname(act.sender))}</b> · ${esc(act.geaendert||"")}${act.text?`<br>„${esc(act.text)}“`:""}</p>`+lfProg(act.id,act);
@@ -1313,7 +1305,7 @@ if(!el&&act.xml&&String(bpOf(diag).xml||"")!==act.xml)h+=`<p class="small" style
 if(mine)h+=`<div class="mine"><b>Du bist dran: ${ART[mine.art].n}</b>${ansHtml(mine)}</div>`;
 if(act.sender===MX.me)h+=`<button type="button" class="btn sm" data-rv="back" data-lauf="${esc(act.id)}">↩ Zurückziehen</button>`}
 else{if(last&&last.status==="abgelehnt"){const rj=TKS().find(t=>t.lauf===last.id&&t.status==="abgelehnt");h+=`<div class="rjb"><b>Abgelehnt</b>${rj?` von ${esc(uname(rj.recipient))} (${ART[rj.art].n}) · ${esc(rj.erledigt||"")}<br>„${esc(rj.antwort||"")}“`:""}<br><span class="small">Bitte überarbeiten und neu senden.</span></div>`}
-h+=`<div class="row"><button type="button" class="btn sm pri" data-rv="send" data-diag="${esc(diag)}" data-el="${esc(el||"")}" data-eln="${esc(elname||"")}">📤 ${el?"Schritt zur Prüfung / Freigabe senden":"Fertig? Prüfen / Freigeben / Veröffentlichen …"}</button></div>`}
+h+=`<div class="row"><button type="button" class="btn sm pri" data-rv="send" data-diag="${esc(diag)}" data-el="${esc(el||"")}" data-eln="${esc(elname||"")}">${el?"🔍 Schritt zur Prüfung senden":"📤 Fertig? Prüfen / Freigeben / Veröffentlichen …"}</button></div>`}
 const old=lfFor(diag,el).filter(l=>l.status!=="laufend");if(old.length)h+=`<details class="lfold"><summary>Frühere Durchläufe (${old.length})</summary>${old.map(l=>`<div class="small" style="margin-top:6px">${stChip(l.status)} ${esc(l.geaendert||"")} · von ${esc(uname(l.sender))}</div>`+lfProg(l.id,l)).join("")}</details>`;
 return h}
 function rRevBox(){const p=$("#pan");if(!p||!MX.ok||!MS||!MS.cur)return;let box=$("#pRev");const el=MS.sel;
