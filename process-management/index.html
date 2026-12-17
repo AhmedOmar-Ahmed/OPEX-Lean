@@ -4,6 +4,33 @@
 <link rel="icon" href="../bk-logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+.onl2{color:#1d8a4f!important;font-weight:700!important}.mtk{margin-left:6px;font-weight:700;letter-spacing:-2px}.mtk.seen{color:#7fd0ff}.cm:not(.me) .mtk{display:none}.mst{letter-spacing:0;font-weight:600;margin-left:4px}
+.pops{position:fixed;right:16px;bottom:0;z-index:70;display:flex;gap:12px;align-items:flex-end;flex-direction:row-reverse;pointer-events:none}
+.pop{pointer-events:auto;width:330px;height:440px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 12px 40px #0005;display:flex;flex-direction:column;overflow:hidden}
+.pop.min{height:auto}.pop.min .popb,.pop.min .popf{display:none}
+.poph{display:flex;align-items:center;gap:9px;padding:8px 10px;background:linear-gradient(135deg,#0a2a55,#0b4a86);color:#fff;cursor:pointer}.poph .av{width:32px;height:32px;font-size:12px}.poph .tx{flex:1;min-width:0}.poph b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.poph small{font-size:11.5px;opacity:.85}
+.poph button{border:0;background:#ffffff26;color:#fff;width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:14px}.pop.new .poph{animation:popn 1s ease 3}@keyframes popn{50%{filter:brightness(1.6)}}
+.popb{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}.popf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.popf textarea{flex:1;font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:none;max-height:90px}
+.typing{font-size:11.5px;color:var(--mute);padding:0 10px 4px}
+@media(max-width:700px){.pop{width:92vw}.pops{right:4vw}}
+</style>
+<style>
+.rwp{width:min(560px,96vw);z-index:65}.rwh{background:linear-gradient(135deg,var(--ac,#0a2a55),#0a2a55)!important}.rwh .small{color:#ffffffd0}.rwk{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:#ffffff2e;border-radius:6px;padding:2px 8px;margin-bottom:4px}
+.rwb{flex:1;overflow:auto;padding:14px 16px;display:grid;gap:12px;align-content:start}.rwf{border-top:1px solid var(--line);padding:12px 16px;display:grid;gap:10px;background:var(--card);max-height:58vh;overflow:auto}
+.rwsec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px;background:var(--card)}.rwsec h4{margin:0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.rwmsg{background:var(--sky);border-radius:12px;padding:10px 12px}.rwdl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}.rwdl dt{color:var(--mute)}.rwdl dd{margin:0}
+.rwtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rwtabs button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.rwtabs button[aria-pressed=true][data-dec=ok]{border-color:#1d8a4f;background:#E3F4EA;color:#14653a}.rwtabs button[aria-pressed=true][data-dec=back]{border-color:#B87500;background:#FFF4DC;color:#7a4e00}.rwtabs button[aria-pressed=true][data-dec=no]{border-color:#c62828;background:#fde8e8;color:#9b1c1c}
+.rwf textarea,.rwf select{width:100%;font:inherit;font-size:14.5px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.rwf textarea.need{border-color:#c62828;box-shadow:0 0 0 3px #c628282a}
+.chgi{display:grid;grid-template-columns:28px 1fr auto;gap:6px;align-items:start;border:1px solid #f0d9a8;background:#FFFBF2;border-radius:10px;padding:8px}.chgi .nr{width:24px;height:24px;border-radius:50%;background:#B87500;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+.chgi .bd{display:grid;gap:5px}.chgi .x{border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer}
+.chgl{display:grid;gap:6px}.chgr{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}.chgr.done{opacity:.65}.chgr.done .tx{text-decoration:line-through}
+.chgr input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none}.chgr .tx{flex:1}.chgr .st{font-size:12px;font-weight:700;color:#7a4e00;background:#FFF4DC;border-radius:6px;padding:1px 6px;margin-right:4px}
+.rwgo{width:100%;background:var(--ac,#0077B6)!important;border-color:var(--ac,#0077B6)!important}
+.chgb{background:#B87500;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800;box-shadow:0 1px 4px #0004;white-space:nowrap}
+.rkb{border:2px solid #B87500;background:#FFFBF2;border-radius:12px;padding:10px;display:grid;gap:6px}
+</style>
+<style>
 /* VOICE: sachlich, für Werkleitung und Kollegen; IDEA: Prozess-Modeler wie an der Moderationswand; COLOUR: B+K-Blau, Farbe Magenta, Klischee Grün */
 :root{color-scheme:light;--navy:#001C49;--blue:#009EE3;--bg:#EEF3F8;--card:#fff;--ink:#001C49;--mute:#4D6A86;--line:#DCE4EE;--soft:#F3F7FB;--sky:#E6F4FC;--bk:#0077B6;--bk2:#001C49;--pri:#001C49;--fa:#c2185b;--kl:#12805c;--bo:#6b4fbb;--ok:#1d8a4f;--wa:#B87500;--no:#8a96a5;--er:#D64545;--sh:0 1px 3px rgba(0,28,73,.06),0 8px 24px rgba(0,28,73,.06)}
 [data-theme=dark]{color-scheme:dark;--bg:#0a1626;--card:#11223a;--ink:#e6eef7;--mute:#9db1c6;--line:#22384f;--soft:#0e1d31;--sky:#0f2a44;--bk:#4fb9ef;--bk2:#dbeaf7;--pri:#009EE3;--sh:0 1px 3px rgba(0,0,0,.3)}
@@ -64,6 +91,8 @@ nav.tabs .tsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
 <aside class="pnl" id="chatP" hidden role="dialog" aria-label="Chat"><div class="pnh"><div><b>Chat</b> <span class="onl"><i></i><span id="chOnl">0 online</span></span></div><button type="button" class="pnx" data-px aria-label="Schließen">✕</button></div>
 <div id="chHome"><div class="pns"><input id="chSearch" placeholder="Person suchen …" aria-label="Person suchen" autocomplete="off"></div><div class="chlist" id="chRooms"></div></div>
 <div id="chRoom" hidden class="chroom"><div class="chrh"><button type="button" class="chback" id="chBack" aria-label="Zurück">←</button><span class="av" id="chRAv"></span><div><b id="chRName"></b><div class="small" id="chRSub"></div></div></div><div class="chmsgs" id="chMsgs"></div><form class="chf" id="chForm"><textarea id="chText" rows="1" placeholder="Nachricht schreiben …" aria-label="Nachricht"></textarea><button class="btn pri" type="submit" aria-label="Senden">➤</button></form></div></aside>
+<div class="pops" id="pops" aria-live="polite"></div>
+<aside class="pnl rwp" id="rwP" hidden role="dialog" aria-labelledby="rwT"><div class="pnh rwh"><div><span class="rwk" id="rwK"></span><b id="rwT">Prüfen</b><div class="small" id="rwS"></div></div><button type="button" class="pnx" id="rwX" aria-label="Schließen">✕</button></div><div class="rwb" id="rwB"></div><div class="rwf" id="rwF"></div></aside>
 <aside class="pnl" id="ntP" hidden role="dialog" aria-label="Mitteilungen"><div class="pnh"><div><b>Mitteilungen</b><div><span class="nnew" id="ntNew" hidden></span></div></div><div class="row" style="gap:8px;flex-wrap:nowrap"><button type="button" class="pnall" id="ntAll">✓ Alle als gelesen</button><button type="button" class="pnx" data-px aria-label="Schließen">✕</button></div></div>
 <div class="ntf" id="ntFilt"><button type="button" data-nf="alle" aria-pressed="true">Alle</button><button type="button" data-nf="ungelesen" aria-pressed="false">Ungelesen<i class="bdg" hidden></i></button><button type="button" data-nf="freigabe" aria-pressed="false">Freigaben</button></div>
 <div class="ntl" id="ntList"></div><div class="ntft" id="ntFoot"></div></aside>
@@ -1119,8 +1148,8 @@ const hhmm=s=>new Date(s).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-d
 function dayLbl(s){const d=new Date(s),t=new Date();const k=x=>x.toDateString();const y=new Date(t);y.setDate(t.getDate()-1);return k(d)===k(t)?"Heute":k(d)===k(y)?"Gestern":d.toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})}
 function rel(s){const m=Math.round((Date.now()-new Date(s).getTime())/60000);if(m<1)return "gerade eben";if(m<60)return "vor "+m+" Min.";if(m<24*60&&dayLbl(s)==="Heute")return "vor "+Math.round(m/60)+" Std.";return new Date(s).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"})}
 async function mxPoll(){if(!TOK)return;MX.me=jwtSub(TOK.access)||MX.me;
-try{const [pp,msgs,rd,seen]=await Promise.all([MX.people.length?null:api("/rest/v1/rpc/app_people",{m:"POST",b:{p_loc:LOC}}),api("/rest/v1/chat_messages?select=*&order=created_at.desc&limit=500"),api("/rest/v1/chat_reads?select=*&user_id=eq."+MX.me),api("/rest/v1/chat_reads?select=user_id,read_at&room=eq._seen")])
-if(pp)MX.people=pp||[];MX.msgs=msgs||[];MX.reads=Object.fromEntries((rd||[]).map(r=>[r.room,r.read_at]));MX.seen=Object.fromEntries((seen||[]).map(r=>[r.user_id,r.read_at]));pmNotifs();
+try{const [pp,msgs,rd,seen]=await Promise.all([MX.people.length?null:api("/rest/v1/rpc/app_people",{m:"POST",b:{p_loc:LOC}}),api("/rest/v1/chat_messages?select=*&order=created_at.desc&limit=500"),api("/rest/v1/chat_reads?select=*&room=neq._seen"),api("/rest/v1/chat_reads?select=user_id,read_at&room=eq._seen")])
+if(pp)MX.people=pp||[];MX.msgs=msgs||[];MX.reads=Object.fromEntries((rd||[]).filter(r=>r.user_id===MX.me).map(r=>[r.room,r.read_at]));MX.peer={};(rd||[]).filter(r=>r.user_id!==MX.me).forEach(r=>{(MX.peer[r.room]=MX.peer[r.room]||{})[r.user_id]=r.read_at});MX.seen=Object.fromEntries((seen||[]).map(r=>[r.user_id,r.read_at]));pmNotifs();
 if(!MX.ok){MX.ok=true;$("#tbChat").hidden=false;$("#tbBell").hidden=false;const me=person(MX.me);const a=$("#tbMe");a.hidden=false;a.textContent=inits(pName(me));a.title=pName(me)+(me&&me.role==="admin"?" · Administrator":"");a.style.background=acol(MX.me)}
 mxFresh();mxBadges();if(!$("#chatP").hidden)rChat();if(!$("#ntP").hidden)rNotif();rFrgBox()}catch(e){}}
 async function heartbeat(){if(!TOK||!MX.me)return;try{await api("/rest/v1/chat_reads?on_conflict=user_id,room",{m:"POST",b:{user_id:MX.me,room:"_seen",read_at:new Date().toISOString()},h:{Prefer:"resolution=merge-duplicates,return=minimal"}})}catch(e){}}
@@ -1138,18 +1167,18 @@ fresh.slice(0,3).forEach(t=>{toast(t,5000);try{if("Notification" in window&&Noti
 function rChat(){const on=MX.people.filter(p=>p.user_id!==MX.me&&isOnline(p.user_id)).length;$("#chOnl").textContent=on+" online";
 if(MX.room){$("#chHome").hidden=true;$("#chRoom").hidden=false;rRoom();return}$("#chHome").hidden=false;$("#chRoom").hidden=true;
 const q=$("#chSearch").value.trim().toLowerCase();const R=rooms();const g=R.filter(r=>r.grp),pp=R.filter(r=>!r.grp&&(!q||r.name.toLowerCase().includes(q))).sort((a,b)=>((b.last&&b.last.created_at)||"").localeCompare((a.last&&a.last.created_at)||"")||a.name.localeCompare(b.name,"de"));
-const item=r=>`<button type="button" class="chi" data-room="${esc(r.room)}">${r.grp?`<span class="av grp">#</span>`:avHtml(r.uid,isOnline(r.uid)?"on":"")}<span class="tx"><span class="nm">${esc(r.name)}${r.grp?`<small>${MX.people.length} Personen</small>`:""}</span><div class="lm">${r.last?esc((r.last.sender===MX.me?"Du: ":r.grp?(r.last.sender_name||"")+": ":"")+r.last.body):(r.grp?"Gruppenchat für alle im Werk":"Noch keine Nachrichten")}</div></span><span class="rt">${r.last?(dayLbl(r.last.created_at)==="Heute"?hhmm(r.last.created_at):new Date(r.last.created_at).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})):""}${r.unread?`<i class="bdg">${r.unread}</i>`:""}</span></button>`;
+const item=r=>`<button type="button" class="chi" data-room="${esc(r.room)}">${r.grp?`<span class="av grp">#</span>`:avHtml(r.uid,isOnline(r.uid)?"on":"")}<span class="tx"><span class="nm">${esc(r.name)}${r.grp?`<small>${MX.people.length} Personen</small>`:`<small class="${isOnline(r.uid)?"onl2":""}">${esc(lastOn(r.uid))}</small>`}</span><div class="lm">${r.last?esc((r.last.sender===MX.me?"Du: ":r.grp?(r.last.sender_name||"")+": ":"")+r.last.body):(r.grp?"Gruppenchat für alle im Werk":"Noch keine Nachrichten")}</div></span><span class="rt">${r.last?(dayLbl(r.last.created_at)==="Heute"?hhmm(r.last.created_at):new Date(r.last.created_at).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})):""}${r.unread?`<i class="bdg">${r.unread}</i>`:""}</span></button>`;
 $("#chRooms").innerHTML=(q?"":g.map(item).join(""))+`<div class="chsec">Personen</div>`+(pp.map(item).join("")||`<p class="small" style="padding:8px 10px">Keine Person gefunden.</p>`)}
 function rRoom(){const r=MX.room,grp=r.startsWith("loc:");const other=grp?null:roomOther(r);
 $("#chRName").textContent=grp?"Team LEN · Lengerich":uname(other);$("#chRSub").textContent=grp?MX.people.length+" Personen":(isOnline(other)?"online":(MX.seen[other]?"zuletzt online "+rel(MX.seen[other]):"offline"));
 $("#chRAv").outerHTML=grp?`<span class="av grp" id="chRAv">#</span>`:avHtml(other,isOnline(other)?"on":"").replace('<span class="av','<span id="chRAv" class="av');
 const ms=MX.msgs.filter(m=>m.room===r).slice().reverse();const box=$("#chMsgs");const atEnd=box.scrollTop+box.clientHeight>=box.scrollHeight-40;let last="";
-box.innerHTML=ms.map(m=>{const d=dayLbl(m.created_at);const sep=d!==last?`<div class="chday">${d}</div>`:"";last=d;const me=m.sender===MX.me;const ref=m.ref&&m.ref.pm;
-return sep+`<div class="cm${me?" me":""}">${grp&&!me?`<div class="w">${esc(m.sender_name||uname(m.sender))}</div>`:""}<p>${esc(m.body)}</p>${ref?`<button type="button" class="ref" data-ref='${esc(JSON.stringify(ref))}'>↗ ${esc(ref.label||"Im Process Management öffnen")}</button>`:""}<div class="tm">${hhmm(m.created_at)}</div></div>`}).join("")||`<p class="small" style="align-self:center">Noch keine Nachrichten. Schreib die erste!</p>`;
+const lastMine=[...ms].reverse().find(m=>m.sender===MX.me);box.innerHTML=ms.map(m=>{const d=dayLbl(m.created_at);const sep=d!==last?`<div class="chday">${d}</div>`:"";last=d;const me=m.sender===MX.me;const ref=m.ref&&m.ref.pm;
+return sep+`<div class="cm${me?" me":""}">${grp&&!me?`<div class="w">${esc(m.sender_name||uname(m.sender))}</div>`:""}<p>${esc(m.body)}</p>${ref?`<button type="button" class="ref" data-ref='${esc(JSON.stringify(ref))}'>↗ ${esc(ref.label||"Im Process Management öffnen")}</button>`:""}<div class="tm">${hhmm(m.created_at)}${me?msgState(m,m===lastMine):""}</div></div>`}).join("")||`<p class="small" style="align-self:center">Noch keine Nachrichten. Schreib die erste!</p>`;
 if(atEnd||box.dataset.r!==r){box.scrollTop=box.scrollHeight;box.dataset.r=r}
 const rd=MX.reads[r]||"";if(ms.some(m=>m.sender!==MX.me&&m.created_at>rd))markRead(r)}
 function openRoom(r){MX.room=r;$("#chMsgs").dataset.r="";rChat();markRead(r);setTimeout(()=>$("#chText").focus(),50)}
-$("#chRooms").addEventListener("click",e=>{const b=e.target.closest("[data-room]");if(b)openRoom(b.dataset.room)});
+$("#chRooms").addEventListener("click",e=>{const b=e.target.closest("[data-room]");if(b){$("#chatP").hidden=true;popOpen(b.dataset.room,true)}});
 $("#chSearch").addEventListener("input",rChat);
 $("#chBack").addEventListener("click",()=>{MX.room="";rChat()});
 $("#chMsgs").addEventListener("click",e=>{const b=e.target.closest("[data-ref]");if(!b)return;try{const r=JSON.parse(b.dataset.ref);closePanels();goStep(r)}catch(err){}});
@@ -1174,6 +1203,7 @@ async function notify(uid,title,body,link){const me=person(MX.me);try{await db.d
 $("#ntList").addEventListener("click",async e=>{const it=e.target.closest("[data-n]");if(!it)return;const n=MX.notifs.find(x=>x.id===it.dataset.n);if(!n)return;
 const x=e.target.closest("[data-fx]");if(x){const ta=it.querySelector("[data-fa]");if(!ta||ta.value.trim().length<3){toast("Bitte zuerst einen Kommentar schreiben – das ist Pflicht.");if(ta)ta.focus();return}x.disabled=true;try{await frAnswer(n.link.fr,x.dataset.fx,ta?ta.value.trim():"");if(!n.read_at)nRead([n.id]);rNotif()}catch(err){x.disabled=false;toast("Nicht gespeichert: "+err.message,4500)}return}
 if(e.target.tagName==="TEXTAREA")return;if(!n.read_at){nRead([n.id]);rNotif()}
+if(n.link&&rwRoute(n.link))return;
 if(n.link&&n.link.page==="process"){closePanels();goStep(n.link)}});
 $("#ntAll").addEventListener("click",()=>{const ids=MX.notifs.filter(n=>!n.read_at).map(n=>n.id);if(ids.length)nRead(ids);rNotif()});
 $("#ntFilt").addEventListener("click",e=>{const b=e.target.closest("[data-nf]");if(b){MX.nf=b.dataset.nf;rNotif()}});
@@ -1226,7 +1256,7 @@ if(l.el){const did=l.diag+"__"+l.el;const ei=(S.all.elinfo||[]).find(x=>x.id===d
 else{const lp=(S.all.landkarte||[]).filter(x=>x.diagramm&&(x.diagramm===l.diag||x.diagramm===l.diagname));const ls=st==="veröffentlicht"?"freigegeben":st==="Entwurf"||st==="abgelehnt"?"Entwurf":"in Bearbeitung";for(const x of lp){try{await put("landkarte",x.id,{...x,status:ls})}catch(e){}}}}
 const lfLink=(lid,l,tid)=>({proj:l.proj,diag:l.diag,el:l.el||undefined,lauf:lid,task:tid||undefined});
 async function laufStart(o){const d=bpOf(o.diag);if(o.diag===MS.cur&&MS.dirty)await saveNow();const id=crypto.randomUUID();
-const l={proj:d.proj||ui.proj,diag:o.diag,el:o.el||"",elname:o.elname||"",diagname:d.name||"",sender:MX.me,text:o.text||"",stufen:o.stufen,aktiv:0,status:"laufend",ts:Date.now(),geaendert:nowStr(),xml:o.el?"":String(bpOf(o.diag).xml||""),verlauf:[{t:nowStr(),wer:MX.me,was:"gesendet: "+o.stufen.map(s=>ART[s.art].n).join(" → ")}]};
+const l={prev:o.prev||"",proj:d.proj||ui.proj,diag:o.diag,el:o.el||"",elname:o.elname||"",diagname:d.name||"",sender:MX.me,text:o.text||"",stufen:o.stufen,aktiv:0,status:"laufend",ts:Date.now(),geaendert:nowStr(),xml:o.el?"":String(bpOf(o.diag).xml||""),verlauf:[{t:nowStr(),wer:MX.me,was:"gesendet: "+o.stufen.map(s=>ART[s.art].n).join(" → ")}]};
 await put("laeufe",id,l);await openStage(id,l,0);return id}
 async function openStage(lid,l,i){const s=l.stufen[i],a=ART[s.art];
 for(const uid of s.personen){const tid=crypto.randomUUID();await put("freigaben",tid,{lauf:lid,art:s.art,stufe:i,proj:l.proj,diag:l.diag,el:l.el||"",elname:l.elname,diagname:l.diagname,sender:l.sender,recipient:uid,text:l.text,status:"offen",ts:Date.now(),geaendert:nowStr()});
@@ -1298,7 +1328,7 @@ if(m==="direkt"){d.close();await publishDirect(s.diag);return}
 const miss=st.find(x=>!x.personen.length);if(miss){$("#rvErr").textContent="Bitte mindestens eine Person für „"+ART[miss.art].n+"“ auswählen.";return}$("#rvErr").textContent="";
 b.disabled=true;try{await laufStart({...s,stufen:st,text:$("#rvQ").value.trim()});d.close();toast("Gesendet an "+st[0].personen.map(uname).join(", ")+". Du bekommst eine Mitteilung bei jeder Antwort.",5000);rvRefresh()}catch(err){$("#rvErr").textContent="Nicht gesendet: "+err.message}finally{b.disabled=false}}
 /* ---- Antworten (Pflichtkommentar) ---- */
-function ansHtml(t){const a=ART[t.art]||ART.freigabe;return `<div class="ansb" data-tk="${esc(t.id)}"><textarea rows="2" data-kom aria-label="Kommentar (Pflicht)" placeholder="Kommentar (Pflicht): was hast du geprüft, was muss geändert werden?"></textarea><div class="acts"><button type="button" class="btn sm pri" data-ans="ok">${a.ok}</button><button type="button" class="btn sm del" data-ans="no">✕ Ablehnen</button><button type="button" class="btn sm" data-ans="open">${t.el?"Schritt":"Diagramm"} öffnen</button></div></div>`}
+function ansHtml(t){const a=ART[t.art]||ART.freigabe;return `<div class="ansb" data-tk="${esc(t.id)}"><button type="button" class="btn pri rwgo" data-rw="${esc(t.id)}" style="--ac:${a.c}">${a.ic} Jetzt ${a.n==="Freigabe"?"freigeben":"prüfen"} – Fenster öffnen</button></div>`}
 async function ansClick(b){const box=b.closest("[data-tk]");const t=tkOf(box.dataset.tk);if(!t)return;
 if(b.dataset.ans==="open"){closePanels();goStep({proj:t.proj,diag:t.diag,el:t.el});return}
 const ta=box.querySelector("[data-kom]");const kom=ta.value.trim();if(kom.length<3){ta.classList.add("need");ta.focus();toast("Bitte zuerst einen Kommentar schreiben – das ist Pflicht.");return}
@@ -1393,6 +1423,126 @@ $("#afFilt").addEventListener("click",e=>{const b=e.target.closest("[data-af]");
 $("#tbTask").addEventListener("click",()=>{closePanels();location.hash="#aufgaben"});
 $("#tSend").addEventListener("click",()=>{if(!MS.cur){toast("Bitte zuerst ein Diagramm öffnen.");return}const a=lfActive(MS.cur,"");if(a){M&&M.get("selection").select([]);toast("Läuft bereits: "+(pubOf(MS.cur,"").status||"in Prüfung")+". Details rechts im Bereich „Prüfung & Freigabe“.",4500);return}openSend(MS.cur,"","")});
 addEventListener("hashchange",()=>{if(location.hash==="#aufgaben")rAufg()});
+
+/* ---- Prüf-Fenster: prüfen, Änderungen anfordern, überarbeiten ---- */
+Object.assign(STC,{"Änderung nötig":"#B87500","zur Überarbeitung":"#B87500","überarbeitet":"#8a96a5"});try{Object.assign(PUBC,{"zur Überarbeitung":"#B87500"});Object.assign(STH,{"zur Überarbeitung":"#B87500"})}catch(e){}
+const RW={mode:"",id:"",dec:"ok",items:[]};
+function stepsOf(diag){if(M&&MS.cur===diag){return M.get("elementRegistry").filter(x=>/Task$|SubProcess$|CallActivity$/.test(x.type)&&!x.labelTarget&&!/_plane$/.test(x.id)).map(x=>({id:x.id,n:(x.businessObject.name||TYPN[x.type]||"Schritt").replace(/\s+/g," ")}))}
+try{const doc=new DOMParser().parseFromString(String(bpOf(diag).xml||""),"text/xml");const out=[];["task","userTask","manualTask","serviceTask","sendTask","receiveTask","businessRuleTask","scriptTask","subProcess","callActivity"].forEach(t=>[...doc.getElementsByTagNameNS("*",t)].forEach(n=>out.push({id:n.getAttribute("id"),n:(n.getAttribute("name")||"Schritt").replace(/\s+/g," ")})));return out}catch(e){return[]}}
+function stepName(diag,el){const s=stepsOf(diag).find(x=>x.id===el);return s?s.n:""}
+function rwOpen(){closePanels();$("#rwP").hidden=false}
+$("#rwX").addEventListener("click",()=>{$("#rwP").hidden=true});
+function rwRoute(lk){const t=lk.task&&tkOf(lk.task);if(t&&t.recipient===MX.me&&t.status==="offen"&&(lfOf(t.lauf)||{}).status==="laufend"){openReview(t.id);return true}
+const l=lk.lauf&&lfOf(lk.lauf);if(l&&l.sender===MX.me&&l.status==="zur Überarbeitung"){openRework(l.id);return true}return false}
+function infoHtml(diag,el){const i=(S.all.elinfo||[]).find(x=>x.id===diag+"__"+el)||{};const rows=[["Status",i.status],["Wer",i.wer],["System / Dokument",i.system],["Dauer / Häufigkeit",i.dauer],["Auslöser / Input",i.input],["Ergebnis / Output",i.output],["Probleme",i.probleme]].filter(r=>r[1]);
+return rows.length?`<dl class="rwdl">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`:`<p class="small" style="margin:0">Zu diesem Schritt sind noch keine Details eingetragen.</p>`}
+function prevHtml(l){const pv=l.prev&&lfOf(l.prev);if(!pv||!(pv.aenderungen||[]).length)return "";const a=pv.aenderungen;const dn=a.filter(x=>x.done).length;
+return `<div class="rwsec"><h4>Änderungswünsche aus der letzten Runde (${dn}/${a.length} erledigt)</h4>${a.map((x,i)=>`<div class="chgr${x.done?" done":""}"><span>${x.done?"✅":"⬜"}</span><div class="tx">${x.elname?`<span class="st">${esc(x.elname)}</span>`:""}${esc(x.text)}</div></div>`).join("")}${pv.antwort_sender?`<div class="rwmsg"><b>${esc(uname(pv.sender))}:</b> ${esc(pv.antwort_sender)}</div>`:""}</div>`}
+function openReview(tid){const t=tkOf(tid);if(!t){toast("Aufgabe nicht gefunden.");return}const l=lfOf(t.lauf)||{};const a=ART[t.art]||ART.freigabe;
+if(t.status!=="offen"||l.status!=="laufend"){toast("Diese Aufgabe ist schon erledigt oder nicht mehr aktiv.");return}
+RW.mode="review";RW.id=tid;RW.dec="ok";RW.items=[{text:"",el:t.el||"",elname:t.el?(t.elname||""):""}];
+$("#rwP").style.setProperty("--ac",a.c);$("#rwK").textContent=a.ic+" "+a.n+(l.stufen&&l.stufen.length>1?" · Stufe "+(t.stufe+1)+" von "+l.stufen.length:"");$("#rwT").textContent=t.el?(t.elname||"Prozessschritt"):(t.diagname||"Diagramm");
+$("#rwS").textContent=(t.el?"Schritt in „"+(t.diagname||"")+"“":"Ganzes Diagramm")+" · Projekt "+(projName(t.proj)||"");
+const chg=!t.el&&l.xml&&String(bpOf(t.diag).xml||"")!==l.xml;
+$("#rwB").innerHTML=`<div class="aufw">${avHtml(t.sender)}<span>Gesendet von <b>${esc(uname(t.sender))}</b> · ${esc(t.geaendert||"")}</span></div>
+${t.text?`<div class="rwmsg">„${esc(t.text)}“</div>`:""}
+<div class="rwsec"><h4>Deine Aufgabe</h4><div>${t.el?"Prüfe, ob dieser Schritt so stimmt: Name, Rolle (Bahn), Reihenfolge und die Details.":"Prüfe das ganze Diagramm: Stimmen Schritte, Rollen, Reihenfolge, Entscheidungen und Übergaben?"} Das Diagramm ist im Hintergrund geöffnet – du kannst dich frei darin bewegen und Schritte anklicken.</div>
+<div class="row"><button type="button" class="btn sm" data-rwgo="1">📍 ${t.el?"Schritt im Diagramm zeigen":"Diagramm anzeigen"}</button></div></div>
+${t.el?`<div class="rwsec"><h4>Details zum Schritt</h4>${infoHtml(t.diag,t.el)}</div>`:""}
+${chg?`<p class="small" style="color:var(--wa);margin:0">Hinweis: Das Diagramm wurde nach dem Senden geändert.</p>`:""}
+${prevHtml(l)}
+${l.stufen?`<div class="rwsec"><h4>Ablauf</h4>${lfProg(t.lauf,l)}</div>`:""}`;
+rwFoot();rwOpen();goStep({proj:t.proj,diag:t.diag,el:t.el})}
+function rwFoot(){const t=tkOf(RW.id);if(!t)return;const a=ART[t.art]||ART.freigabe;const d=RW.dec;const steps=stepsOf(t.diag);
+let h=`<div class="rwtabs" role="group" aria-label="Entscheidung"><button type="button" data-dec="ok" aria-pressed="${d==="ok"}">${a.ok}</button><button type="button" data-dec="back" aria-pressed="${d==="back"}">↩ Änderungen nötig</button><button type="button" data-dec="no" aria-pressed="${d==="no"}">✕ Ablehnen</button></div>`;
+if(d==="ok")h+=`<label class="small" for="rwKom">Kommentar (Pflicht): Was hast du geprüft?</label><textarea id="rwKom" rows="3" placeholder="z. B. „Ablauf und Rollen stimmen, Dauer bei Schritt 3 plausibel.“">${esc(RW.kom||"")}</textarea><button type="button" class="btn pri" data-rwsend="ok">${a.ok} – absenden</button>`;
+if(d==="no")h+=`<label class="small" for="rwKom">Begründung (Pflicht)</label><textarea id="rwKom" rows="3" placeholder="Warum lehnst du grundsätzlich ab?">${esc(RW.kom||"")}</textarea><button type="button" class="btn del" data-rwsend="no">✕ Ablehnen – absenden</button>`;
+if(d==="back")h+=`<div class="small"><b>Was genau soll geändert werden?</b> Ein Punkt pro Änderung – möglichst konkret. Optional einem Schritt zuordnen.</div><div class="chgl">`+RW.items.map((x,i)=>`<div class="chgi" data-ci="${i}"><span class="nr">${i+1}</span><div class="bd"><select data-cs="${i}" aria-label="Schritt für Punkt ${i+1}"><option value="">– ganzes Diagramm / allgemein –</option>${steps.map(s=>`<option value="${esc(s.id)}"${s.id===x.el?" selected":""}>${esc(s.n)}</option>`).join("")}</select><textarea data-ct="${i}" rows="2" placeholder="z. B. „Bahn ‚Einkauf‘ fehlt – Bestellung macht der Einkauf, nicht die Disposition.“">${esc(x.text)}</textarea></div>${RW.items.length>1?`<button type="button" class="x" data-cx2="${i}" aria-label="Punkt ${i+1} entfernen">✕</button>`:"<span></span>"}</div>`).join("")+`</div>
+<div class="row"><button type="button" class="btn sm" data-cadd="1">＋ Weiterer Punkt</button><button type="button" class="btn sm" data-cadd="sel" title="Im Diagramm einen Schritt anklicken, dann hier übernehmen">📍 Ausgewählten Schritt übernehmen</button></div>
+<label class="small" for="rwKom">Allgemeiner Kommentar (optional)</label><textarea id="rwKom" rows="2">${esc(RW.kom||"")}</textarea><button type="button" class="btn" style="background:#B87500;border-color:#B87500;color:#fff;font-weight:800" data-rwsend="back">↩ An ${esc(uname(t.sender))} zur Überarbeitung schicken</button>`;
+$("#rwF").innerHTML=h}
+$("#rwF").addEventListener("input",e=>{const t=e.target;if(t.id==="rwKom"){RW.kom=t.value;t.classList.remove("need")}if(t.dataset.ct!==undefined){RW.items[+t.dataset.ct].text=t.value;t.classList.remove("need")}});
+$("#rwF").addEventListener("change",e=>{const t=e.target;if(t.dataset.cs!==undefined){const i=+t.dataset.cs;RW.items[i].el=t.value;RW.items[i].elname=t.value?(t.options[t.selectedIndex].text):""}});
+$("#rwF").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.dec){RW.dec=b.dataset.dec;rwFoot();return}
+if(b.dataset.cadd==="1"){RW.items.push({text:"",el:"",elname:""});rwFoot();setTimeout(()=>{const x=$(`[data-ct="${RW.items.length-1}"]`);if(x)x.focus()},30);return}
+if(b.dataset.cadd==="sel"){const t=tkOf(RW.id);const s=MS.sel;if(!s||MS.cur!==t.diag||!/Task$|SubProcess$|CallActivity$/.test(s.type)){toast("Bitte zuerst im Diagramm einen Schritt anklicken.");return}
+const nm=(s.businessObject.name||"Schritt").replace(/\s+/g," ");const empty=RW.items.find(x=>!x.text&&!x.el);if(empty){empty.el=s.id;empty.elname=nm}else RW.items.push({text:"",el:s.id,elname:nm});rwFoot();const k=RW.items.findIndex(x=>x.el===s.id);setTimeout(()=>{const x=$(`[data-ct="${k}"]`);if(x)x.focus()},30);return}
+if(b.dataset.cx2!==undefined){RW.items.splice(+b.dataset.cx2,1);rwFoot();return}
+if(b.dataset.rwsend)await rwSend(b)});
+$("#rwB").addEventListener("click",e=>{const b=e.target.closest("[data-rwgo]");if(!b)return;const t=tkOf(RW.id);if(RW.mode==="review"&&t)goStep({proj:t.proj,diag:t.diag,el:t.el});else{const l=lfOf(RW.id);if(l)goStep({proj:l.proj,diag:l.diag,el:b.dataset.el||l.el})}});
+async function rwSend(b){const t=tkOf(RW.id);if(!t)return;const k=b.dataset.rwsend;const kom=(RW.kom||"").trim();
+if(k!=="back"&&kom.length<3){const ta=$("#rwKom");ta.classList.add("need");ta.focus();toast("Bitte zuerst einen Kommentar schreiben – das ist Pflicht.");return}
+if(k==="back"){const it=RW.items.map(x=>({...x,text:x.text.trim()})).filter(x=>x.text);if(!it.length){const ta=$('[data-ct="0"]');if(ta){ta.classList.add("need");ta.focus()}toast("Bitte mindestens einen Punkt beschreiben: Was genau soll geändert werden?");return}
+b.disabled=true;try{const r=await laufBack(t.id,it,kom);toast(r,5000);$("#rwP").hidden=true;const n=MX.notifs.find(x=>x.link&&x.link.task===t.id&&!x.read_at);if(n)nRead([n.id]);rvRefresh()}catch(err){toast(err.message,4500);b.disabled=false}return}
+if(k==="no"&&!(await askConfirm("Wirklich ablehnen?","„"+(t.elname||t.diagname)+"“ wird grundsätzlich abgelehnt. Wenn nur etwas geändert werden muss, nimm lieber „Änderungen nötig“.","Ablehnen")))return;
+b.disabled=true;try{const r=await laufAnswer(t.id,k==="ok",kom);toast(r,4500);$("#rwP").hidden=true;const n=MX.notifs.find(x=>x.link&&x.link.task===t.id&&!x.read_at);if(n)nRead([n.id]);RW.kom="";rvRefresh()}catch(err){toast(err.message,4500);b.disabled=false}}
+async function laufBack(tid,items,kom){const t=tkOf(tid);if(!t)throw new Error("Aufgabe nicht gefunden.");if(t.recipient!==MX.me)throw new Error("Nur die angefragte Person kann antworten.");if(t.status!=="offen")throw new Error("Diese Aufgabe ist schon erledigt.");
+const lid=t.lauf;const l=await freshLauf(lid);if(!l||l.status!=="laufend")throw new Error("Dieser Ablauf ist nicht mehr aktiv.");const a=ART[t.art]||ART.freigabe;
+const its=items.map(x=>({text:x.text,el:x.el||"",elname:x.elname||"",von:MX.me,art:t.art,done:false}));
+await put("freigaben",tid,{...t,status:"Änderung nötig",antwort:(kom?kom+" · ":"")+its.length+" Änderung(en)",kommentar:kom||"",aenderungen:its,erledigt:nowStr(),ts_done:Date.now()});
+const L={...l};delete L.id;L.status="zur Überarbeitung";L.ende=nowStr();L.geaendert=nowStr();L.aenderungen=[...(l.aenderungen||[]),...its];L.verlauf=[...(l.verlauf||[]),{t:nowStr(),wer:MX.me,was:"Änderungen angefordert ("+a.n+"): "+its.length+" Punkt(e)",kom}];await put("laeufe",lid,L);
+const lnk=lfLink(lid,l);for(const x of (await freshTasks(lid)).filter(x=>x.stufe===t.stufe&&x.id!==tid&&x.status==="offen")){await put("freigaben",x.id,{...x,status:"entfallen"});await notify(x.recipient,"Nicht mehr nötig: „"+lfName(l)+"“",uname(MX.me)+" hat Änderungen angefordert. Nach der Überarbeitung kommt es neu zu dir.",lnk)}
+await setPub(lid,l,"zur Überarbeitung");
+await notify(l.sender,"↩ Änderungen gewünscht: „"+lfName(l)+"“",uname(MX.me)+" ("+a.n+") – "+its.length+" Punkt(e): "+its.map((x,i)=>(i+1)+". "+(x.elname?x.elname+": ":"")+x.text).join(" · ").slice(0,300)+(kom?" · Kommentar: "+kom:""),{...lnk,mode:"rework"});
+return "Zurückgeschickt – "+uname(l.sender)+" bekommt die "+its.length+" Punkt(e) als Liste."}
+function openRework(lid){const l=lfOf(lid);if(!l){toast("Nicht gefunden.");return}RW.mode="rework";RW.id=lid;const it=l.aenderungen||[];
+$("#rwP").style.setProperty("--ac","#B87500");$("#rwK").textContent="↩ Überarbeitung";$("#rwT").textContent=lfName(l);$("#rwS").textContent=(l.el?"Schritt in „"+(l.diagname||"")+"“":"Ganzes Diagramm")+" · Projekt "+(projName(l.proj)||"");
+const by=[...new Set(it.map(x=>x.von))];const rj=TKS().filter(t=>t.lauf===lid&&t.status==="Änderung nötig");
+$("#rwB").innerHTML=`<div class="rwmsg"><b>${esc(by.map(uname).join(", "))}</b> möchte${by.length>1?"n":""} folgende Änderungen. Hake ab, was erledigt ist – der Stand wird gespeichert und ist beim nächsten Prüfen sichtbar.</div>
+${rj.filter(t=>t.kommentar).map(t=>`<div class="rwmsg"><b>Kommentar von ${esc(uname(t.recipient))}:</b> „${esc(t.kommentar)}“</div>`).join("")}
+<div class="chgl">${it.map((x,i)=>`<label class="chgr${x.done?" done":""}"><input type="checkbox" data-cd="${i}"${x.done?" checked":""}><div class="tx">${x.elname?`<span class="st">${esc(x.elname)}</span>`:""}${esc(x.text)}<div class="small">von ${esc(uname(x.von))}</div></div>${x.el?`<button type="button" class="btn sm" data-rwgo="1" data-el="${esc(x.el)}">📍 Zeigen</button>`:""}</label>`).join("")}</div>`;
+const dn=it.filter(x=>x.done).length;
+$("#rwF").innerHTML=`<div class="small"><b>${dn} von ${it.length}</b> erledigt</div><label class="small" for="rkMsg">Antwort an die Prüfer (optional): Was hast du geändert?</label><textarea id="rkMsg" rows="2">${esc(l.antwort_sender||"")}</textarea>
+<button type="button" class="btn pri" data-rk="again">🔁 Überarbeitet – erneut an dieselben Personen senden</button><button type="button" class="btn sm" data-rk="other">Andere Personen wählen …</button>`;
+rwOpen();goStep({proj:l.proj,diag:l.diag,el:l.el})}
+$("#rwB").addEventListener("change",async e=>{const c=e.target;if(c.dataset.cd===undefined||RW.mode!=="rework")return;const l=lfOf(RW.id);if(!l)return;const L={...l};delete L.id;L.aenderungen=(l.aenderungen||[]).map((x,i)=>i===+c.dataset.cd?{...x,done:c.checked,done_am:c.checked?nowStr():""}:x);
+try{await put("laeufe",RW.id,L);Object.assign(l,{aenderungen:L.aenderungen});openRework(RW.id);paintChg()}catch(err){wfail(err)}});
+$("#rwF").addEventListener("click",async e=>{const b=e.target.closest("[data-rk]");if(!b||RW.mode!=="rework")return;const l=lfOf(RW.id);if(!l)return;const msg=($("#rkMsg")||{}).value||"";
+if(b.dataset.rk==="other"){$("#rwP").hidden=true;openSend(l.diag,l.el,l.elname);return}
+const it=l.aenderungen||[];const open=it.filter(x=>!x.done).length;if(open&&!(await askConfirm("Noch nicht alles abgehakt","Es sind noch "+open+" Punkt(e) offen. Trotzdem erneut senden?","Trotzdem senden")))return;
+b.disabled=true;try{const L={...l};delete L.id;L.status="überarbeitet";L.antwort_sender=msg.trim();L.verlauf=[...(l.verlauf||[]),{t:nowStr(),wer:MX.me,was:"überarbeitet und erneut gesendet",kom:msg.trim()}];await put("laeufe",RW.id,L);Object.assign(l,{status:"überarbeitet",antwort_sender:L.antwort_sender});
+await laufStart({diag:l.diag,el:l.el,elname:l.elname,stufen:l.stufen.map(s=>({art:s.art,personen:s.personen})),text:"Überarbeitet"+(msg.trim()?": "+msg.trim():" – bitte erneut prüfen."),prev:RW.id});
+$("#rwP").hidden=true;toast("Erneut gesendet an "+l.stufen[0].personen.map(uname).join(", ")+".",4500);rvRefresh()}catch(err){toast("Nicht gesendet: "+err.message,4500);b.disabled=false}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rw],[data-rkopen]");if(!b)return;e.stopPropagation();if(b.dataset.rw)openReview(b.dataset.rw);else openRework(b.dataset.rkopen)},true);
+function paintChg(){if(!M||!MS.cur)return;const ov=M.get("overlays");try{ov.remove({type:"pmchg"})}catch(e){}const reg=M.get("elementRegistry");const cnt={};
+LFS().filter(l=>l.diag===MS.cur&&l.status==="zur Überarbeitung").forEach(l=>(l.aenderungen||[]).forEach(x=>{if(x.el&&!x.done)cnt[x.el]=(cnt[x.el]||0)+1}));
+Object.entries(cnt).forEach(([id,n])=>{const el=reg.get(id);if(el)try{ov.add(el,"pmchg",{position:{top:-12,right:8},html:`<span class="chgb" title="${n} offene Änderung(en)">↩ ${n} Änderung${n>1?"en":""}</span>`})}catch(e){}})}
+{const _po=paintOverlays;paintOverlays=function(){_po();paintChg()}}
+{const _rb=revBoxHtml;revBoxHtml=function(diag,el,elname){let h=_rb(diag,el,elname);const last=lfFor(diag,el)[0];if(last&&last.status==="zur Überarbeitung"&&!lfActive(diag,el)){const it=last.aenderungen||[];const dn=it.filter(x=>x.done).length;
+const box=`<div class="rkb"><b>↩ Zur Überarbeitung zurück</b><span class="small">${it.length} Änderungswunsch/-wünsche · ${dn} erledigt</span>${last.sender===MX.me?`<button type="button" class="btn sm pri" data-rkopen="${esc(last.id)}">Änderungsliste öffnen</button>`:`<span class="small">Wartet auf ${esc(uname(last.sender))}.</span>`}</div>`;h=h.replace(/(<div class="rvhd">[\s\S]*?<\/div>)/,"$1"+box)}return h}}
+{const _rr=rvRefresh;rvRefresh=function(){_rr();try{paintChg();if(!$("#rwP").hidden&&RW.mode==="rework"&&!document.activeElement.closest("#rwP"))openRework(RW.id)}catch(e){}}}
+
+/* ---- Chat: Zugestellt/Gesehen, zuletzt online, Pop-up-Fenster wie in Teams ---- */
+function lastOn(uid){if(isOnline(uid))return "online";const t=MX.seen[uid];return t?"zuletzt online "+rel(t):"noch nie online"}
+function seenBy(m){const pr=MX.peer[m.room]||{};return Object.entries(pr).filter(([u,t])=>u!==m.sender&&t>=m.created_at).map(([u])=>u)}
+function msgState(m,isLast){const grp=m.room.startsWith("loc:");const s=grp?[]:seenBy(m);const seen=s.length>0;
+return `<span class="mtk${seen?" seen":""}" title="${seen?"Gesehen":"Zugestellt"}">${seen?"✓✓":"✓"}</span>${isLast?`<span class="mst">${seen?"Gesehen":"Zugestellt"}</span>`:""}`}
+function msgsHtml(room){const ms=MX.msgs.filter(m=>m.room===room).slice().reverse();const grp=room.startsWith("loc:");const lastMine=[...ms].reverse().find(m=>m.sender===MX.me);let last="";
+return ms.map(m=>{const d=dayLbl(m.created_at);const sep=d!==last?`<div class="chday">${d}</div>`:"";last=d;const me=m.sender===MX.me;
+return sep+`<div class="cm${me?" me":""}">${grp&&!me?`<div class="w">${esc(m.sender_name||uname(m.sender))}</div>`:""}<p>${esc(m.body)}</p><div class="tm">${hhmm(m.created_at)}${me?msgState(m,m===lastMine):""}</div></div>`}).join("")||`<p class="small" style="align-self:center;text-align:center">Noch keine Nachrichten.<br>Schreib die erste!</p>`}
+const POP={list:[],closed:{}};
+function popTitle(room){const grp=room.startsWith("loc:");const o=grp?null:roomOther(room);return{grp,o,name:grp?"Team LEN · Lengerich":uname(o),sub:grp?MX.people.length+" Personen":lastOn(o)}}
+function popOpen(room,focus,silent){let p=POP.list.find(x=>x.room===room);if(!p){p={room,min:false};POP.list.unshift(p);if(POP.list.length>3)POP.list.pop()}else if(!silent){p.min=false;POP.list=[p,...POP.list.filter(x=>x!==p)]}
+delete POP.closed[room];rPops();if(focus)setTimeout(()=>{const t=document.querySelector(`.pop[data-pr="${CSS.escape(room)}"] textarea`);if(t)t.focus()},40);if(!p.min)markRead(room)}
+function rPops(){const box=$("#pops");const keep={};box.querySelectorAll(".pop").forEach(el=>{const ta=el.querySelector("textarea");keep[el.dataset.pr]={v:ta?ta.value:"",f:document.activeElement===ta,s:el.querySelector(".popb").scrollTop,end:(()=>{const b=el.querySelector(".popb");return b.scrollTop+b.clientHeight>=b.scrollHeight-30})()}});
+box.innerHTML=POP.list.map(p=>{const t=popTitle(p.room);return `<section class="pop${p.min?" min":""}${p.flash?" new":""}" data-pr="${esc(p.room)}" aria-label="Chat mit ${esc(t.name)}"><div class="poph" data-pa="toggle">${t.grp?`<span class="av grp">#</span>`:avHtml(t.o,isOnline(t.o)?"on":"")}<span class="tx"><b>${esc(t.name)}</b><small>${esc(t.sub)}</small></span><button type="button" data-pa="min" aria-label="${p.min?"Öffnen":"Minimieren"}">${p.min?"▴":"–"}</button><button type="button" data-pa="close" aria-label="Schließen">✕</button></div>
+<div class="popb">${msgsHtml(p.room)}</div><form class="popf" data-pf="1"><textarea rows="1" placeholder="Nachricht schreiben …" aria-label="Nachricht an ${esc(t.name)}"></textarea><button class="btn pri" type="submit" aria-label="Senden">➤</button></form></section>`}).join("");
+box.querySelectorAll(".pop").forEach(el=>{const k=keep[el.dataset.pr];const b=el.querySelector(".popb");const ta=el.querySelector("textarea");if(k){ta.value=k.v;if(k.f)ta.focus();b.scrollTop=k.end?b.scrollHeight:k.s}else b.scrollTop=b.scrollHeight});POP.list.forEach(p=>p.flash=false)}
+$("#pops").addEventListener("click",e=>{const pe=e.target.closest(".pop");if(!pe)return;const p=POP.list.find(x=>x.room===pe.dataset.pr);if(!p)return;const a=e.target.closest("[data-pa]");if(!a)return;
+if(a.dataset.pa==="close"){POP.list=POP.list.filter(x=>x!==p);POP.closed[p.room]=Date.now();rPops();return}
+if(a.dataset.pa==="min"||(a.dataset.pa==="toggle"&&e.target.tagName!=="BUTTON")){p.min=!p.min;rPops();if(!p.min)markRead(p.room)}});
+$("#pops").addEventListener("submit",async e=>{e.preventDefault();const pe=e.target.closest(".pop");const ta=pe.querySelector("textarea");const t=ta.value.trim();if(!t)return;ta.value="";const room=pe.dataset.pr;
+try{const me=person(MX.me);const r=await api("/rest/v1/chat_messages",{m:"POST",b:{room,sender:MX.me,sender_name:pName(me),body:t},h:{Prefer:"return=representation"}});if(r&&r[0]){MX.msgs.unshift(r[0]);MX.known&&MX.known.add("m"+r[0].id)}markRead(room);rPops();const b=document.querySelector(`.pop[data-pr="${CSS.escape(room)}"] .popb`);if(b)b.scrollTop=b.scrollHeight;const n=document.querySelector(`.pop[data-pr="${CSS.escape(room)}"] textarea`);if(n)n.focus()}
+catch(err){ta.value=t;toast("Nachricht nicht gesendet: "+err.message,4500)}});
+$("#pops").addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.target.closest("form").requestSubmit()}});
+function popIncoming(){if(!MX.ok)return;const seenIds=POP.seenIds||(POP.seenIds=new Set(MX.msgs.map(m=>m.id)));let ch=false;
+MX.msgs.slice().reverse().forEach(m=>{if(seenIds.has(m.id))return;seenIds.add(m.id);if(m.sender===MX.me)return;const inPanel=!$("#chatP").hidden&&MX.room===m.room;if(inPanel)return;
+const p=POP.list.find(x=>x.room===m.room);if(p){p.flash=true;if(!p.min)markRead(m.room)}else{POP.list.unshift({room:m.room,min:false,flash:true});if(POP.list.length>3)POP.list.pop();markRead(m.room)}ch=true});
+if(ch||POP.list.length)rPops()}
+{const _mp=mxPoll;mxPoll=async function(){await _mp();try{popIncoming()}catch(e){}}}
+setInterval(()=>{if(started&&TOK&&POP.list.some(p=>!p.min)&&document.visibilityState==="visible")mxPoll()},4000);
+{const _orm=openRoom;openRoom=function(r){_orm(r)}}
 
 /* ---- Verlauf der Änderungen ---- */
 const HI={t:null,buf:{},tick:new Set()};
