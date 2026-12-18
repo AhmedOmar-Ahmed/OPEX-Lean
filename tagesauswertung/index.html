@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagesauswertung Board Blasfolie</title>
+<meta name="claude:search" content="Web-App zur Tagesauswertung der Blasfolie (KST 31010) im Stil einer TV-KPI-Tafel: dunkles Board mit Kacheln, Tachos, KST-Diagramm, Verlauf, Ampel-Kalender und Rechenweg. Man wählt Tag, Monat oder Jahr und eine Anlage; die Seiten rotieren automatisch, unten läuft ein Live-Ticker. Ampelfarben Blau, Grün, Gelb, Rot, mit Hell- und Dunkelmodus.">
+<meta name="theme-color" content="#041426">
+<link rel="icon" href="../bk-logo.jpg">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="login" class="ov" hidden><form id="loginForm" class="ovc" autocomplete="on">
+  <img src="../bk-logo.jpg" alt="Bischof+Klein"><h2>Tagesauswertung Blasfolie</h2>
+  <p>Mit deinem Benutzernamen oder deiner E-Mail und deinem Passwort anmelden (wie im KPI Cockpit).</p>
+  <label>E-Mail oder Benutzername<input id="loginUser" name="username" autocomplete="username" required autocapitalize="off" spellcheck="false"></label>
+  <label>Passwort<input id="loginPw" type="password" autocomplete="current-password" required></label>
+  <button class="pri" type="submit" id="loginBtn">Anmelden</button><div class="err" id="loginErr" role="alert"></div>
+</form></div>
+<div id="imp" class="ov" hidden><div class="ovc">
+  <h2>Excel importieren</h2>
+  <p>Wähle die aktuelle Datei <b>„Tagesauswertung – 31010 Blasfolie.xlsm“</b> vom Laufwerk. Die Daten aller Tage werden übernommen, vorhandene Tage werden aktualisiert. Kundendaten werden nicht übernommen.</p>
+  <label class="drop" id="drop"><input type="file" id="impFile" accept=".xlsm,.xlsx"><span id="impName">Datei auswählen oder hierher ziehen</span></label>
+  <div class="step" id="impStep" role="status"></div>
+  <div class="err" id="impErr" role="alert"></div>
+  <div class="ovb"><button type="button" id="impClose">Schließen</button><button type="button" class="pri" id="impGo" disabled>Importieren</button></div>
+</div></div>
+<div id="fit"><div id="stage" class="bv">
+
+<header class="head">
+  <div>
+    <div class="ttl">Tagesauswertung · Bewertung Abweichungen</div>
+    <div class="loc" id="loc">Lengerich<span class="sep">·</span>Blasfolie</div>
+    <div class="find" id="find">Daten werden geladen …</div>
+  </div>
+  <div class="hr">
+    <span class="shift"><i></i><span id="stand">Datenstand</span></span>
+    <div><div class="clock" id="clock">--:--</div><div class="date" id="today"></div></div>
+    <div class="logo" aria-label="Bischof+Klein"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2 6 16l7 4 11-14z" fill="#009fe3"/><path d="M13 20 6 30l9 8 12-14z" fill="#0b5c8e"/><path d="M24 6 13 20l11 6 6-10z" fill="#5ccbf5"/></svg>B+K</div>
+  </div>
+</header>
+
+<main>
+  <section class="sl" id="uebersicht" aria-label="Übersicht">
+    <div class="tiles" id="tiles"></div>
+    <div class="ov2">
+      <div class="pan"><h3>Ges.Kosten [€] je KST</h3><div id="kstRank"></div></div>
+      <div class="pan"><h3>Wo geht das Geld verloren?</h3><div class="par" id="pareto"></div><div class="say" id="say"></div></div>
+    </div>
+  </section>
+
+  <section class="sl" id="tachos" aria-label="Tachos"><div class="gg" id="gauges"></div></section>
+
+  <section class="sl" id="kst" aria-label="KST-Diagramm">
+    <div class="pan ch">
+      <div class="ph"><h3 id="kstH">KST-Diagramm</h3><div class="phr"><div class="tabs ftabs"></div><div class="unit tabs"><button data-u="q">Std. / kg</button><button data-u="e">€</button></div></div></div>
+      <svg id="kstSvg" role="img" aria-label="KST-Diagramm"></svg>
+      <div class="leg"><span><i class="soll"></i>Soll</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Abw. = Soll ÷ Ist · Anlage anklicken = auswählen</span></div>
+    </div>
+  </section>
+
+  <section class="sl" id="verlauf" aria-label="Verlauf">
+    <div class="pan ch">
+      <div class="ph"><h3 id="trH">Verlauf</h3><div class="tabs ftabs"></div></div>
+      <svg id="trSvg" role="img" aria-label="Verlauf"></svg>
+      <div class="leg"><span><i style="background:var(--good)"></i>Balken = Soll − Ist (über null = besser als Soll)</span><span><i style="background:#5ccbf5;height:4px"></i>Linie = kumuliert (rechte Achse)</span><span>Balken anklicken = Tag öffnen</span></div>
+    </div>
+  </section>
+
+  <section class="sl" id="kalender" aria-label="Ampel-Kalender">
+    <div class="pan ch">
+      <div class="ph"><h3 id="hmH">Ampel-Kalender</h3><div class="tabs ftabs"></div></div>
+      <div class="hm" id="hm"></div>
+      <div class="leg"><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span><i style="background:var(--none);opacity:.4"></i>keine Buchung</span><span>Feld anklicken = Tag und Anlage öffnen</span></div>
+    </div>
+  </section>
+
+  <section class="sl" id="rechenweg" aria-label="Rechenweg">
+    <div class="ph"><h3 class="ttl">So wird gerechnet</h3><div class="tabs ftabs"></div></div>
+    <div class="cw"><div class="pan" id="calcL"></div><div class="pan" id="calcR"></div></div>
+  </section>
+</main>
+
+<div class="tick" aria-label="Ticker"><div class="tk-lab">LIVE · KST</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
+<div class="prog"><i id="prog"></i></div>
+<footer class="foot">
+  <div class="dots"><button class="nav" id="prev" aria-label="Zurück">‹</button><span class="dots" id="dots"></span><button class="nav" id="next" aria-label="Weiter">›</button><button class="nav" id="play" aria-label="Rotation anhalten">⏸</button></div>
+  <div class="ctl">
+    <span class="seg" id="per"><button data-v="d">Tag</button><button data-v="m">Monat</button><button data-v="y">Jahr</button></span>
+    <input type="date" id="day" aria-label="Datum">
+    <select id="mach" aria-label="Anlage"></select>
+    <button id="theme" aria-label="Hell / Dunkel">☀</button>
+    <button id="impOpen" title="Excel vom Laufwerk importieren">⇪ Excel</button>
+    <a class="back" href="../" title="Zurück zum KPI Cockpit">← Cockpit</a>
+    <button id="logout" aria-label="Abmelden" title="Abmelden">⏻</button>
+    <button id="fs" aria-label="Vollbild">⛶</button>
+  </div>
+</footer>
+
+</div></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
