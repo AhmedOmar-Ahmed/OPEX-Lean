@@ -1,8 +1,8 @@
 // Tagesauswertung Board – App: Zustand, Seiten-Rotation, Bedienung, Daten
-import {agg, fdate} from './calc.js?v=20261218i';
-import * as V from './views.js?v=20261218i';
-import {api, all, login, logout, ensureTok, AuthError} from './sb.js?v=20261218i';
-import {parseExcel, upload} from './import.js?v=20261218i';
+import {agg, fdate} from './calc.js?v=20261218k';
+import * as V from './views.js?v=20261218k';
+import {api, all, login, logout, ensureTok, AuthError} from './sb.js?v=20261218k';
+import {parseExcel, upload} from './import.js?v=20261218k';
 
 const $ = id => document.getElementById(id);
 const stage = $('stage');

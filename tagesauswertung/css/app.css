@@ -782,3 +782,52 @@ body,#stage,button,select,input{font-family:'Plus Jakarta Sans',system-ui,sans-s
 /* Ticker */
 .tk-lab{font-weight:700}
 .sti.top,.sti.good,.sti.mid,.sti.bad,.sti.none{color:#fff}
+/* ===== Ampel mit Leuchteffekt ===== */
+.karr{gap:10px}
+.amp{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 12px 18px;border-radius:26px;
+ background:linear-gradient(160deg,#1b3a5c 0%,#0b2440 55%,#061a30 100%);
+ box-shadow:0 18px 36px rgba(8,30,55,.35),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -6px 14px rgba(0,0,0,.35)}
+.amp::before{content:"";position:absolute;left:50%;bottom:-26px;width:14px;height:26px;transform:translateX(-50%);background:linear-gradient(90deg,#0b2440,#2a4a6c,#0b2440);border-radius:0 0 4px 4px}
+.lp{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#0a1d33;box-shadow:inset 0 3px 8px rgba(0,0,0,.7)}
+/* Blende über jeder Lampe */
+.lp::before{content:"";position:absolute;top:-7px;left:-5px;right:-5px;height:22px;border-radius:30px 30px 6px 6px;background:linear-gradient(#24476d,#0d2744);z-index:2;box-shadow:0 3px 5px rgba(0,0,0,.4);clip-path:inset(0 0 40% 0)}
+.lp i{position:absolute;inset:6px;border-radius:50%;opacity:.22;transition:opacity .5s}
+.lp.bad i{background:radial-gradient(circle at 35% 30%,#ffb3b3,#e2474d 45%,#7a1418)}
+.lp.mid i{background:radial-gradient(circle at 35% 30%,#fff0b8,#f2a521 45%,#8a5200)}
+.lp.good i{background:radial-gradient(circle at 35% 30%,#c8f7d8,#28a05a 45%,#0c4d27)}
+.lp.top i{background:radial-gradient(circle at 35% 30%,#d3e5ff,#2f6fdb 45%,#0f2f6e)}
+.lp em{position:relative;z-index:3;font-style:normal;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:-.02em;white-space:nowrap}
+/* aktive Lampe: hell, Glanz, Lichtschein, Puls */
+.lp.on i{opacity:1;animation:lampOn .9s ease-out both,lampPulse 2.4s 1s ease-in-out infinite}
+.lp.on em{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);font-size:11.5px}
+.lp.on::after{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(ellipse 40% 26% at 38% 26%,rgba(255,255,255,.85),transparent 70%);z-index:1}
+.lp.bad.on{box-shadow:0 0 22px 6px rgba(226,71,77,.75),0 0 60px 18px rgba(226,71,77,.35)}
+.lp.mid.on{box-shadow:0 0 22px 6px rgba(242,165,33,.8),0 0 60px 18px rgba(242,165,33,.35)}
+.lp.good.on{box-shadow:0 0 22px 6px rgba(40,160,90,.75),0 0 60px 18px rgba(40,160,90,.35)}
+.lp.top.on{box-shadow:0 0 22px 6px rgba(47,111,219,.75),0 0 60px 18px rgba(47,111,219,.35)}
+.lp.on{animation:halo 2.4s 1s ease-in-out infinite}
+@keyframes lampOn{0%{opacity:.2;filter:brightness(.6)}30%{opacity:1;filter:brightness(1.6)}45%{opacity:.5}60%{opacity:1;filter:brightness(1.3)}100%{opacity:1;filter:brightness(1)}}
+@keyframes lampPulse{50%{filter:brightness(1.18) saturate(1.15)}}
+@keyframes halo{50%{transform:scale(1.04)}}
+.karr>b{margin-top:30px;font-size:20px;font-weight:800}
+.karr>b.gd{color:var(--goodT)}.karr>b.bd{color:var(--badT)}
+.karr>small{font-size:12.5px;color:var(--mut);line-height:1.3}
+@media (prefers-reduced-motion:reduce){.lp.on,.lp.on i{animation:none}}
+/* Symbole in Ampel und Status-Karte */
+.lp{width:70px;height:70px}
+.lp svg{position:relative;z-index:3;width:30px;height:30px;color:rgba(255,255,255,.28);margin-top:-6px}
+.lp em{position:absolute;bottom:7px;font-size:9.5px}
+.lp.on svg{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.lp.on em{bottom:6px}
+.sti svg{width:36px;height:36px;color:#fff}
+/* Bewegung je Symbol */
+.lp.on .ic-good,.sti .ic-good{animation:pop .7s .4s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes pop{from{transform:scale(0)}}
+.lp.on .ic-mid,.sti .ic-mid{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.lp.on .ic-bad,.sti .ic-bad{transform-origin:50% 90%;animation:flame .5s ease-in-out infinite alternate}
+@keyframes flame{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(1.06,.94) skewX(-3deg)}100%{transform:scale(.96,1.07) skewX(3deg)}}
+.lp.on .ic-top,.sti .ic-top{animation:lift 1.8s ease-in-out infinite}
+@keyframes lift{50%{transform:translateY(-4px)}}
+.ic-top .flm{transform-origin:50% 0;animation:flame .25s ease-in-out infinite alternate}
+.lp.bad.on{box-shadow:0 0 24px 8px rgba(255,90,40,.8),0 0 70px 22px rgba(226,71,77,.4)}
