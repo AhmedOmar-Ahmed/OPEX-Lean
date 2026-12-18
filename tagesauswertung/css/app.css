@@ -831,3 +831,24 @@ body,#stage,button,select,input{font-family:'Plus Jakarta Sans',system-ui,sans-s
 @keyframes lift{50%{transform:translateY(-4px)}}
 .ic-top .flm{transform-origin:50% 0;animation:flame .25s ease-in-out infinite alternate}
 .lp.bad.on{box-shadow:0 0 24px 8px rgba(255,90,40,.8),0 0 70px 22px rgba(226,71,77,.4)}
+/* ===== Ampel klein und flach (im Animationsstil), sitzt in der Status-Karte ===== */
+.khead{grid-template-columns:minmax(0,.8fr) minmax(0,2fr) auto}
+.karr>b{margin-top:0}
+.amp{flex:none;flex-direction:row;gap:7px;padding:7px 9px;border-radius:999px;background:#f1f5f9;box-shadow:inset 0 0 0 1px #e3eaf1;animation:none}
+.amp::before{display:none}
+.lp{width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #e3eaf1;display:grid;place-items:center;animation:none!important}
+.lp::before,.lp::after,.lp i{display:none}
+.lp svg{width:16px;height:16px;margin:0;color:#c3cfda;filter:none}
+.lp.bad svg{color:#f1b4b6}.lp.mid svg{color:#f7d59a}.lp.good svg{color:#a9dcbd}.lp.top svg{color:#b0c8f0}
+.lp.on{box-shadow:none;transform:scale(1.18)}
+.lp.on svg{color:#fff;width:18px;height:18px}
+.lp.bad.on{background:var(--bad)}.lp.mid.on{background:var(--mid)}.lp.good.on{background:var(--good)}.lp.top.on{background:var(--top)}
+.lp.on{position:relative;animation:lpin .6s cubic-bezier(.3,1.7,.5,1) both!important}
+.lp.on::after{display:block;content:"";position:absolute;inset:0;border-radius:50%;background:none;border:2px solid currentColor;animation:ring 2.2s ease-out infinite}
+.lp.bad.on{color:var(--bad)}.lp.mid.on{color:var(--mid)}.lp.good.on{color:var(--good)}.lp.top.on{color:var(--top)}
+.lp.on svg{color:#fff!important}
+@keyframes lpin{from{transform:scale(.4)}to{transform:scale(1.18)}}
+.stc{gap:14px}
+.stc b{font-size:26px}
+.amp .lp.bad.on,.amp .lp.mid.on,.amp .lp.good.on,.amp .lp.top.on{box-shadow:0 4px 10px rgba(16,42,67,.18)}
+.amp .lp{width:32px;height:32px}

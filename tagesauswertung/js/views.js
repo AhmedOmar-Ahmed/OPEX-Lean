@@ -1,5 +1,5 @@
 // Seiten des Boards
-import {agg, val, ratio, cls, nf, eur, pct, fq, fd, esc, fdate, MON, MONL} from './calc.js?v=20261218k';
+import {agg, val, ratio, cls, nf, eur, pct, fq, fd, esc, fdate, MON, MONL} from './calc.js?v=20261218m';
 
 const $ = id => document.getElementById(id);
 const cv = c => `var(--${c})`;
@@ -264,12 +264,9 @@ function calcSteps(c, a, k) {
 export function kpi(c, a, R) {
   const {S, D, REF} = c, k = S.kp, f = F(k), u = k === 'M' ? 'q' : 'e', v = val(a, k, u), q = val(a, k, k === 'G' ? 'e' : 'q'), st = a.rows ? cls(v.r, f.nb) : 'none';
   const on = c.OWN['kpi|' + S.area + '|' + k], ok = st === 'top' || st === 'good';
-  const fopt = FAC.map(x => `<option value="${x.k}" ${x.k === k ? 'selected' : ''}>${x.n} · ${x.sub.replace(' [€]', '')}</option>`).join('');
-  const mopt = `<option value="all" ${S.m === 'all' ? 'selected' : ''}>Bereich gesamt · alle KST</option>` + c.MS.map(m => `<option value="${m}" ${S.m == m ? 'selected' : ''}>KST ${m} · ${esc(REF.desc[m] || '')}</option>`).join('');
-  $('kpiHead').innerHTML = `<div class="stc"><div class="sti ${st}">${ICON[a.rows ? st : 'none']}</div><div><b>${a.rows ? (ok ? 'Ziel erreicht' : st === 'mid' ? 'Knapp unter Soll' : 'Ziel nicht erreicht') : 'Keine Buchung'}</b><small>${f.n} · ${S.m === 'all' ? 'Bereich gesamt' : 'KST ' + esc(S.m)}</small></div></div>
+  $('kpiHead').innerHTML = `<div class="stc">${ampel(a.rows ? st : 'none', f.nb)}<div><b>${a.rows ? (ok ? 'Ziel erreicht' : st === 'mid' ? 'Knapp unter Soll' : 'Ziel nicht erreicht') : 'Keine Buchung'}</b><small>${f.n} · ${S.m === 'all' ? 'Bereich gesamt' : 'KST ' + esc(S.m)}</small></div></div>
     <div class="ban ${st}" title="${esc(f.exp)}"><div class="bl">${f.ic}</div><div class="bt"><b>${{G:'Gesamt · Ges.Kosten', M:'Menge', FZ:'Fertigungszeit', RZ:'Rüstzeit', AZ:'Ausfallzeit', AU:'Ausschuss'}[k]}</b>
       <button class="bo" data-own="kpi|${esc(S.area)}|${k}" title="Verantwortliche Person ändern">Owner / Verantw.: <u>${on ? esc(on) : 'nicht festgelegt'}</u> ✎</button></div></div>
-    <div class="fbox"><label><span>Kennzahl</span><select id="fK">${fopt}</select></label><label><span>Ansicht</span><select id="fM">${mopt}</select></label></div>
     <div class="kd-range"><small>Zeitraum</small><b>${perTxt(S)}</b><small>${S.m === 'all' ? 'Bereich gesamt' : 'nur KST ' + esc(S.m)}</small></div>`;
   // ein Diagramm, zwei Ansichten
   const mode = S.km || 'tag', svg = $('kpiSvg');
@@ -288,7 +285,8 @@ export function kpi(c, a, R) {
   }
   // Trendpfeil
   const gap = a.rows && isFinite(v.r) ? (v.r - 1) * 100 : null;
-  $('kpiArr').innerHTML = ampel(a.rows ? st : 'none', f.nb) + (a.rows ? `<b class="${ok ? 'gd' : 'bd'}">${ok ? 'Im Ziel' : 'Nicht im Ziel'}</b><small>${gap == null ? (k === 'AZ' ? 'kein Ausfall' : 'Ist = 0') : 'zum Ziel ' + (gap >= 0 ? '+' : '−') + nf(Math.abs(gap), 1) + ' %-Pkt.'}</small>` : '<small>keine Buchung</small>');
+  $('kpiArr').innerHTML = !a.rows ? '' : `<div class="ar ${ok ? 'up' : 'dn'}"><svg viewBox="0 0 60 90" aria-hidden="true"><path d="M30 4 58 40H42v46H18V40H2z" class="a1"/></svg><svg viewBox="0 0 60 90" aria-hidden="true"><path d="M30 86 58 50H42V4H18v46H2z" class="a2"/></svg></div>
+    <b class="${ok ? 'gd' : 'bd'}">${ok ? 'Im Ziel' : 'Nicht im Ziel'}</b><small>${gap == null ? (k === 'AZ' ? 'kein Ausfall' : 'Ist = 0') : 'zum Ziel ' + (gap >= 0 ? '+' : '−') + nf(Math.abs(gap), 1) + ' %-Pkt.'}</small>`;
   // Tacho und Kennzahlen rechts
   const days = [...new Set(D.filter(r => c.inM(r) && r.t.slice(0,7) === S.day.slice(0,7) && r.t <= S.day).map(r => r.t))].sort();
   const dv = days.map(t => ({t, v: val(agg(D.filter(r => c.inM(r) && r.t === t), REF), k, u)})).filter(x => x.v.r != null && isFinite(x.v.r));
@@ -354,7 +352,7 @@ export const ICON = {
 export function ampel(st, nb) {
   const L = [['bad','< 90 %'],['mid','90–100 %'],['good','100–110 %']].concat(nb ? [] : [['top','≥ 110 %']]);
   const on = nb && st === 'top' ? 'good' : st;
-  return `<div class="amp${nb ? '' : ' a4'}" role="img" aria-label="Ampel: ${({top:'blau',good:'grün',mid:'gelb',bad:'rot',none:'aus'})[on]}">${L.map(([k, t]) => `<span class="lp ${k}${k === on ? ' on' : ''}" title="${t}"><i></i>${ICON[k]}<em>${t.replace(' %', '')}</em></span>`).join('')}</div>`;
+  return `<div class="amp${nb ? '' : ' a4'}" title="Ampel: rot &lt; 90 %, gelb 90–100 %, grün 100–110 %${nb ? '' : ', blau ≥ 110 %'}" role="img" aria-label="Ampel: ${({top:'blau',good:'grün',mid:'gelb',bad:'rot',none:'aus'})[on]}">${L.map(([k, t]) => `<span class="lp ${k}${k === on ? ' on' : ''}" title="${t}">${ICON[k]}</span>`).join('')}</div>`;
 }
 
 // KST-Seite: eine Kostenstelle, alle Faktoren als Karten (Tacho + Verlauf). Karte anklicken = groß anzeigen
