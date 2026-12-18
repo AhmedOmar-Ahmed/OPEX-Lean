@@ -9,6 +9,8 @@ const SHEETS = ['Ampel & Allg. Daten', 'Aufträge', 'Stundensätze', 'Ausschussb
 const COLS = {'Datum':'day', 'ArbPl. Ist':'kst', 'Anz. Aufträge':'n_auf', 'Menge S1':'m_s', 'Menge Ist':'m_i', 'FZ S1':'fz_s', 'FZ Ist':'fz_i',
   'RZ S1':'rz_s', 'RZ Ist':'rz_i', 'AUZ Ist':'auz_i', 'Anfahraus. S1':'anf_s', 'Anfahraus. Ist':'anf_i', 'Aus.lfd S1':'lfd_s', 'Aus.lfd Ist':'lfd_i',
   'Aus.Ges. S1':'aus_s', 'Aus.Ges. Ist':'aus_i', 'Problem':'problem'};
+// Bemerkungen je Auftrag (für „Bemerkungen & Maßnahmen“)
+const ACOLS = {'Auftrag':'auftrag', 'Ursache':'ursache', 'Maßnahmen':'massnahme', 'Verantwortlicher':'verantwortlich', 'Zieltermin':'zieltermin', 'Status':'status'};
 const NUM = ['n_auf','m_s','m_i','fz_s','fz_i','rz_s','rz_i','auz_i','anf_s','anf_i','lfd_s','lfd_i','aus_s','aus_i'];
 
 function loadLib() {
@@ -56,6 +58,9 @@ export async function parseExcel(file, step) {
   step('Aufträge werden zusammengefasst …');
   const A = rows('Aufträge'), head = (A[5] || []).map(norm), ix = {};
   for (const [h, f] of Object.entries(COLS)) { const i = head.indexOf(h); if (i < 0) throw new Error(`Spalte „${h}“ fehlt im Blatt „Aufträge“.`); ix[f] = i; }
+  const ia = {}; for (const [h, f] of Object.entries(ACOLS)) ia[f] = head.indexOf(h);
+  const txt = (r, i) => i >= 0 && r[i] != null && String(r[i]).trim() ? String(r[i]).trim() : null;
+  const actions = [];
   const g = new Map();
   for (const r of A.slice(6)) {
     const day = serialToISO(r[ix.day]), kst = num(r[ix.kst]);
@@ -65,6 +70,9 @@ export async function parseExcel(file, step) {
     if (!o) { o = {location: 'LEN', kst, day, pc: ''}; for (const f of NUM) o[f] = 0; g.set(key, o); }
     for (const f of NUM) o[f] += num(r[ix[f]]);
     const c = cat(r[ix.problem]); if (c) o.pc += c;
+    const a = {location: 'LEN', kst, day, auftrag: txt(r, ia.auftrag), problem: txt(r, ix.problem), ursache: txt(r, ia.ursache), massnahme: txt(r, ia.massnahme),
+      verantwortlich: txt(r, ia.verantwortlich), zieltermin: ia.zieltermin >= 0 ? serialToISO(r[ia.zieltermin]) : null, status: ia.status >= 0 && r[ia.status] !== null && r[ia.status] !== '' ? Math.round(num(r[ia.status])) : null};
+    if (a.problem || a.ursache || a.massnahme) actions.push(a);
   }
   const daily = [...g.values()].map(o => { for (const f of NUM) o[f] = Math.round(o[f] * 100) / 100; o.n_auf = Math.round(o.n_auf); return o; });
   if (!daily.length) throw new Error('Im Blatt „Aufträge“ wurden keine Daten gefunden. Bitte die Datei in Excel öffnen, neu berechnen lassen und speichern.');
@@ -72,7 +80,8 @@ export async function parseExcel(file, step) {
   const refRows = used.filter(k => ref[k] && plan[k] && scrap[k]).map(k => ({location: 'LEN', kst: k, rate: ref[k].rate, scrap: scrap[k], az_plan: plan[k][0], gz_plan: plan[k][1], descr: ref[k].descr}));
   const missing = used.filter(k => !(ref[k] && plan[k] && scrap[k]));
   const last = daily.reduce((m, d) => d.day > m ? d.day : m, '');
-  return {area, ref: refRows, daily, last, missing};
+  const first = daily.reduce((m, d) => d.day < m ? d.day : m, last);
+  return {area, ref: refRows, daily, actions, first, last, missing};
 }
 
 // In die Datenbank schreiben (vorhandene Tage werden überschrieben)
@@ -84,5 +93,8 @@ export async function upload(res, step, file) {
     step(`Tageswerte werden gespeichert … ${Math.min(i + 500, res.daily.length)} von ${res.daily.length}`);
     await up('ta_daily', res.daily.slice(i, i + 500));
   }
+  step('Bemerkungen und Maßnahmen werden gespeichert …');
+  await api(`/rest/v1/ta_actions?location=eq.LEN&day=gte.${res.first}&day=lte.${res.last}`, {m: 'DELETE', h: {Prefer: 'return=minimal'}});
+  for (let i = 0; i < res.actions.length; i += 500) await api('/rest/v1/ta_actions', {m: 'POST', b: res.actions.slice(i, i + 500), h: {Prefer: 'return=minimal'}});
   await up('ta_meta', [{location: 'LEN', area: 'Blasfolie 31010', last_day: res.last, source: file.name, updated_at: new Date().toISOString()}]);
 }

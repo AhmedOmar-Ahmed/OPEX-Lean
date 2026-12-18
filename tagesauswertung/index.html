@@ -22,6 +22,13 @@
   <label>Passwort<input id="loginPw" type="password" autocomplete="current-password" required></label>
   <button class="pri" type="submit" id="loginBtn">Anmelden</button><div class="err" id="loginErr" role="alert"></div>
 </form></div>
+<div id="ownDlg" class="ov" hidden><form class="ovc" id="ownForm">
+  <h2 id="ownT">Verantwortliche Person</h2>
+  <p id="ownP">Wer ist für diese Kennzahl verantwortlich? Der Name erscheint auf dem Board für alle.</p>
+  <label>Name<input id="ownName" autocomplete="off" placeholder="Vorname Nachname"></label>
+  <div class="err" id="ownErr" role="alert"></div>
+  <div class="ovb"><button type="button" id="ownX">Abbrechen</button><button type="submit" class="pri" id="ownSave">Speichern</button></div>
+</form></div>
 <div id="imp" class="ov" hidden><div class="ovc">
   <h2>Excel importieren</h2>
   <p>Wähle die aktuelle Datei <b>„Tagesauswertung – 31010 Blasfolie.xlsm“</b> vom Laufwerk. Die Daten aller Tage werden übernommen, vorhandene Tage werden aktualisiert. Kundendaten werden nicht übernommen.</p>
@@ -49,32 +56,63 @@
   <section class="sl" id="uebersicht" aria-label="Übersicht">
     <div class="tiles" id="tiles"></div>
     <div class="ov2">
-      <div class="pan"><h3>Ges.Kosten [€] je KST</h3><div id="kstRank"></div></div>
+      <div class="pan"><div class="ph"><h3>Ges.Kosten [€] je KST</h3><span class="hint">Rechts = günstiger als geplant, links = Verlust · Anlage anklicken</span></div><div id="kstRank"></div></div>
       <div class="pan"><h3>Wo geht das Geld verloren?</h3><div class="par" id="pareto"></div><div class="say" id="say"></div></div>
     </div>
   </section>
 
-  <section class="sl" id="tachos" aria-label="Tachos"><div class="gg" id="gauges"></div></section>
+  <section class="sl" id="tachos" aria-label="Tachos">
+    <div class="hint top">Jeder Tacho zeigt Abw. = Soll ÷ Ist. Nadel auf 100 % = genau im Soll, rechts davon = besser, links = schlechter. Tacho anklicken = Details.</div>
+    <div class="gg" id="gauges"></div>
+  </section>
+
+  <section class="sl" id="kpi" aria-label="Kennzahl">
+    <div id="kpiHead"></div>
+    <div class="kg">
+      <div class="pan gk" id="kpiGauge"></div>
+      <div class="kcol">
+        <div class="pan ch"><div class="ph" id="kpiChH"></div><svg id="kpiSvg" role="img" aria-label="Verlauf der Kennzahl"></svg>
+          <div class="leg"><span><i style="background:#5ccbf5;height:4px"></i>Ziel 100 % (genau im Soll)</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Balken anklicken = Tag öffnen</span></div></div>
+        <div class="pan" id="kpiKst"></div>
+      </div>
+    </div>
+  </section>
 
   <section class="sl" id="kst" aria-label="KST-Diagramm">
     <div class="pan ch">
       <div class="ph"><h3 id="kstH">KST-Diagramm</h3><div class="phr"><div class="tabs ftabs"></div><div class="unit tabs"><button data-u="q">Std. / kg</button><button data-u="e">€</button></div></div></div>
+      <div class="exp" id="kstExp"></div>
       <svg id="kstSvg" role="img" aria-label="KST-Diagramm"></svg>
-      <div class="leg"><span><i class="soll"></i>Soll</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Abw. = Soll ÷ Ist · Anlage anklicken = auswählen</span></div>
+      <div class="leg"><span><i class="soll"></i>Soll (Plan aus SAP)</span><span><i style="background:var(--top)"></i>Ist ≥ 110 %</span><span><i style="background:var(--good)"></i>Ist 100–110 %</span><span><i style="background:var(--mid)"></i>Ist 90–100 %</span><span><i style="background:var(--bad)"></i>Ist &lt; 90 %</span><span>Abw. = Soll ÷ Ist · Anlage anklicken = Anlagen-Seite</span></div>
+    </div>
+  </section>
+
+  <section class="sl" id="anlage" aria-label="Anlage">
+    <div id="anlHead"></div>
+    <div class="ag">
+      <div class="mts" id="anlTiles"></div>
+      <div class="m4">
+        <div class="pan mc"><div class="mh" id="anlFZh"></div><svg id="anlFZ"></svg></div>
+        <div class="pan mc"><div class="mh" id="anlRZh"></div><svg id="anlRZ"></svg></div>
+        <div class="pan mc"><div class="mh" id="anlAZh"></div><svg id="anlAZ"></svg></div>
+        <div class="pan mc"><div class="mh" id="anlAUh"></div><svg id="anlAU"></svg></div>
+      </div>
+      <div class="pan acts" id="anlAct"></div>
     </div>
   </section>
 
   <section class="sl" id="verlauf" aria-label="Verlauf">
     <div class="pan ch">
       <div class="ph"><h3 id="trH">Verlauf</h3><div class="tabs ftabs"></div></div>
+      <div class="exp" id="trExp"></div>
       <svg id="trSvg" role="img" aria-label="Verlauf"></svg>
-      <div class="leg"><span><i style="background:var(--good)"></i>Balken = Soll − Ist (über null = besser als Soll)</span><span><i style="background:#5ccbf5;height:4px"></i>Linie = kumuliert (rechte Achse)</span><span>Balken anklicken = Tag öffnen</span></div>
     </div>
   </section>
 
   <section class="sl" id="kalender" aria-label="Ampel-Kalender">
     <div class="pan ch">
       <div class="ph"><h3 id="hmH">Ampel-Kalender</h3><div class="tabs ftabs"></div></div>
+      <div class="exp" id="hmExp"></div>
       <div class="hm" id="hm"></div>
       <div class="leg"><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span><i style="background:var(--none);opacity:.4"></i>keine Buchung</span><span>Feld anklicken = Tag und Anlage öffnen</span></div>
     </div>
@@ -95,8 +133,8 @@
     <input type="date" id="day" aria-label="Datum">
     <select id="mach" aria-label="Anlage"></select>
     <button id="theme" aria-label="Hell / Dunkel">☀</button>
-    <button id="impOpen" title="Excel vom Laufwerk importieren">⇪ Excel</button>
-    <a class="back" href="../" title="Zurück zum KPI Cockpit">← Cockpit</a>
+    <button id="impOpen" title="Excel vom Laufwerk importieren" aria-label="Excel importieren">⇪</button>
+    <a class="back" href="../" title="Zurück zum KPI Cockpit" aria-label="Zurück zum KPI Cockpit">←</a>
     <button id="logout" aria-label="Abmelden" title="Abmelden">⏻</button>
     <button id="fs" aria-label="Vollbild">⛶</button>
   </div>
