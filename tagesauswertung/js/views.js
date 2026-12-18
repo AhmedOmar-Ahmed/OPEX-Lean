@@ -1,5 +1,5 @@
 // Seiten des Boards
-import {agg, val, ratio, cls, nf, eur, pct, fq, fd, esc, fdate, MON, MONL} from './calc.js?v=20261218e';
+import {agg, val, ratio, cls, nf, eur, pct, fq, fd, esc, fdate, MON, MONL} from './calc.js?v=20261218g';
 
 const $ = id => document.getElementById(id);
 const cv = c => `var(--${c})`;
@@ -189,6 +189,7 @@ function ratioChart(svg, c, f, filt, opt = {}) {
     n++; if (p.v.r >= 1) ok++;
     const r = isFinite(p.v.r) ? p.v.r : 1.5, x = pl + i * cw, bw = Math.max(2, cw * .62), sel = byM ? S.day.slice(0,7) === p.k : S.day === p.k;
     s += `<rect class="tb grow" data-t="${p.k}" x="${(x+(cw-bw)/2).toFixed(1)}" y="${y(r).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(3, base - y(r)).toFixed(1)}" rx="3" fill="${cv(cls(p.v.r, fo.nb))}" style="animation-delay:${(i*.015).toFixed(3)}s;cursor:pointer" ${sel ? 'stroke="var(--ink)" stroke-width="3"' : ''}><title>${klab(A, p.k, true)}: ${chip(p.v, f)} · ${fd(p.v.d, p.v.un)}</title></rect>`;
+    if (!small && bw >= 13) s += `<text class="c-vl" x="${(x + cw/2).toFixed(1)}" y="${(y(r) - 8).toFixed(1)}" text-anchor="middle" fill="var(--${cls(p.v.r, fo.nb)}T)">${isFinite(p.v.r) ? Math.round(p.v.r * 100) : '>150'}</text>`;
   });
   if (!small) s += `<text class="c-ax" transform="translate(14 ${(pt + ih/2).toFixed(0)}) rotate(-90)" text-anchor="middle" style="font-weight:800">Abweichung in %</text>`;
   s += `<line class="c-tgt" x1="${pl}" x2="${W-pr}" y1="${y(1)}" y2="${y(1)}"/>`;
@@ -202,28 +203,32 @@ function ratioChart(svg, c, f, filt, opt = {}) {
 // Tacho im Stil des KPI Cockpit: grauer Außenring, breites Ampelband, orange Nadel, Wert groß darunter, farbiger Schein
 let gid = 0;
 export function cwsGauge(r, nb, st, o = {}) {
-  const cx = 250, cy = 268, R = 166, W = 54, id = 'gg' + (++gid), sm = !!o.small;
+  // Aufbau wie im KPI Cockpit: dicker grauer Ring, breites Farbband, weiße Striche, weiße Mitte, schmale orange Nadel, blauer Knopf
+  const cx = 250, cy = 262, R = 168, W = 50, id = 'gg' + (++gid), sm = !!o.small;
   const T = v => (225 - (Math.min(1.5, Math.max(.5, v)) - .5) * 270) * Math.PI / 180;
   const P = (v, rr) => [cx + rr * Math.cos(T(v)), cy - rr * Math.sin(T(v))];
-  const arc = (a, b, col, rr, w, cl = '', dl = 0) => { const p = P(a, rr), q = P(b, rr), big = (b - a) * 270 > 180 ? 1 : 0;
-    return `<path class="${cl}" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}A${rr} ${rr} 0 ${big} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" fill="none" pathLength="1" style="animation-delay:${dl}s"/>`; };
-  const gc = {top:'#2a78d6', good:'#2e9e44', mid:'#f39c12', bad:'#e04452', none:'#9fb0c0'}[st];
-  let s = `<defs><radialGradient id="${id}"><stop offset="48%" stop-color="${gc}" stop-opacity=".6"/><stop offset="74%" stop-color="${gc}" stop-opacity=".22"/><stop offset="100%" stop-color="${gc}" stop-opacity="0"/></radialGradient></defs>
-    <circle class="gw-glow" cx="${cx}" cy="${cy}" r="262" fill="url(#${id})"/><circle class="gw-in" cx="${cx}" cy="${cy}" r="${R - W / 2 + 1}"/>`;
-  s += arc(.5, 1.5, '#d5dde6', R + W / 2 + 16, 16, 'gw-ring') + arc(.5, 1.5, '#ffffff', R + W / 2 + 4, 8, 'gw-ring2');
-  s += arc(.5, .9, 'var(--bad)', R, W, 'gw-band', 0) + arc(.9, 1, 'var(--mid)', R, W, 'gw-band', .12) + arc(1, 1.1, 'var(--good)', R, W, 'gw-band', .22) + arc(1.1, 1.5, nb ? 'var(--good)' : 'var(--top)', R, W, 'gw-band', .3);
-  for (let i = 0; i <= 20; i++) { if (i === 10) continue; const v = .5 + i * .05, p = P(v, R + W / 2 - 4), q = P(v, R + W / 2 - (i % 2 ? 14 : 24));
-    s += `<line class="gw-tk" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke-width="${i % 2 ? 2.5 : 4}"/>`; }
-  for (const v of [.9, 1.1]) { const p = P(v, R + W / 2 + 2), q = P(v, R - W / 2 - 2); s += `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#173650" stroke-width="5"/>`; }
-  if (!sm) { s += `<text class="gw-lim" x="${cx}" y="${cy - R - W / 2 - 30}" text-anchor="middle">▼ Ziel 100 %</text>`;
-    const l = P(.53, R - W / 2 - 34), h = P(1.47, R - W / 2 - 34);
+  const arc = (a, b, col, rr, w, cl = '', dl = 0, cap = 'butt') => { const p = P(a, rr), q = P(b, rr), big = (b - a) * 270 > 180 ? 1 : 0;
+    return `<path class="${cl}" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}A${rr} ${rr} 0 ${big} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="${cap}" fill="none" pathLength="1" style="animation-delay:${dl}s"/>`; };
+  const gc = {top:'#2a78d6', good:'#22a13a', mid:'#f39c12', bad:'#e8452c', none:'#9fb0c0'}[st];
+  let s = `<defs><radialGradient id="${id}"><stop offset="45%" stop-color="${gc}" stop-opacity=".55"/><stop offset="70%" stop-color="${gc}" stop-opacity=".2"/><stop offset="100%" stop-color="${gc}" stop-opacity="0"/></radialGradient></defs>
+    <circle class="gw-glow" cx="${cx}" cy="${cy}" r="285" fill="url(#${id})"/>`;
+  // grauer Außenring mit runden Enden und heller Innenkante
+  s += arc(.5, 1.5, '#c5ccd3', R + W / 2 + 15, 20, 'gw-ring', 0, 'round') + arc(.5, 1.5, '#e9edf1', R + W / 2 + 8, 6, 'gw-ring2', 0, 'round');
+  s += `<circle class="gw-in" cx="${cx}" cy="${cy}" r="${R - W / 2}"/>`;
+  s += arc(.5, .9, '#e8452c', R, W, 'gw-band', 0) + arc(.9, 1, '#f39c12', R, W, 'gw-band', .1) + arc(1, 1.1, '#22a13a', R, W, 'gw-band', .2) + arc(1.1, 1.5, nb ? '#22a13a' : '#2a78d6', R, W, 'gw-band', .3);
+  // weiße Striche im Band
+  for (let i = 0; i <= 10; i++) { if (i === 5) continue; const v = .5 + i * .1, p = P(v, R - W / 2 + 6), q = P(v, R - W / 2 + 22);
+    s += `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`; }
+  // dunkle Grenzen der Zielzone
+  for (const v of [.9, 1.1]) { const p = P(v, R + W / 2), q = P(v, R - W / 2); s += `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#173650" stroke-width="4"/>`; }
+  if (!sm) { const l = P(.5, R - W / 2 - 34), h = P(1.5, R - W / 2 - 34);
     s += `<text class="gw-lim2" x="${l[0].toFixed(1)}" y="${l[1].toFixed(1)}" text-anchor="middle">50 %</text><text class="gw-lim2" x="${h[0].toFixed(1)}" y="${h[1].toFixed(1)}" text-anchor="middle">150 %</text>`; }
   const ang = r == null ? -135 : (90 - T(isFinite(r) ? r : 1.5) * 180 / Math.PI);
-  s += `<g class="g2-ndlg" data-a="${ang.toFixed(1)}" style="transform:rotate(-135deg);transform-origin:${cx}px ${cy}px"><path class="gw-ndl" d="M${cx - 4} ${cy - R + W / 2 - 8} L${cx + 4} ${cy - R + W / 2 - 8} L${cx + 11} ${cy} L${cx - 11} ${cy}Z"/></g><circle class="gw-hub" cx="${cx}" cy="${cy}" r="${sm ? 26 : 21}"/>`;
+  s += `<g class="g2-ndlg" data-a="${ang.toFixed(1)}" style="transform:rotate(-135deg);transform-origin:${cx}px ${cy}px"><path class="gw-ndl" d="M${cx} ${cy - R + W / 2 - 2} L${cx + 9} ${cy - 4} L${cx - 9} ${cy - 4}Z"/></g><circle class="gw-hub" cx="${cx}" cy="${cy}" r="${sm ? 26 : 22}"/>`;
   let H = sm ? 440 : 470;
-  if (o.val != null) { s += `<text class="gw-v" x="${cx}" y="${cy + 238}" text-anchor="middle" fill="var(--${st}T)">${o.val}</text>`; H = 528; }
-  if (o.sub) { s += `<text class="gw-s" x="${cx}" y="${cy + 282}" text-anchor="middle" fill="var(--${st}T)">${o.sub}</text>`; H = 566; }
-  return `<svg viewBox="0 ${sm ? 30 : 0} 500 ${H - (sm ? 30 : 0)}" aria-hidden="true">${s}</svg>`;
+  if (o.val != null) { s += `<text class="gw-v" x="${cx}" y="${cy + 250}" text-anchor="middle" fill="var(--${st}T)">${o.val}</text>`; H = 538; }
+  if (o.sub) { s += `<text class="gw-s" x="${cx}" y="${cy + 294}" text-anchor="middle" fill="var(--${st}T)">${o.sub}</text>`; H = 574; }
+  return `<svg viewBox="0 ${sm ? 30 : 20} 500 ${H - (sm ? 30 : 20)}" aria-hidden="true">${s}</svg>`;
 }
 // Kurzer Rechenweg für die rechte Seite der KPI-Seite
 function calcSteps(c, a, k) {
@@ -248,10 +253,13 @@ function calcSteps(c, a, k) {
 export function kpi(c, a, R) {
   const {S, D, REF} = c, k = S.kp, f = F(k), u = k === 'M' ? 'q' : 'e', v = val(a, k, u), q = val(a, k, k === 'G' ? 'e' : 'q'), st = a.rows ? cls(v.r, f.nb) : 'none';
   const on = c.OWN['kpi|' + S.area + '|' + k], ok = st === 'top' || st === 'good';
-  $('kpiHead').innerHTML = `<div class="stc"><div class="sti ${st}">${a.rows ? (ok ? '✓' : '!') : '–'}</div><div><b>${a.rows ? (ok ? 'Ziel erreicht' : st === 'mid' ? 'Knapp unter Soll' : 'Ziel nicht erreicht') : 'Keine Buchung'}</b><small>${f.n} · Status ${scope(S)}</small></div></div>
-    <div class="ban ${st}"><div class="bl">${f.ic}</div><div class="bt"><b>${{G:'Gesamt · Ges.Kosten', M:'Menge', FZ:'Fertigungszeit', RZ:'Rüstzeit', AZ:'Ausfallzeit', AU:'Ausschuss'}[k]}</b>
-      <button class="bo" data-own="kpi|${esc(S.area)}|${k}" title="Verantwortliche Person ändern">Owner / Verantw.: <u>${on ? esc(on) : 'nicht festgelegt'}</u> ✎</button></div><div class="bx">${f.exp}</div></div>
-    <div class="kd-range"><small>Zeitraum</small><b>${perTxt(S)}</b><small>${scope(S)}</small></div>`;
+  const fopt = FAC.map(x => `<option value="${x.k}" ${x.k === k ? 'selected' : ''}>${x.n} · ${x.sub.replace(' [€]', '')}</option>`).join('');
+  const mopt = `<option value="all" ${S.m === 'all' ? 'selected' : ''}>Bereich gesamt · alle KST</option>` + c.MS.map(m => `<option value="${m}" ${S.m == m ? 'selected' : ''}>KST ${m} · ${esc(REF.desc[m] || '')}</option>`).join('');
+  $('kpiHead').innerHTML = `<div class="stc"><div class="sti ${st}">${a.rows ? (ok ? '✓' : '!') : '–'}</div><div><b>${a.rows ? (ok ? 'Ziel erreicht' : st === 'mid' ? 'Knapp unter Soll' : 'Ziel nicht erreicht') : 'Keine Buchung'}</b><small>${f.n} · ${S.m === 'all' ? 'Bereich gesamt' : 'KST ' + esc(S.m)}</small></div></div>
+    <div class="ban ${st}" title="${esc(f.exp)}"><div class="bl">${f.ic}</div><div class="bt"><b>${{G:'Gesamt · Ges.Kosten', M:'Menge', FZ:'Fertigungszeit', RZ:'Rüstzeit', AZ:'Ausfallzeit', AU:'Ausschuss'}[k]}</b>
+      <button class="bo" data-own="kpi|${esc(S.area)}|${k}" title="Verantwortliche Person ändern">Owner / Verantw.: <u>${on ? esc(on) : 'nicht festgelegt'}</u> ✎</button></div></div>
+    <div class="fbox"><label><span>Kennzahl</span><select id="fK">${fopt}</select></label><label><span>Ansicht</span><select id="fM">${mopt}</select></label></div>
+    <div class="kd-range"><small>Zeitraum</small><b>${perTxt(S)}</b><small>${S.m === 'all' ? 'Bereich gesamt' : 'nur KST ' + esc(S.m)}</small></div>`;
   // ein Diagramm, zwei Ansichten
   const mode = S.km || 'tag', svg = $('kpiSvg');
   $('kpiTog').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.km === mode));
@@ -325,30 +333,46 @@ export function vergleich(c, R) {
   $('vgT').innerHTML = `<table class="vg"><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table>`;
 }
 
-// Anlagen-Seite: alle Faktoren einer KST auf einen Blick – je Faktor eine Karte mit Tacho und Verlauf in %
+// KST-Seite: eine Kostenstelle, alle Faktoren als Karten (Tacho + Verlauf). Karte anklicken = groß anzeigen
+const ORD = ['G','M','FZ','RZ','AZ','AU'];
 export function anlage(c, R) {
   const {S, D, REF, MS} = c, k = c.AK(), a = agg(D.filter(r => r.k === k && R(r)), REF), st0 = a.rows ? cls(ratio(a.Gs, a.Gi), 1) : 'none', A = axis(S);
-  $('anlHead').innerHTML = `<div class="kd-status ${st0}"><div class="kd-ico">${k}</div>
-    <div class="kt"><b>KST ${k} · ${esc(REF.desc[k] || '')}</b><small>Alle Faktoren dieser Anlage auf einen Blick · Karte anklicken = Kennzahl-Seite nur für diese Anlage</small></div>
-    <div class="kr2">${owner(c, 'kst', String(k))}<div class="kd-range"><small>Zeitraum</small><b>${perTxt(S)}</b><small>Balken ${A.byM ? 'je Monat' : 'je Tag'} in %</small></div></div></div>
-    <div class="arow"><div class="ktabs">${MS.map(m => `<button data-ak="${m}" class="${m === k ? 'on' : ''}">${m}</button>`).join('')}</div></div>`;
-  const ORD = ['G','M','FZ','RZ','AZ','AU'];
-  $('anlGrid').innerHTML = ORD.map(f => { const fo = F(f), e = val(a, f, f === 'M' ? 'q' : 'e'), q = val(a, f, f === 'G' ? 'e' : 'q'), st = a.rows ? cls(e.r, fo.nb) : 'none';
-    return `<div class="ac2 ${st}" data-akpi="${f}" role="button" tabindex="0" title="${fo.title} für KST ${k} öffnen">
-      <div class="ach"><b>${fo.n}</b><small>${fo.sub.replace(' [€]', '')}</small><span class="chp ${st}">${a.rows ? chip(e, f) : '–'}</span></div>
+  const kopt = MS.map(m => `<option value="${m}" ${m === k ? 'selected' : ''}>KST ${m} · ${esc(REF.desc[m] || '')}</option>`).join('');
+  $('anlHead').innerHTML = `<div class="kd-status ${st0}"><div class="kd-ico">KST</div>
+    <div class="kt"><label class="bigsel"><select id="aK" aria-label="Kostenstelle wählen">${kopt}</select></label><small>Alle Faktoren dieser Kostenstelle · Karte anklicken = groß anzeigen</small></div>
+    <div class="kr2">${owner(c, 'kst', String(k))}<div class="kd-range"><small>Zeitraum</small><b>${perTxt(S)}</b><small>Balken ${A.byM ? 'je Monat' : 'je Tag'} in %</small></div></div></div>`;
+  const V = f => { const fo = F(f), e = val(a, f, f === 'M' ? 'q' : 'e'), q = val(a, f, f === 'G' ? 'e' : 'q'); return {fo, e, q, st: a.rows ? cls(e.r, fo.nb) : 'none'}; };
+  $('anlGrid').innerHTML = ORD.map(f => { const {fo, e, q, st} = V(f);
+    return `<div class="ac2 ${st}" data-akpi="${f}" role="button" tabindex="0" title="${fo.title} groß anzeigen">
+      <div class="ach"><b>${fo.n}</b><small>${fo.sub.replace(' [€]', '')}</small><span class="chp ${st}">${a.rows ? chip(e, f) : '–'}</span><i class="zm" aria-hidden="true">⤢</i></div>
       <div class="acb"><div class="acg">${cwsGauge(a.rows ? e.r : null, fo.nb, st, {small: 1})}</div>
         <div class="acr"><div class="acv" style="color:var(--${st}T)">${a.rows ? fd(q.d, q.un) : 'keine Buchung'}</div>
         <div class="ace">${a.rows && f !== 'M' && f !== 'G' ? eur(e.d) : '&nbsp;'}</div>
         <div class="acs"><span>${f === 'AZ' ? 'Plan' : 'Soll'} <b>${fq(q.s, q.un)}</b></span><span>Ist <b>${fq(q.i, q.un)}</b></span></div></div></div>
       <svg class="acsv" data-f="${f}" aria-hidden="true"></svg></div>`; }).join('');
   $('anlGrid').querySelectorAll('.acsv').forEach(svg => ratioChart(svg, c, svg.dataset.f, r => r.k === k, {small: true}));
+  // vergrößerte Karte
+  const z = $('anlZoom');
+  if (S.az && ORD.includes(S.az)) {
+    const f = S.az, {fo, e, q, st} = V(f), i = ORD.indexOf(f), pv = ORD[(i + 5) % 6], nx = ORD[(i + 1) % 6];
+    z.hidden = false; z.className = 'azoom pan ' + st;
+    z.innerHTML = `<div class="azh"><button class="azn" data-azn="${pv}" title="${F(pv).n}">‹</button><div class="azt"><b>${fo.title}</b><small>KST ${k} · ${esc(REF.desc[k] || '')} · ${perTxt(S)}</small></div>
+      <span class="chp ${st}">${a.rows ? chip(e, f) : '–'}</span><button class="azn" data-azn="${nx}" title="${F(nx).n}">›</button><button class="azx" data-azx="1">✕ Schließen</button></div>
+      <div class="azb"><div class="azl"><div class="azg">${cwsGauge(a.rows ? e.r : null, fo.nb, st, {val: a.rows ? chip(e, f) : '–'})}</div>
+        <div class="azk"><div><b style="color:var(--${st}T)">${a.rows ? fd(q.d, q.un) : '–'}</b><span>Abweichung${f !== 'M' && f !== 'G' && a.rows ? ' · ' + eur(e.d) : ''}</span></div>
+        <div><b>${fq(q.s, q.un)}</b><span>${f === 'AZ' ? 'Plan' : 'Soll'}</span></div><div><b>${fq(q.i, q.un)}</b><span>Ist</span></div></div></div>
+        <div class="azc"><h4>Abw. je ${A.byM ? 'Monat' : 'Tag'} in %<span class="pct big">%</span><span class="pct">Zahl über dem Balken = Abw. in % · 100 = genau im Soll</span></h4><svg id="anlZsvg" role="img" aria-label="Verlauf groß"></svg>
+        <div class="leg"><span><i style="background:#5ccbf5;height:4px"></i>Ziel 100 %</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Balken anklicken = Tag öffnen</span></div></div></div>`;
+    ratioChart($('anlZsvg'), c, f, r => r.k === k);
+  } else { z.hidden = true; z.innerHTML = ''; }
   swing();
   let acts = c.ACT.filter(x => x.kst === k && R({t: x.day})), head = `Bemerkungen &amp; Maßnahmen · ${acts.length} im Zeitraum`;
   if (!acts.length) { acts = c.ACT.filter(x => x.kst === k && x.day <= S.day); head = 'Letzte Bemerkungen &amp; Maßnahmen vor dem ' + fdate(S.day); }
   $('anlAct').innerHTML = `<h3>${head}</h3>` + (acts.length ? acts.slice(0, 8).map(x => { const s3 = ASTAT[x.status];
     return `<div class="ac"><div class="ah"><b>${fdate(x.day)}</b>${x.problem ? `<span class="tg">${esc(x.problem)}</span>` : ''}${s3 ? `<span class="chp ${s3[1]}">${s3[0]}</span>` : ''}</div>
-      ${x.ursache ? `<div class="au">${esc(x.ursache)}</div>` : ''}${x.massnahme ? `<div class="am"><span>Maßnahme</span> ${esc(x.massnahme)}</div>` : ''}${x.verantwortlich ? `<div class="av"><span>Verantwortlich</span> <b>${esc(x.verantwortlich)}</b>${x.zieltermin ? ` · bis ${fdate(x.zieltermin)}` : ''}</div>` : ''}</div>`; }).join('') : '<div class="ac none">Für diese Anlage gibt es keine Bemerkungen.</div>');
+      ${x.ursache ? `<div class="au">${esc(x.ursache)}</div>` : ''}${x.massnahme ? `<div class="am"><span>Maßnahme</span> ${esc(x.massnahme)}</div>` : ''}${x.verantwortlich ? `<div class="av"><span>Verantwortlich</span> <b>${esc(x.verantwortlich)}</b>${x.zieltermin ? ` · bis ${fdate(x.zieltermin)}` : ''}</div>` : ''}</div>`; }).join('') : '<div class="ac none">Für diese Kostenstelle gibt es keine Bemerkungen.</div>');
 }
+
 export function trend(c) {
   const {S, D, REF, inM, U, LAST} = c, svg = $('trSvg'), [W, H] = size(svg), u = U(), f = F(S.f), A = axis(S), byM = A.byM, keys = A.keys;
   const pts = keys.map(k => { const rs = D.filter(r => inM(r) && hit(A, r, k)); return {k, v: val(agg(rs, REF), S.f, u), has: rs.length > 0}; });

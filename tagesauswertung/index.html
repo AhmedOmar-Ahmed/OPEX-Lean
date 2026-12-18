@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=20261218e">
+<link rel="stylesheet" href="css/app.css?v=20261218g">
 </head>
 <body>
 <div id="login" class="ov" hidden><form id="loginForm" class="ovc" autocomplete="on">
@@ -82,7 +82,7 @@
     <div class="khead" id="kpiHead"></div>
     <div class="kbody">
       <div class="pan ch kchart">
-        <div class="ph"><h4 id="kpiChT"></h4><div class="phr"><span class="inz" id="kpiInz"></span><div class="tabs" id="kpiTog"><button data-km="tag">Je Tag</button><button data-km="kst">Je KST</button></div></div></div>
+        <div class="ph"><h4 id="kpiChT"></h4><div class="phr"><span class="inz" id="kpiInz"></span><div class="tabs" id="kpiTog"><button data-km="tag">Verlauf je Tag</button><button data-km="kst">Vergleich je KST</button></div></div></div>
         <svg id="kpiSvg" role="img" aria-label="Diagramm der Kennzahl"></svg>
         <div class="leg" id="kpiLeg"></div>
       </div>
@@ -99,10 +99,10 @@
     </div>
   </section>
 
-  <section class="sl" id="anlage" aria-label="Anlage – alle Faktoren">
+  <section class="sl" id="anlage" aria-label="KST – alle Faktoren einer Kostenstelle">
     <div id="anlHead"></div>
     <div class="ag3">
-      <div class="agrid" id="anlGrid"></div>
+      <div class="agw"><div class="agrid" id="anlGrid"></div><div class="azoom pan" id="anlZoom" hidden></div></div>
       <div class="pan acts" id="anlAct"></div>
     </div>
   </section>
@@ -147,6 +147,6 @@
 </footer>
 
 </div></div>
-<script type="module" src="js/app.js?v=20261218e"></script>
+<script type="module" src="js/app.js?v=20261218g"></script>
 </body>
 </html>

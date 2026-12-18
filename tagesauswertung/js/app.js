@@ -1,14 +1,14 @@
 // Tagesauswertung Board – App: Zustand, Seiten-Rotation, Bedienung, Daten
-import {agg, fdate} from './calc.js?v=20261218e';
-import * as V from './views.js?v=20261218e';
-import {api, all, login, logout, ensureTok, AuthError} from './sb.js?v=20261218e';
-import {parseExcel, upload} from './import.js?v=20261218e';
+import {agg, fdate} from './calc.js?v=20261218g';
+import * as V from './views.js?v=20261218g';
+import {api, all, login, logout, ensureTok, AuthError} from './sb.js?v=20261218g';
+import {parseExcel, upload} from './import.js?v=20261218g';
 
 const $ = id => document.getElementById(id);
 const stage = $('stage');
 // Seiten im Rundlauf (Adresse #… lässt sich direkt verlinken)
 const SL = [['uebersicht','Übersicht'],['tachos','Tachos'],['kpi-G','Gesamt'],['kpi-FZ','FZ'],['kpi-RZ','RZ'],['kpi-AZ','AZ'],['kpi-AU','Auss.'],['kpi-M','Menge'],
-  ['vergleich','Vergleich'],['anlage','Anlage'],['verlauf','Verlauf'],['kalender','Kalender'],['rechenweg','Rechenweg']];
+  ['vergleich','Vergleich'],['anlage','KST'],['verlauf','Verlauf'],['kalender','Kalender'],['rechenweg','Rechenweg']];
 const DUR = 20000;
 const S = {per:'m', area:'31010', sv:'g', af:'G', day:'', from:'', vu:'q', vs:'', au:'q', m:'all', f:'G', u:'e', s:0, play:true, lt:true, kp:'G', ak:0, km:'tag', kmLock:false};
 const C = {S, D:[], REF:null, MS:[], LAST:'', OWN:{}, OWNX:{}, CAT:[], HAS:{}, AREAS:[], ACT:[]};
@@ -54,6 +54,7 @@ function show(i, opt = {}) {
   const id = SL[S.s][0];
   if (id.startsWith('kpi-')) S.kp = id.slice(4);
   // Im Rundlauf zeigt die Anlagen-Seite jedes Mal die nächste KST
+  if (id === 'anlage' && opt.auto) S.az = '';
   if (id === 'anlage' && opt.auto && S.m === 'all' && C.MS.length) { const j = C.MS.indexOf(S.ak); S.ak = C.MS[(j + 1) % C.MS.length]; }
   if (id.startsWith('kpi-')) { S.km = 'tag'; S.kmLock = false; }
   document.querySelectorAll('.sl').forEach(s => s.classList.toggle('on', s.id === id.split('-')[0]));
@@ -84,14 +85,12 @@ function boardOwner() {
   $('bownS').textContent = (o.role ? o.role + ' · ' : '') + 'Werk Lengerich';
   setAv($('bownAv'), o);
 }
-const c_ak = () => C.AK();
 const go = id => { const i = SL.findIndex(s => s[0] === id); if (i >= 0) show(i); };
 function loop(now) {
   const p = Math.min(1, (now - t0) / DUR);
   $('prog').style.width = (S.play ? p * 100 : 0) + '%';
   if (S.play && p >= 1) show(S.s + 1, {auto: true});
   // Auf KPI-Seiten wechselt das Diagramm nach der Hälfte der Zeit von „Je Tag“ zu „Je KST“
-  else if (S.play && p >= .5 && page() === 'kpi' && !S.kmLock && S.km === 'tag') { S.km = 'kst'; draw(); }
   const nw = new Date(), hh = nw.getHours();
   $('clock').textContent = nw.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
   $('shift').textContent = hh >= 6 && hh < 14 ? 'Frühschicht' : hh >= 14 && hh < 22 ? 'Spätschicht' : 'Nachtschicht';
@@ -120,8 +119,6 @@ stage.addEventListener('click', e => {
   if (af) { S.af = af.dataset.af; setPlay(false); draw(); return; }
   const sv = e.target.closest('#kpiSide [data-sv]');
   if (sv) { S.sv = sv.dataset.sv; setPlay(false); draw(); return; }
-  const ak2 = e.target.closest('[data-akpi]');
-  if (ak2) { S.m = String(c_ak()); $('mach').value = S.m; setPlay(false); go('kpi-' + ak2.dataset.akpi); return; }
   const vs = e.target.closest('th[data-vs]');
   if (vs) { S.vs = S.vs === vs.dataset.vs ? '' : vs.dataset.vs; setPlay(false); draw(); return; }
   const vu = e.target.closest('#vgTog button');
@@ -130,6 +127,12 @@ stage.addEventListener('click', e => {
   if (au) { S.au = au.dataset.au; setPlay(false); draw(); return; }
   const km = e.target.closest('#kpiTog button');
   if (km) { S.km = km.dataset.km; S.kmLock = true; setPlay(false); draw(); return; }
+  const azx = e.target.closest('[data-azx]');
+  if (azx) { S.az = ''; draw(); return; }
+  const azn = e.target.closest('[data-azn]');
+  if (azn) { S.az = azn.dataset.azn; draw(); return; }
+  const akp = e.target.closest('[data-akpi]');
+  if (akp) { S.az = akp.dataset.akpi; setPlay(false); draw(); return; }
   const own = e.target.closest('[data-own]');
   if (own) { openOwner(own.dataset.own); return; }
   const g = e.target.closest('[data-go]');
@@ -149,6 +152,14 @@ stage.addEventListener('click', e => {
     $('day').value = S.day; setPlay(false); draw(); return; }
   const d = e.target.closest('.bvd');
   if (d) { setPlay(false); show(+d.dataset.i); }
+});
+// Auswahl oben auf den Seiten (Kennzahl, Ansicht, KST)
+stage.addEventListener('change', e => {
+  const t = e.target; if (!t.matches('select')) return;
+  setPlay(false);
+  if (t.id === 'fK') go('kpi-' + t.value);
+  else if (t.id === 'fM') { S.m = t.value; if (S.m !== 'all') S.ak = +S.m; $('mach').value = S.m; draw(); }
+  else if (t.id === 'aK') { S.ak = +t.value; if (S.m !== 'all') { S.m = t.value; $('mach').value = S.m; } draw(); }
 });
 stage.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); } });
 $('prev').onclick = () => { setPlay(false); show(S.s - 1); };
@@ -176,6 +187,7 @@ $('mach').addEventListener('change', e => { S.m = e.target.value; if (S.m !== 'a
 $('theme').onclick = () => { setTheme(!S.lt); draw(); };
 $('fs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
 addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.az && page() === 'anlage') { S.az = ''; draw(); return; }
   if (e.target.matches('input,select') || !$('ownDlg').hidden || !$('imp').hidden || !$('apk').hidden) return;
   if (e.key === 'ArrowRight') { setPlay(false); show(S.s + 1); }
   if (e.key === 'ArrowLeft') { setPlay(false); show(S.s - 1); }

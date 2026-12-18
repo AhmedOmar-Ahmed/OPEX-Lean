@@ -663,3 +663,57 @@ img.logo{height:40px;width:auto;display:block;border-radius:8px;background:#fff;
 .kl dt,.kl dd{padding:4px 2px;font-size:15.5px}.kl dd{font-size:18px}
 .gc .gw{flex:1;min-height:0}.gc .gw svg{height:100%;width:100%}
 .tt .ttl{white-space:nowrap}
+/* Auswahlfelder oben auf der Seite */
+.khead{grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr) 330px auto}
+.fbox{display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--pan);border:1px solid var(--bd);border-radius:18px;padding:8px 14px}
+.fbox.one{background:none;border:0;padding:0}
+.fbox label{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:8px;margin:0}
+.fbox.one label{grid-template-columns:auto;gap:3px}
+.fbox span{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;font-weight:800;color:var(--acc)}
+.fbox select,.bigsel select{font:inherit;font-size:16px;font-weight:700;color:#082b50;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23009fe3' stroke-width='2.4' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;border:1.5px solid #c9dbe8;border-radius:10px;padding:7px 34px 7px 12px;-webkit-appearance:none;appearance:none;cursor:pointer;min-width:0;width:100%}
+.fbox select:hover,.bigsel select:hover{border-color:#009fe3}
+.bigsel{display:block;margin:0}
+.bigsel select{font-size:26px;font-weight:800;padding:4px 44px 4px 12px;width:auto;max-width:900px}
+.ban .bx{display:none}
+/* KST-Seite: ruhige Kacheln wie die Übersicht, darunter ein Diagramm */
+#anlage .tiles.t6{grid-template-columns:repeat(6,minmax(0,1fr));height:196px;gap:12px}
+#anlage .bvt{padding:14px 16px 12px;gap:6px}
+#anlage .bvt .bval{font-size:34px}
+#anlage .bvt.sel{box-shadow:0 0 0 3px #009fe3,0 8px 22px rgba(0,159,227,.18)}
+.ag4{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:14px;flex:1;min-height:0}
+.ag4 .ch{display:flex;flex-direction:column;min-height:0}
+.ag4 svg{flex:1;min-height:0;width:100%}
+#anlChH{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#anlChH h4{margin:0;font-size:20px;font-weight:800}
+.c-vl{font-size:14px;font-weight:800}
+#anlHead .kd-ico{font-size:18px}
+/* Tacho exakt im Stil des KPI Cockpit */
+.gw-in{fill:#fff}
+.gw-ndl{fill:#f3a46f;stroke:#c8642a;stroke-width:1.2;filter:none}
+.gw-hub{fill:#3b82f6;stroke:none}
+.gw-lim2{fill:#173650;font-size:32px;font-weight:600}
+.gw-v{font-size:92px;font-weight:800}
+.gw-glow{animation:gpulse 3s ease-in-out infinite}
+/* KST-Seite: Karten + vergrößerte Ansicht */
+.agw{position:relative;min-height:0;display:flex}
+.agw .agrid{flex:1}
+.ac2 .zm{font-style:normal;font-size:18px;color:var(--mut);margin-left:6px;opacity:.6;transition:opacity .2s}
+.ac2:hover .zm{opacity:1;color:#009fe3}
+.azoom{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:10px;padding:16px 20px;border-top:7px solid var(--none);box-shadow:0 20px 60px rgba(8,43,80,.28);animation:zin .35s cubic-bezier(.2,.9,.3,1.1) both}
+.azoom.top{border-top-color:var(--top)}.azoom.good{border-top-color:var(--good)}.azoom.mid{border-top-color:var(--mid)}.azoom.bad{border-top-color:var(--bad)}
+@keyframes zin{from{opacity:0;transform:scale(.94)}}
+.azh{display:flex;align-items:center;gap:12px}
+.azt b{display:block;font-size:28px;font-weight:800}.azt small{font-size:14px;color:var(--mut)}
+.azh .chp{font-size:20px;padding:4px 14px;margin-left:auto}
+.azn{width:44px;height:44px;border-radius:50%;border:1px solid #d0deea;background:#fff;font-size:26px;line-height:1;color:#0b5c8e;cursor:pointer}
+.azx{border:0;background:#082b50;color:#fff;font:inherit;font-weight:700;border-radius:999px;padding:10px 18px;cursor:pointer}
+.azb{flex:1;min-height:0;display:grid;grid-template-columns:420px minmax(0,1fr);gap:18px}
+.azl{display:flex;flex-direction:column;min-height:0}
+.azg{flex:1;min-height:0}.azg svg{width:100%;height:100%}
+.azk{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;flex:none}
+.azk>div{text-align:center;border:1px solid var(--bd);border-radius:12px;padding:8px 4px}
+.azk b{display:block;font-size:24px;font-weight:800;white-space:nowrap}.azk span{font-size:12.5px;color:var(--mut)}
+.azc{display:flex;flex-direction:column;min-height:0}
+.azc h4{margin:0 0 4px;font-size:19px;font-weight:800}
+.azc svg{flex:1;min-height:0;width:100%}
+.azoom[hidden]{display:none}
