@@ -1,5 +1,5 @@
 // Seiten des Boards
-import {agg, val, ratio, cls, nf, eur, pct, fq, fd, esc, fdate, MON, MONL} from './calc.js?v=20261218m';
+import {agg, val, ratio, cls, nf, eur, pct, fq, fd, esc, fdate, MON, MONL} from './calc.js?v=20261218n';
 
 const $ = id => document.getElementById(id);
 const cv = c => `var(--${c})`;
@@ -178,10 +178,12 @@ const klab = (A, k, long) => A.byM ? (long ? MONL : MON)[+k.slice(5,7)-1] + (lon
 export const axisTxt = S => S.per === 'y' ? 'Jahr ' + S.day.slice(0,4) : S.per === 'r' ? fdate(S.from) + ' – ' + fdate(S.day) : MONL[+S.day.slice(5,7)-1] + ' ' + S.day.slice(0,4);
 let cid = 0;
 function ratioChart(svg, c, f, filt, opt = {}) {
-  const {S, D, REF} = c, [W, H] = size(svg), A = axis(S), byM = A.byM, keys = A.keys, fo = F(f), id = 'rc' + (++cid);
-  const pts = keys.map(k => { const rs = D.filter(r => filt(r) && hit(A, r, k)); const v = val(agg(rs, REF), f, f === 'M' ? 'q' : 'e'); return {k, v, has: rs.length > 0}; });
+  const {S, D, REF} = c, [W, H] = size(svg), A = axis(S), byM = A.byM, fo = F(f), id = 'rc' + (++cid);
+  // nur Tage/Monate mit Buchung zeigen – wenige Werte = breite Balken, mehr Werte = schmalere Balken (wie im KPI Cockpit)
+  const pts = A.keys.map(k => { const rs = D.filter(r => filt(r) && hit(A, r, k)); const v = val(agg(rs, REF), f, f === 'M' ? 'q' : 'e'); return {k, v, has: rs.length > 0}; }).filter(p => p.has);
+  const keys = pts.map(p => p.k);
   const tot = val(agg(D.filter(r => filt(r) && A.in(r)), REF), f, f === 'M' ? 'q' : 'e');
-  const small = !!opt.small, pl = small ? 46 : 70, pr = small ? 10 : 96, pt = small ? 10 : 30, pb = small ? 24 : 34, ih = H - pt - pb, cw = (W - pl - pr) / keys.length;
+  const small = !!opt.small, pl = small ? 46 : 70, pr = small ? 10 : 96, pt = small ? 10 : 30, pb = small ? 24 : 34, ih = H - pt - pb, cw = (W - pl - pr) / Math.max(1, keys.length);
   const y = v => pt + ih - Math.min(1.5, v) / 1.5 * ih, base = pt + ih;
   const G = {top:['#5b9bf0','#2f6fdb'], good:['#4cc27d','#28a05a'], mid:['#f8c463','#f2a521'], bad:['#f07a7e','#e2474d'], none:['#c9d4de','#9fb0c0']};
   let s = `<defs>${Object.entries(G).map(([k, [a, b]]) => `<linearGradient id="${id}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}</defs>`;
@@ -190,11 +192,11 @@ function ratioChart(svg, c, f, filt, opt = {}) {
   pts.forEach((p, i) => {
     if (!p.has || p.v.r == null) return;
     n++; if (p.v.r >= 1) ok++;
-    const r = isFinite(p.v.r) ? p.v.r : 1.5, x = pl + i * cw, bw = Math.max(2, cw * (small ? .62 : .58)), sel = byM ? S.day.slice(0,7) === p.k : S.day === p.k, st = cls(p.v.r, fo.nb);
-    const x0 = x + (cw - bw) / 2, y0 = y(r), h = Math.max(3, base - y0), rr = Math.min(small ? 3 : 7, bw / 2, h);
+    const r = isFinite(p.v.r) ? p.v.r : 1.5, x = pl + i * cw, bw = Math.min(small ? 40 : 96, Math.max(2, cw * (small ? .62 : .6))), sel = byM ? S.day.slice(0,7) === p.k : S.day === p.k, st = cls(p.v.r, fo.nb);
+    const x0 = x + (cw - bw) / 2, y0 = y(r), h = Math.max(3, base - y0), rr = Math.min(small ? 3 : 9, bw / 4, h);
     s += `<path class="tb grow" data-t="${p.k}" d="M${x0.toFixed(1)} ${base}V${(y0 + rr).toFixed(1)}Q${x0.toFixed(1)} ${y0.toFixed(1)} ${(x0 + rr).toFixed(1)} ${y0.toFixed(1)}H${(x0 + bw - rr).toFixed(1)}Q${(x0 + bw).toFixed(1)} ${y0.toFixed(1)} ${(x0 + bw).toFixed(1)} ${(y0 + rr).toFixed(1)}V${base}Z" fill="url(#${id}${st})" style="animation-delay:${(i*.02).toFixed(3)}s;cursor:pointer" ${sel ? 'stroke="#082b50" stroke-width="3"' : ''}><title>${klab(A, p.k, true)}: ${chip(p.v, f)} · ${fd(p.v.d, p.v.un)}</title></path>`;
-    const lab = isFinite(p.v.r) ? String(Math.round(p.v.r * 100)) : '✓';
-    if (!small && bw >= 13 && lab.length * 8.5 <= cw + 2) s += `<text class="c-vl" x="${(x + cw/2).toFixed(1)}" y="${(y0 - 9).toFixed(1)}" text-anchor="middle" fill="var(--${st}T)" style="animation-delay:${(.5 + i*.02).toFixed(2)}s">${lab}</text>`;
+    const lab = isFinite(p.v.r) ? (bw >= 34 ? nf(p.v.r * 100, 1) : String(Math.round(p.v.r * 100))) : '✓';
+    if (!small && bw >= 13 && lab.length * 8.5 <= cw + 2) s += `<text class="c-vl" x="${(x + cw/2).toFixed(1)}" y="${(y0 - 9).toFixed(1)}" text-anchor="middle" fill="var(--${st}T)" style="animation-delay:${(.5 + i*.02).toFixed(2)}s;font-size:${bw >= 34 ? 16 : 13.5}px">${lab}</text>`;
   });
   if (!small) s += `<text class="c-ax" transform="translate(16 ${(pt + ih/2).toFixed(0)}) rotate(-90)" text-anchor="middle" style="font-weight:700">Abweichung in %</text>`;
   // Ziellinie durchgezogen, Durchschnitt im Zeitraum gepunktet – wie im KPI Cockpit
@@ -205,7 +207,9 @@ function ratioChart(svg, c, f, filt, opt = {}) {
       s += `<line class="c-avg" x1="${pl}" x2="${W-pr}" y1="${ya.toFixed(1)}" y2="${ya.toFixed(1)}"/><text class="c-al" x="${W-pr+10}" y="${(ya + 6 + dy).toFixed(1)}">Ø ${nf(tot.r * 100, 1)} %</text>`; }
   }
   const step = Math.max(1, Math.ceil(keys.length / (small ? 8 : 16)));
-  keys.forEach((k, i) => { if (i % step === 0 || (!byM && S.day === k)) s += `<text class="c-ax${small ? ' sm' : ''}" x="${(pl + i*cw + cw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" ${S.day === k ? 'style="fill:#082b50;font-weight:800"' : ''}>${klab(A, k)}</text>`; });
+  const lb = k => byM ? klab(A, k) : small ? String(+k.slice(8)) : k.slice(8) + '.' + k.slice(5, 7) + '.';
+  keys.forEach((k, i) => { if (i % step === 0 || (!byM && S.day === k)) s += `<text class="c-ax${small ? ' sm' : ''}" x="${(pl + i*cw + cw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" ${S.day === k ? 'style="fill:#082b50;font-weight:800"' : ''}>${lb(k)}</text>`; });
+  if (!keys.length) s += `<text class="c-ax" x="${W/2}" y="${pt + ih/2}" text-anchor="middle">Im Zeitraum nichts gebucht</text>`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = s;
   return {ok, n};
