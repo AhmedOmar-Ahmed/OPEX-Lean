@@ -401,13 +401,32 @@ tbody tr.cl{cursor:pointer}tbody tr.cl:hover{background:var(--sky)}
 .plantabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.plantabs .pt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 6px 6px 12px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
 .plantabs .pt[aria-selected=true]{border-color:var(--bk);background:var(--sky);color:var(--bk)}.plantabs .pt small{font-weight:500;color:var(--mute)}.plantabs .pt i{font-style:normal;border-radius:6px;padding:0 5px;color:var(--mute)}.plantabs .pt i:hover{background:var(--soft);color:var(--ink)}
 .pz{display:flex;gap:6px;align-items:center}.pz span{min-width:48px;text-align:center;font-size:13px;color:var(--mute)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}@media(max-width:1050px){.pgrid{grid-template-columns:1fr}}
+.fside{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+.fs-empty{padding:18px}.fs-empty p{margin:6px 0 0}
+.fs-h{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:3px solid var(--c)}.fs-h h3{margin:0;font-size:16px;line-height:1.25}.fs-h>div{flex:1;min-width:0}
+.fs-n{min-width:32px;height:32px;padding:0 8px;border-radius:16px;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+.fs-h .x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mute);padding:4px 8px;border-radius:8px}.fs-h .x:hover{background:var(--soft);color:var(--ink)}
+.fs-big{position:relative;background:#111;aspect-ratio:4/3}.fs-big img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.fs-cnt{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:6px}
+.fs-nv{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;line-height:1;cursor:pointer}.fs-nv.l{left:8px}.fs-nv.r{right:8px}
+.fs-zm,.fs-rm{position:absolute;top:8px;border:0;border-radius:8px;font:inherit;font-size:12px;padding:5px 10px;cursor:pointer}.fs-zm{left:8px;background:var(--bk);color:#fff}.fs-rm{right:8px;background:rgba(255,255,255,.92);color:#b42318}
+.fs-cl{display:block;padding:10px 14px 0;font-size:13px;font-weight:600}.fs-cap{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:14px;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical}.fs-cap:focus{outline:2px solid var(--bk);border-color:transparent}
+.fs-sv{padding:2px 14px 0;min-height:18px}
+.fs-none{padding:22px 14px;text-align:center;color:var(--mute);background:var(--soft)}
+.fs-strip{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px}.fs-strip button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;width:58px;height:58px;cursor:pointer;background:var(--soft)}.fs-strip button.on{border-color:var(--bk)}.fs-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.fs-add{display:grid;place-items:center;width:58px;height:58px;border:2px dashed var(--line);border-radius:8px;font-size:12px;font-weight:600;color:var(--bk);cursor:pointer;text-align:center}.fs-add:hover{border-color:var(--bk);background:var(--sky)}
+.fs-info{display:grid;gap:8px;padding:4px 14px 10px;font-size:14px}.fs-info div div{white-space:pre-wrap}
+.fside>.btn{margin:0 14px 14px}
+.z.sel{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--c);z-index:2}
+#lb .lbcap{max-width:min(90vw,900px);padding:8px 4px 0;font-size:14px;white-space:pre-wrap}
 .planv{height:min(76vh,880px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:grab;position:relative}.planv.drag{cursor:grabbing}
 .planv .plan{width:calc(var(--pz,1) * 100%);border:0;border-radius:0;touch-action:none}.planv .plan.edit{cursor:crosshair}
 .planv .plan img{image-rendering:auto;background:#fff}
 </style>
 <section class="band" data-view="plan" id="plan" hidden><div class="wrap">
 <h2 style="font-size:22px">Hallenplan mit Flächen</h2>
-<p class="intro mute">Hallenplan als Foto oder Zeichnung hochladen. Im Modus „Flächen bearbeiten“: Rechteck aufziehen = neue Fläche, Fläche ziehen = verschieben, Ecke ziehen = Größe ändern. Klick auf eine Fläche öffnet die Details.</p>
+<p class="intro mute">Hallenplan als Foto oder Zeichnung hochladen. Im Modus „Flächen bearbeiten“: Rechteck aufziehen = neue Fläche, Fläche ziehen = verschieben, Ecke ziehen = Größe ändern. Klick auf eine Fläche öffnet rechts die Fotos: Fotos hinzufügen und zu jedem Foto eine Beschreibung schreiben.</p>
 <div class="plantabs" id="planTabs" role="tablist" aria-label="Pläne"></div>
 <div class="row" style="margin:10px 0">
 <label class="btn">＋ Plan hochladen<input type="file" accept="image/*" id="upLayout" hidden></label>
@@ -416,8 +435,8 @@ tbody tr.cl{cursor:pointer}tbody tr.cl:hover{background:var(--sky)}
 <span class="grow" style="flex:1"></span>
 <div class="pz" role="group" aria-label="Zoom"><button type="button" class="btn sm" id="pzOut" aria-label="Verkleinern">−</button><span id="pzLbl">100%</span><button type="button" class="btn sm" id="pzIn" aria-label="Vergrößern">＋</button><button type="button" class="btn sm" id="pzFit">Einpassen</button></div>
 </div>
-<div class="planv" id="planV"><div class="plan" id="planBox"></div></div>
-<p class="small mute" style="margin:6px 0 0">Bewegen: Plan mit der Maus ziehen. Zoomen: Strg + Mausrad oder die Knöpfe − / ＋.</p>
+<div class="pgrid"><div style="min-width:0"><div class="planv" id="planV"><div class="plan" id="planBox"></div></div>
+<p class="small mute" style="margin:6px 0 0">Bewegen: Plan mit der Maus ziehen. Zoomen: Strg + Mausrad oder die Knöpfe − / ＋. Klick auf eine Fläche zeigt rechts Fotos und Beschreibungen.</p></div><aside class="fside" id="fside" aria-label="Fläche: Fotos und Beschreibung"></aside></div>
 <div class="tcard"><table><thead><tr><th>Nr.</th><th>Fläche</th><th>Bereich</th><th>Funktion</th><th>Verantwortlich</th><th>Organisation / Betrieb</th><th>Fotos</th></tr></thead><tbody id="frows"></tbody></table></div>
 </div></section>
 
@@ -524,7 +543,7 @@ dialog::backdrop{background:#0a1422aa}
 <div id="ndLaneBox"><div class="small" style="margin-bottom:6px">Bahnen (Rollen) – jede Rolle wird eine Swimlane</div><div class="chk" id="ndLanes"></div></div>
 <label for="ndExtra" id="ndExtraL">Weitere Rollen (mit Komma trennen)<input id="ndExtra" placeholder="z. B. Schichtleitung, Instandhaltung"></label>
 </div><div class="df"><span class="sp"></span><button type="button" class="btn" data-close>Abbrechen</button><button type="submit" class="btn pri">Anlegen</button></div></form></dialog>
-<dialog id="lb"><form method="dialog"><img id="lbimg" alt="Foto"><div class="df"><button class="btn">Schließen</button></div></form></dialog>
+<dialog id="lb"><form method="dialog"><img id="lbimg" alt="Foto"><div class="lbcap" id="lbcap" hidden></div><div class="df"><button class="btn">Schließen</button></div></form></dialog>
 <datalist id="pplList"></datalist>
 <div class="toast" id="toast"></div>
 
@@ -1019,7 +1038,7 @@ $("#vNew").addEventListener("click",async()=>{const id=crypto.randomUUID();const
 try{await db.doc("vsm/"+id).set(d);ui.vsm=id;LS.set("pm_vsm_"+ui.proj,id);rVsm(true);const n=$("#vmain [data-vh=name]");if(n){n.focus();n.select()}}catch(err){wfail(err)}});
 
 /* ================= Hallenplan ================= */
-let editMode=false;
+let editMode=false;let FSEL=null,FFI=0;const FCT={};
 const ENCC={},ENCL={};
 async function loadEnc(p){if(ENCL[p.id])return;ENCL[p.id]=1;try{const e=p.enc;const r=await fetch(e.file,{cache:"force-cache"});if(!r.ok)throw new Error("Datei fehlt");const ct=await r.arrayBuffer();
 const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const k=await crypto.subtle.importKey("raw",b(e.key),"AES-GCM",false,["decrypt"]);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b(e.iv)},k,ct);
@@ -1035,10 +1054,10 @@ $("#planTabs").innerHTML=P.map(p=>`<button type="button" class="pt" role="tab" a
 const lay=cp&&(cp.layout||cp.enc);
 let h=cp&&cp.enc?`<img src="${ENCC[cp.id]||BL}" data-enc="${esc(cp.id)}" alt="${esc(cp.name||"Hallenplan")}" draggable="false">`:lay?`<img src="${BL}" data-ph="${esc(lay)}" alt="${esc(cp.name||"Hallenplan")}" draggable="false">`:`<div class="ph"><div><b>Noch kein Hallenplan</b><br>Lade ein Foto oder eine Zeichnung hoch. Flächen kannst du auch schon auf dem Raster einzeichnen.</div></div>`;
 const F=S.flaechen.filter(onPlan);
-h+=F.slice().sort(byNr).map(f=>`<div class="z" role="button" tabindex="0" data-z="${esc(f.id)}" style="left:${+f.x||0}%;top:${+f.y||0}%;width:${+f.w||5}%;height:${+f.h||5}%;--c:${BER[f.bereich]||"var(--bk)"}" title="${esc(f.name)}" aria-label="${esc(f.nr+" "+f.name)}"><span class="n">${esc(f.nr)}</span><span class="rs" data-rs="1"></span></div>`).join("");
+h+=F.slice().sort(byNr).map(f=>`<div class="z${f.id===FSEL?" sel":""}" role="button" tabindex="0" data-z="${esc(f.id)}" style="left:${+f.x||0}%;top:${+f.y||0}%;width:${+f.w||5}%;height:${+f.h||5}%;--c:${BER[f.bereich]||"var(--bk)"}" title="${esc(f.name)}" aria-label="${esc(f.nr+" "+f.name)}"><span class="n">${esc(f.nr)}</span><span class="rs" data-rs="1"></span></div>`).join("");
 box.innerHTML=h;hydrate(box);if(cp&&cp.enc&&!ENCC[cp.id])loadEnc(cp);box.classList.toggle("edit",editMode);box.style.setProperty("--pz",PZ.z);const im0=box.querySelector('img');if(im0&&!PZ.init){im0.addEventListener('load',()=>{if(!PZ.init){PZ.init=1;fitPlan()}},{once:true})}
-$("#frows").innerHTML=S.flaechen.length?S.flaechen.slice().sort(byNr).map(f=>{const pl=P.find(x=>x.id===(f.plan||(P[0]&&P[0].id)));return `<tr class="cl" data-z="${esc(f.id)}"><td><b>${esc(f.nr)}</b></td><td>${esc(f.name)}${pl&&P.length>1?`<div class="small mute">${esc(pl.name)}</div>`:""}</td><td><span class="pill" style="--pc:${BER[f.bereich]||"var(--bk)"}">${esc(f.bereich||"–")}</span></td><td>${esc(f.funktion)}</td><td>${esc(f.verantwortlich)}</td><td>${esc(f.organisation)}</td><td>${(f.fotos||[]).length}</td></tr>`}).join(""):`<tr><td colspan="7" class="mute">Noch keine Flächen. „Flächen bearbeiten“ wählen und auf dem Plan ein Rechteck aufziehen.</td></tr>`}
-$("#frows").addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(!f)return;const P=plans();const pid=f.plan||(P[0]&&P[0].id);if(pid&&curPlan()&&pid!==curPlan().id){LS.set("pm_plan_"+ui.proj,pid);rPlan()}openForm("flaechen",f)});
+$("#frows").innerHTML=S.flaechen.length?S.flaechen.slice().sort(byNr).map(f=>{const pl=P.find(x=>x.id===(f.plan||(P[0]&&P[0].id)));return `<tr class="cl" data-z="${esc(f.id)}"><td><b>${esc(f.nr)}</b></td><td>${esc(f.name)}${pl&&P.length>1?`<div class="small mute">${esc(pl.name)}</div>`:""}</td><td><span class="pill" style="--pc:${BER[f.bereich]||"var(--bk)"}">${esc(f.bereich||"–")}</span></td><td>${esc(f.funktion)}</td><td>${esc(f.verantwortlich)}</td><td>${esc(f.organisation)}</td><td>${(f.fotos||[]).length}</td></tr>`}).join(""):`<tr><td colspan="7" class="mute">Noch keine Flächen. „Flächen bearbeiten“ wählen und auf dem Plan ein Rechteck aufziehen.</td></tr>`;rSide()}
+$("#frows").addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(!f)return;const P=plans();const pid=f.plan||(P[0]&&P[0].id);if(pid&&curPlan()&&pid!==curPlan().id){LS.set("pm_plan_"+ui.proj,pid);rPlan()}selF(f.id);const zz=document.querySelector(`#planBox [data-z="${CSS.escape(f.id)}"]`);if(zz)zz.scrollIntoView({behavior:"smooth",block:"center",inline:"center"})});
 async function savePlans(P){const c={...(S.cfg||{})};delete c.id;c.plans=P;delete c.layout;await db.doc("cfg/plan_"+ui.proj).set(c)}
 $("#planTabs").addEventListener("click",async e=>{const r=e.target.closest("[data-plr]"),d=e.target.closest("[data-pld]"),t=e.target.closest("[data-pl]");const P=plans();
 if(r){e.stopPropagation();const p=P.find(x=>x.id===r.dataset.plr);const n=prompt("Name des Plans:",p.name||"");if(n&&n.trim()){p.name=n.trim();try{await savePlans(P)}catch(err){wfail(err)}}return}
@@ -1053,7 +1072,7 @@ $("#planV").addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault()
 v.addEventListener("pointermove",e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>3)d.m=true;v.scrollLeft=d.l-dx;v.scrollTop=d.t-dy});
 const end=()=>{d=null;v.classList.remove("drag")};v.addEventListener("pointerup",end);v.addEventListener("pointercancel",end)}
 
-$("#planBox").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)});
+$("#planBox").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)selF(f.id)});
 $("#editBtn").addEventListener("click",()=>{editMode=!editMode;$("#editBtn").classList.toggle("on",editMode);$("#editBtn").setAttribute("aria-pressed",editMode);$("#editHint").hidden=!editMode;$("#planBox").classList.toggle("edit",editMode)});
 {const box=$("#planBox");let g=null;
 const pt=e=>{const r=box.getBoundingClientRect();return{x:Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y:Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))}};
@@ -1070,9 +1089,36 @@ box.addEventListener("pointerup",async e=>{if(!g)return;const s=g;g=null;const p
 if(s.mode==="new"){s.d.remove();const r={x:+Math.min(p.x,s.p0.x).toFixed(2),y:+Math.min(p.y,s.p0.y).toFixed(2),w:+Math.abs(p.x-s.p0.x).toFixed(2),h:+Math.abs(p.y-s.p0.y).toFixed(2)};if(r.w<1||r.h<1)return;
 const nr=Math.max(0,...S.flaechen.map(f=>+f.nr||0))+1;const id=crypto.randomUUID();const d={...r,nr,proj:ui.proj,plan:(curPlan()||{}).id||"",name:"Neue Fläche "+nr,bereich:"Beide",fotos:[],geaendert:nowStr()};
 try{await db.doc("flaechen/"+id).set(d);openForm("flaechen",{id,...d})}catch(err){wfail(err)}return}
-if(!s.moved){openForm("flaechen",s.f);return}
+if(!s.moved){selF(s.f.id);return}
 const n={x:+s.n.x.toFixed(2),y:+s.n.y.toFixed(2),w:+s.n.w.toFixed(2),h:+s.n.h.toFixed(2)};try{await db.doc("flaechen/"+s.f.id).update(n)}catch(err){wfail(err);rPlan()}});
-box.addEventListener("click",e=>{if(editMode)return;const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)})}
+box.addEventListener("click",e=>{if(editMode)return;const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)selF(f.id)})}
+/* --- Seitenpanel wie Flexo-Exit: Fotos + Beschreibung je Foto --- */
+function selF(id,fi){FSEL=id;FFI=fi||0;document.querySelectorAll("#planBox .z").forEach(z=>z.classList.toggle("sel",z.dataset.z===id));rSide(true);if(innerWidth<=1050)$("#fside").scrollIntoView({behavior:"smooth",block:"start"})}
+function rSide(force){const s=$("#fside");if(!s)return;const f=S.flaechen.find(x=>x.id===FSEL);
+if(!f){FSEL=null;s.innerHTML=`<div class="fs-empty"><b>Fläche auswählen</b><p class="small mute">Klick auf eine Fläche im Plan oder in der Tabelle. Hier siehst du die Fotos der Fläche, kannst neue Fotos hinzufügen und zu jedem Foto eine Beschreibung schreiben.</p></div>`;return}
+const ae=document.activeElement;if(!force&&ae&&s.contains(ae)&&ae.classList.contains("fs-cap")&&ae.dataset.fz===f.id)return;
+const ph=f.fotos||[],cp=f.fcap||{};FFI=Math.max(0,Math.min(FFI,ph.length-1));const p=ph[FFI];const c=BER[f.bereich]||"var(--bk)";
+let h=`<div class="fs-h" style="--c:${c}"><span class="fs-n">${esc(f.nr)}</span><div><h3>${esc(f.name)}</h3><span class="pill" style="--pc:${c}">${esc(f.bereich||"–")}</span></div><button type="button" class="x" data-fs="close" aria-label="Schließen" title="Schließen">×</button></div>`;
+h+=p?`<div class="fs-big"><img src="${BL}" data-ph="${esc(p)}" data-fs="zoom" alt="Foto ${FFI+1} zu ${esc(f.name)}"><span class="fs-cnt">Foto ${FFI+1} / ${ph.length}</span>${ph.length>1?`<button type="button" class="fs-nv l" data-fs="prev" aria-label="Vorheriges Foto">‹</button><button type="button" class="fs-nv r" data-fs="next" aria-label="Nächstes Foto">›</button>`:""}<button type="button" class="fs-zm" data-fs="zoom">🔍 Vergrößern</button><button type="button" class="fs-rm" data-fs="rm">Foto entfernen</button></div>
+<label class="fs-cl">Beschreibung zu diesem Foto<textarea class="fs-cap" data-fcap="${esc(p)}" data-fz="${esc(f.id)}" rows="3" placeholder="Was sieht man auf dem Foto? z. B. Regal mit Klischees, Ex-Bereich, Waschanlage …">${esc(cp[p]||"")}</textarea></label><div class="fs-sv small mute" id="fsSv"></div>`:`<div class="fs-none">Noch keine Fotos zu dieser Fläche.<br>Mit „＋ Foto“ hinzufügen.</div>`;
+h+=`<div class="fs-strip">${ph.map((x,i)=>`<button type="button" data-fs="pick" data-i="${i}" class="${i===FFI?"on":""}" title="${esc(cp[x]||"Foto "+(i+1))}" aria-label="Foto ${i+1}"><img src="${BL}" data-ph="${esc(x)}" alt=""></button>`).join("")}<label class="fs-add">＋ Foto<input type="file" accept="image/*" multiple id="fsUp" hidden></label></div>`;
+const row=(k,l)=>f[k]?`<div><span class="small mute">${l}</span><div>${esc(f[k])}</div></div>`:"";
+h+=`<div class="fs-info">${row("ort","Gebäude / Halle / Ort")}${row("funktion","Funktion")}${row("verantwortlich","Verantwortlich")}${row("organisation","Organisation & Betrieb")}${row("notiz","Bemerkung / Auffälligkeit")}</div><button type="button" class="btn" data-fs="edit">✎ Details der Fläche bearbeiten</button>`;
+s.innerHTML=h;hydrate(s)}
+async function saveF(id,patch){const f=S.flaechen.find(x=>x.id===id);if(!f)return;const d={...f,...patch,geaendert:nowStr()};delete d.id;await db.doc("flaechen/"+id).set(d)}
+$("#fside").addEventListener("click",async e=>{const b=e.target.closest("[data-fs]");if(!b)return;const f=S.flaechen.find(x=>x.id===FSEL);const a=b.dataset.fs;
+if(a==="close"){FSEL=null;document.querySelectorAll("#planBox .z.sel").forEach(z=>z.classList.remove("sel"));rSide(true);return}if(!f)return;const ph=f.fotos||[];
+if(a==="prev"){FFI=(FFI-1+ph.length)%ph.length;rSide(true);return}if(a==="next"){FFI=(FFI+1)%ph.length;rSide(true);return}
+if(a==="pick"){FFI=+b.dataset.i;rSide(true);return}
+if(a==="zoom"){const p=ph[FFI];if(p)openLb(p,(f.fcap||{})[p]);return}
+if(a==="edit"){openForm("flaechen",f);return}
+if(a==="rm"){const p=ph[FFI];if(!p)return;if(!(await askConfirm("Foto entfernen?","Das Foto "+(FFI+1)+" und seine Beschreibung werden aus der Fläche „"+(f.name||"")+"“ entfernt.","Entfernen")))return;
+const fc={...(f.fcap||{})};delete fc[p];try{await saveF(f.id,{fotos:ph.filter(x=>x!==p),fcap:fc});FFI=Math.max(0,FFI-1);rSide(true)}catch(err){wfail(err)}}});
+$("#fside").addEventListener("change",async e=>{if(e.target.id!=="fsUp")return;const files=[...e.target.files];e.target.value="";const id=FSEL;if(!id||!files.length)return;let n=0;
+for(const fl of files){try{toast("Lade Foto "+(++n)+" / "+files.length+" hoch …",6000);const pid=await uploadPhoto(fl);const f=S.flaechen.find(x=>x.id===id);if(!f)return;await saveF(id,{fotos:[...(f.fotos||[]),pid]});if(FSEL===id){FFI=(S.flaechen.find(x=>x.id===id).fotos||[]).length-1;rSide(true)}}catch(err){toast("Foto konnte nicht hochgeladen werden: "+err.message,4500)}}
+toast("Fotos gespeichert. Jetzt eine Beschreibung zum Foto schreiben.",3500);const t=$("#fside .fs-cap");if(t)t.focus()});
+$("#fside").addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("fs-cap"))return;const id=t.dataset.fz,p=t.dataset.fcap,v=t.value;const sv=$("#fsSv");if(sv)sv.textContent="Speichert …";
+clearTimeout(FCT[id+p]);FCT[id+p]=setTimeout(async()=>{const f=S.flaechen.find(x=>x.id===id);if(!f)return;try{await saveF(id,{fcap:{...(f.fcap||{}),[p]:v}});const s2=$("#fsSv");if(s2&&document.activeElement===t)s2.textContent="Gespeichert ✓"}catch(err){wfail(err)}},700)});
 $("#upLayout").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
 const nm=prompt("Name für diesen Plan (z. B. „Halle S2“):",f.name.replace(/\.[^.]+$/,""));if(nm===null)return;try{toast("Lade Hallenplan hoch …");const id=await uploadPhoto(f,4000);const P=plans();const pid="p"+Date.now().toString(36);P.push({id:pid,name:(nm||"Hallenplan").trim(),layout:id,stand:new Date().toLocaleDateString("de-DE")});await savePlans(P);LS.set("pm_plan_"+ui.proj,pid);toast("Plan gespeichert.")}catch(err){toast("Hochladen fehlgeschlagen: "+err.message,4500)}});
 
@@ -1130,12 +1176,12 @@ $("#dlg").showModal();const first=$("#dbody").querySelector("input,textarea");if
 function rThumbs(){const t=$("#thumbs");if(!t)return;t.innerHTML=cur.fotos.length?cur.fotos.map((id,i)=>`<div><img src="${BL}" data-ph="${esc(id)}" data-lb="${esc(id)}" alt="Foto ${i+1}"><button type="button" data-rm="${i}" aria-label="Foto entfernen">✕</button></div>`).join(""):`<span class="small">Noch keine Fotos.</span>`;hydrate(t)}
 async function upFotos(e){const files=[...e.target.files];e.target.value="";for(const f of files){try{toast("Lade Foto hoch …");cur.fotos.push(await uploadPhoto(f));rThumbs()}catch(err){toast("Hochladen fehlgeschlagen: "+err.message,4500)}}
 if(cur.id&&files.length){await saveForm(false)}else toast("Foto(s) bereit – mit „Speichern“ übernehmen.")}
-function openLb(id){$("#lbimg").src=PHC[id]&&PHC[id]!=="l"?PHC[id]:BL;$("#lb").showModal()}
+function openLb(id,cap){$("#lbimg").src=PHC[id]&&PHC[id]!=="l"?PHC[id]:BL;const c=$("#lbcap");c.textContent=cap||"";c.hidden=!cap;$("#lb").showModal()}
 $("#dbody").addEventListener("keydown",e=>{const t=e.target;if(e.key==="Enter"&&t.dataset&&t.dataset.pin){e.preventDefault();addPerson(t.dataset.pin,t.value);t.value=""}});
 $("#dbody").addEventListener("click",e=>{const pa=e.target.closest("[data-padd]");if(pa){const inp=$("#dbody").querySelector(`[data-pin="${pa.dataset.padd}"]`);addPerson(pa.dataset.padd,inp.value);inp.value="";inp.focus();return}
 const pq=e.target.closest("[data-pq]");if(pq){addPerson(pq.dataset.pq,pq.dataset.n);return}
 const pr=e.target.closest("[data-prm2]");if(pr){const [k,i]=pr.dataset.prm2.split(":");cur.ppl[k].splice(+i,1);rPick(k);return}
-const rm=e.target.closest("[data-rm]");if(rm){cur.fotos.splice(+rm.dataset.rm,1);rThumbs();return}const lb=e.target.closest("[data-lb]");if(lb)openLb(lb.dataset.lb)});
+const rm=e.target.closest("[data-rm]");if(rm){cur.fotos.splice(+rm.dataset.rm,1);rThumbs();return}const lb=e.target.closest("[data-lb]");if(lb)openLb(lb.dataset.lb,((cur&&cur.data&&cur.data.fcap)||{})[lb.dataset.lb])});
 async function saveForm(close){const spec=F[cur.col];const d={...cur.data};
 spec.f.forEach(([k,,t,,nn])=>{if(t==="ro"||(nn==="neu"&&!cur.isNew))return;if(t==="lines"){const el=$("#dbody").querySelector(`[data-k="${k}"]`);const old=cur.data[k]||[];d[k]=el.value.split("\n").map(s=>s.trim()).filter(Boolean).map((n,i)=>{const o=old.find(r=>r.name===n);return o?{id:o.id,name:n}:{id:"r"+Date.now().toString(36)+i,name:n}});return}if(t==="ppl"){const inp=$("#dbody").querySelector(`[data-pin="${k}"]`);if(inp&&inp.value.trim()){addPerson(k,inp.value);inp.value=""}d[k]=[...cur.ppl[k]];return}const el=$("#dbody").querySelector(`[data-k="${k}"]`);if(!el)return;d[k]=t==="num"?(el.value===""?"":+el.value):el.value.trim()});
 if(spec.fotos)d.fotos=cur.fotos;d.geaendert=nowStr();if(SCOPED.includes(cur.col)&&!d.proj)d.proj=ui.proj;
