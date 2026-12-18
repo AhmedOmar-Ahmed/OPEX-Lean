@@ -8,9 +8,9 @@ const $ = id => document.getElementById(id);
 const stage = $('stage');
 // Seiten im Rundlauf (Adresse #… lässt sich direkt verlinken)
 const SL = [['uebersicht','Übersicht'],['tachos','Tachos'],['kpi-G','Gesamt'],['kpi-FZ','FZ'],['kpi-RZ','RZ'],['kpi-AZ','AZ'],['kpi-AU','Auss.'],['kpi-M','Menge'],
-  ['anlage','Anlage'],['verlauf','Verlauf'],['kalender','Kalender'],['rechenweg','Rechenweg']];
+  ['vergleich','Vergleich'],['anlage','Anlage'],['verlauf','Verlauf'],['kalender','Kalender'],['rechenweg','Rechenweg']];
 const DUR = 20000;
-const S = {per:'d', day:'', m:'all', f:'G', u:'e', s:0, play:true, lt:false, kp:'G', ak:0, km:'tag', kmLock:false};
+const S = {per:'d', day:'', from:'', vu:'q', vs:'', au:'q', m:'all', f:'G', u:'e', s:0, play:true, lt:false, kp:'G', ak:0, km:'tag', kmLock:false};
 const C = {S, D:[], REF:null, MS:[], LAST:'', OWN:{}, ACT:[]};
 
 C.U = () => S.f === 'G' ? 'e' : S.f === 'M' ? 'q' : S.u;
@@ -20,6 +20,7 @@ function range() {
   const d = S.day;
   if (S.per === 'd') return r => r.t === d;
   if (S.per === 'm') return r => r.t.slice(0,7) === d.slice(0,7) && r.t <= d;
+  if (S.per === 'r') return r => r.t >= S.from && r.t <= d;
   return r => r.t.slice(0,4) === d.slice(0,4) && r.t <= d;
 }
 const page = () => SL[S.s][0].split('-')[0];
@@ -29,6 +30,8 @@ function draw() {
   if (!C.D.length) return;
   const R = range(), a = agg(C.D.filter(r => R(r) && C.inM(r)), C.REF);
   [...$('per').children].forEach(b => b.classList.toggle('on', b.dataset.v === S.per));
+  $('from').hidden = $('bis').hidden = S.per !== 'r';
+  if (S.per === 'r') { if (!S.from || S.from > S.day) S.from = S.day.slice(0,8) + '01'; $('from').value = S.from; }
   document.querySelectorAll('.ftabs').forEach(t => t.innerHTML = V.FAC.map(f => `<button data-f="${f.k}" class="${S.f === f.k ? 'on' : ''}">${f.n}</button>`).join(''));
   document.querySelectorAll('.unit button').forEach(b => { const fx = S.f === 'G' ? 'e' : S.f === 'M' ? 'q' : null; b.disabled = !!fx && fx !== b.dataset.u; b.classList.toggle('on', C.U() === b.dataset.u); });
   V.header(C, a); V.ticker(C, R); dots(V.status(C, a)); boardOwner();
@@ -37,10 +40,11 @@ function draw() {
   else if (p === 'tachos') V.gauges(C, a);
   else if (p === 'kpi') V.kpi(C, a, R);
   else if (p === 'anlage') V.anlage(C, R);
+  else if (p === 'vergleich') V.vergleich(C, R);
   else if (p === 'verlauf') V.trend(C);
   else if (p === 'kalender') V.heat(C);
   else if (p === 'rechenweg') V.calc(C, a);
-  try { localStorage.setItem('ta-board', JSON.stringify({per:S.per, m:S.m, f:S.f, u:S.u, lt:S.lt})); } catch (e) {}
+  try { localStorage.setItem('ta-board', JSON.stringify({per:S.per, from:S.from, m:S.m, f:S.f, u:S.u, vu:S.vu, au:S.au, lt:S.lt})); } catch (e) {}
 }
 
 let t0 = performance.now();
@@ -94,6 +98,12 @@ function setTheme(lt) {
 
 // Bedienung
 stage.addEventListener('click', e => {
+  const vs = e.target.closest('th[data-vs]');
+  if (vs) { S.vs = S.vs === vs.dataset.vs ? '' : vs.dataset.vs; setPlay(false); draw(); return; }
+  const vu = e.target.closest('#vgTog button');
+  if (vu) { S.vu = vu.dataset.vu; setPlay(false); draw(); return; }
+  const au = e.target.closest('#anlTog button');
+  if (au) { S.au = au.dataset.au; setPlay(false); draw(); return; }
   const km = e.target.closest('#kpiTog button');
   if (km) { S.km = km.dataset.km; S.kmLock = true; setPlay(false); draw(); return; }
   const own = e.target.closest('[data-own]');
@@ -121,6 +131,7 @@ $('prev').onclick = () => { setPlay(false); show(S.s - 1); };
 $('next').onclick = () => { setPlay(false); show(S.s + 1); };
 $('play').onclick = () => setPlay(!S.play);
 $('per').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.per = b.dataset.v; hold(); draw(); } });
+$('from').addEventListener('change', e => { if (e.target.value) { S.from = e.target.value > S.day ? S.day : e.target.value; setPlay(false); draw(); } });
 $('day').addEventListener('change', e => { if (e.target.value) { S.day = e.target.value > C.LAST ? C.LAST : e.target.value; hold(); draw(); } });
 $('mach').addEventListener('change', e => { S.m = e.target.value; if (S.m !== 'all') S.ak = +S.m; hold(); draw(); });
 $('theme').onclick = () => { setTheme(!S.lt); draw(); };
@@ -182,7 +193,7 @@ async function load() {
     C.MS = [...new Set(C.D.map(r => r.k))].sort((a, b) => a - b);
     $('mach').innerHTML = '<option value="all">Bereich 31010</option>' + C.MS.map(k => `<option value="${k}">KST ${k}</option>`).join('');
     if (S.m !== 'all' && !C.MS.includes(+S.m)) S.m = 'all';
-    S.day = C.LAST; $('day').value = C.LAST; $('day').max = C.LAST;
+    S.day = C.LAST; $('day').value = C.LAST; $('day').max = C.LAST; $('from').max = C.LAST;
     $('day').min = C.D.reduce((m, r) => r.t < m ? r.t : m, C.LAST);
     $('mach').value = S.m;
     $('stand').textContent = 'Datenstand ' + fdate(C.LAST);

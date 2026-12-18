@@ -31,6 +31,7 @@ export function chip(v, f) {
 }
 
 export function perTxt(S) {
+  if (S.per === 'r') return fdate(S.from) + ' – ' + fdate(S.day);
   return S.per === 'd' ? fdate(S.day)
     : S.per === 'm' ? MONL[+S.day.slice(5,7)-1] + ' ' + S.day.slice(0,4) + ' bis ' + fdate(S.day)
     : 'Jahr ' + S.day.slice(0,4) + ' bis ' + fdate(S.day);
@@ -162,14 +163,24 @@ function kstChart(svg, c, f, u, R) {
 }
 
 // Abw. [%] je Tag (oder Monat) mit Ziellinie 100 % – wie im KPI Cockpit
-function dayKeys(S) {
-  const y0 = S.day.slice(0,4);
-  return S.per === 'y' ? MON.map((m, i) => y0 + '-' + String(i+1).padStart(2,'0'))
-    : Array.from({length: new Date(+y0, +S.day.slice(5,7), 0).getDate()}, (_, i) => S.day.slice(0,7) + '-' + String(i+1).padStart(2,'0'));
+// Zeitachse: Tage des Monats, Monate des Jahres oder freier Zeitraum (bis 62 Tage täglich, sonst monatlich)
+export function axis(S) {
+  const y0 = S.day.slice(0,4), pad = n => String(n).padStart(2,'0');
+  if (S.per === 'y') return {byM: true, keys: MON.map((m, i) => y0 + '-' + pad(i+1)), in: r => r.t.slice(0,4) === y0};
+  if (S.per === 'r') {
+    const a = new Date(S.from + 'T00:00:00'), b = new Date(S.day + 'T00:00:00'), n = Math.round((b - a) / 864e5) + 1, keys = [];
+    if (n <= 62) { for (let i = 0; i < n; i++) { const d = new Date(a); d.setDate(a.getDate() + i); keys.push(d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate())); } return {byM: false, keys, in: r => r.t >= S.from && r.t <= S.day}; }
+    for (let d = new Date(a.getFullYear(), a.getMonth(), 1); d <= b; d.setMonth(d.getMonth() + 1)) keys.push(d.getFullYear() + '-' + pad(d.getMonth()+1));
+    return {byM: true, keys, in: r => r.t >= S.from && r.t <= S.day};
+  }
+  return {byM: false, keys: Array.from({length: new Date(+y0, +S.day.slice(5,7), 0).getDate()}, (_, i) => S.day.slice(0,7) + '-' + pad(i+1)), in: () => true};
 }
+const hit = (A, r, k) => A.in(r) && (A.byM ? r.t.slice(0,7) === k : r.t === k);
+const klab = (A, k, long) => A.byM ? (long ? MONL : MON)[+k.slice(5,7)-1] + (long ? ' ' + k.slice(0,4) : '') : long ? fdate(k) : String(+k.slice(8));
+export const axisTxt = S => S.per === 'y' ? 'Jahr ' + S.day.slice(0,4) : S.per === 'r' ? fdate(S.from) + ' – ' + fdate(S.day) : MONL[+S.day.slice(5,7)-1] + ' ' + S.day.slice(0,4);
 function ratioChart(svg, c, f, filt, opt = {}) {
-  const {S, D, REF} = c, [W, H] = size(svg), byM = S.per === 'y', keys = dayKeys(S), fo = F(f);
-  const pts = keys.map(k => { const rs = D.filter(r => filt(r) && (byM ? r.t.slice(0,7) === k : r.t === k)); const v = val(agg(rs, REF), f, 'e'); return {k, v, has: rs.length > 0}; });
+  const {S, D, REF} = c, [W, H] = size(svg), A = axis(S), byM = A.byM, keys = A.keys, fo = F(f);
+  const pts = keys.map(k => { const rs = D.filter(r => filt(r) && hit(A, r, k)); const v = val(agg(rs, REF), f, f === 'M' ? 'q' : 'e'); return {k, v, has: rs.length > 0}; });
   const small = !!opt.small, pl = small ? 46 : 64, pr = 10, pt = small ? 10 : 18, pb = small ? 24 : 34, ih = H - pt - pb, cw = (W - pl - pr) / keys.length;
   const y = v => pt + ih - Math.min(1.5, v) / 1.5 * ih, base = pt + ih;
   let s = '';
@@ -179,12 +190,12 @@ function ratioChart(svg, c, f, filt, opt = {}) {
     if (!p.has || p.v.r == null) return;
     n++; if (p.v.r >= 1) ok++;
     const r = isFinite(p.v.r) ? p.v.r : 1.5, x = pl + i * cw, bw = Math.max(2, cw * .62), sel = byM ? S.day.slice(0,7) === p.k : S.day === p.k;
-    s += `<rect class="tb grow" data-t="${p.k}" x="${(x+(cw-bw)/2).toFixed(1)}" y="${y(r).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(3, base - y(r)).toFixed(1)}" rx="3" fill="${cv(cls(p.v.r, fo.nb))}" style="animation-delay:${(i*.015).toFixed(3)}s;cursor:pointer" ${sel ? 'stroke="var(--ink)" stroke-width="3"' : ''}><title>${byM ? MONL[i] : fdate(p.k)}: ${chip(p.v, f)} · ${eur(p.v.d)}</title></rect>`;
+    s += `<rect class="tb grow" data-t="${p.k}" x="${(x+(cw-bw)/2).toFixed(1)}" y="${y(r).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(3, base - y(r)).toFixed(1)}" rx="3" fill="${cv(cls(p.v.r, fo.nb))}" style="animation-delay:${(i*.015).toFixed(3)}s;cursor:pointer" ${sel ? 'stroke="var(--ink)" stroke-width="3"' : ''}><title>${klab(A, p.k, true)}: ${chip(p.v, f)} · ${fd(p.v.d, p.v.un)}</title></rect>`;
   });
   s += `<line class="c-tgt" x1="${pl}" x2="${W-pr}" y1="${y(1)}" y2="${y(1)}"/>`;
   if (!small) s += `<text class="c-tl" x="${W-pr-6}" y="${y(1)-8}" text-anchor="end">Ziel 100 %</text>`;
-  const step = small ? (byM ? 2 : 7) : (byM ? 1 : 2);
-  keys.forEach((k, i) => { if (i % step === 0 || (!byM && S.day === k)) s += `<text class="c-ax${small ? ' sm' : ''}" x="${(pl + i*cw + cw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" ${S.day === k ? 'style="fill:var(--ink);font-weight:800"' : ''}>${byM ? MON[i] : +k.slice(8)}</text>`; });
+  const step = Math.max(1, Math.ceil(keys.length / (small ? 8 : 20)));
+  keys.forEach((k, i) => { if (i % step === 0 || (!byM && S.day === k)) s += `<text class="c-ax${small ? ' sm' : ''}" x="${(pl + i*cw + cw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" ${S.day === k ? 'style="fill:var(--ink);font-weight:800"' : ''}>${klab(A, k)}</text>`; });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
   return {ok, n};
 }
@@ -226,8 +237,9 @@ export function kpi(c, a, R) {
     $('kpiLeg').innerHTML = `<span><i class="soll"></i>Soll</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span>`;
   } else {
     const res = ratioChart(svg, c, k, r => c.inM(r));
-    $('kpiChT').textContent = `${f.title} · Abw. je ${S.per === 'y' ? 'Monat' : 'Tag'} · ${S.per === 'y' ? 'Jahr ' + S.day.slice(0,4) : MONL[+S.day.slice(5,7)-1] + ' ' + S.day.slice(0,4)} · ${scope(S)}`;
-    $('kpiInz').innerHTML = `<b>${res.ok}</b> von ${res.n} ${S.per === 'y' ? 'Monaten' : 'Tagen'} im Ziel`;
+    const A = axis(S);
+    $('kpiChT').textContent = `${f.title} · Abw. je ${A.byM ? 'Monat' : 'Tag'} · ${axisTxt(S)} · ${scope(S)}`;
+    $('kpiInz').innerHTML = `<b>${res.ok}</b> von ${res.n} ${A.byM ? 'Monaten' : 'Tagen'} im Ziel`;
     $('kpiLeg').innerHTML = `<span><i style="background:#5ccbf5;height:4px"></i>Ziel 100 % = genau im Soll</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Balken anklicken = Tag öffnen</span>`;
   }
   // Trendpfeil
@@ -256,45 +268,92 @@ export function kpi(c, a, R) {
   swing(); countUp($('kpiSide'));
 }
 
-// Anlagen-Seite: eine KST allein mit allen KPIs
+// Einheit je Faktor: Menge immer kg, Gesamt immer €, sonst Menge/Stunden oder €
+const uOf = (f, u) => f === 'M' ? 'q' : f === 'G' ? 'e' : u;
+const COLS = ['M','FZ','RZ','AZ','AU','G'];
+const unitName = f => ({M:'kg', FZ:'h', RZ:'h', AZ:'h', AU:'kg', G:'€'})[f];
+
+// KST-Vergleich: alle Anlagen × alle Faktoren, immer Soll und Ist
+export function vergleich(c, R) {
+  const {S, D, REF, MS} = c, u = S.vu || 'q';
+  $('vgTog').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.vu === u));
+  $('vgH').textContent = `KST-Vergleich · alle Faktoren · ${perTxt(S)} · ${u === 'e' ? 'in Euro' : 'in Menge und Stunden'}`;
+  const rows = MS.map(k => ({k, a: agg(D.filter(r => r.k === k && R(r)), REF)}));
+  const tot = agg(D.filter(r => R(r)), REF);
+  const V = (a, f) => val(a, f, uOf(f, u));
+  const mx = {}; for (const f of COLS) mx[f] = Math.max(1, ...rows.map(x => Math.max(V(x.a, f).s, V(x.a, f).i)));
+  if (S.vs) rows.sort((x, y) => { const a = V(x.a, S.vs).r, b = V(y.a, S.vs).r; return (a == null) - (b == null) || (isFinite(a) ? a : 9) - (isFinite(b) ? b : 9); });
+  const cell = (a, f, bar) => {
+    const fo = F(f), v = V(a, f), st = a.rows ? cls(v.r, fo.nb) : 'none';
+    if (!a.rows || (!v.s && !v.i)) return `<td class="vc none"><span class="vn">keine Buchung</span></td>`;
+    return `<td class="vc ${st}"><div class="vt"><b>${fd(v.d, v.un)}</b><span class="chp ${st}">${chip(v, f)}</span></div>
+      <div class="vs"><span>Soll <b>${fq(v.s, v.un)}</b></span><span>Ist <b>${fq(v.i, v.un)}</b></span></div>
+      ${bar ? `<div class="vb"><i class="grow-x" style="width:${(v.i / mx[f] * 100).toFixed(1)}%"></i><em style="left:${(v.s / mx[f] * 100).toFixed(1)}%"></em></div>` : ''}</td>`;
+  };
+  const head = `<tr><th>KST</th>${COLS.map(f => `<th class="${S.vs === f ? 'on' : ''}" data-vs="${f}" title="Nach ${F(f).n} sortieren (schlechteste zuerst)">${F(f).n}<small>${F(f).sub.replace(' [€]', '')} · ${uOf(f, u) === 'e' ? '€' : unitName(f)}</small>${S.vs === f ? ' ▲' : ''}</th>`).join('')}</tr>`;
+  const body = rows.map(x => `<tr data-go="anlage" data-ak="${x.k}" role="button" tabindex="0" class="${S.m == x.k ? 'sel' : ''}"><th><b>${x.k}</b><small>${esc(REF.desc[x.k] || '')}${c.OWN['kst|' + x.k] ? ' · ' + esc(c.OWN['kst|' + x.k]) : ''}</small></th>${COLS.map(f => cell(x.a, f, true)).join('')}</tr>`).join('');
+  const foot = `<tr class="sum"><th><b>Bereich</b><small>alle KST zusammen</small></th>${COLS.map(f => cell(tot, f, false)).join('')}</tr>`;
+  $('vgT').innerHTML = `<table class="vg"><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table>`;
+}
+
+// Zeitverlauf einer Anlage: Soll (hell, gestrichelt) und Ist (farbig) je Tag oder Monat
+function timeChart(svg, c, f, u, k) {
+  const {S, D, REF} = c, [W, H] = size(svg), A = axis(S), fo = F(f), uu = uOf(f, u);
+  const pts = A.keys.map(key => { const rs = D.filter(r => r.k === k && hit(A, r, key)); return {key, v: val(agg(rs, REF), f, uu), has: rs.length > 0}; });
+  const top = Math.max(1, ...pts.map(p => Math.max(p.v.s, p.v.i))), mx = top * 1.1, un = pts[0].v.un;
+  const pl = 70, pr = 8, pt = 10, pb = 24, ih = H - pt - pb, cw = (W - pl - pr) / A.keys.length, base = pt + ih, y = v => base - v / mx * ih;
+  let s = '';
+  for (let i = 0; i <= 2; i++) { const v = top * i / 2, yy = y(v); s += `<line class="c-grid" x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}"/><text class="c-ax sm" x="${pl-6}" y="${yy+4}" text-anchor="end">${fq(v, un)}</text>`; }
+  pts.forEach((p, i) => {
+    if (!p.has) return;
+    const x = pl + i * cw, bw = Math.max(3, cw * .78), iw = Math.max(2, bw * .55), st = cls(p.v.r, fo.nb), hs = base - y(p.v.s), hi = Math.max(2, base - y(p.v.i));
+    s += `<rect class="c-soll" x="${(x+(cw-bw)/2).toFixed(1)}" y="${(base-hs).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, hs).toFixed(1)}" rx="2" stroke-width="1.2"/>`
+      + `<rect class="tb grow" data-t="${p.key}" x="${(x+(cw-iw)/2).toFixed(1)}" y="${(base-hi).toFixed(1)}" width="${iw.toFixed(1)}" height="${hi.toFixed(1)}" rx="2" fill="${cv(st)}" style="cursor:pointer;animation-delay:${(i*.01).toFixed(3)}s"><title>${klab(A, p.key, true)} · Soll ${fq(p.v.s, un)} · Ist ${fq(p.v.i, un)} · ${chip(p.v, f)}</title></rect>`;
+  });
+  const step = Math.max(1, Math.ceil(A.keys.length / 10));
+  A.keys.forEach((key, i) => { if (i % step === 0) s += `<text class="c-ax sm" x="${(pl + i*cw + cw/2).toFixed(1)}" y="${H-6}" text-anchor="middle">${klab(A, key)}</text>`; });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
+
+// Anlagen-Seite: eine KST mit allen Faktoren im gewählten Zeitraum
 export function anlage(c, R) {
-  const {S, D, REF, MS} = c, k = c.AK(), a = agg(D.filter(r => r.k === k && R(r)), REF);
-  $('anlHead').innerHTML = `<div class="kd-status ${a.rows ? cls(ratio(a.Gs, a.Gi), 1) : 'none'}"><div class="kd-ico" style="background:#009fe3">${k}</div>
-    <div class="kt"><b>KST ${k} · ${esc(REF.desc[k] || '')}</b><small>Alle Kennzahlen dieser Anlage. ${S.m === 'all' ? 'Im Rundlauf wechselt die Anlage automatisch.' : 'Anlage ist fest ausgewählt.'}</small></div>
-    <div class="kr2">${owner(c, 'kst', String(k))}<div class="kd-range"><small>Zeitraum</small><b>${perTxt(S)}</b></div></div></div>
-    <div class="ktabs">${MS.map(m => `<button data-ak="${m}" class="${m === k ? 'on' : ''}">${m}</button>`).join('')}</div>`;
-  $('anlTiles').innerHTML = ['G','FZ','RZ','AZ','AU'].map(x => {
-    const f = F(x), v = val(a, x, 'e'), st = a.rows ? cls(v.r, f.nb) : 'none';
-    return `<div class="mt ${st}" data-go="kpi-${x}" role="button" tabindex="0"><div><b>${f.n}</b><small>${f.sub}</small></div><div class="mv"><b data-cu="${a.rows ? v.d : 0}">${a.rows ? eur(v.d) : '–'}</b><span class="chp ${st}">${a.rows ? chip(v, x) : '–'}</span></div></div>`;
-  }).join('');
-  ['FZ','RZ','AZ','AU'].forEach(x => { const r = ratioChart($('anl' + x), c, x, r2 => r2.k === k, {small: true}); $('anl' + x + 'h').innerHTML = `<b>${F(x).title}</b><span>${r.ok} von ${r.n} im Ziel</span>`; });
-  // Bemerkungen & Maßnahmen aus der Excel (Spalten Problem, Ursache, Maßnahmen, Verantwortlicher, Status)
+  const {S, D, REF, MS} = c, k = c.AK(), u = S.au || 'q', a = agg(D.filter(r => r.k === k && R(r)), REF), st0 = a.rows ? cls(ratio(a.Gs, a.Gi), 1) : 'none';
+  $('anlHead').innerHTML = `<div class="kd-status ${st0}"><div class="kd-ico" style="background:#009fe3">${k}</div>
+    <div class="kt"><b>KST ${k} · ${esc(REF.desc[k] || '')}</b><small>Alle Faktoren dieser Anlage im Zeitverlauf: helle gestrichelte Säule = Soll, farbige Säule = Ist. ${S.m === 'all' ? 'Im Rundlauf wechselt die Anlage automatisch.' : ''}</small></div>
+    <div class="kr2">${owner(c, 'kst', String(k))}<div class="kd-range"><small>Zeitraum</small><b>${perTxt(S)}</b><small>${axis(S).byM ? 'je Monat' : 'je Tag'}</small></div></div></div>
+    <div class="arow"><div class="ktabs">${MS.map(m => `<button data-ak="${m}" class="${m === k ? 'on' : ''}">${m}</button>`).join('')}</div>
+    <div class="tabs" id="anlTog"><button data-au="q" class="${u === 'q' ? 'on' : ''}">Menge / Stunden</button><button data-au="e" class="${u === 'e' ? 'on' : ''}">Euro</button></div></div>`;
+  for (const f of COLS) {
+    const fo = F(f), v = val(a, f, uOf(f, u)), st = a.rows ? cls(v.r, fo.nb) : 'none';
+    $('anl' + f + 'h').innerHTML = `<div><b>${fo.title}</b><small>Soll ${fq(v.s, v.un)} · Ist ${fq(v.i, v.un)}</small></div><div class="mhv"><span class="chp ${st}">${a.rows ? chip(v, f) : '–'}</span><b style="color:var(--${st}T)">${a.rows ? fd(v.d, v.un) : ''}</b></div>`;
+    timeChart($('anl' + f), c, f, u, k);
+  }
+  // Bemerkungen & Maßnahmen aus der Excel
   let acts = c.ACT.filter(x => x.kst === k && R({t: x.day})), head = `Bemerkungen &amp; Maßnahmen · ${acts.length} im Zeitraum`;
   if (!acts.length) { acts = c.ACT.filter(x => x.kst === k && x.day <= S.day); head = 'Letzte Bemerkungen &amp; Maßnahmen vor dem ' + fdate(S.day); }
-  $('anlAct').innerHTML = `<h3>${head}</h3>` + (acts.length ? acts.slice(0, 7).map(x => {
+  $('anlAct').innerHTML = `<h3>${head}</h3>` + (acts.length ? acts.slice(0, 8).map(x => {
     const s3 = ASTAT[x.status];
     return `<div class="ac"><div class="ah"><b>${fdate(x.day)}</b>${x.problem ? `<span class="tg">${esc(x.problem)}</span>` : ''}${s3 ? `<span class="chp ${s3[1]}">${s3[0]}</span>` : ''}</div>
       ${x.ursache ? `<div class="au">${esc(x.ursache)}</div>` : ''}${x.massnahme ? `<div class="am"><span>Maßnahme</span> ${esc(x.massnahme)}</div>` : ''}${x.verantwortlich ? `<div class="av"><span>Verantwortlich</span> <b>${esc(x.verantwortlich)}</b>${x.zieltermin ? ` · bis ${fdate(x.zieltermin)}` : ''}</div>` : ''}</div>`;
   }).join('') : '<div class="ac none">Für diese Anlage gibt es keine Bemerkungen.</div>');
-  countUp($('anlTiles'));
 }
 
 export function trend(c) {
-  const {S, D, REF, inM, U, LAST} = c, svg = $('trSvg'), [W, H] = size(svg), u = U(), f = F(S.f), y0 = S.day.slice(0,4), byM = S.per === 'y', keys = dayKeys(S);
-  const pts = keys.map(k => { const rs = D.filter(r => inM(r) && (byM ? r.t.slice(0,7) === k : r.t === k)); return {k, v: val(agg(rs, REF), S.f, u), has: rs.length > 0}; });
+  const {S, D, REF, inM, U, LAST} = c, svg = $('trSvg'), [W, H] = size(svg), u = U(), f = F(S.f), y0 = S.day.slice(0,4), A = axis(S), byM = A.byM, keys = A.keys;
+  const pts = keys.map(k => { const rs = D.filter(r => inM(r) && hit(A, r, k)); return {k, v: val(agg(rs, REF), S.f, u), has: rs.length > 0}; });
   let cum = 0; pts.forEach(p => { cum += p.has ? p.v.d : 0; p.c = cum; });
   const un = pts[0].v.un, mx = Math.max(1, ...pts.map(p => Math.abs(p.v.d))) * 1.1, cm = Math.max(1, ...pts.map(p => Math.abs(p.c))) * 1.1;
   const pl = 120, pr = 120, pt = 24, pb = 44, cw = (W - pl - pr) / keys.length, mid = pt + (H - pt - pb) / 2, hh = (H - pt - pb) / 2;
-  $('trH').textContent = `Verlauf · ${f.title} · ${byM ? 'je Monat' : 'je Tag'} · ${scope(S)} · ${byM ? 'Jahr ' + y0 : MONL[+S.day.slice(5,7)-1] + ' ' + y0}`;
+  $('trH').textContent = `Verlauf · ${f.title} · ${byM ? 'je Monat' : 'je Tag'} · ${scope(S)} · ${axisTxt(S)}`;
   $('trExp').textContent = `Balken = Soll − Ist je ${byM ? 'Monat' : 'Tag'}: über der Null = günstiger als geplant, unter der Null = Verlust. Die blaue Linie zählt alles zusammen (rechte Achse).`;
   let s = '', path = '';
   for (const t of [-1, -.5, 0, .5, 1]) { const yy = mid - t * hh; s += `<line class="c-grid" x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" ${t === 0 ? 'stroke-width="2.5"' : ''}/><text class="c-ax" x="${pl-10}" y="${yy+5}" text-anchor="end">${fd(t*mx/1.1, un)}</text><text class="c-ax" x="${W-pr+10}" y="${yy+5}" style="fill:#5ccbf5">${fd(t*cm/1.1, un)}</text>`; }
   pts.forEach((p, i) => {
     const x = pl + i * cw, bw = Math.max(3, cw * .62), h = Math.abs(p.v.d) / mx * hh, yy = p.v.d >= 0 ? mid - h : mid, sel = byM ? S.day.slice(0,7) === p.k : S.day === p.k;
-    if (p.has) s += `<rect class="tb ${p.v.d >= 0 ? 'grow' : 'growd'}" data-t="${p.k}" x="${(x+(cw-bw)/2).toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2,h).toFixed(1)}" rx="4" fill="${cv(cls(p.v.r, f.nb))}" ${sel ? 'stroke="var(--ink)" stroke-width="3"' : ''} style="cursor:pointer;animation-delay:${(i*.015).toFixed(3)}s"><title>${byM ? MONL[i] : fdate(p.k)}: ${fd(p.v.d, un)} (${chip(p.v, S.f)})</title></rect>`;
+    if (p.has) s += `<rect class="tb ${p.v.d >= 0 ? 'grow' : 'growd'}" data-t="${p.k}" x="${(x+(cw-bw)/2).toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2,h).toFixed(1)}" rx="4" fill="${cv(cls(p.v.r, f.nb))}" ${sel ? 'stroke="var(--ink)" stroke-width="3"' : ''} style="cursor:pointer;animation-delay:${(i*.015).toFixed(3)}s"><title>${klab(A, p.k, true)}: ${fd(p.v.d, un)} (${chip(p.v, S.f)})</title></rect>`;
     const cx = x + cw / 2, cy = mid - p.c / cm * hh;
     if (p.has || (!byM && p.k <= LAST)) path += (path ? 'L' : 'M') + cx.toFixed(1) + ' ' + cy.toFixed(1);
-    s += `<text class="c-ax" x="${cx.toFixed(1)}" y="${H-14}" text-anchor="middle" ${sel ? 'style="fill:var(--ink);font-weight:800"' : ''}>${byM ? MON[i] : +p.k.slice(8)}</text>`;
+    if (i % Math.max(1, Math.ceil(keys.length / 31)) === 0 || sel) s += `<text class="c-ax" x="${cx.toFixed(1)}" y="${H-14}" text-anchor="middle" ${sel ? 'style="fill:var(--ink);font-weight:800"' : ''}>${klab(A, p.k)}</text>`;
   });
   s += `<path class="draw" d="${path}" fill="none" stroke="#5ccbf5" stroke-width="3.5" stroke-linejoin="round" pathLength="1"/>`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;

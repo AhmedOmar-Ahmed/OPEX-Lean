@@ -82,15 +82,24 @@
     </div>
   </section>
 
-  <section class="sl" id="anlage" aria-label="Anlage">
+  <section class="sl" id="vergleich" aria-label="KST-Vergleich">
+    <div class="pan ch">
+      <div class="ph"><h3 id="vgH">KST-Vergleich</h3><div class="tabs" id="vgTog"><button data-vu="q">Menge / Stunden</button><button data-vu="e">Euro</button></div></div>
+      <div class="exp">Zeile = Kostenstelle, Spalte = Faktor. Oben die Abweichung, darunter Soll und Ist (Balken = Ist, Strich = Soll). Spaltenkopf = sortieren, Zeile = Anlage im Zeitverlauf.</div>
+      <div class="vgw" id="vgT"></div>
+    </div>
+  </section>
+
+  <section class="sl" id="anlage" aria-label="Anlage im Zeitverlauf">
     <div id="anlHead"></div>
     <div class="ag">
-      <div class="mts" id="anlTiles"></div>
-      <div class="m4">
+      <div class="m6">
+        <div class="pan mc"><div class="mh" id="anlMh"></div><svg id="anlM"></svg></div>
         <div class="pan mc"><div class="mh" id="anlFZh"></div><svg id="anlFZ"></svg></div>
         <div class="pan mc"><div class="mh" id="anlRZh"></div><svg id="anlRZ"></svg></div>
         <div class="pan mc"><div class="mh" id="anlAZh"></div><svg id="anlAZ"></svg></div>
         <div class="pan mc"><div class="mh" id="anlAUh"></div><svg id="anlAU"></svg></div>
+        <div class="pan mc"><div class="mh" id="anlGh"></div><svg id="anlG"></svg></div>
       </div>
       <div class="pan acts" id="anlAct"></div>
     </div>
@@ -124,7 +133,8 @@
 <footer class="foot">
   <div class="dots"><button class="nav" id="prev" aria-label="Zurück">‹</button><span class="dots" id="dots"></span><button class="nav" id="next" aria-label="Weiter">›</button><button class="nav" id="play" aria-label="Rotation anhalten">⏸</button></div>
   <div class="ctl">
-    <span class="seg" id="per"><button data-v="d">Tag</button><button data-v="m">Monat</button><button data-v="y">Jahr</button></span>
+    <span class="seg" id="per"><button data-v="d">Tag</button><button data-v="m">Monat</button><button data-v="y">Jahr</button><button data-v="r">Zeitraum</button></span>
+    <input type="date" id="from" aria-label="Von" title="Von" hidden><span id="bis" hidden>bis</span>
     <input type="date" id="day" aria-label="Datum">
     <select id="mach" aria-label="Anlage"></select>
     <button id="theme" aria-label="Hell / Dunkel">☀</button>
