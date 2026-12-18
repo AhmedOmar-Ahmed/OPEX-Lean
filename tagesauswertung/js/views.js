@@ -1,5 +1,5 @@
 // Seiten des Boards
-import {agg, val, ratio, cls, nf, eur, pct, fq, fd, esc, fdate, MON, MONL} from './calc.js';
+import {agg, val, ratio, cls, nf, eur, pct, fq, fd, esc, fdate, MON, MONL} from './calc.js?v=20261218c';
 
 const $ = id => document.getElementById(id);
 const cv = c => `var(--${c})`;
@@ -120,7 +120,7 @@ const swing = () => requestAnimationFrame(() => requestAnimationFrame(() => docu
 export function gauges(c, a) {
   $('gauges').innerHTML = ['G','FZ','RZ','AZ','AU'].map(k => {
     const f = F(k), v = val(a, k, 'e'), st = a.rows ? cls(v.r, f.nb) : 'none';
-    return `<div class="pan gc" data-go="kpi-${k}" role="button" tabindex="0"><div class="gn">${f.n} <span>${f.sub}</span></div><div class="gw">${cwsGauge(a.rows ? v.r : null, f.nb, st)}</div><div class="gwv sm ${st}"><b>${a.rows ? chip(v, k) : '–'}</b></div>
+    return `<div class="pan gc" data-go="kpi-${k}" role="button" tabindex="0"><div class="gn">${f.n} <span>${f.sub}</span></div><div class="gw ${st}">${cwsGauge(a.rows ? v.r : null, f.nb, st)}</div><div class="gwv sm ${st}"><b>${a.rows ? chip(v, k) : '–'}</b></div>
       <div class="gst ${st}">${STAT[st]}</div>
       <div class="kn"><div class="kd-n"><b>${nf(v.s)} €</b><span>${k === 'AZ' ? 'Plan' : 'Soll'}</span></div><div class="kd-n"><b>${nf(v.i)} €</b><span>Ist</span></div><div class="kd-n"><b style="color:var(--${st}T)">${eur(v.d)}</b><span>Abw. [€]</span></div></div></div>`;
   }).join('');
@@ -207,9 +207,9 @@ function cwsGauge(r, nb, st) {
   const P = (v, rr) => [cx + rr * Math.cos(T(v)), cy - rr * Math.sin(T(v))];
   const arc = (a, b, col, rr = 132, w = 30) => { const p = P(a, rr), q = P(b, rr), big = (b - a) * 270 > 180 ? 1 : 0;
     return `<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}A${rr} ${rr} 0 ${big} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" fill="none"/>`; };
-  const gc = {top:'#3aa8ff', good:'#2bd37f', mid:'#e8b33c', bad:'#ef6a5c', none:'#8da3b6'}[st];
-  let s = `<defs><radialGradient id="gglow"><stop offset="62%" stop-color="${gc}" stop-opacity=".55"/><stop offset="78%" stop-color="${gc}" stop-opacity=".22"/><stop offset="100%" stop-color="${gc}" stop-opacity="0"/></radialGradient></defs>
-    <circle class="gw-glow" cx="${cx}" cy="${cy}" r="196" fill="url(#gglow)"/><circle class="gw-bg" cx="${cx}" cy="${cy}" r="166"/><circle class="gw-rim" cx="${cx}" cy="${cy}" r="160" fill="none" stroke-width="9"/>`;
+  const gc = {top:'#7fb6f0', good:'#8fdca5', mid:'#f6c56b', bad:'#f39aa0', none:'#c3d0dc'}[st];
+  let s = `<defs><radialGradient id="gglow${st}"><stop offset="55%" stop-color="${gc}" stop-opacity=".85"/><stop offset="70%" stop-color="${gc}" stop-opacity=".45"/><stop offset="100%" stop-color="${gc}" stop-opacity="0"/></radialGradient></defs>
+    <circle class="gw-glow" cx="${cx}" cy="${cy}" r="198" fill="url(#gglow${st})"/><circle class="gw-bg" cx="${cx}" cy="${cy}" r="166"/><circle class="gw-rim" cx="${cx}" cy="${cy}" r="160" fill="none" stroke-width="9"/>`;
   s += arc(.5, .9, 'var(--bad)') + arc(.9, 1, 'var(--mid)') + arc(1, 1.1, 'var(--good)') + arc(1.1, 1.5, nb ? 'var(--good)' : 'var(--top)');
   for (let i = 0; i <= 10; i++) { const v = .5 + i * .1, p = P(v, 112), q = P(v, 96); s += `<line class="gw-tk" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke-width="${i === 5 ? 4 : 2.5}"/>`; }
   const z = P(1, 82); s += `<text class="gw-lim" x="${z[0].toFixed(1)}" y="${(z[1]+6).toFixed(1)}" text-anchor="middle">Ziel 100 %</text>`;
@@ -258,7 +258,7 @@ export function kpi(c, a, R) {
   } else {
     const res = ratioChart(svg, c, k, r => c.inM(r));
     const A = axis(S);
-    $('kpiChT').innerHTML = `${f.title} · Abw. je ${A.byM ? 'Monat' : 'Tag'} · ${axisTxt(S)} · ${scope(S)}<span class="pct">Angaben in % · Abw. = ${k === 'M' ? 'Ist ÷ Soll' : 'Soll ÷ Ist'} · 100 % = genau im Soll</span>`;
+    $('kpiChT').innerHTML = `${f.title} · Abw. je ${A.byM ? 'Monat' : 'Tag'} · ${axisTxt(S)} · ${scope(S)}<span class="pct big">%</span><span class="pct">Angaben in Prozent · Abw. = ${k === 'M' ? 'Ist ÷ Soll' : 'Soll ÷ Ist'} · 100 % = genau im Soll</span>`;
     $('kpiInz').innerHTML = `<b>${res.ok}</b> von ${res.n} ${A.byM ? 'Monaten' : 'Tagen'} im Ziel`;
     $('kpiLeg').innerHTML = `<span><i style="background:#5ccbf5;height:4px"></i>Ziel 100 % = genau im Soll</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Balken anklicken = Tag öffnen</span>`;
   }
@@ -279,7 +279,7 @@ export function kpi(c, a, R) {
   const un = k === 'G' ? '€' : k === 'AU' || k === 'M' ? 'kg' : 'h';
   const sideTabs = `<div class="sth"><h4>${f.n} im Zeitraum</h4><div class="tabs" id="sideTog"><button data-sv="g" class="${(S.sv || 'g') === 'g' ? 'on' : ''}">Tacho</button><button data-sv="r" class="${S.sv === 'r' ? 'on' : ''}">Rechenweg</button></div></div>`;
   if (S.sv === 'r') { $('kpiSide').innerHTML = sideTabs + `<div class="rw">${calcSteps(c, a, k)}</div>`; return; }
-  $('kpiSide').innerHTML = sideTabs + `<div class="gw">${cwsGauge(a.rows ? v.r : null, f.nb, st)}</div><div class="gwv ${st}"><b>${a.rows ? chip(v, k) : '–'}</b><span data-cu="${a.rows ? (k === 'M' ? a.mi - a.ms : v.d) : 0}" data-u="${k === 'M' ? 'kg' : '€'}">${a.rows ? (k === 'M' ? fd(a.mi - a.ms, 'kg') : eur(v.d)) : ''}</span></div>
+  $('kpiSide').innerHTML = sideTabs + `<div class="gw big ${st}">${cwsGauge(a.rows ? v.r : null, f.nb, st)}</div><div class="gwv ${st}"><b>${a.rows ? chip(v, k) : '–'}</b><span data-cu="${a.rows ? (k === 'M' ? a.mi - a.ms : v.d) : 0}" data-u="${k === 'M' ? 'kg' : '€'}">${a.rows ? (k === 'M' ? fd(a.mi - a.ms, 'kg') : eur(v.d)) : ''}</span></div>
     <div class="k3"><div><b class="${best ? cls(best.v.r, f.nb) : ''}">${best ? chip(best.v, k) : '–'}</b><span>Bester Tag${best ? ' · ' + fdate(best.t).slice(0,6) : ''}</span></div>
       <div class="mid"><b>${fq(q.i, un)}</b><span>Ist · ${k === 'AZ' ? 'Plan' : 'Soll'} ${fq(q.s, un)}</span></div>
       <div><b class="${worst ? cls(worst.v.r, f.nb) : ''}">${worst ? chip(worst.v, k) : '–'}</b><span>Schwächster Tag${worst ? ' · ' + fdate(worst.t).slice(0,6) : ''}</span></div></div>

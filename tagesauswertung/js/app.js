@@ -1,8 +1,8 @@
 // Tagesauswertung Board – App: Zustand, Seiten-Rotation, Bedienung, Daten
-import {agg, fdate} from './calc.js';
-import * as V from './views.js';
-import {api, all, login, logout, ensureTok, AuthError} from './sb.js';
-import {parseExcel, upload} from './import.js';
+import {agg, fdate} from './calc.js?v=20261218c';
+import * as V from './views.js?v=20261218c';
+import {api, all, login, logout, ensureTok, AuthError} from './sb.js?v=20261218c';
+import {parseExcel, upload} from './import.js?v=20261218c';
 
 const $ = id => document.getElementById(id);
 const stage = $('stage');
@@ -82,7 +82,9 @@ function loop(now) {
   if (S.play && p >= 1) show(S.s + 1, {auto: true});
   // Auf KPI-Seiten wechselt das Diagramm nach der Hälfte der Zeit von „Je Tag“ zu „Je KST“
   else if (S.play && p >= .5 && page() === 'kpi' && !S.kmLock && S.km === 'tag') { S.km = 'kst'; draw(); }
-  $('clock').textContent = new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
+  const nw = new Date(), hh = nw.getHours();
+  $('clock').textContent = nw.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
+  $('shift').textContent = hh >= 6 && hh < 14 ? 'Frühschicht' : hh >= 14 && hh < 22 ? 'Spätschicht' : 'Nachtschicht';
   requestAnimationFrame(loop);
 }
 function fit() {
@@ -211,7 +213,7 @@ async function load() {
     S.day = C.LAST; $('day').value = C.LAST; $('day').max = C.LAST; $('from').max = C.LAST;
     $('day').min = C.D.reduce((m, r) => r.t < m ? r.t : m, C.LAST);
     $('mach').value = S.m;
-    $('stand').textContent = 'Datenstand ' + fdate(C.LAST);
+    $('stand').textContent = 'Daten vom ' + fdate(C.LAST);
     document.querySelector('main .empty')?.remove();
     if (!started) { started = true; const h = SL.findIndex(s => '#' + s[0] === location.hash); show(h >= 0 ? h : 0, {fromHash: h >= 0}); requestAnimationFrame(loop); }
     else show(S.s, {fromHash: true});
@@ -227,7 +229,7 @@ function empty() {
 
 try { const o = JSON.parse(localStorage.getItem('ta-board2') || 'null'); if (o) Object.assign(S, o); } catch (e) {}
 try { $('loginUser').value = localStorage.getItem('pm_user') || ''; } catch (e) {}
-$('today').textContent = new Date().toLocaleDateString('de-DE', {weekday:'long', day:'2-digit', month:'long', year:'numeric'});
+$('today').textContent = new Date().toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit', year:'numeric'});
 setTheme(!!S.lt);
 
 $('loginForm').addEventListener('submit', async e => {

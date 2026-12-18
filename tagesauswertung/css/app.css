@@ -504,3 +504,36 @@ main{flex:1;min-height:0;position:relative}
 .ag2{grid-template-columns:360px minmax(0,1fr) 420px}
 .ft .fv b{white-space:nowrap}
 .areasel{min-width:210px}
+
+/* Kopf wie KPI Cockpit: Schicht, Uhr, Datum und Datenstand untereinander */
+.clk{display:flex;align-items:center;gap:14px;text-align:right}
+.clk .clock{font-size:50px}
+.date2{display:flex;flex-direction:column;font-size:15px;color:var(--mut);font-weight:600;line-height:1.35}
+.bv.lt .shift{background:#fff;border-color:#dce6ee;color:#173650;font-size:17px;padding:8px 18px}
+.bv.lt .shift i{background:#2e9e44;box-shadow:none}
+/* Prozent deutlich */
+.pct.big{font-size:22px;padding:0 12px;background:#009fe3;color:#fff!important;vertical-align:2px}
+/* Tacho: kräftiger Farbschein dahinter */
+.gw-glow{opacity:.95}
+.bv:not(.lt) .gw-glow{opacity:.55}
+@keyframes glow{50%{opacity:.7;transform:scale(1.05)}}
+/* Seitenleiste unten wie KPI Cockpit */
+.bv.lt .bvd{font-size:14px;padding:8px 13px;border-color:#dce6ee;background:#fff;color:#173650}
+.bv.lt .bvd.on{background:#0b5c8e;border-color:#0b5c8e;color:#fff}
+.bv.lt .bvd i{width:9px;height:9px}
+.bv.lt{background-image:none}
+.bv.lt .pan,.bv.lt .stc,.bv.lt .bvt{border-color:#e3ecf3}
+
+/* Tacho wie im KPI Cockpit: farbiger Schein im Hintergrund der ganzen Fläche */
+.gw{border-radius:22px;padding:6px 0}
+.gw.top{background:radial-gradient(closest-side,#cfe3fb 0,#e6f0fd 62%,transparent 100%)}
+.gw.good{background:radial-gradient(closest-side,#c9efd3 0,#e4f6e9 62%,transparent 100%)}
+.gw.mid{background:radial-gradient(closest-side,#fde3b3 0,#fdf0d6 62%,transparent 100%)}
+.gw.bad{background:radial-gradient(closest-side,#f8c9cc 0,#fce4e5 62%,transparent 100%)}
+.gw.big{min-height:300px}
+.gw.big svg{height:100%;width:auto;max-height:340px}
+.gw-glow{animation:glow 2.6s ease-in-out infinite;transform-origin:200px 196px}
+.gw-lim{font-size:18px}
+.gw.big{min-height:250px}
+.gw.big svg{max-height:290px}
+.bv .kch .pct.big,.bv.lt .pct.big,.pct.big{background:#009fe3!important;color:#fff!important;font-size:22px;font-weight:800;border-radius:999px;padding:2px 14px;opacity:1}

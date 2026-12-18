@@ -1,7 +1,7 @@
 // Excel importieren: "Tagesauswertung – 31010 Blasfolie.xlsm" vom Laufwerk einlesen,
 // je KST und Tag zusammenfassen und in die Datenbank schreiben.
 // Gelesen werden nur die gespeicherten Ergebnisse der Excel-Formeln (Datei vorher in Excel speichern).
-import {api} from './sb.js';
+import {api} from './sb.js?v=20261218c';
 
 const LIB = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 const SHEETS = ['Ampel & Allg. Daten', 'Aufträge', 'Stundensätze', 'Ausschussbewertung', 'Plandaten (BI)'];
