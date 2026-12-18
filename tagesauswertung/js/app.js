@@ -7,10 +7,10 @@ import {parseExcel, upload} from './import.js';
 const $ = id => document.getElementById(id);
 const stage = $('stage');
 // Seiten im Rundlauf (Adresse #… lässt sich direkt verlinken)
-const SL = [['uebersicht','Übersicht'],['tachos','Tachos'],['kpi-G','Gesamt'],['kpi-FZ','FZ'],['kpi-RZ','RZ'],['kpi-AZ','AZ'],['kpi-AU','Auss.'],
-  ['kst','KST-Diagramm'],['anlage','Anlage'],['verlauf','Verlauf'],['kalender','Kalender'],['rechenweg','Rechenweg']];
+const SL = [['uebersicht','Übersicht'],['tachos','Tachos'],['kpi-G','Gesamt'],['kpi-FZ','FZ'],['kpi-RZ','RZ'],['kpi-AZ','AZ'],['kpi-AU','Auss.'],['kpi-M','Menge'],
+  ['anlage','Anlage'],['verlauf','Verlauf'],['kalender','Kalender'],['rechenweg','Rechenweg']];
 const DUR = 20000;
-const S = {per:'d', day:'', m:'all', f:'G', u:'e', s:0, play:true, lt:false, kp:'G', ak:0};
+const S = {per:'d', day:'', m:'all', f:'G', u:'e', s:0, play:true, lt:false, kp:'G', ak:0, km:'tag', kmLock:false};
 const C = {S, D:[], REF:null, MS:[], LAST:'', OWN:{}, ACT:[]};
 
 C.U = () => S.f === 'G' ? 'e' : S.f === 'M' ? 'q' : S.u;
@@ -31,12 +31,11 @@ function draw() {
   [...$('per').children].forEach(b => b.classList.toggle('on', b.dataset.v === S.per));
   document.querySelectorAll('.ftabs').forEach(t => t.innerHTML = V.FAC.map(f => `<button data-f="${f.k}" class="${S.f === f.k ? 'on' : ''}">${f.n}</button>`).join(''));
   document.querySelectorAll('.unit button').forEach(b => { const fx = S.f === 'G' ? 'e' : S.f === 'M' ? 'q' : null; b.disabled = !!fx && fx !== b.dataset.u; b.classList.toggle('on', C.U() === b.dataset.u); });
-  V.header(C, a); V.ticker(C, R);
+  V.header(C, a); V.ticker(C, R); dots(V.status(C, a)); boardOwner();
   const p = page();
   if (p === 'uebersicht') { V.tiles(C, a); V.rank(C, R); V.pareto(C, a); }
   else if (p === 'tachos') V.gauges(C, a);
   else if (p === 'kpi') V.kpi(C, a, R);
-  else if (p === 'kst') V.kst(C, R);
   else if (p === 'anlage') V.anlage(C, R);
   else if (p === 'verlauf') V.trend(C);
   else if (p === 'kalender') V.heat(C);
@@ -52,17 +51,31 @@ function show(i, opt = {}) {
   if (id.startsWith('kpi-')) S.kp = id.slice(4);
   // Im Rundlauf zeigt die Anlagen-Seite jedes Mal die nächste KST
   if (id === 'anlage' && opt.auto && S.m === 'all' && C.MS.length) { const j = C.MS.indexOf(S.ak); S.ak = C.MS[(j + 1) % C.MS.length]; }
+  if (id.startsWith('kpi-')) { S.km = 'tag'; S.kmLock = false; }
   document.querySelectorAll('.sl').forEach(s => s.classList.toggle('on', s.id === id.split('-')[0]));
-  $('dots').innerHTML = SL.map(([sid, n], j) => `<button class="bvd${j === S.s ? ' on' : ''}" data-i="${j}">${n}</button>`).join('');
   t0 = performance.now();
   if (!opt.fromHash) try { history.replaceState(null, '', '#' + id); } catch (e) {}
   requestAnimationFrame(draw);
+}
+// Seitenleiste unten mit Ampelpunkt je Kennzahl (wie im KPI Cockpit)
+let lastSt = {};
+function dots(st) {
+  if (st) lastSt = st;
+  $('dots').innerHTML = SL.map(([sid, n], j) => { const k = sid.startsWith('kpi-') ? sid.slice(4) : null;
+    return `<button class="bvd${j === S.s ? ' on' : ''}" data-i="${j}">${k ? `<i class="${lastSt[k] || 'none'}"></i>` : ''}${n}</button>`; }).join('');
+}
+function boardOwner() {
+  const n = C.OWN['board|LEN'];
+  $('bownN').textContent = n || 'Board-Verantwortliche/r';
+  $('bownAv').textContent = n ? n.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() : '?';
 }
 const go = id => { const i = SL.findIndex(s => s[0] === id); if (i >= 0) show(i); };
 function loop(now) {
   const p = Math.min(1, (now - t0) / DUR);
   $('prog').style.width = (S.play ? p * 100 : 0) + '%';
   if (S.play && p >= 1) show(S.s + 1, {auto: true});
+  // Auf KPI-Seiten wechselt das Diagramm nach der Hälfte der Zeit von „Je Tag“ zu „Je KST“
+  else if (S.play && p >= .5 && page() === 'kpi' && !S.kmLock && S.km === 'tag') { S.km = 'kst'; draw(); }
   $('clock').textContent = new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
   requestAnimationFrame(loop);
 }
@@ -81,6 +94,8 @@ function setTheme(lt) {
 
 // Bedienung
 stage.addEventListener('click', e => {
+  const km = e.target.closest('#kpiTog button');
+  if (km) { S.km = km.dataset.km; S.kmLock = true; setPlay(false); draw(); return; }
   const own = e.target.closest('[data-own]');
   if (own) { openOwner(own.dataset.own); return; }
   const g = e.target.closest('[data-go]');
@@ -125,8 +140,8 @@ fit();
 let ownKey = '';
 function openOwner(k) {
   ownKey = k; const [sc, key] = k.split('|');
-  $('ownT').textContent = sc === 'kpi' ? `Verantwortlich für ${V.F(key).title}` : `Verantwortlich für KST ${key}`;
-  $('ownP').textContent = sc === 'kpi' ? 'Wer kümmert sich um diese Kennzahl? Der Name erscheint auf dem Board für alle.' : 'Wer ist für diese Anlage verantwortlich? Der Name erscheint auf dem Board für alle.';
+  $('ownT').textContent = sc === 'kpi' ? `Verantwortlich für ${V.F(key).title}` : sc === 'board' ? 'Verantwortlich für dieses Board' : `Verantwortlich für KST ${key}`;
+  $('ownP').textContent = sc === 'kpi' ? 'Wer kümmert sich um diese Kennzahl? Der Name erscheint auf dem Board für alle.' : sc === 'board' ? 'Wer ist für das Board Blasfolie verantwortlich? Der Name erscheint oben links für alle.' : 'Wer ist für diese Anlage verantwortlich? Der Name erscheint auf dem Board für alle.';
   $('ownName').value = C.OWN[k] || ''; $('ownErr').textContent = '';
   setPlay(false); $('ownDlg').hidden = false; setTimeout(() => $('ownName').focus(), 50);
 }

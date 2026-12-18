@@ -40,10 +40,13 @@
 <div id="fit"><div id="stage" class="bv">
 
 <header class="head">
+  <div class="hl">
+  <button class="bown" id="bown" data-own="board|LEN" title="Verantwortliche Person für dieses Board ändern"><span class="av" id="bownAv">?</span><span><b id="bownN">Board-Verantwortliche/r</b><small>Blasfolie · Lengerich</small><em>● Verantwortlich für dieses Board</em></span></button>
   <div>
     <div class="ttl">Tagesauswertung · Bewertung Abweichungen</div>
     <div class="loc" id="loc">Lengerich<span class="sep">·</span>Blasfolie</div>
     <div class="find" id="find">Daten werden geladen …</div>
+  </div>
   </div>
   <div class="hr">
     <span class="shift"><i></i><span id="stand">Datenstand</span></span>
@@ -67,23 +70,15 @@
   </section>
 
   <section class="sl" id="kpi" aria-label="Kennzahl">
-    <div id="kpiHead"></div>
-    <div class="kg">
-      <div class="pan gk" id="kpiGauge"></div>
-      <div class="kcol">
-        <div class="pan ch"><div class="ph" id="kpiChH"></div><svg id="kpiSvg" role="img" aria-label="Verlauf der Kennzahl"></svg>
-          <div class="leg"><span><i style="background:#5ccbf5;height:4px"></i>Ziel 100 % (genau im Soll)</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Balken anklicken = Tag öffnen</span></div></div>
-        <div class="pan" id="kpiKst"></div>
+    <div class="khead" id="kpiHead"></div>
+    <div class="kbody">
+      <div class="pan ch kchart">
+        <div class="ph"><h4 id="kpiChT"></h4><div class="phr"><span class="inz" id="kpiInz"></span><div class="tabs" id="kpiTog"><button data-km="tag">Je Tag</button><button data-km="kst">Je KST</button></div></div></div>
+        <svg id="kpiSvg" role="img" aria-label="Diagramm der Kennzahl"></svg>
+        <div class="leg" id="kpiLeg"></div>
       </div>
-    </div>
-  </section>
-
-  <section class="sl" id="kst" aria-label="KST-Diagramm">
-    <div class="pan ch">
-      <div class="ph"><h3 id="kstH">KST-Diagramm</h3><div class="phr"><div class="tabs ftabs"></div><div class="unit tabs"><button data-u="q">Std. / kg</button><button data-u="e">€</button></div></div></div>
-      <div class="exp" id="kstExp"></div>
-      <svg id="kstSvg" role="img" aria-label="KST-Diagramm"></svg>
-      <div class="leg"><span><i class="soll"></i>Soll (Plan aus SAP)</span><span><i style="background:var(--top)"></i>Ist ≥ 110 %</span><span><i style="background:var(--good)"></i>Ist 100–110 %</span><span><i style="background:var(--mid)"></i>Ist 90–100 %</span><span><i style="background:var(--bad)"></i>Ist &lt; 90 %</span><span>Abw. = Soll ÷ Ist · Anlage anklicken = Anlagen-Seite</span></div>
+      <div class="karr" id="kpiArr"></div>
+      <div class="pan kside" id="kpiSide"></div>
     </div>
   </section>
 
