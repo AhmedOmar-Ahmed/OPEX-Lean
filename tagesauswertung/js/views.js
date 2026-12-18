@@ -1,5 +1,5 @@
 // Seiten des Boards
-import {agg, val, ratio, cls, nf, eur, pct, fq, fd, esc, fdate, MON, MONL} from './calc.js?v=20261218g';
+import {agg, val, ratio, cls, nf, eur, pct, fq, fd, esc, fdate, MON, MONL} from './calc.js?v=20261218i';
 
 const $ = id => document.getElementById(id);
 const cv = c => `var(--${c})`;
@@ -176,27 +176,38 @@ export function axis(S) {
 const hit = (A, r, k) => A.in(r) && (A.byM ? r.t.slice(0,7) === k : r.t === k);
 const klab = (A, k, long) => A.byM ? (long ? MONL : MON)[+k.slice(5,7)-1] + (long ? ' ' + k.slice(0,4) : '') : long ? fdate(k) : String(+k.slice(8));
 export const axisTxt = S => S.per === 'y' ? 'Jahr ' + S.day.slice(0,4) : S.per === 'r' ? fdate(S.from) + ' – ' + fdate(S.day) : MONL[+S.day.slice(5,7)-1] + ' ' + S.day.slice(0,4);
+let cid = 0;
 function ratioChart(svg, c, f, filt, opt = {}) {
-  const {S, D, REF} = c, [W, H] = size(svg), A = axis(S), byM = A.byM, keys = A.keys, fo = F(f);
+  const {S, D, REF} = c, [W, H] = size(svg), A = axis(S), byM = A.byM, keys = A.keys, fo = F(f), id = 'rc' + (++cid);
   const pts = keys.map(k => { const rs = D.filter(r => filt(r) && hit(A, r, k)); const v = val(agg(rs, REF), f, f === 'M' ? 'q' : 'e'); return {k, v, has: rs.length > 0}; });
-  const small = !!opt.small, pl = small ? 46 : 82, pr = 10, pt = small ? 10 : 18, pb = small ? 24 : 34, ih = H - pt - pb, cw = (W - pl - pr) / keys.length;
+  const tot = val(agg(D.filter(r => filt(r) && A.in(r)), REF), f, f === 'M' ? 'q' : 'e');
+  const small = !!opt.small, pl = small ? 46 : 70, pr = small ? 10 : 96, pt = small ? 10 : 30, pb = small ? 24 : 34, ih = H - pt - pb, cw = (W - pl - pr) / keys.length;
   const y = v => pt + ih - Math.min(1.5, v) / 1.5 * ih, base = pt + ih;
-  let s = '';
-  for (const g of [0, .5, 1, 1.5]) s += `<line class="c-grid" x1="${pl}" x2="${W-pr}" y1="${y(g)}" y2="${y(g)}"/><text class="c-ax${small ? ' sm' : ''}" x="${pl-8}" y="${y(g)+5}" text-anchor="end">${g * 100} %</text>`;
+  const G = {top:['#5b9bf0','#2f6fdb'], good:['#4cc27d','#28a05a'], mid:['#f8c463','#f2a521'], bad:['#f07a7e','#e2474d'], none:['#c9d4de','#9fb0c0']};
+  let s = `<defs>${Object.entries(G).map(([k, [a, b]]) => `<linearGradient id="${id}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}</defs>`;
+  for (const g of [0, .5, 1, 1.5]) s += `<line class="c-grid" x1="${pl}" x2="${W-pr}" y1="${y(g)}" y2="${y(g)}"/><text class="c-ax${small ? ' sm' : ''}" x="${pl-10}" y="${y(g)+5}" text-anchor="end">${g * 100} %</text>`;
   let ok = 0, n = 0;
   pts.forEach((p, i) => {
     if (!p.has || p.v.r == null) return;
     n++; if (p.v.r >= 1) ok++;
-    const r = isFinite(p.v.r) ? p.v.r : 1.5, x = pl + i * cw, bw = Math.max(2, cw * .62), sel = byM ? S.day.slice(0,7) === p.k : S.day === p.k;
-    s += `<rect class="tb grow" data-t="${p.k}" x="${(x+(cw-bw)/2).toFixed(1)}" y="${y(r).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(3, base - y(r)).toFixed(1)}" rx="3" fill="${cv(cls(p.v.r, fo.nb))}" style="animation-delay:${(i*.015).toFixed(3)}s;cursor:pointer" ${sel ? 'stroke="var(--ink)" stroke-width="3"' : ''}><title>${klab(A, p.k, true)}: ${chip(p.v, f)} · ${fd(p.v.d, p.v.un)}</title></rect>`;
-    if (!small && bw >= 13) s += `<text class="c-vl" x="${(x + cw/2).toFixed(1)}" y="${(y(r) - 8).toFixed(1)}" text-anchor="middle" fill="var(--${cls(p.v.r, fo.nb)}T)">${isFinite(p.v.r) ? Math.round(p.v.r * 100) : '>150'}</text>`;
+    const r = isFinite(p.v.r) ? p.v.r : 1.5, x = pl + i * cw, bw = Math.max(2, cw * (small ? .62 : .58)), sel = byM ? S.day.slice(0,7) === p.k : S.day === p.k, st = cls(p.v.r, fo.nb);
+    const x0 = x + (cw - bw) / 2, y0 = y(r), h = Math.max(3, base - y0), rr = Math.min(small ? 3 : 7, bw / 2, h);
+    s += `<path class="tb grow" data-t="${p.k}" d="M${x0.toFixed(1)} ${base}V${(y0 + rr).toFixed(1)}Q${x0.toFixed(1)} ${y0.toFixed(1)} ${(x0 + rr).toFixed(1)} ${y0.toFixed(1)}H${(x0 + bw - rr).toFixed(1)}Q${(x0 + bw).toFixed(1)} ${y0.toFixed(1)} ${(x0 + bw).toFixed(1)} ${(y0 + rr).toFixed(1)}V${base}Z" fill="url(#${id}${st})" style="animation-delay:${(i*.02).toFixed(3)}s;cursor:pointer" ${sel ? 'stroke="#082b50" stroke-width="3"' : ''}><title>${klab(A, p.k, true)}: ${chip(p.v, f)} · ${fd(p.v.d, p.v.un)}</title></path>`;
+    const lab = isFinite(p.v.r) ? String(Math.round(p.v.r * 100)) : '✓';
+    if (!small && bw >= 13 && lab.length * 8.5 <= cw + 2) s += `<text class="c-vl" x="${(x + cw/2).toFixed(1)}" y="${(y0 - 9).toFixed(1)}" text-anchor="middle" fill="var(--${st}T)" style="animation-delay:${(.5 + i*.02).toFixed(2)}s">${lab}</text>`;
   });
-  if (!small) s += `<text class="c-ax" transform="translate(14 ${(pt + ih/2).toFixed(0)}) rotate(-90)" text-anchor="middle" style="font-weight:800">Abweichung in %</text>`;
+  if (!small) s += `<text class="c-ax" transform="translate(16 ${(pt + ih/2).toFixed(0)}) rotate(-90)" text-anchor="middle" style="font-weight:700">Abweichung in %</text>`;
+  // Ziellinie durchgezogen, Durchschnitt im Zeitraum gepunktet – wie im KPI Cockpit
   s += `<line class="c-tgt" x1="${pl}" x2="${W-pr}" y1="${y(1)}" y2="${y(1)}"/>`;
-  if (!small) s += `<text class="c-tl" x="${W-pr-6}" y="${y(1)-8}" text-anchor="end">Ziel 100 %</text>`;
-  const step = Math.max(1, Math.ceil(keys.length / (small ? 8 : 20)));
-  keys.forEach((k, i) => { if (i % step === 0 || (!byM && S.day === k)) s += `<text class="c-ax${small ? ' sm' : ''}" x="${(pl + i*cw + cw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" ${S.day === k ? 'style="fill:var(--ink);font-weight:800"' : ''}>${klab(A, k)}</text>`; });
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+  if (!small) {
+    s += `<text class="c-tl" x="${W-pr+10}" y="${y(1)+6}">Ziel 100 %</text>`;
+    if (tot.r != null && isFinite(tot.r)) { const ya = y(tot.r), dy = Math.abs(ya - y(1)) < 22 ? (ya > y(1) ? 22 : -22) : 0;
+      s += `<line class="c-avg" x1="${pl}" x2="${W-pr}" y1="${ya.toFixed(1)}" y2="${ya.toFixed(1)}"/><text class="c-al" x="${W-pr+10}" y="${(ya + 6 + dy).toFixed(1)}">Ø ${nf(tot.r * 100, 1)} %</text>`; }
+  }
+  const step = Math.max(1, Math.ceil(keys.length / (small ? 8 : 16)));
+  keys.forEach((k, i) => { if (i % step === 0 || (!byM && S.day === k)) s += `<text class="c-ax${small ? ' sm' : ''}" x="${(pl + i*cw + cw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" ${S.day === k ? 'style="fill:#082b50;font-weight:800"' : ''}>${klab(A, k)}</text>`; });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
   return {ok, n};
 }
 
@@ -273,7 +284,7 @@ export function kpi(c, a, R) {
     const A = axis(S);
     $('kpiChT').innerHTML = `${f.title} · Abw. je ${A.byM ? 'Monat' : 'Tag'} · ${axisTxt(S)} · ${scope(S)}<span class="pct big">%</span><span class="pct">Angaben in Prozent · Abw. = ${k === 'M' ? 'Ist ÷ Soll' : 'Soll ÷ Ist'} · 100 % = genau im Soll</span>`;
     $('kpiInz').innerHTML = `<b>${res.ok}</b> von ${res.n} ${A.byM ? 'Monaten' : 'Tagen'} im Ziel`;
-    $('kpiLeg').innerHTML = `<span><i style="background:#5ccbf5;height:4px"></i>Ziel 100 % = genau im Soll</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Balken anklicken = Tag öffnen</span>`;
+    $('kpiLeg').innerHTML = `<span><i style="background:#1f5fa8;height:3px"></i>Ziel 100 %</span><span><i class="dot"></i>Ø im Zeitraum</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Balken anklicken = Tag öffnen</span>`;
   }
   // Trendpfeil
   const gap = a.rows && isFinite(v.r) ? (v.r - 1) * 100 : null;
@@ -362,7 +373,7 @@ export function anlage(c, R) {
         <div class="azk"><div><b style="color:var(--${st}T)">${a.rows ? fd(q.d, q.un) : '–'}</b><span>Abweichung${f !== 'M' && f !== 'G' && a.rows ? ' · ' + eur(e.d) : ''}</span></div>
         <div><b>${fq(q.s, q.un)}</b><span>${f === 'AZ' ? 'Plan' : 'Soll'}</span></div><div><b>${fq(q.i, q.un)}</b><span>Ist</span></div></div></div>
         <div class="azc"><h4>Abw. je ${A.byM ? 'Monat' : 'Tag'} in %<span class="pct big">%</span><span class="pct">Zahl über dem Balken = Abw. in % · 100 = genau im Soll</span></h4><svg id="anlZsvg" role="img" aria-label="Verlauf groß"></svg>
-        <div class="leg"><span><i style="background:#5ccbf5;height:4px"></i>Ziel 100 %</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Balken anklicken = Tag öffnen</span></div></div></div>`;
+        <div class="leg"><span><i style="background:#1f5fa8;height:3px"></i>Ziel 100 %</span><span><i class="dot"></i>Ø im Zeitraum</span><span><i style="background:var(--top)"></i>≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Balken anklicken = Tag öffnen</span></div></div></div>`;
     ratioChart($('anlZsvg'), c, f, r => r.k === k);
   } else { z.hidden = true; z.innerHTML = ''; }
   swing();
