@@ -397,15 +397,27 @@ tbody tr.cl{cursor:pointer}tbody tr.cl:hover{background:var(--sky)}
 .tcard{border:1px solid var(--line);border-radius:14px;overflow:auto;margin-top:12px}
 .hint{background:var(--sky);color:var(--bk2);border-radius:10px;padding:8px 12px;font-size:13px}
 </style>
+<style>
+.plantabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.plantabs .pt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 6px 6px 12px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.plantabs .pt[aria-selected=true]{border-color:var(--bk);background:var(--sky);color:var(--bk)}.plantabs .pt small{font-weight:500;color:var(--mute)}.plantabs .pt i{font-style:normal;border-radius:6px;padding:0 5px;color:var(--mute)}.plantabs .pt i:hover{background:var(--soft);color:var(--ink)}
+.pz{display:flex;gap:6px;align-items:center}.pz span{min-width:48px;text-align:center;font-size:13px;color:var(--mute)}
+.planv{height:min(76vh,880px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:grab;position:relative}.planv.drag{cursor:grabbing}
+.planv .plan{width:calc(var(--pz,1) * 100%);border:0;border-radius:0;touch-action:none}.planv .plan.edit{cursor:crosshair}
+.planv .plan img{image-rendering:auto;background:#fff}
+</style>
 <section class="band" data-view="plan" id="plan" hidden><div class="wrap">
 <h2 style="font-size:22px">Hallenplan mit Flächen</h2>
 <p class="intro mute">Hallenplan als Foto oder Zeichnung hochladen. Im Modus „Flächen bearbeiten“: Rechteck aufziehen = neue Fläche, Fläche ziehen = verschieben, Ecke ziehen = Größe ändern. Klick auf eine Fläche öffnet die Details.</p>
-<div class="row" style="margin:12px 0">
-<label class="btn">Hallenplan hochladen<input type="file" accept="image/*" id="upLayout" hidden></label>
+<div class="plantabs" id="planTabs" role="tablist" aria-label="Pläne"></div>
+<div class="row" style="margin:10px 0">
+<label class="btn">＋ Plan hochladen<input type="file" accept="image/*" id="upLayout" hidden></label>
 <button class="btn" id="editBtn" aria-pressed="false">Flächen bearbeiten</button>
 <span class="hint" id="editHint" hidden>Bearbeiten aktiv: Rechteck aufziehen, verschieben oder Ecke ziehen. Fertig? Nochmal auf „Flächen bearbeiten“.</span>
+<span class="grow" style="flex:1"></span>
+<div class="pz" role="group" aria-label="Zoom"><button type="button" class="btn sm" id="pzOut" aria-label="Verkleinern">−</button><span id="pzLbl">100%</span><button type="button" class="btn sm" id="pzIn" aria-label="Vergrößern">＋</button><button type="button" class="btn sm" id="pzFit">Einpassen</button></div>
 </div>
-<div class="plan" id="planBox"></div>
+<div class="planv" id="planV"><div class="plan" id="planBox"></div></div>
+<p class="small mute" style="margin:6px 0 0">Bewegen: Plan mit der Maus ziehen. Zoomen: Strg + Mausrad oder die Knöpfe − / ＋.</p>
 <div class="tcard"><table><thead><tr><th>Nr.</th><th>Fläche</th><th>Bereich</th><th>Funktion</th><th>Verantwortlich</th><th>Organisation / Betrieb</th><th>Fotos</th></tr></thead><tbody id="frows"></tbody></table></div>
 </div></section>
 
@@ -1008,12 +1020,39 @@ try{await db.doc("vsm/"+id).set(d);ui.vsm=id;LS.set("pm_vsm_"+ui.proj,id);rVsm(t
 
 /* ================= Hallenplan ================= */
 let editMode=false;
-function rPlan(){const box=$("#planBox");const lay=S.cfg&&S.cfg.layout;
-let h=lay?`<img src="${BL}" data-ph="${esc(lay)}" alt="Hallenplan Farblager und Klischeebereiche" draggable="false">`:`<div class="ph"><div><b>Noch kein Hallenplan</b><br>Lade ein Foto oder eine Zeichnung hoch. Flächen kannst du auch schon auf dem Raster einzeichnen.</div></div>`;
-h+=S.flaechen.slice().sort(byNr).map(f=>`<div class="z" role="button" tabindex="0" data-z="${esc(f.id)}" style="left:${+f.x||0}%;top:${+f.y||0}%;width:${+f.w||5}%;height:${+f.h||5}%;--c:${BER[f.bereich]||"var(--bk)"}" title="${esc(f.name)}" aria-label="${esc(f.nr+" "+f.name)}"><span class="n">${esc(f.nr)}</span><span class="rs" data-rs="1"></span></div>`).join("");
-box.innerHTML=h;hydrate(box);box.classList.toggle("edit",editMode);
-$("#frows").innerHTML=S.flaechen.length?S.flaechen.slice().sort(byNr).map(f=>`<tr class="cl" data-z="${esc(f.id)}"><td><b>${esc(f.nr)}</b></td><td>${esc(f.name)}</td><td><span class="pill" style="--pc:${BER[f.bereich]||"var(--bk)"}">${esc(f.bereich||"–")}</span></td><td>${esc(f.funktion)}</td><td>${esc(f.verantwortlich)}</td><td>${esc(f.organisation)}</td><td>${(f.fotos||[]).length}</td></tr>`).join(""):`<tr><td colspan="7" class="mute">Noch keine Flächen. „Flächen bearbeiten“ wählen und auf dem Plan ein Rechteck aufziehen.</td></tr>`}
-$("#frows").addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)});
+const ENCC={},ENCL={};
+async function loadEnc(p){if(ENCL[p.id])return;ENCL[p.id]=1;try{const e=p.enc;const r=await fetch(e.file,{cache:"force-cache"});if(!r.ok)throw new Error("Datei fehlt");const ct=await r.arrayBuffer();
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const k=await crypto.subtle.importKey("raw",b(e.key),"AES-GCM",false,["decrypt"]);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b(e.iv)},k,ct);
+ENCC[p.id]=URL.createObjectURL(new Blob([pt],{type:e.mime||"image/png"}));document.querySelectorAll(`img[data-enc="${CSS.escape(p.id)}"]`).forEach(im=>im.src=ENCC[p.id])}catch(err){delete ENCL[p.id];toast("Plan konnte nicht geladen werden: "+err.message,4500)}}
+function plans(){const c=S.cfg||{};let P=Array.isArray(c.plans)?c.plans.slice():[];if(!P.length&&c.layout)P=[{id:"p1",name:"Hallenplan",layout:c.layout}];return P}
+function curPlan(){const P=plans();const k=LS.get("pm_plan_"+ui.proj);return P.find(x=>x.id===k)||P[0]||null}
+function onPlan(f){const P=plans(),cp=curPlan();if(!cp)return true;return (f.plan||(P[0]&&P[0].id))===cp.id}
+const PZ={z:1};
+function setZoom(z,cx,cy){const v=$("#planV");const old=PZ.z;z=Math.max(.5,Math.min(8,z));if(Math.abs(z-old)<.001)return;const r=v.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;
+const px=(v.scrollLeft+cx)/old,py=(v.scrollTop+cy)/old;PZ.z=z;$("#planBox").style.setProperty("--pz",z);v.scrollLeft=px*z-cx;v.scrollTop=py*z-cy;$("#pzLbl").textContent=Math.round(z*100)+"%";LS.set("pm_pz_"+ui.proj,z)}
+function rPlan(){const box=$("#planBox");const P=plans(),cp=curPlan();
+$("#planTabs").innerHTML=P.map(p=>`<button type="button" class="pt" role="tab" aria-selected="${cp&&p.id===cp.id}" data-pl="${esc(p.id)}">${esc(p.name||"Plan")}${p.stand?` <small>${esc(p.stand)}</small>`:""}<i data-plr="${esc(p.id)}" title="Umbenennen" aria-label="${esc(p.name)} umbenennen">✎</i><i data-pld="${esc(p.id)}" title="Plan entfernen" aria-label="${esc(p.name)} entfernen">✕</i></button>`).join("")||`<span class="small mute">Noch kein Plan – „＋ Plan hochladen“.</span>`;
+const lay=cp&&(cp.layout||cp.enc);
+let h=cp&&cp.enc?`<img src="${ENCC[cp.id]||BL}" data-enc="${esc(cp.id)}" alt="${esc(cp.name||"Hallenplan")}" draggable="false">`:lay?`<img src="${BL}" data-ph="${esc(lay)}" alt="${esc(cp.name||"Hallenplan")}" draggable="false">`:`<div class="ph"><div><b>Noch kein Hallenplan</b><br>Lade ein Foto oder eine Zeichnung hoch. Flächen kannst du auch schon auf dem Raster einzeichnen.</div></div>`;
+const F=S.flaechen.filter(onPlan);
+h+=F.slice().sort(byNr).map(f=>`<div class="z" role="button" tabindex="0" data-z="${esc(f.id)}" style="left:${+f.x||0}%;top:${+f.y||0}%;width:${+f.w||5}%;height:${+f.h||5}%;--c:${BER[f.bereich]||"var(--bk)"}" title="${esc(f.name)}" aria-label="${esc(f.nr+" "+f.name)}"><span class="n">${esc(f.nr)}</span><span class="rs" data-rs="1"></span></div>`).join("");
+box.innerHTML=h;hydrate(box);if(cp&&cp.enc&&!ENCC[cp.id])loadEnc(cp);box.classList.toggle("edit",editMode);box.style.setProperty("--pz",PZ.z);const im0=box.querySelector('img');if(im0&&!PZ.init){im0.addEventListener('load',()=>{if(!PZ.init){PZ.init=1;fitPlan()}},{once:true})}
+$("#frows").innerHTML=S.flaechen.length?S.flaechen.slice().sort(byNr).map(f=>{const pl=P.find(x=>x.id===(f.plan||(P[0]&&P[0].id)));return `<tr class="cl" data-z="${esc(f.id)}"><td><b>${esc(f.nr)}</b></td><td>${esc(f.name)}${pl&&P.length>1?`<div class="small mute">${esc(pl.name)}</div>`:""}</td><td><span class="pill" style="--pc:${BER[f.bereich]||"var(--bk)"}">${esc(f.bereich||"–")}</span></td><td>${esc(f.funktion)}</td><td>${esc(f.verantwortlich)}</td><td>${esc(f.organisation)}</td><td>${(f.fotos||[]).length}</td></tr>`}).join(""):`<tr><td colspan="7" class="mute">Noch keine Flächen. „Flächen bearbeiten“ wählen und auf dem Plan ein Rechteck aufziehen.</td></tr>`}
+$("#frows").addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(!f)return;const P=plans();const pid=f.plan||(P[0]&&P[0].id);if(pid&&curPlan()&&pid!==curPlan().id){LS.set("pm_plan_"+ui.proj,pid);rPlan()}openForm("flaechen",f)});
+async function savePlans(P){const c={...(S.cfg||{})};delete c.id;c.plans=P;delete c.layout;await db.doc("cfg/plan_"+ui.proj).set(c)}
+$("#planTabs").addEventListener("click",async e=>{const r=e.target.closest("[data-plr]"),d=e.target.closest("[data-pld]"),t=e.target.closest("[data-pl]");const P=plans();
+if(r){e.stopPropagation();const p=P.find(x=>x.id===r.dataset.plr);const n=prompt("Name des Plans:",p.name||"");if(n&&n.trim()){p.name=n.trim();try{await savePlans(P)}catch(err){wfail(err)}}return}
+if(d){e.stopPropagation();const p=P.find(x=>x.id===d.dataset.pld);const nF=S.flaechen.filter(f=>(f.plan||P[0].id)===p.id).length;
+if(!(await askConfirm("Plan entfernen?","„"+(p.name||"Plan")+"“ wird aus dem Projekt entfernt."+(nF?" "+nF+" Fläche(n) darauf bleiben erhalten und erscheinen auf dem ersten Plan.":""),"Entfernen")))return;
+try{await savePlans(P.filter(x=>x!==p))}catch(err){wfail(err)}return}
+if(t){LS.set("pm_plan_"+ui.proj,t.dataset.pl);rPlan();setTimeout(fitPlan,60)}});
+function fitPlan(){const v=$("#planV"),im=$("#planBox img");if(!v)return;let z=1;if(im&&im.naturalWidth){const vw=v.clientWidth,vh=v.clientHeight;const ih=vw*im.naturalHeight/im.naturalWidth;z=ih>vh?Math.max(.5,vh/ih):1}PZ.z=z;$("#planBox").style.setProperty("--pz",z);$("#pzLbl").textContent=Math.round(z*100)+"%";v.scrollLeft=0;v.scrollTop=0}
+$("#pzIn").addEventListener("click",()=>setZoom(PZ.z*1.4));$("#pzOut").addEventListener("click",()=>setZoom(PZ.z/1.4));$("#pzFit").addEventListener("click",fitPlan);
+$("#planV").addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();const r=$("#planV").getBoundingClientRect();setZoom(PZ.z*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+{const v=$("#planV");let d=null;v.addEventListener("pointerdown",e=>{if(editMode||e.button!==0||e.target.closest("[data-z]"))return;d={x:e.clientX,y:e.clientY,l:v.scrollLeft,t:v.scrollTop,m:false};v.setPointerCapture(e.pointerId);v.classList.add("drag")});
+v.addEventListener("pointermove",e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>3)d.m=true;v.scrollLeft=d.l-dx;v.scrollTop=d.t-dy});
+const end=()=>{d=null;v.classList.remove("drag")};v.addEventListener("pointerup",end);v.addEventListener("pointercancel",end)}
+
 $("#planBox").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)});
 $("#editBtn").addEventListener("click",()=>{editMode=!editMode;$("#editBtn").classList.toggle("on",editMode);$("#editBtn").setAttribute("aria-pressed",editMode);$("#editHint").hidden=!editMode;$("#planBox").classList.toggle("edit",editMode)});
 {const box=$("#planBox");let g=null;
@@ -1029,13 +1068,13 @@ else if(g.mode==="mv"){g.n={...g.o,x:Math.max(0,Math.min(100-g.o.w,g.o.x+dx)),y:
 else{g.n={...g.o,w:Math.max(1,Math.min(100-g.o.x,g.o.w+dx)),h:Math.max(1,Math.min(100-g.o.y,g.o.h+dy))};Object.assign(g.z.style,{width:g.n.w+"%",height:g.n.h+"%"})}});
 box.addEventListener("pointerup",async e=>{if(!g)return;const s=g;g=null;const p=pt(e);
 if(s.mode==="new"){s.d.remove();const r={x:+Math.min(p.x,s.p0.x).toFixed(2),y:+Math.min(p.y,s.p0.y).toFixed(2),w:+Math.abs(p.x-s.p0.x).toFixed(2),h:+Math.abs(p.y-s.p0.y).toFixed(2)};if(r.w<1||r.h<1)return;
-const nr=Math.max(0,...S.flaechen.map(f=>+f.nr||0))+1;const id=crypto.randomUUID();const d={...r,nr,proj:ui.proj,name:"Neue Fläche "+nr,bereich:"Beide",fotos:[],geaendert:nowStr()};
+const nr=Math.max(0,...S.flaechen.map(f=>+f.nr||0))+1;const id=crypto.randomUUID();const d={...r,nr,proj:ui.proj,plan:(curPlan()||{}).id||"",name:"Neue Fläche "+nr,bereich:"Beide",fotos:[],geaendert:nowStr()};
 try{await db.doc("flaechen/"+id).set(d);openForm("flaechen",{id,...d})}catch(err){wfail(err)}return}
 if(!s.moved){openForm("flaechen",s.f);return}
 const n={x:+s.n.x.toFixed(2),y:+s.n.y.toFixed(2),w:+s.n.w.toFixed(2),h:+s.n.h.toFixed(2)};try{await db.doc("flaechen/"+s.f.id).update(n)}catch(err){wfail(err);rPlan()}});
 box.addEventListener("click",e=>{if(editMode)return;const z=e.target.closest("[data-z]");if(!z)return;const f=S.flaechen.find(x=>x.id===z.dataset.z);if(f)openForm("flaechen",f)})}
 $("#upLayout").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
-try{toast("Lade Hallenplan hoch …");const id=await uploadPhoto(f,2400);await db.doc("cfg/plan_"+ui.proj).set({...(S.cfg||{}),layout:id});toast("Hallenplan gespeichert.")}catch(err){toast("Hochladen fehlgeschlagen: "+err.message,4500)}});
+const nm=prompt("Name für diesen Plan (z. B. „Halle S2“):",f.name.replace(/\.[^.]+$/,""));if(nm===null)return;try{toast("Lade Hallenplan hoch …");const id=await uploadPhoto(f,4000);const P=plans();const pid="p"+Date.now().toString(36);P.push({id:pid,name:(nm||"Hallenplan").trim(),layout:id,stand:new Date().toLocaleDateString("de-DE")});await savePlans(P);LS.set("pm_plan_"+ui.proj,pid);toast("Plan gespeichert.")}catch(err){toast("Hochladen fehlgeschlagen: "+err.message,4500)}});
 
 /* ================= Rollen & RACI ================= */
 function rPers(){$("#people").innerHTML=S.personen.length?S.personen.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"de")).map(p=>`<button class="pp" data-p="${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc(p.funktion)}${p.team?" · "+esc(p.team):""}</span><span>${esc(p.ort||"")}</span>${p.zustaendig?`<span>Zuständig: ${esc(p.zustaendig)}</span>`:""}${p.interview?`<span>Gespräch: ${esc(p.interview)}</span>`:""}</button>`).join(""):`<p class="mute">Noch keine Personen erfasst.</p>`}
