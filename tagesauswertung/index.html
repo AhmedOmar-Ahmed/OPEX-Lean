@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tagesauswertung Board Blasfolie</title>
+<title>Tagesauswertung Board</title>
 <meta name="claude:search" content="Web-App zur Tagesauswertung der Blasfolie (KST 31010) im Stil einer TV-KPI-Tafel: dunkles Board mit Kacheln, Tachos, KST-Diagramm, Verlauf, Ampel-Kalender und Rechenweg. Man wählt Tag, Monat oder Jahr und eine Anlage; die Seiten rotieren automatisch, unten läuft ein Live-Ticker. Ampelfarben Blau, Grün, Gelb, Rot, mit Hell- und Dunkelmodus.">
 <meta name="theme-color" content="#041426">
 <link rel="icon" href="../bk-logo.jpg">
@@ -16,7 +16,7 @@
 </head>
 <body>
 <div id="login" class="ov" hidden><form id="loginForm" class="ovc" autocomplete="on">
-  <img src="../bk-logo.jpg" alt="Bischof+Klein"><h2>Tagesauswertung Blasfolie</h2>
+  <img src="../bk-logo.jpg" alt="Bischof+Klein"><h2>Tagesauswertung Board</h2>
   <p>Mit deinem Benutzernamen oder deiner E-Mail und deinem Passwort anmelden (wie im KPI Cockpit).</p>
   <label>E-Mail oder Benutzername<input id="loginUser" name="username" autocomplete="username" required autocapitalize="off" spellcheck="false"></label>
   <label>Passwort<input id="loginPw" type="password" autocomplete="current-password" required></label>
@@ -31,7 +31,7 @@
 </form></div>
 <div id="imp" class="ov" hidden><div class="ovc">
   <h2>Excel importieren</h2>
-  <p>Wähle die aktuelle Datei <b>„Tagesauswertung – 31010 Blasfolie.xlsm“</b> vom Laufwerk. Die Daten aller Tage werden übernommen, vorhandene Tage werden aktualisiert. Kundendaten werden nicht übernommen.</p>
+  <p>Wähle die aktuelle Tagesauswertung vom Laufwerk, zum Beispiel <b>„Tagesauswertung – 31010 Blasfolie.xlsm“</b>. Der Bereich wird aus der Datei erkannt (Blatt „Ampel &amp; Allg. Daten“). Die Daten aller Tage werden übernommen, vorhandene Tage werden aktualisiert. Kundendaten werden nicht übernommen.</p>
   <label class="drop" id="drop"><input type="file" id="impFile" accept=".xlsm,.xlsx"><span id="impName">Datei auswählen oder hierher ziehen</span></label>
   <div class="step" id="impStep" role="status"></div>
   <div class="err" id="impErr" role="alert"></div>
@@ -41,14 +41,15 @@
 
 <header class="head">
   <div class="hl">
-  <button class="bown" id="bown" data-own="board|LEN" title="Verantwortliche Person für dieses Board ändern"><span class="av" id="bownAv">?</span><span><b id="bownN">Board-Verantwortliche/r</b><small>Blasfolie · Lengerich</small><em>● Verantwortlich für dieses Board</em></span></button>
+  <button class="bown" id="bown" data-own="board|LEN" title="Verantwortliche Person für dieses Board ändern"><span class="av" id="bownAv">?</span><span><b id="bownN">Board-Verantwortliche/r</b><small id="bownS">Lengerich</small><em>● Verantwortlich für dieses Board</em></span></button>
   <div>
-    <div class="ttl">Tagesauswertung · Bewertung Abweichungen</div>
+    <div class="ttl">Tagesauswertung · <span id="areaN">Bereich</span></div>
     <div class="loc" id="loc">Lengerich<span class="sep">·</span>Blasfolie</div>
     <div class="find" id="find">Daten werden geladen …</div>
   </div>
   </div>
   <div class="hr">
+    <select id="area" class="areasel" aria-label="Bereich wählen" title="Bereich wählen"></select>
     <span class="shift"><i></i><span id="stand">Datenstand</span></span>
     <div><div class="clock" id="clock">--:--</div><div class="date" id="today"></div></div>
     <div class="logo" aria-label="Bischof+Klein"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2 6 16l7 4 11-14z" fill="#009fe3"/><path d="M13 20 6 30l9 8 12-14z" fill="#0b5c8e"/><path d="M24 6 13 20l11 6 6-10z" fill="#5ccbf5"/></svg>B+K</div>
@@ -92,15 +93,10 @@
 
   <section class="sl" id="anlage" aria-label="Anlage im Zeitverlauf">
     <div id="anlHead"></div>
-    <div class="ag">
-      <div class="m6">
-        <div class="pan mc"><div class="mh" id="anlMh"></div><svg id="anlM"></svg></div>
-        <div class="pan mc"><div class="mh" id="anlFZh"></div><svg id="anlFZ"></svg></div>
-        <div class="pan mc"><div class="mh" id="anlRZh"></div><svg id="anlRZ"></svg></div>
-        <div class="pan mc"><div class="mh" id="anlAZh"></div><svg id="anlAZ"></svg></div>
-        <div class="pan mc"><div class="mh" id="anlAUh"></div><svg id="anlAU"></svg></div>
-        <div class="pan mc"><div class="mh" id="anlGh"></div><svg id="anlG"></svg></div>
-      </div>
+    <div class="ag2">
+      <div class="fts" id="anlTiles"></div>
+      <div class="pan ch"><div class="ph" id="anlChH"></div><svg id="anlSvg" role="img" aria-label="Verlauf der Anlage"></svg>
+        <div class="leg"><span><i style="background:var(--ink);height:3px"></i>Soll</span><span><i style="background:var(--top)"></i>Ist ≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Säule anklicken = Tag öffnen</span></div></div>
       <div class="pan acts" id="anlAct"></div>
     </div>
   </section>

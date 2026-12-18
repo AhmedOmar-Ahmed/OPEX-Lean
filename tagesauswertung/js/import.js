@@ -44,8 +44,8 @@ export async function parseExcel(file, step) {
   const rows = n => { const ws = wb.Sheets[n]; if (!ws) throw new Error(`Blatt „${n}“ fehlt in der Datei.`); return XLSX.utils.sheet_to_json(ws, {header: 1, raw: true, defval: null, blankrows: true}); };
 
   const allg = rows('Ampel & Allg. Daten');
-  const area = num(allg[13]?.[1]);
-  if (area !== 31010) throw new Error(`Die Datei gehört zur Abteilung ${area || '?'}, erwartet ist 31010 Blasfolie.`);
+  const area = num(allg[13]?.[1]), areaName = norm(allg[13]?.[2]);
+  if (!area) throw new Error('In der Datei steht keine Abteilung (Blatt „Ampel & Allg. Daten“, Zelle B14).');
 
   step('Preise werden gelesen …');
   const ref = {};
@@ -67,21 +67,21 @@ export async function parseExcel(file, step) {
     if (!day || !kst) continue;
     const key = kst + '|' + day;
     let o = g.get(key);
-    if (!o) { o = {location: 'LEN', kst, day, pc: ''}; for (const f of NUM) o[f] = 0; g.set(key, o); }
+    if (!o) { o = {location: 'LEN', area: String(area), kst, day, pc: ''}; for (const f of NUM) o[f] = 0; g.set(key, o); }
     for (const f of NUM) o[f] += num(r[ix[f]]);
     const c = cat(r[ix.problem]); if (c) o.pc += c;
-    const a = {location: 'LEN', kst, day, auftrag: txt(r, ia.auftrag), problem: txt(r, ix.problem), ursache: txt(r, ia.ursache), massnahme: txt(r, ia.massnahme),
+    const a = {location: 'LEN', area: String(area), kst, day, auftrag: txt(r, ia.auftrag), problem: txt(r, ix.problem), ursache: txt(r, ia.ursache), massnahme: txt(r, ia.massnahme),
       verantwortlich: txt(r, ia.verantwortlich), zieltermin: ia.zieltermin >= 0 ? serialToISO(r[ia.zieltermin]) : null, status: ia.status >= 0 && r[ia.status] !== null && r[ia.status] !== '' ? Math.round(num(r[ia.status])) : null};
     if (a.problem || a.ursache || a.massnahme) actions.push(a);
   }
   const daily = [...g.values()].map(o => { for (const f of NUM) o[f] = Math.round(o[f] * 100) / 100; o.n_auf = Math.round(o.n_auf); return o; });
   if (!daily.length) throw new Error('Im Blatt „Aufträge“ wurden keine Daten gefunden. Bitte die Datei in Excel öffnen, neu berechnen lassen und speichern.');
   const used = [...new Set(daily.map(d => d.kst))];
-  const refRows = used.filter(k => ref[k] && plan[k] && scrap[k]).map(k => ({location: 'LEN', kst: k, rate: ref[k].rate, scrap: scrap[k], az_plan: plan[k][0], gz_plan: plan[k][1], descr: ref[k].descr}));
+  const refRows = used.filter(k => ref[k] && plan[k] && scrap[k]).map(k => ({location: 'LEN', area: String(area), kst: k, rate: ref[k].rate, scrap: scrap[k], az_plan: plan[k][0], gz_plan: plan[k][1], descr: ref[k].descr}));
   const missing = used.filter(k => !(ref[k] && plan[k] && scrap[k]));
   const last = daily.reduce((m, d) => d.day > m ? d.day : m, '');
   const first = daily.reduce((m, d) => d.day < m ? d.day : m, last);
-  return {area, ref: refRows, daily, actions, first, last, missing};
+  return {area, areaName, ref: refRows, daily, actions, first, last, missing};
 }
 
 // In die Datenbank schreiben (vorhandene Tage werden überschrieben)
@@ -94,7 +94,7 @@ export async function upload(res, step, file) {
     await up('ta_daily', res.daily.slice(i, i + 500));
   }
   step('Bemerkungen und Maßnahmen werden gespeichert …');
-  await api(`/rest/v1/ta_actions?location=eq.LEN&day=gte.${res.first}&day=lte.${res.last}`, {m: 'DELETE', h: {Prefer: 'return=minimal'}});
+  await api(`/rest/v1/ta_actions?location=eq.LEN&area=eq.${res.area}&day=gte.${res.first}&day=lte.${res.last}`, {m: 'DELETE', h: {Prefer: 'return=minimal'}});
   for (let i = 0; i < res.actions.length; i += 500) await api('/rest/v1/ta_actions', {m: 'POST', b: res.actions.slice(i, i + 500), h: {Prefer: 'return=minimal'}});
-  await up('ta_meta', [{location: 'LEN', area: 'Blasfolie 31010', last_day: res.last, source: file.name, updated_at: new Date().toISOString()}]);
+  await up('ta_meta', [{location: 'LEN', area: String(res.area), area_name: res.areaName, last_day: res.last, source: file.name, updated_at: new Date().toISOString()}]);
 }

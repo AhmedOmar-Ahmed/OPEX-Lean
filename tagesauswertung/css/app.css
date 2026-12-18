@@ -450,3 +450,57 @@ main{flex:1;min-height:0;position:relative}
 .vgw .exp{margin:0}
 .vg tfoot .vc{padding:3px 9px}
 #vergleich .exp{font-size:15px}
+
+/* Prozent-Hinweis */
+.pct{display:inline-block;margin-left:12px;padding:3px 12px;border-radius:999px;background:#009fe31f;color:#009fe3;font-size:14px;font-weight:800;vertical-align:3px;letter-spacing:0}
+.bv.lt .pct{background:#e6f3fb;color:#006da4}
+/* rechte Seite: Tacho / Rechenweg */
+.sth{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sth h4{text-align:left!important}
+#sideTog button{padding:5px 12px;font-size:13.5px}
+.rw{flex:1;min-height:0;overflow:auto}
+.stp.sm li{font-size:16px;padding:8px 0 8px 46px}
+.stp.sm li::before{width:30px;height:30px;font-size:15px;top:8px}
+.stp b.top{color:var(--topT)}.stp b.good{color:var(--goodT)}.stp b.mid{color:var(--midT)}.stp b.bad{color:var(--badT)}
+/* Tacho lebendiger */
+.gw-glow{transform-origin:200px 196px;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.6;transform:scale(1.04)}}
+/* Verlauf */
+.c-st{fill:var(--ink);font-size:17px;font-weight:800}
+/* Anlage */
+.ag2{display:grid;grid-template-columns:330px minmax(0,1fr) 420px;gap:14px;flex:1;min-height:0}
+.fts{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:8px;min-height:0}
+.ft{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 8px;text-align:left;background:var(--pan);border:1px solid var(--bd);border-left:6px solid var(--none);border-radius:14px;padding:6px 12px;color:var(--ink);cursor:pointer;font:inherit}
+.ft.top{border-left-color:var(--top)}.ft.good{border-left-color:#92c329}.ft.mid{border-left-color:var(--mid)}.ft.bad{border-left-color:var(--bad)}
+.ft.on{box-shadow:0 0 0 3px #009fe3 inset;background:#009fe314}
+.ft .fn b{font-size:18px}.ft .fn small{color:var(--mut);font-size:12.5px;margin-left:6px}
+.ft .fv{grid-column:1/3;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ft .fv b{font-size:21px;font-weight:800}
+.ft.top .fv b{color:var(--topT)}.ft.good .fv b{color:var(--goodT)}.ft.mid .fv b{color:var(--midT)}.ft.bad .fv b{color:var(--badT)}
+.ft .fv small{color:var(--mut);font-size:12.5px;white-space:nowrap}
+#anlChH h4{margin:0;font-size:22px;font-weight:800}
+#anlChH .mhv{flex-direction:row;align-items:center;gap:10px}
+#anlChH .mhv b{font-size:22px}
+.c-sl{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.c-vl{font-size:13px;font-weight:800}
+.areasel{background:var(--ctl);color:var(--ink);border:1px solid var(--bd2);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700;cursor:pointer}
+
+/* Hell (Standard) – an das KPI Cockpit angelehnt */
+.bv.lt{--bg:#f4f8fb;--ink:#173650;--ink2:#34506a;--mut:#607a90;--bd:#dce6ee;--bd2:#cddce9;--acc:#006da4;
+ --top:#2a78d6;--good:#2e9e44;--mid:#f39c12;--bad:#e04452;--topT:#1f5fae;--goodT:#1e8a47;--midT:#c47f00;--badT:#c62d33;--trk:#ecf2f7}
+.bv.lt .head{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#009fe3,#92c329) 1;padding-bottom:12px}
+.bv.lt .loc{color:#082b50}
+.bv.lt .loc .ar{color:#009fe3}
+.bv.lt .ttl{color:#006da4}
+.bv.lt .pan h3,.bv.lt .pan h4,.bv.lt .ph h3{color:#082b50;text-transform:none;letter-spacing:-.01em;font-size:21px;font-weight:800}
+.bv.lt .ban.top{background:#2a78d6}.bv.lt .ban.good{background:#2e9e48}.bv.lt .ban.mid{background:#e8a317}.bv.lt .ban.bad{background:#d94a4f}
+.bv.lt .stc,.bv.lt .pan{box-shadow:0 2px 14px #0b2c490f}
+.bv.lt .sti.good{background:#2e9e48}
+.bv.lt .gw-bg{fill:#fff}
+.bv.lt .gw-rim{stroke:#e3ecf3}
+.bv.lt .foot{background:#fff;box-shadow:0 2px 14px #0b2c4914}
+.bv.lt .bvd.on,.bv.lt .tabs button.on,.bv.lt .ctl button.on{background:#0b5c8e;border-color:#0b5c8e}
+.bv.lt .tick{background:#fff}
+.ag2{grid-template-columns:360px minmax(0,1fr) 420px}
+.ft .fv b{white-space:nowrap}
+.areasel{min-width:210px}

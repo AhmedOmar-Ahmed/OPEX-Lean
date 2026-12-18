@@ -10,7 +10,7 @@ const stage = $('stage');
 const SL = [['uebersicht','Übersicht'],['tachos','Tachos'],['kpi-G','Gesamt'],['kpi-FZ','FZ'],['kpi-RZ','RZ'],['kpi-AZ','AZ'],['kpi-AU','Auss.'],['kpi-M','Menge'],
   ['vergleich','Vergleich'],['anlage','Anlage'],['verlauf','Verlauf'],['kalender','Kalender'],['rechenweg','Rechenweg']];
 const DUR = 20000;
-const S = {per:'d', day:'', from:'', vu:'q', vs:'', au:'q', m:'all', f:'G', u:'e', s:0, play:true, lt:false, kp:'G', ak:0, km:'tag', kmLock:false};
+const S = {per:'m', area:'31010', sv:'g', af:'G', day:'', from:'', vu:'q', vs:'', au:'q', m:'all', f:'G', u:'e', s:0, play:true, lt:true, kp:'G', ak:0, km:'tag', kmLock:false};
 const C = {S, D:[], REF:null, MS:[], LAST:'', OWN:{}, ACT:[]};
 
 C.U = () => S.f === 'G' ? 'e' : S.f === 'M' ? 'q' : S.u;
@@ -44,7 +44,7 @@ function draw() {
   else if (p === 'verlauf') V.trend(C);
   else if (p === 'kalender') V.heat(C);
   else if (p === 'rechenweg') V.calc(C, a);
-  try { localStorage.setItem('ta-board', JSON.stringify({per:S.per, from:S.from, m:S.m, f:S.f, u:S.u, vu:S.vu, au:S.au, lt:S.lt})); } catch (e) {}
+  try { localStorage.setItem('ta-board2', JSON.stringify({per:S.per, area:S.area, from:S.from, m:S.m, f:S.f, u:S.u, vu:S.vu, au:S.au, lt:S.lt})); } catch (e) {}
 }
 
 let t0 = performance.now();
@@ -69,7 +69,9 @@ function dots(st) {
     return `<button class="bvd${j === S.s ? ' on' : ''}" data-i="${j}">${k ? `<i class="${lastSt[k] || 'none'}"></i>` : ''}${n}</button>`; }).join('');
 }
 function boardOwner() {
-  const n = C.OWN['board|LEN'];
+  const n = C.OWN['board|' + S.area];
+  $('bown').dataset.own = 'board|' + S.area;
+  $('bownS').textContent = (C.AREAN || S.area) + ' · Lengerich';
   $('bownN').textContent = n || 'Board-Verantwortliche/r';
   $('bownAv').textContent = n ? n.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() : '?';
 }
@@ -98,6 +100,10 @@ function setTheme(lt) {
 
 // Bedienung
 stage.addEventListener('click', e => {
+  const af = e.target.closest('[data-af]');
+  if (af) { S.af = af.dataset.af; setPlay(false); draw(); return; }
+  const sv = e.target.closest('#sideTog button');
+  if (sv) { S.sv = sv.dataset.sv; setPlay(false); draw(); return; }
   const vs = e.target.closest('th[data-vs]');
   if (vs) { S.vs = S.vs === vs.dataset.vs ? '' : vs.dataset.vs; setPlay(false); draw(); return; }
   const vu = e.target.closest('#vgTog button');
@@ -133,6 +139,7 @@ $('play').onclick = () => setPlay(!S.play);
 $('per').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.per = b.dataset.v; hold(); draw(); } });
 $('from').addEventListener('change', e => { if (e.target.value) { S.from = e.target.value > S.day ? S.day : e.target.value; setPlay(false); draw(); } });
 $('day').addEventListener('change', e => { if (e.target.value) { S.day = e.target.value > C.LAST ? C.LAST : e.target.value; hold(); draw(); } });
+$('area').addEventListener('change', e => { S.area = e.target.value; S.m = 'all'; setPlay(false); load(); });
 $('mach').addEventListener('change', e => { S.m = e.target.value; if (S.m !== 'all') S.ak = +S.m; hold(); draw(); });
 $('theme').onclick = () => { setTheme(!S.lt); draw(); };
 $('fs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
@@ -151,8 +158,8 @@ fit();
 let ownKey = '';
 function openOwner(k) {
   ownKey = k; const [sc, key] = k.split('|');
-  $('ownT').textContent = sc === 'kpi' ? `Verantwortlich für ${V.F(key).title}` : sc === 'board' ? 'Verantwortlich für dieses Board' : `Verantwortlich für KST ${key}`;
-  $('ownP').textContent = sc === 'kpi' ? 'Wer kümmert sich um diese Kennzahl? Der Name erscheint auf dem Board für alle.' : sc === 'board' ? 'Wer ist für das Board Blasfolie verantwortlich? Der Name erscheint oben links für alle.' : 'Wer ist für diese Anlage verantwortlich? Der Name erscheint auf dem Board für alle.';
+  $('ownT').textContent = sc === 'kpi' ? `Verantwortlich für ${V.F(key.split('|').pop()).title}` : sc === 'board' ? 'Verantwortlich für dieses Board' : `Verantwortlich für KST ${key}`;
+  $('ownP').textContent = sc === 'kpi' ? 'Wer kümmert sich um diese Kennzahl? Der Name erscheint auf dem Board für alle.' : sc === 'board' ? `Wer ist für das Board ${C.AREAN || ''} verantwortlich? Der Name erscheint oben links für alle.` : 'Wer ist für diese Anlage verantwortlich? Der Name erscheint auf dem Board für alle.';
   $('ownName').value = C.OWN[k] || ''; $('ownErr').textContent = '';
   setPlay(false); $('ownDlg').hidden = false; setTimeout(() => $('ownName').focus(), 50);
 }
@@ -176,12 +183,20 @@ let started = false;
 async function load() {
   $('find').textContent = 'Daten werden geladen …';
   try {
-    const [daily, ref, meta, own, act] = await Promise.all([
-      all('/rest/v1/ta_daily?select=kst,day,m_s,m_i,fz_s,fz_i,rz_s,rz_i,auz_i,anf_s,anf_i,lfd_s,lfd_i,aus_s,aus_i,n_auf,pc&location=eq.LEN&order=day,kst'),
-      all('/rest/v1/ta_ref?select=*&location=eq.LEN'),
-      all('/rest/v1/ta_meta?select=*&location=eq.LEN'),
+    const metas = await all('/rest/v1/ta_meta?select=*&location=eq.LEN&order=area');
+    C.AREAS = metas;
+    if (metas.length && !metas.some(m => m.area === S.area)) S.area = metas[0].area;
+    const meta = metas.filter(m => m.area === S.area);
+    C.AREAN = (meta[0] && meta[0].area_name) || S.area;
+    $('area').innerHTML = metas.map(m => `<option value="${m.area}">${m.area} · ${String(m.area_name || '').replace(/[<>&]/g, '')}</option>`).join('');
+    $('area').value = S.area;
+    $('areaN').textContent = `Bereich ${Math.max(1, metas.findIndex(m => m.area === S.area) + 1)} von ${Math.max(1, metas.length)}`;
+    const ar = '&area=eq.' + encodeURIComponent(S.area);
+    const [daily, ref, own, act] = await Promise.all([
+      all('/rest/v1/ta_daily?select=kst,day,m_s,m_i,fz_s,fz_i,rz_s,rz_i,auz_i,anf_s,anf_i,lfd_s,lfd_i,aus_s,aus_i,n_auf,pc&location=eq.LEN' + ar + '&order=day,kst'),
+      all('/rest/v1/ta_ref?select=*&location=eq.LEN' + ar),
       all('/rest/v1/ta_owner?select=scope,key,name&location=eq.LEN').catch(() => []),
-      all('/rest/v1/ta_actions?select=kst,day,auftrag,problem,ursache,massnahme,verantwortlich,zieltermin,status&location=eq.LEN&order=day.desc,id.desc').catch(() => [])]);
+      all('/rest/v1/ta_actions?select=kst,day,auftrag,problem,ursache,massnahme,verantwortlich,zieltermin,status&location=eq.LEN' + ar + '&order=day.desc,id.desc').catch(() => [])]);
     C.REF = {rate:{}, scrap:{}, az:{}, desc:{}};
     for (const r of ref) { C.REF.rate[r.kst] = +r.rate; C.REF.scrap[r.kst] = +r.scrap; C.REF.az[r.kst] = [+r.az_plan, +r.gz_plan]; C.REF.desc[r.kst] = r.descr || ''; }
     C.OWN = {}; for (const o of own) if (o.name) C.OWN[o.scope + '|' + o.key] = o.name;
@@ -191,7 +206,7 @@ async function load() {
     if (!C.D.length) { empty(); return; }
     C.LAST = (meta[0] && meta[0].last_day) || C.D.reduce((m, r) => r.t > m ? r.t : m, '');
     C.MS = [...new Set(C.D.map(r => r.k))].sort((a, b) => a - b);
-    $('mach').innerHTML = '<option value="all">Bereich 31010</option>' + C.MS.map(k => `<option value="${k}">KST ${k}</option>`).join('');
+    $('mach').innerHTML = `<option value="all">Bereich ${S.area}</option>` + C.MS.map(k => `<option value="${k}">KST ${k}</option>`).join('');
     if (S.m !== 'all' && !C.MS.includes(+S.m)) S.m = 'all';
     S.day = C.LAST; $('day').value = C.LAST; $('day').max = C.LAST; $('from').max = C.LAST;
     $('day').min = C.D.reduce((m, r) => r.t < m ? r.t : m, C.LAST);
@@ -210,7 +225,7 @@ function empty() {
   if (!document.querySelector('main .empty')) document.querySelector('main').insertAdjacentHTML('beforeend', '<div class="empty"><div><b>Noch keine Daten</b>Unten rechts auf „⇪“ klicken und die Tagesauswertung vom Laufwerk einlesen.</div></div>');
 }
 
-try { const o = JSON.parse(localStorage.getItem('ta-board') || 'null'); if (o) Object.assign(S, o); } catch (e) {}
+try { const o = JSON.parse(localStorage.getItem('ta-board2') || 'null'); if (o) Object.assign(S, o); } catch (e) {}
 try { $('loginUser').value = localStorage.getItem('pm_user') || ''; } catch (e) {}
 $('today').textContent = new Date().toLocaleDateString('de-DE', {weekday:'long', day:'2-digit', month:'long', year:'numeric'});
 setTheme(!!S.lt);
@@ -243,6 +258,7 @@ $('impGo').onclick = async () => {
     if (!(await ensureTok())) throw new AuthError('Bitte anmelden.');
     const res = await parseExcel(impFile, step);
     await upload(res, step, impFile);
+    S.area = String(res.area); S.m = 'all';
     step(`Fertig: ${res.daily.length} Tageswerte für ${new Set(res.daily.map(d => d.kst)).size} KST und ${res.actions.length} Bemerkungen übernommen, Datenstand ${fdate(res.last)}.` + (res.missing.length ? ` Ohne Preise und daher ausgelassen: KST ${res.missing.join(', ')}.` : ''));
     await load();
   } catch (e) {
