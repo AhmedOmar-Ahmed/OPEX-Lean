@@ -1,8 +1,8 @@
 // Tagesauswertung Board – App: Zustand, Seiten-Rotation, Bedienung, Daten
-import {agg, fdate} from './calc.js?v=20261218c';
-import * as V from './views.js?v=20261218c';
-import {api, all, login, logout, ensureTok, AuthError} from './sb.js?v=20261218c';
-import {parseExcel, upload} from './import.js?v=20261218c';
+import {agg, fdate} from './calc.js?v=20261218e';
+import * as V from './views.js?v=20261218e';
+import {api, all, login, logout, ensureTok, AuthError} from './sb.js?v=20261218e';
+import {parseExcel, upload} from './import.js?v=20261218e';
 
 const $ = id => document.getElementById(id);
 const stage = $('stage');
@@ -11,7 +11,7 @@ const SL = [['uebersicht','Übersicht'],['tachos','Tachos'],['kpi-G','Gesamt'],[
   ['vergleich','Vergleich'],['anlage','Anlage'],['verlauf','Verlauf'],['kalender','Kalender'],['rechenweg','Rechenweg']];
 const DUR = 20000;
 const S = {per:'m', area:'31010', sv:'g', af:'G', day:'', from:'', vu:'q', vs:'', au:'q', m:'all', f:'G', u:'e', s:0, play:true, lt:true, kp:'G', ak:0, km:'tag', kmLock:false};
-const C = {S, D:[], REF:null, MS:[], LAST:'', OWN:{}, ACT:[]};
+const C = {S, D:[], REF:null, MS:[], LAST:'', OWN:{}, OWNX:{}, CAT:[], HAS:{}, AREAS:[], ACT:[]};
 
 C.U = () => S.f === 'G' ? 'e' : S.f === 'M' ? 'q' : S.u;
 C.inM = r => S.m === 'all' || r.k === +S.m;
@@ -68,13 +68,23 @@ function dots(st) {
   $('dots').innerHTML = SL.map(([sid, n], j) => { const k = sid.startsWith('kpi-') ? sid.slice(4) : null;
     return `<button class="bvd${j === S.s ? ' on' : ''}" data-i="${j}">${k ? `<i class="${lastSt[k] || 'none'}"></i>` : ''}${n}</button>`; }).join('');
 }
-function boardOwner() {
-  const n = C.OWN['board|' + S.area];
-  $('bown').dataset.own = 'board|' + S.area;
-  $('bownS').textContent = (C.AREAN || S.area) + ' · Lengerich';
-  $('bownN').textContent = n || 'Board-Verantwortliche/r';
-  $('bownAv').textContent = n ? n.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() : '?';
+// Board-Verantwortliche/r oben links wie im KPI Cockpit: Foto (oder Initialen), Name, Funktion, grüner Hinweis
+const initials = n => n ? n.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() : '?';
+function ownerOf(key) {
+  const o = C.OWNX[key] || {}, cat = C.CAT.find(x => x.area === S.area), isHa = !cat && C.HAS[S.area];
+  const name = o.name || (cat ? cat.owner : isHa ? C.HAS[S.area].lead : '') || '';
+  const role = o.role || (cat ? cat.role : isHa ? 'Leitung ' + C.HAS[S.area].name : '') || '';
+  return {name, role, photo: o.photo || ''};
 }
+function setAv(el, o) { el.innerHTML = o.photo ? `<img src="${o.photo}" alt="">` : initials(o.name); }
+function boardOwner() {
+  const key = 'board|' + S.area, o = ownerOf(key);
+  $('bown').dataset.own = key;
+  $('bownN').textContent = o.name || 'Verantwortliche Person festlegen';
+  $('bownS').textContent = (o.role ? o.role + ' · ' : '') + 'Werk Lengerich';
+  setAv($('bownAv'), o);
+}
+const c_ak = () => C.AK();
 const go = id => { const i = SL.findIndex(s => s[0] === id); if (i >= 0) show(i); };
 function loop(now) {
   const p = Math.min(1, (now - t0) / DUR);
@@ -87,9 +97,13 @@ function loop(now) {
   $('shift').textContent = hh >= 6 && hh < 14 ? 'Frühschicht' : hh >= 14 && hh < 22 ? 'Spätschicht' : 'Nachtschicht';
   requestAnimationFrame(loop);
 }
+// Das Board füllt immer den ganzen Bildschirm (wie im KPI Cockpit): Höhe 1080, Breite passt sich an
 function fit() {
-  const sc = Math.min(innerWidth / 1920, innerHeight / 1080);
-  stage.style.transform = `translate(${(innerWidth - 1920*sc) / 2}px,${(innerHeight - 1080*sc) / 2}px) scale(${sc})`;
+  let sc = innerHeight / 1080, w = innerWidth / sc, h = 1080;
+  if (w < 1760) { sc = innerWidth / 1760; w = 1760; h = innerHeight / sc; }
+  window.__sc = sc;
+  stage.style.width = w + 'px'; stage.style.height = h + 'px';
+  stage.style.transform = `scale(${sc})`;
 }
 const hold = () => { t0 = performance.now(); };
 function setPlay(p) { S.play = p; $('play').textContent = p ? '⏸' : '▶'; $('play').setAttribute('aria-label', p ? 'Rotation anhalten' : 'Rotation starten'); t0 = performance.now(); }
@@ -104,8 +118,10 @@ function setTheme(lt) {
 stage.addEventListener('click', e => {
   const af = e.target.closest('[data-af]');
   if (af) { S.af = af.dataset.af; setPlay(false); draw(); return; }
-  const sv = e.target.closest('#sideTog button');
+  const sv = e.target.closest('#kpiSide [data-sv]');
   if (sv) { S.sv = sv.dataset.sv; setPlay(false); draw(); return; }
+  const ak2 = e.target.closest('[data-akpi]');
+  if (ak2) { S.m = String(c_ak()); $('mach').value = S.m; setPlay(false); go('kpi-' + ak2.dataset.akpi); return; }
   const vs = e.target.closest('th[data-vs]');
   if (vs) { S.vs = S.vs === vs.dataset.vs ? '' : vs.dataset.vs; setPlay(false); draw(); return; }
   const vu = e.target.closest('#vgTog button');
@@ -141,12 +157,26 @@ $('play').onclick = () => setPlay(!S.play);
 $('per').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.per = b.dataset.v; hold(); draw(); } });
 $('from').addEventListener('change', e => { if (e.target.value) { S.from = e.target.value > S.day ? S.day : e.target.value; setPlay(false); draw(); } });
 $('day').addEventListener('change', e => { if (e.target.value) { S.day = e.target.value > C.LAST ? C.LAST : e.target.value; hold(); draw(); } });
-$('area').addEventListener('change', e => { S.area = e.target.value; S.m = 'all'; setPlay(false); load(); });
+// Bereichsauswahl: Hauptabteilungen mit ihren Abteilungen
+function openPicker() {
+  setPlay(false);
+  const has = new Set(C.AREAS.map(m => m.area)), meta = Object.fromEntries(C.AREAS.map(m => [m.area, m]));
+  const groups = Object.keys(C.HAS);
+  $('apkG').innerHTML = groups.map(g => { const H = C.HAS[g], list = C.CAT.filter(x => x.ha === g), n = list.filter(x => has.has(x.area)).length;
+    return `<div class="apc"><button class="aph${S.area === g ? ' on' : ''}" data-area="${g}" ${n ? '' : 'disabled'}><span class="hc">${g}</span><span><b>${H.name}</b><small>Leitung ${H.lead || '–'} · ${n} von ${list.length} Abteilungen mit Daten</small></span><i>Alle ansehen ›</i></button>
+      ${list.map(x => `<button class="apr${S.area === x.area ? ' on' : ''}${has.has(x.area) ? '' : ' no'}" data-area="${x.area}"><span class="an">${x.area}</span><span><b>${x.name}</b><small>${x.betrieb || ''}${x.owner ? ' · ' + x.owner : ''}</small></span><em>${has.has(x.area) ? 'Daten bis ' + fdate(meta[x.area].last_day) : 'noch keine Daten'}</em></button>`).join('')}</div>`; }).join('');
+  $('apk').hidden = false;
+}
+$('areaBtn').onclick = $('areaBtn2').onclick = openPicker;
+$('apkX').onclick = () => { $('apk').hidden = true; };
+$('apkG').addEventListener('click', e => { const b = e.target.closest('[data-area]'); if (!b || b.disabled) return;
+  if (b.classList.contains('no')) { $('apk').hidden = true; $('impOpen').click(); $('impStep').textContent = `Für ${b.dataset.area} gibt es noch keine Daten: bitte die Tagesauswertung dieser Abteilung vom Laufwerk wählen.`; return; }
+  S.area = b.dataset.area; S.m = 'all'; $('apk').hidden = true; load(); });
 $('mach').addEventListener('change', e => { S.m = e.target.value; if (S.m !== 'all') S.ak = +S.m; hold(); draw(); });
 $('theme').onclick = () => { setTheme(!S.lt); draw(); };
 $('fs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
 addEventListener('keydown', e => {
-  if (e.target.matches('input,select') || !$('ownDlg').hidden || !$('imp').hidden) return;
+  if (e.target.matches('input,select') || !$('ownDlg').hidden || !$('imp').hidden || !$('apk').hidden) return;
   if (e.key === 'ArrowRight') { setPlay(false); show(S.s + 1); }
   if (e.key === 'ArrowLeft') { setPlay(false); show(S.s - 1); }
 });
@@ -157,12 +187,16 @@ ro.observe(document.body);
 fit();
 
 // Verantwortliche Personen (je Kennzahl und je KST)
-let ownKey = '';
+let ownKey = '', ownPhoto = '';
+$('ownPh').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const img = new Image(); img.onload = () => { const cv = document.createElement('canvas'), z = 180, m = Math.min(img.width, img.height); cv.width = cv.height = z; cv.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, z, z); ownPhoto = cv.toDataURL('image/jpeg', .82); setAv($('ownAv'), {photo: ownPhoto}); URL.revokeObjectURL(img.src); }; img.src = URL.createObjectURL(f); e.target.value = ''; });
+$('ownPhX').onclick = () => { ownPhoto = ''; setAv($('ownAv'), {name: $('ownName').value}); };
 function openOwner(k) {
   ownKey = k; const [sc, key] = k.split('|');
   $('ownT').textContent = sc === 'kpi' ? `Verantwortlich für ${V.F(key.split('|').pop()).title}` : sc === 'board' ? 'Verantwortlich für dieses Board' : `Verantwortlich für KST ${key}`;
   $('ownP').textContent = sc === 'kpi' ? 'Wer kümmert sich um diese Kennzahl? Der Name erscheint auf dem Board für alle.' : sc === 'board' ? `Wer ist für das Board ${C.AREAN || ''} verantwortlich? Der Name erscheint oben links für alle.` : 'Wer ist für diese Anlage verantwortlich? Der Name erscheint auf dem Board für alle.';
-  $('ownName').value = C.OWN[k] || ''; $('ownErr').textContent = '';
+  const ox = sc === 'board' ? ownerOf(k) : {name: C.OWN[k] || '', role: (C.OWNX[k] || {}).role || '', photo: (C.OWNX[k] || {}).photo || ''};
+  $('ownName').value = ox.name; $('ownRole').value = ox.role; ownPhoto = ox.photo; setAv($('ownAv'), ox); $('ownErr').textContent = '';
+  $('ownRoleL').hidden = $('ownPhL').hidden = sc !== 'board';
   setPlay(false); $('ownDlg').hidden = false; setTimeout(() => $('ownName').focus(), 50);
 }
 $('ownX').onclick = () => { $('ownDlg').hidden = true; };
@@ -171,8 +205,10 @@ $('ownForm').addEventListener('submit', async e => {
   const [sc, key] = ownKey.split('|'), name = $('ownName').value.trim();
   $('ownSave').disabled = true;
   try {
-    await api('/rest/v1/ta_owner', {m: 'POST', b: [{location: 'LEN', scope: sc, key, name: name || null, updated_at: new Date().toISOString()}], h: {Prefer: 'resolution=merge-duplicates,return=minimal'}});
+    const role = sc === 'board' ? $('ownRole').value.trim() || null : null, photo = sc === 'board' ? ownPhoto || null : null;
+    await api('/rest/v1/ta_owner', {m: 'POST', b: [{location: 'LEN', scope: sc, key, name: name || null, role, photo, updated_at: new Date().toISOString()}], h: {Prefer: 'resolution=merge-duplicates,return=minimal'}});
     if (name) C.OWN[ownKey] = name; else delete C.OWN[ownKey];
+    C.OWNX[ownKey] = {name, role, photo};
     $('ownDlg').hidden = true; draw();
   } catch (err) {
     $('ownErr').textContent = err instanceof AuthError ? 'Bitte neu anmelden.' : /row-level security|permission/i.test(err.message) ? 'Keine Berechtigung: nur Admins und Leiter können Verantwortliche festlegen.' : err.message;
@@ -185,30 +221,35 @@ let started = false;
 async function load() {
   $('find').textContent = 'Daten werden geladen …';
   try {
-    const metas = await all('/rest/v1/ta_meta?select=*&location=eq.LEN&order=area');
-    C.AREAS = metas;
-    if (metas.length && !metas.some(m => m.area === S.area)) S.area = metas[0].area;
-    const meta = metas.filter(m => m.area === S.area);
-    C.AREAN = (meta[0] && meta[0].area_name) || S.area;
-    $('area').innerHTML = metas.map(m => `<option value="${m.area}">${m.area} · ${String(m.area_name || '').replace(/[<>&]/g, '')}</option>`).join('');
-    $('area').value = S.area;
-    $('areaN').textContent = `Bereich ${Math.max(1, metas.findIndex(m => m.area === S.area) + 1)} von ${Math.max(1, metas.length)}`;
-    const ar = '&area=eq.' + encodeURIComponent(S.area);
+    const [metas, cat] = await Promise.all([all('/rest/v1/ta_meta?select=*&location=eq.LEN&order=area'), all('/rest/v1/ta_area?select=*&location=eq.LEN&order=sort').catch(() => [])]);
+    C.AREAS = metas; C.CAT = cat; C.HAS = {};
+    for (const x of cat) if (!C.HAS[x.ha]) C.HAS[x.ha] = {name: x.ha_name, lead: x.ha_lead};
+    const has = new Set(metas.map(m => m.area));
+    const isHa = !!C.HAS[S.area];
+    if (!isHa && metas.length && !has.has(S.area)) S.area = metas[0].area;
+    const mine = cat.find(x => x.area === S.area);
+    const inA = isHa ? cat.filter(x => x.ha === S.area && has.has(x.area)).map(x => x.area) : [S.area];
+    C.AREAS_IN = inA; C.AHA = isHa ? S.area : mine ? mine.ha : 'LEN';
+    C.AREAN = isHa ? C.HAS[S.area].name : (mine && mine.name) || (metas.find(m => m.area === S.area) || {}).area_name || S.area;
+    const meta = metas.filter(m => inA.includes(m.area));
+    const order = [...Object.keys(C.HAS), ...cat.map(x => x.area)].filter(x => C.HAS[x] ? cat.some(y => y.ha === x && has.has(y.area)) : has.has(x));
+    $('areaN').textContent = `Bereich ${Math.max(1, order.indexOf(S.area) + 1)} von ${Math.max(1, order.length)}`;
+    const ar = '&area=in.(' + inA.map(encodeURIComponent).join(',') + ')';
     const [daily, ref, own, act] = await Promise.all([
       all('/rest/v1/ta_daily?select=kst,day,m_s,m_i,fz_s,fz_i,rz_s,rz_i,auz_i,anf_s,anf_i,lfd_s,lfd_i,aus_s,aus_i,n_auf,pc&location=eq.LEN' + ar + '&order=day,kst'),
       all('/rest/v1/ta_ref?select=*&location=eq.LEN' + ar),
-      all('/rest/v1/ta_owner?select=scope,key,name&location=eq.LEN').catch(() => []),
+      all('/rest/v1/ta_owner?select=scope,key,name,role,photo&location=eq.LEN').catch(() => []),
       all('/rest/v1/ta_actions?select=kst,day,auftrag,problem,ursache,massnahme,verantwortlich,zieltermin,status&location=eq.LEN' + ar + '&order=day.desc,id.desc').catch(() => [])]);
     C.REF = {rate:{}, scrap:{}, az:{}, desc:{}};
     for (const r of ref) { C.REF.rate[r.kst] = +r.rate; C.REF.scrap[r.kst] = +r.scrap; C.REF.az[r.kst] = [+r.az_plan, +r.gz_plan]; C.REF.desc[r.kst] = r.descr || ''; }
-    C.OWN = {}; for (const o of own) if (o.name) C.OWN[o.scope + '|' + o.key] = o.name;
+    C.OWN = {}; C.OWNX = {}; for (const o of own) { if (o.name) C.OWN[o.scope + '|' + o.key] = o.name; C.OWNX[o.scope + '|' + o.key] = o; }
     C.ACT = act;
     C.D = daily.filter(r => C.REF.rate[r.kst]).map(r => ({k: r.kst, t: r.day, ms: +r.m_s, mi: +r.m_i, fs: +r.fz_s, fi: +r.fz_i, rs: +r.rz_s, ri: +r.rz_i, zi: +r.auz_i,
       as: +r.anf_s, ai: +r.anf_i, ls: +r.lfd_s, li: +r.lfd_i, gs: +r.aus_s, gi: +r.aus_i, n: +r.n_auf, pc: r.pc || ''}));
     if (!C.D.length) { empty(); return; }
-    C.LAST = (meta[0] && meta[0].last_day) || C.D.reduce((m, r) => r.t > m ? r.t : m, '');
+    C.LAST = meta.reduce((m, x) => x.last_day > m ? x.last_day : m, '') || C.D.reduce((m, r) => r.t > m ? r.t : m, '');
     C.MS = [...new Set(C.D.map(r => r.k))].sort((a, b) => a - b);
-    $('mach').innerHTML = `<option value="all">Bereich ${S.area}</option>` + C.MS.map(k => `<option value="${k}">KST ${k}</option>`).join('');
+    $('mach').innerHTML = `<option value="all">Alle KST · ${C.AREAN}</option>` + C.MS.map(k => `<option value="${k}">KST ${k}</option>`).join('');
     if (S.m !== 'all' && !C.MS.includes(+S.m)) S.m = 'all';
     S.day = C.LAST; $('day').value = C.LAST; $('day').max = C.LAST; $('from').max = C.LAST;
     $('day').min = C.D.reduce((m, r) => r.t < m ? r.t : m, C.LAST);

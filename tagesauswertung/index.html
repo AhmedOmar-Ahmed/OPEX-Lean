@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=20261218c">
+<link rel="stylesheet" href="css/app.css?v=20261218e">
 </head>
 <body>
 <div id="login" class="ov" hidden><form id="loginForm" class="ovc" autocomplete="on">
@@ -26,9 +26,16 @@
   <h2 id="ownT">Verantwortliche Person</h2>
   <p id="ownP">Wer ist für diese Kennzahl verantwortlich? Der Name erscheint auf dem Board für alle.</p>
   <label>Name<input id="ownName" autocomplete="off" placeholder="Vorname Nachname"></label>
+  <label id="ownRoleL">Funktion<input id="ownRole" autocomplete="off" placeholder="z. B. Betriebsleiter Blasfolie"></label>
+  <div class="ownph" id="ownPhL"><span class="av big" id="ownAv">?</span><label class="phb">Foto wählen<input type="file" id="ownPh" accept="image/*" hidden></label><button type="button" id="ownPhX">Foto entfernen</button></div>
   <div class="err" id="ownErr" role="alert"></div>
   <div class="ovb"><button type="button" id="ownX">Abbrechen</button><button type="submit" class="pri" id="ownSave">Speichern</button></div>
 </form></div>
+<div id="apk" class="ov" hidden><div class="ovc apk">
+  <div class="apkh"><h2>Bereich wählen</h2><button type="button" id="apkX" aria-label="Schließen">✕</button></div>
+  <p>Hauptabteilung als Ganzes oder eine Abteilung wählen. Abteilungen ohne Daten werden mit „⇪“ (Excel importieren) befüllt.</p>
+  <div class="apkg" id="apkG"></div>
+</div></div>
 <div id="imp" class="ov" hidden><div class="ovc">
   <h2>Excel importieren</h2>
   <p>Wähle die aktuelle Tagesauswertung vom Laufwerk, zum Beispiel <b>„Tagesauswertung – 31010 Blasfolie.xlsm“</b>. Der Bereich wird aus der Datei erkannt (Blatt „Ampel &amp; Allg. Daten“). Die Daten aller Tage werden übernommen, vorhandene Tage werden aktualisiert. Kundendaten werden nicht übernommen.</p>
@@ -41,20 +48,21 @@
 
 <header class="head">
   <div class="hl">
-  <button class="bown" id="bown" data-own="board|LEN" title="Verantwortliche Person für dieses Board ändern"><span class="av" id="bownAv">?</span><span><b id="bownN">Board-Verantwortliche/r</b><small id="bownS">Lengerich</small><em>● Verantwortlich für dieses Board</em></span></button>
-  <div>
-    <div class="ttl">Tagesauswertung · <span id="areaN">Bereich</span></div>
-    <div class="loc" id="loc">Lengerich<span class="sep">·</span>Blasfolie</div>
-    <div class="find" id="find">Daten werden geladen …</div>
-  </div>
+  <button class="bown" id="bown" data-own="board|LEN" title="Verantwortliche Person für dieses Board ändern"><span class="av" id="bownAv">?</span><span class="bt"><b id="bownN">Board-Verantwortliche/r</b><small id="bownS">Lengerich</small><em>● Verantwortlich für dieses Board</em></span></button>
+  <button class="tt" id="areaBtn" title="Bereich wechseln">
+    <span class="ttl">Tagesauswertung · <span id="areaN">Bereich</span></span>
+    <span class="loc" id="loc">LEN<span class="sep">·</span>Blasfolie</span>
+  </button>
+  <div class="find" id="find" hidden></div>
   </div>
   <div class="hr">
-    <select id="area" class="areasel" aria-label="Bereich wählen" title="Bereich wählen"></select>
+    <button class="apick" id="areaBtn2" title="Bereich wechseln"><span>▦</span> Bereich wechseln</button>
     <span class="shift"><i></i><span id="shift">Schicht</span></span>
-    <div class="clk"><div class="clock" id="clock">--:--</div><div class="date2"><span id="today"></span><span id="stand">Daten vom</span></div></div>
-    <div class="logo" aria-label="Bischof+Klein"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2 6 16l7 4 11-14z" fill="#009fe3"/><path d="M13 20 6 30l9 8 12-14z" fill="#0b5c8e"/><path d="M24 6 13 20l11 6 6-10z" fill="#5ccbf5"/></svg>B+K</div>
+    <div class="clock" id="clock">--:--</div><div class="date2"><span id="today"></span><span id="stand">Daten vom</span></div>
+    <img class="logo" src="../bk-logo.jpg" alt="Bischof+Klein">
   </div>
 </header>
+<div class="hprog"><i id="prog"></i></div>
 
 <main>
   <section class="sl" id="uebersicht" aria-label="Übersicht">
@@ -91,12 +99,10 @@
     </div>
   </section>
 
-  <section class="sl" id="anlage" aria-label="Anlage im Zeitverlauf">
+  <section class="sl" id="anlage" aria-label="Anlage – alle Faktoren">
     <div id="anlHead"></div>
-    <div class="ag2">
-      <div class="fts" id="anlTiles"></div>
-      <div class="pan ch"><div class="ph" id="anlChH"></div><svg id="anlSvg" role="img" aria-label="Verlauf der Anlage"></svg>
-        <div class="leg"><span><i style="background:var(--ink);height:3px"></i>Soll</span><span><i style="background:var(--top)"></i>Ist ≥ 110 %</span><span><i style="background:var(--good)"></i>100–110 %</span><span><i style="background:var(--mid)"></i>90–100 %</span><span><i style="background:var(--bad)"></i>&lt; 90 %</span><span>Säule anklicken = Tag öffnen</span></div></div>
+    <div class="ag3">
+      <div class="agrid" id="anlGrid"></div>
       <div class="pan acts" id="anlAct"></div>
     </div>
   </section>
@@ -125,7 +131,6 @@
 </main>
 
 <div class="tick" aria-label="Ticker"><div class="tk-lab">LIVE · KST</div><div class="tk-win"><div class="tk-track" id="tk"></div></div></div>
-<div class="prog"><i id="prog"></i></div>
 <footer class="foot">
   <div class="dots"><button class="nav" id="prev" aria-label="Zurück">‹</button><span class="dots" id="dots"></span><button class="nav" id="next" aria-label="Weiter">›</button><button class="nav" id="play" aria-label="Rotation anhalten">⏸</button></div>
   <div class="ctl">
@@ -142,6 +147,6 @@
 </footer>
 
 </div></div>
-<script type="module" src="js/app.js?v=20261218c"></script>
+<script type="module" src="js/app.js?v=20261218e"></script>
 </body>
 </html>
